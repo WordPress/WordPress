@@ -1197,7 +1197,7 @@ function wp_default_scripts( $scripts ) {
 
 	$scripts->add( 'wp-playlist', "/wp-includes/js/mediaelement/wp-playlist$suffix.js", array( 'wp-util', 'backbone', 'mediaelement' ), false, 1 );
 
-	$scripts->add( 'zxcvbn-async', "/wp-includes/js/zxcvbn-async$suffix.js", array(), '1.0' );
+	$scripts->add( 'zxcvbn-async', "/wp-includes/js/zxcvbn-async$suffix.js" );
 	did_action( 'init' ) && $scripts->localize(
 		'zxcvbn-async',
 		'_zxcvbnSettings',
