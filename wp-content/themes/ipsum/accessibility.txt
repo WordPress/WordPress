@@ -1,0 +1,45 @@
+=== Accessibility Statement ===
+
+Ipsum is built to be usable by as many people as possible, including people who use a keyboard, a screen reader, zoom or other assistive technology. It follows the WordPress accessibility-ready theme guidelines and aims for WCAG 2.2 Level AA. Accessibility is reviewed as part of the normal development work.
+
+== Quick Information ==
+
+Accessibility audit completed: No
+
+== Testing Tools and Methodology ==
+
+Ipsum is tested against the [WordPress accessibility-ready theme guidelines](https://wpaccessibility.org/docs/accessibility-ready/theme-guidelines/), using the [accessibility theme unit test content](https://github.com/wpaccessibility/a11y-theme-unit-test).
+
+Testing includes:
+
+* Keyboard-only navigation of every template, the navigation overlay, submenus, search and the comment form.
+* Checking landmarks, landmark names and heading levels in every template and pattern.
+* Checking the color contrast of text and controls in every color style variation.
+* Zooming to 400% and checking that content reflows without horizontal scrolling.
+* Checking that motion is turned off when the visitor prefers reduced motion.
+* Automated checks with browser tools such as axe DevTools and WAVE.
+
+== Screen Reader Text Class ==
+
+`.screen-reader-text`
+
+WordPress provides the styles for this class to block themes. Enter `screen-reader-text`, without the leading period, in a block's Advanced > Additional CSS class(es) field to hide the block visually while keeping it available to screen readers.
+
+== Accessibility Features ==
+
+* A skip link to the main content.
+* A visible focus outline on every focusable element. Links and most controls use a dotted outline in the text color, so it stays visible in every color style variation, and focused elements are kept clear of the sticky header.
+* Links in text are underlined.
+* Named landmarks for repeated navigation and search regions.
+* Every color style variation keeps text contrast at 4.5:1 or more.
+* Page transitions and the arrival bar on single posts only run when the visitor has not asked for reduced motion.
+* Long words and URLs wrap, so pages reflow when zoomed in.
+* Decorative characters, such as separators and arrows, are hidden from screen readers.
+
+== Accessibility Help Contact ==
+
+For assistance with accessibility in WordPress and core themes, contact the accessibility team at [Make WordPress Accessibility](https://make.wordpress.org/accessibility).
+
+== Where to Report Issues ==
+
+Please report accessibility issues in the [WordPress Core Ticket Tracker](https://core.trac.wordpress.org/newticket), under the Bundled Theme component with the accessibility focus.
