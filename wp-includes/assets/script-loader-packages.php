@@ -105,7 +105,7 @@
 			'wp-url',
 			'wp-warning'
 		),
-		'version' => 'e21efcc5c30f26ee0aba'
+		'version' => '6bae28fea112b43c366c'
 	),
 	'block-library.js' => array(
 		'dependencies' => array(
@@ -549,7 +549,7 @@
 				'import' => 'static'
 			)
 		),
-		'version' => 'c1e50b340a6f2a32176c'
+		'version' => 'd869cc12aa2861685c88'
 	),
 	'element.js' => array(
 		'dependencies' => array(

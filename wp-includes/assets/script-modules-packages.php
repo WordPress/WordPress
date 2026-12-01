@@ -10,7 +10,7 @@
 			'wp-data',
 			'wp-i18n'
 		),
-		'version' => '2dfc1cc1ffd6007eaacd'
+		'version' => '7b7f8864674e8ec61abe'
 	),
 	'block-editor/utils/fit-text-frontend.js' => array(
 		'dependencies' => array(
