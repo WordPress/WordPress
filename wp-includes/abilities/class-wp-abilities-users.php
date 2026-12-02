@@ -438,7 +438,7 @@ final class WP_Abilities_Users {
 	 *
 	 * @since 7.2.0
 	 *
-	 * @return array<string, mixed> User field definitions.
+	 * @return array<string, array<string, mixed>> User field definitions.
 	 */
 	private function get_user_properties(): array {
 		return array(
@@ -557,7 +557,7 @@ final class WP_Abilities_Users {
 		foreach ( $this->get_user_properties() as $name => $schema ) {
 			$paths[] = $name;
 
-			foreach ( array_keys( $schema['properties'] ?? array() ) as $sub_field ) {
+			foreach ( array_keys( (array) ( $schema['properties'] ?? array() ) ) as $sub_field ) {
 				$paths[] = "{$name}.{$sub_field}";
 			}
 		}

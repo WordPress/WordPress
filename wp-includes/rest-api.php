@@ -1675,8 +1675,10 @@ function rest_sanitize_boolean( $value ) {
  *
  * @since 4.7.0
  *
- * @param bool|string $maybe_bool The value being evaluated.
+ * @param mixed $maybe_bool The value being evaluated.
  * @return bool True if a boolean, otherwise false.
+ *
+ * @phpstan-assert-if-true bool|int|string $maybe_bool
  */
 function rest_is_boolean( $maybe_bool ) {
 	if ( is_bool( $maybe_bool ) ) {
@@ -1719,6 +1721,8 @@ function rest_is_boolean( $maybe_bool ) {
  *
  * @param mixed $maybe_integer The value being evaluated.
  * @return bool True if an integer, otherwise false.
+ *
+ * @phpstan-assert-if-true int|float|string $maybe_integer
  */
 function rest_is_integer( $maybe_integer ): bool {
 	if ( is_int( $maybe_integer ) ) {
@@ -3311,8 +3315,8 @@ function rest_filter_response_by_context( $response_data, $schema, $context ) {
  * @since 5.5.0
  * @since 5.6.0 Support the "patternProperties" keyword.
  *
- * @param array $schema The schema to modify.
- * @return array The modified schema.
+ * @param array<string, mixed> $schema The schema to modify.
+ * @return array<string, mixed> The modified schema.
  */
 function rest_default_additional_properties_to_false( $schema ) {
 	$type = (array) $schema['type'];

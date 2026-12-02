@@ -707,7 +707,7 @@ final class WP_Abilities_Settings {
 			}
 
 			$option_name  = (string) $option_name;
-			$exposed_name = empty( $show['name'] ) ? $option_name : (string) $show['name'];
+			$exposed_name = ( empty( $show['name'] ) || ! is_scalar( $show['name'] ) ) ? $option_name : (string) $show['name'];
 
 			if ( isset( $settings[ $exposed_name ] ) ) {
 				_doing_it_wrong(
@@ -752,7 +752,7 @@ final class WP_Abilities_Settings {
 	 * @since 7.2.0
 	 *
 	 * @param array<string, mixed> $args The setting registration arguments.
-	 * @return array<string, mixed> The exposure arguments, with optional `name` and `schema` keys.
+	 * @return array<mixed> The exposure arguments, with optional `name` and `schema` keys.
 	 */
 	private function get_exposure_args( array $args ): array {
 		if ( is_array( $args['show_in_abilities'] ) ) {
@@ -771,10 +771,10 @@ final class WP_Abilities_Settings {
 	 * @since 7.2.0
 	 *
 	 * @param array<string, mixed> $args The setting registration arguments.
-	 * @param array<string, mixed> $show The exposure arguments, see get_exposure_args().
+	 * @param array<mixed>         $show The exposure arguments, see get_exposure_args().
 	 * @return array<string, mixed> The value JSON Schema.
 	 */
-	private function get_value_schema( array $args, $show ): array {
+	private function get_value_schema( array $args, array $show ): array {
 		$schema = array(
 			'type' => $args['type'],
 		);

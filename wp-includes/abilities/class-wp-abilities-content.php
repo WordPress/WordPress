@@ -303,7 +303,22 @@ final class WP_Abilities_Content {
 	 * @return bool True if the status may be queried.
 	 */
 	private function can_query_status( string $status, WP_Post_Type $post_type_object ): bool {
-		return in_array( $status, array( 'publish', 'private' ), true ) || is_post_status_viewable( $status ) || current_user_can( $post_type_object->cap->edit_posts );
+		return in_array( $status, array( 'publish', 'private' ), true ) || is_post_status_viewable( $status ) || $this->current_user_can_for_post_type( $post_type_object, 'edit_posts' );
+	}
+
+	/**
+	 * Checks whether the current user has a capability of a post type, such as `edit_posts`.
+	 *
+	 * @since 7.3.0
+	 *
+	 * @param WP_Post_Type $post_type_object The post type.
+	 * @param string       $capability       The name of the capability in the post type's `cap` object.
+	 * @return bool Whether the current user has the capability.
+	 */
+	private function current_user_can_for_post_type( WP_Post_Type $post_type_object, string $capability ): bool {
+		$cap = $post_type_object->cap->$capability ?? null;
+
+		return is_string( $cap ) && current_user_can( $cap );
 	}
 
 	/**
@@ -606,7 +621,7 @@ final class WP_Abilities_Content {
 			'post_status'            => $this->normalize_statuses( $statuses, $post_type_object, $lists_posts ),
 			'posts_per_page'         => $per_page,
 			'paged'                  => $page,
-			'perm'                   => current_user_can( $post_type_object->cap->read_private_posts ) ? '' : 'readable',
+			'perm'                   => $this->current_user_can_for_post_type( $post_type_object, 'read_private_posts' ) ? '' : 'readable',
 			'ignore_sticky_posts'    => true,
 			'update_post_meta_cache' => $prime_post_caches,
 			'update_post_term_cache' => $prime_post_caches,
@@ -646,8 +661,8 @@ final class WP_Abilities_Content {
 		 * does, since query filters such as `pre_get_posts` callbacks can change it. Without
 		 * paging, the query returns every post on one page.
 		 */
-		$query_per_page = (int) $query->get( 'posts_per_page' );
-		if ( $query->get( 'nopaging' ) || $query_per_page < 1 ) {
+		$query_per_page = $query->get( 'posts_per_page' );
+		if ( $query->get( 'nopaging' ) || ! is_int( $query_per_page ) || $query_per_page < 1 ) {
 			$total_pages = $total > 0 ? 1 : 0;
 		} else {
 			$total_pages = (int) ceil( $total / $query_per_page );
@@ -668,17 +683,18 @@ final class WP_Abilities_Content {
 		 * inherited read permissions read the parent, and format_post() sets up every post
 		 * with setup_postdata(), which reads the author.
 		 */
-		update_post_parent_caches( $query->posts );
-		update_post_author_caches( $query->posts );
+		$query_posts = array_filter( $query->posts ?? array(), static fn( $post ): bool => $post instanceof WP_Post );
+		update_post_parent_caches( $query_posts );
+		update_post_author_caches( $query_posts );
 
 		$posts = array();
-		foreach ( $query->posts as $post ) {
+		foreach ( $query_posts as $post ) {
 			/*
 			 * Skip posts of other post types, which query filters can add, such as a
 			 * `pre_get_posts` callback that adds post types to the blog home without an
 			 * is_main_query() check.
 			 */
-			if ( ! $post instanceof WP_Post || $post_type !== $post->post_type ) {
+			if ( $post_type !== $post->post_type ) {
 				continue;
 			}
 			if ( ! $this->check_read_permission( $post ) ) {
@@ -968,7 +984,7 @@ final class WP_Abilities_Content {
 	 *
 	 * @since 7.2.0
 	 *
-	 * @return array<string, mixed> Post field definitions.
+	 * @return array<string, array<string, mixed>> Post field definitions.
 	 */
 	private function get_post_properties(): array {
 		return array(
@@ -1123,7 +1139,7 @@ final class WP_Abilities_Content {
 		foreach ( $this->get_post_properties() as $name => $schema ) {
 			$paths[] = $name;
 
-			foreach ( array_keys( $schema['properties'] ?? array() ) as $sub_field ) {
+			foreach ( array_keys( (array) ( $schema['properties'] ?? array() ) ) as $sub_field ) {
 				$paths[] = "{$name}.{$sub_field}";
 			}
 		}
@@ -1550,8 +1566,8 @@ final class WP_Abilities_Content {
 	 *
 	 * @since 7.2.0
 	 *
-	 * @param bool         $required Whether the post currently requires a password.
-	 * @param WP_Post|null $post     The post being checked, or null if no post is found.
+	 * @param mixed $required Whether the post currently requires a password.
+	 * @param mixed $post     The post being checked, or null if no post is found.
 	 * @return bool Whether the post still requires a password.
 	 */
 	private function allow_password_content( $required, $post ): bool {
@@ -1692,10 +1708,14 @@ final class WP_Abilities_Content {
 	 *
 	 * @since 7.2.0
 	 *
+	 * @global array<string, positive-int> $wp_actions Stores the number of times each action was triggered.
+	 *
 	 * @param array<string, mixed> $previous_context The loop globals that get_post_context() returned.
 	 * @param bool                 $the_post_fired   Whether the `the_post` action had fired before the ability set up the post.
 	 */
 	private function restore_post_context( array $previous_context, bool $the_post_fired ): void {
+		global $wp_actions;
+
 		$previous_post = $previous_context['post'] ?? null;
 
 		/*
@@ -1735,7 +1755,7 @@ final class WP_Abilities_Content {
 			 * or a post was set, the count is left alone.
 			 */
 			if ( ! $previous_post instanceof WP_Post && ! $the_post_fired ) {
-				unset( $GLOBALS['wp_actions']['the_post'] );
+				unset( $wp_actions['the_post'] );
 			}
 		}
 	}
