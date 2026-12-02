@@ -568,6 +568,24 @@ class WP_HTML_Tag_Processor {
 	private $parsing_namespace = 'html';
 
 	/**
+	 * Whether the tree builder would currently insert special atomic elements from their
+	 * start tags: `true` for all of them, `false` for none, or the name of the only one.
+	 *
+	 * The tokenizer only reads such an element's contents as text once the tree builder
+	 * inserts it. Where the tree builder ignores the start tag, the contents remain markup.
+	 *
+	 * Example:
+	 *
+	 *     // Only NOFRAMES elements are inserted, as in a FRAMESET.
+	 *     'NOFRAMES';
+	 *
+	 * @since 7.2.0
+	 *
+	 * @var bool|'NOFRAMES'
+	 */
+	protected $inserts_special_atomic_elements = true;
+
+	/**
 	 * What kind of syntax token became an HTML comment.
 	 *
 	 * Since there are many ways in which HTML syntax can create an HTML comment,
@@ -1084,6 +1102,11 @@ class WP_HTML_Tag_Processor {
 		 */
 		if ( 'LISTING' === $tag_name || 'PRE' === $tag_name ) {
 			$this->skip_newline_at = $this->bytes_already_parsed;
+			return true;
+		}
+
+		// Leave the contents of an ignored special atomic element to be parsed as markup.
+		if ( true !== $this->inserts_special_atomic_elements && $tag_name !== $this->inserts_special_atomic_elements ) {
 			return true;
 		}
 

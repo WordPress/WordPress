@@ -1056,6 +1056,7 @@ class WP_HTML_Processor extends WP_HTML_Tag_Processor {
 		}
 
 		if ( self::PROCESS_NEXT_NODE === $node_to_process ) {
+			$this->inserts_special_atomic_elements = $this->get_inserted_special_atomic_elements();
 			parent::next_token();
 			if ( WP_HTML_Tag_Processor::STATE_TEXT_NODE === $this->parser_state ) {
 				parent::subdivide_text_appropriately();
@@ -1565,6 +1566,49 @@ class WP_HTML_Processor extends WP_HTML_Tag_Processor {
 		$text = str_replace( "\r", '&#xD;', $text );
 
 		return str_replace( "\x00", "\u{FFFD}", $text );
+	}
+
+	/**
+	 * Indicates which special atomic elements the tree builder would insert from their
+	 * start tags as the next token.
+	 *
+	 * Only two situations ignore any of these start tags outside of foreign content: the
+	 * "in column group" insertion mode when the current node is not a COLGROUP element,
+	 * as inside a TEMPLATE element, and the insertion modes for a FRAMESET, which only
+	 * insert NOFRAMES elements. Both depend on nothing but the insertion mode and the
+	 * current node, so this is a constant-time check.
+	 *
+	 * @since 7.2.0
+	 *
+	 * @see WP_HTML_Tag_Processor::$inserts_special_atomic_elements
+	 *
+	 * @return bool|'NOFRAMES' `true` if all of them are inserted, `false` if none are,
+	 *                     or the name of the only one which is inserted.
+	 */
+	private function get_inserted_special_atomic_elements() {
+		switch ( $this->state->insertion_mode ) {
+			/*
+			 * > Anything else
+			 * >   If the current node is not a colgroup element, then this is a parse error;
+			 * >   ignore the token.
+			 */
+			case WP_HTML_Processor_State::INSERTION_MODE_IN_COLUMN_GROUP:
+				return $this->state->stack_of_open_elements->current_node_is( 'COLGROUP' );
+
+			/*
+			 * > A start tag whose tag name is "noframes"
+			 * >   Process the token using the rules for the "in head" insertion mode.
+			 * >
+			 * > Anything else
+			 * >   Parse error. Ignore the token.
+			 */
+			case WP_HTML_Processor_State::INSERTION_MODE_IN_FRAMESET:
+			case WP_HTML_Processor_State::INSERTION_MODE_AFTER_FRAMESET:
+			case WP_HTML_Processor_State::INSERTION_MODE_AFTER_AFTER_FRAMESET:
+				return 'NOFRAMES';
+		}
+
+		return true;
 	}
 
 	/**
