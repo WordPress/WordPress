@@ -297,7 +297,7 @@ final class WP_Post {
 			$_post = sanitize_post( $_post, 'raw' );
 
 			// Not wp_cache_add(), since an unusable cached value may still be present and must be replaced.
-			wp_cache_set( (int) $_post->ID, $_post, 'posts' );
+			wp_cache_set( $post_id, $_post, 'posts' );
 		} elseif ( empty( $_post->filter ) || 'raw' !== $_post->filter ) {
 			$_post = sanitize_post( $_post, 'raw' );
 		}
