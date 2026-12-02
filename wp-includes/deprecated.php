@@ -4864,12 +4864,12 @@ function wp_img_tag_add_loading_attr( $image, $context ) {
  * Direct port of TinyColor's function, lightly simplified to maintain
  * consistency with TinyColor.
  *
- * @link https://github.com/bgrins/TinyColor
- *
  * @since 5.8.0
  * @deprecated 6.3.0
  *
  * @access private
+ *
+ * @link https://github.com/bgrins/TinyColor
  *
  * @param mixed $n   Number of unknown type.
  * @param int   $max Upper value of the range to bound to.
@@ -4901,12 +4901,12 @@ function wp_tinycolor_bound01( $n, $max ) {
  * Direct port of tinycolor's boundAlpha function to maintain consistency with
  * how tinycolor works.
  *
- * @link https://github.com/bgrins/TinyColor
- *
  * @since 5.9.0
  * @deprecated 6.3.0
  *
  * @access private
+ *
+ * @link https://github.com/bgrins/TinyColor
  *
  * @param mixed $n Number of unknown type.
  * @return float Value in the range [0,1].
@@ -4929,12 +4929,12 @@ function _wp_tinycolor_bound_alpha( $n ) {
  * Direct port of TinyColor's function, lightly simplified to maintain
  * consistency with TinyColor.
  *
- * @link https://github.com/bgrins/TinyColor
- *
  * @since 5.8.0
  * @deprecated 6.3.0
  *
  * @access private
+ *
+ * @link https://github.com/bgrins/TinyColor
  *
  * @param array $rgb_color RGB object.
  * @return array Rounded and converted RGB object.
@@ -4955,12 +4955,12 @@ function wp_tinycolor_rgb_to_rgb( $rgb_color ) {
  * Direct port of TinyColor's function, lightly simplified to maintain
  * consistency with TinyColor.
  *
- * @link https://github.com/bgrins/TinyColor
- *
  * @since 5.8.0
  * @deprecated 6.3.0
  *
  * @access private
+ *
+ * @link https://github.com/bgrins/TinyColor
  *
  * @param float $p first component.
  * @param float $q second component.
@@ -4994,12 +4994,12 @@ function wp_tinycolor_hue_to_rgb( $p, $q, $t ) {
  * Direct port of TinyColor's function, lightly simplified to maintain
  * consistency with TinyColor.
  *
- * @link https://github.com/bgrins/TinyColor
- *
  * @since 5.8.0
  * @deprecated 6.3.0
  *
  * @access private
+ *
+ * @link https://github.com/bgrins/TinyColor
  *
  * @param array $hsl_color HSL object.
  * @return array Rounded and converted RGB object.
@@ -5038,14 +5038,14 @@ function wp_tinycolor_hsl_to_rgb( $hsl_color ) {
  * Direct port of TinyColor's function, lightly simplified to maintain
  * consistency with TinyColor.
  *
- * @link https://github.com/bgrins/TinyColor
- * @link https://github.com/casesandberg/react-color/
- *
  * @since 5.8.0
  * @since 5.9.0 Added alpha processing.
  * @deprecated 6.3.0
  *
  * @access private
+ *
+ * @link https://github.com/bgrins/TinyColor
+ * @link https://github.com/casesandberg/react-color/
  *
  * @param string $color_str CSS color string.
  * @return array RGB object.
