@@ -30,7 +30,9 @@ final class WP_Ability_Categories_Registry {
 	 * Holds the registered ability categories.
 	 *
 	 * @since 6.9.0
-	 * @var WP_Ability_Category[]
+	 * @var array<string|int, WP_Ability_Category>
+	 *
+	 * @phpstan-var array<(lowercase-string&non-empty-string)|non-negative-int, WP_Ability_Category>
 	 */
 	private $registered_categories = array();
 
@@ -121,7 +123,7 @@ final class WP_Ability_Categories_Registry {
 	 * @return WP_Ability_Category|null The unregistered ability category instance on success, null on failure.
 	 */
 	public function unregister( string $slug ): ?WP_Ability_Category {
-		if ( ! $this->is_registered( $slug ) ) {
+		if ( ! isset( $this->registered_categories[ $slug ] ) ) {
 			_doing_it_wrong(
 				__METHOD__,
 				/* translators: %s: Ability category slug. */
@@ -146,7 +148,9 @@ final class WP_Ability_Categories_Registry {
 	 *
 	 * @see wp_get_ability_categories()
 	 *
-	 * @return array<string, WP_Ability_Category> The array of registered ability categories.
+	 * @return array<string|int, WP_Ability_Category> The array of registered ability categories.
+	 *
+	 * @phpstan-return array<(lowercase-string&non-empty-string)|non-negative-int, WP_Ability_Category>
 	 */
 	public function get_all_registered(): array {
 		return $this->registered_categories;
@@ -163,6 +167,8 @@ final class WP_Ability_Categories_Registry {
 	 *
 	 * @param string $slug The slug of the ability category.
 	 * @return bool True if the ability category is registered, false otherwise.
+	 *
+	 * @phpstan-assert-if-true =lowercase-string&non-empty-string $slug
 	 */
 	public function is_registered( string $slug ): bool {
 		return isset( $this->registered_categories[ $slug ] );
@@ -181,7 +187,7 @@ final class WP_Ability_Categories_Registry {
 	 * @return WP_Ability_Category|null The registered ability category instance, or null if it is not registered.
 	 */
 	public function get_registered( string $slug ): ?WP_Ability_Category {
-		if ( ! $this->is_registered( $slug ) ) {
+		if ( ! isset( $this->registered_categories[ $slug ] ) ) {
 			_doing_it_wrong(
 				__METHOD__,
 				/* translators: %s: Ability category slug. */
