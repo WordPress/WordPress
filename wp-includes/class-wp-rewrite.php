@@ -1541,6 +1541,8 @@ class WP_Rewrite {
 	 *   has one, otherwise its rewrite slug.
 	 *
 	 * Only post types registered as `randomable`, and taxonomies used by them, receive rules.
+	 * A home or archive request matching a rule is a 404 when none of the queried post types
+	 * are randomable, see {@see WP::handle_random()}.
 	 *
 	 * If a published page exists at the random base, the page takes precedence and the
 	 * `/random/` rule is omitted. The same applies to a published post when posts share
