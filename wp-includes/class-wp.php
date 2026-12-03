@@ -733,6 +733,10 @@ class WP {
 	 * the redirect. Otherwise the request continues with the results of the main
 	 * query, which is not run again.
 	 *
+	 * A home or archive request matching a random content rewrite rule is also a 404 when
+	 * none of the queried post types are randomable, for example
+	 * `example.com/random/?post_type=attachment`. Singular requests are not affected.
+	 *
 	 * Search requests are never random content requests. A search request that includes
 	 * the `random` query variable is redirected to the search results without it, see
 	 * {@see WP::redirect_random_search()}.
@@ -792,6 +796,20 @@ class WP {
 		remove_filter( 'posts_pre_query', 'wp_random_content_posts_pre_query', 20 );
 
 		if ( ! wp_is_random_content_query( $wp_the_query ) ) {
+			/*
+			 * A random content rewrite rule has no archive to display, so a home or archive
+			 * request is a 404 when none of the queried post types are randomable.
+			 */
+			if ( $wp_the_query->is_random() && array() === wp_get_random_content_post_types( $wp_the_query ) ) {
+				wp_parse_str( $this->matched_query, $matched_query_vars );
+
+				if ( isset( $matched_query_vars['random'] ) ) {
+					$wp_the_query->set_404();
+					status_header( 404 );
+					nocache_headers();
+				}
+			}
+
 			return true;
 		}
 
