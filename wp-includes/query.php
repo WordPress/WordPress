@@ -1453,10 +1453,13 @@ function wp_get_random_content_sample_ids(): array {
 
 	$max_id = wp_cache_get( 'max_post_id', 'random-content' );
 
-	if ( ! is_int( $max_id ) ) {
+	// Some object cache drop-ins return integers as numeric strings, so is_int() cannot be used.
+	if ( ! is_numeric( $max_id ) || $max_id < 0 ) {
 		$max_id = (int) $wpdb->get_var( "SELECT MAX(ID) FROM {$wpdb->posts}" );
 		wp_cache_set( 'max_post_id', $max_id, 'random-content', 10 * MINUTE_IN_SECONDS );
 	}
+
+	$max_id = (int) $max_id;
 
 	if ( $max_id <= 50 ) {
 		return range( 1, max( 1, $max_id ) );
