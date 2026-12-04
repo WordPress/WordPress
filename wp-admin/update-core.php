@@ -824,6 +824,7 @@ function list_translation_updates() {
 
 	$form_action   = 'update-core.php?action=do-translation-upgrade';
 	$updates_count = count( $translation_updates );
+	$all_checked   = ! in_array( false, wp_list_pluck( $translation_updates, 'checked' ), true );
 	?>
 	<h2>
 	<?php
@@ -842,7 +843,7 @@ function list_translation_updates() {
 		<table class="widefat updates-table" id="update-translations-table">
 			<thead>
 			<tr>
-				<td class="manage-column check-column"><input type="checkbox" id="translations-select-all" /></td>
+				<td class="manage-column check-column"><input type="checkbox" id="translations-select-all" <?php checked( $all_checked ); ?> /></td>
 				<td class="manage-column"><label for="translations-select-all"><?php _e( 'Select All' ); ?></label></td>
 			</tr>
 			</thead>
@@ -889,7 +890,7 @@ function list_translation_updates() {
 
 			<tfoot>
 			<tr>
-				<td class="manage-column check-column"><input type="checkbox" id="translations-select-all-2" /></td>
+				<td class="manage-column check-column"><input type="checkbox" id="translations-select-all-2" <?php checked( $all_checked ); ?> /></td>
 				<td class="manage-column"><label for="translations-select-all-2"><?php _e( 'Select All' ); ?></label></td>
 			</tr>
 			</tfoot>
