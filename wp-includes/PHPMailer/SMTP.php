@@ -36,7 +36,7 @@ class SMTP
      * @var string
      * @deprecated This constant will be removed in PHPMailer 8.0. Use `PHPMailer::VERSION` instead.
      */
-    const VERSION = '7.2.0';
+    const VERSION = '7.4.1';
 
     /**
      * SMTP line break constant.
@@ -337,8 +337,9 @@ class SMTP
                     str_replace(
                         "\n",
                         "\n                   \t                  ",
-                        trim($str)
-                    )
+                        trim($str, PHPMailer::TRIM_CHARACTERS)
+                    ),
+                    PHPMailer::TRIM_CHARACTERS
                 ),
                 "\n";
         }
@@ -424,10 +425,14 @@ class SMTP
 
         $errno = 0;
         $errstr = '';
+        //Warnings raised while connecting, e.g. TLS certificate verification failures,
+        //which often explain a failure better than $errstr does
+        $warnings = [];
         if ($streamok) {
             $socket_context = stream_context_create($options);
-            set_error_handler(function () {
-                call_user_func_array([$this, 'errorHandler'], func_get_args());
+            set_error_handler(function ($errno, $errmsg, $errfile = '', $errline = 0) use (&$warnings) {
+                $warnings[] = $errmsg;
+                $this->errorHandler($errno, $errmsg, $errfile, $errline);
             });
             $connection = stream_socket_client(
                 $host . ':' . $port,
@@ -443,8 +448,9 @@ class SMTP
                 'Connection: stream_socket_client not available, falling back to fsockopen',
                 self::DEBUG_CONNECTION
             );
-            set_error_handler(function () {
-                call_user_func_array([$this, 'errorHandler'], func_get_args());
+            set_error_handler(function ($errno, $errmsg, $errfile = '', $errline = 0) use (&$warnings) {
+                $warnings[] = $errmsg;
+                $this->errorHandler($errno, $errmsg, $errfile, $errline);
             });
             $connection = fsockopen(
                 $host,
@@ -458,9 +464,17 @@ class SMTP
 
         //Verify we connected properly
         if (!is_resource($connection)) {
+            $detail = trim(
+                (string) preg_replace(
+                    '/\s+/',
+                    ' ',
+                    implode(' ', array_unique(array_filter(array_merge($warnings, [$errstr]))))
+                ),
+                PHPMailer::TRIM_CHARACTERS
+            );
             $this->setError(
                 'Failed to connect to server',
-                '',
+                $detail,
                 (string) $errno,
                 $errstr
             );
@@ -495,6 +509,17 @@ class SMTP
     public function startTLS()
     {
         if (!$this->sendCommand('STARTTLS', 'STARTTLS', 220)) {
+            return false;
+        }
+
+        //Anything that followed the reply to STARTTLS was sent before encryption started,
+        //so it must not be read later as if it came from the encrypted session
+        $info = stream_get_meta_data($this->smtp_conn);
+        if ($info['unread_bytes'] > 0) {
+            $this->setError('STARTTLS command failed', 'Unexpected data received before TLS negotiation');
+            $this->edebug('SMTP ERROR: ' . $this->error['error'] . ': ' . $this->error['detail'], self::DEBUG_CLIENT);
+            $this->close();
+
             return false;
         }
 
@@ -959,7 +984,7 @@ class SMTP
 
         foreach ($lines as $n => $s) {
             //First 4 chars contain response code followed by - or space
-            $s = trim(substr($s, 4));
+            $s = trim(substr($s, 4), PHPMailer::TRIM_CHARACTERS);
             if (empty($s)) {
                 continue;
             }
@@ -1297,9 +1322,16 @@ class SMTP
         //it can leak credentials, so hide credentials in all but lowest level
         if (
             self::DEBUG_LOWLEVEL > $this->do_debug &&
-            in_array($command, ['User & Password', 'Username', 'Password'], true)
+            in_array($command, ['User & Password', 'Username', 'Password', 'OAuth TOKEN'], true)
         ) {
             $this->edebug('CLIENT -> SERVER: [credentials hidden]', self::DEBUG_CLIENT);
+        } elseif (
+            self::DEBUG_LOWLEVEL > $this->do_debug &&
+            'AUTH' === $command &&
+            strpos($data, 'AUTH XOAUTH2 ') === 0
+        ) {
+            //The token follows the command on the same line
+            $this->edebug('CLIENT -> SERVER: AUTH XOAUTH2 [credentials hidden]', self::DEBUG_CLIENT);
         } else {
             $this->edebug('CLIENT -> SERVER: ' . $data, self::DEBUG_CLIENT);
         }
@@ -1455,7 +1487,7 @@ class SMTP
 
             //Deliberate noise suppression - errors are handled afterwards
             $str = @fgets($this->smtp_conn, self::MAX_REPLY_LENGTH);
-            $this->edebug('SMTP INBOUND: "' . trim($str) . '"', self::DEBUG_LOWLEVEL);
+            $this->edebug('SMTP INBOUND: "' . trim($str, PHPMailer::TRIM_CHARACTERS) . '"', self::DEBUG_LOWLEVEL);
             $data .= $str;
             //If response is only 3 chars (not valid, but RFC5321 S4.2 says it must be handled),
             //or 4th character is a space or a line break char, we are done reading, break the loop.
@@ -1646,7 +1678,7 @@ class SMTP
             foreach ($this->smtp_transaction_id_patterns as $smtp_transaction_id_pattern) {
                 $matches = [];
                 if (preg_match($smtp_transaction_id_pattern, $reply, $matches)) {
-                    $this->last_smtp_transaction_id = trim($matches[1]);
+                    $this->last_smtp_transaction_id = trim($matches[1], PHPMailer::TRIM_CHARACTERS);
                     break;
                 }
             }
