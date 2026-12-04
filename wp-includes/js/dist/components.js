@@ -100,7 +100,7 @@ var wp;
               "The result of getSnapshot should be cached to avoid an infinite loop"
             ), didWarnUncachedGetSnapshot = true);
           }
-          cachedValue = useState104({
+          cachedValue = useState105({
             inst: { value, getSnapshot }
           });
           var inst = cachedValue[0].inst, forceUpdate = cachedValue[1];
@@ -112,7 +112,7 @@ var wp;
             },
             [subscribe2, value, getSnapshot]
           );
-          useEffect95(
+          useEffect96(
             function() {
               checkIfSnapshotChanged(inst) && forceUpdate({ inst });
               return subscribe2(function() {
@@ -138,7 +138,7 @@ var wp;
           return getSnapshot();
         }
         "undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(Error());
-        var React152 = require_react(), objectIs = "function" === typeof Object.is ? Object.is : is, useState104 = React152.useState, useEffect95 = React152.useEffect, useLayoutEffect23 = React152.useLayoutEffect, useDebugValue2 = React152.useDebugValue, didWarnOld18Alpha = false, didWarnUncachedGetSnapshot = false, shim = "undefined" === typeof window || "undefined" === typeof window.document || "undefined" === typeof window.document.createElement ? useSyncExternalStore$1 : useSyncExternalStore$2;
+        var React152 = require_react(), objectIs = "function" === typeof Object.is ? Object.is : is, useState105 = React152.useState, useEffect96 = React152.useEffect, useLayoutEffect23 = React152.useLayoutEffect, useDebugValue2 = React152.useDebugValue, didWarnOld18Alpha = false, didWarnUncachedGetSnapshot = false, shim = "undefined" === typeof window || "undefined" === typeof window.document || "undefined" === typeof window.document.createElement ? useSyncExternalStore$1 : useSyncExternalStore$2;
         exports.useSyncExternalStore = void 0 !== React152.useSyncExternalStore ? React152.useSyncExternalStore : shim;
         "undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStop && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStop(Error());
       })();
@@ -1033,9 +1033,9 @@ var wp;
           return x2 === y3 && (0 !== x2 || 1 / x2 === 1 / y3) || x2 !== x2 && y3 !== y3;
         }
         "undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(Error());
-        var React152 = require_react(), shim = require_shim(), objectIs = "function" === typeof Object.is ? Object.is : is, useSyncExternalStore5 = shim.useSyncExternalStore, useRef144 = React152.useRef, useEffect95 = React152.useEffect, useMemo93 = React152.useMemo, useDebugValue2 = React152.useDebugValue;
+        var React152 = require_react(), shim = require_shim(), objectIs = "function" === typeof Object.is ? Object.is : is, useSyncExternalStore5 = shim.useSyncExternalStore, useRef145 = React152.useRef, useEffect96 = React152.useEffect, useMemo93 = React152.useMemo, useDebugValue2 = React152.useDebugValue;
         exports.useSyncExternalStoreWithSelector = function(subscribe2, getSnapshot, getServerSnapshot, selector2, isEqual2) {
-          var instRef = useRef144(null);
+          var instRef = useRef145(null);
           if (null === instRef.current) {
             var inst = { hasValue: false, value: null };
             instRef.current = inst;
@@ -1076,7 +1076,7 @@ var wp;
             [getSnapshot, getServerSnapshot, selector2, isEqual2]
           );
           var value = useSyncExternalStore5(subscribe2, instRef[0], instRef[1]);
-          useEffect95(
+          useEffect96(
             function() {
               inst.hasValue = true;
               inst.value = value;
@@ -4210,11 +4210,11 @@ If there's a particular need for this, please submit a feature request at https:
   function useStore(createStore2, props) {
     const [store, setStore] = React2.useState(() => createStore2(props));
     useSafeLayoutEffect(() => init(store), [store]);
-    const useState104 = React2.useCallback((keyOrSelector) => useStoreState(store, keyOrSelector), [store]);
+    const useState105 = React2.useCallback((keyOrSelector) => useStoreState(store, keyOrSelector), [store]);
     return [React2.useMemo(() => ({
       ...store,
-      useState: useState104
-    }), [store, useState104]), useEvent(() => {
+      useState: useState105
+    }), [store, useState105]), useEvent(() => {
       setStore((store2) => createStore2({
         ...props,
         ...store2.getState()
@@ -29164,7 +29164,7 @@ This message will only show in development mode. It won't appear in production. 
 
   // packages/components/build-module/border-box-control/border-box-control/component.mjs
   var import_i18n34 = __toESM(require_i18n(), 1);
-  var import_element133 = __toESM(require_element(), 1);
+  var import_element134 = __toESM(require_element(), 1);
   var import_compose37 = __toESM(require_compose(), 1);
 
   // packages/components/build-module/border-box-control/border-box-control-linked-button/component.mjs
@@ -29292,7 +29292,7 @@ This message will only show in development mode. It won't appear in production. 
 
   // packages/components/build-module/border-box-control/border-box-control-split-controls/component.mjs
   var import_i18n33 = __toESM(require_i18n(), 1);
-  var import_element131 = __toESM(require_element(), 1);
+  var import_element132 = __toESM(require_element(), 1);
   var import_compose36 = __toESM(require_compose(), 1);
 
   // packages/components/build-module/border-box-control/border-box-control-visualizer/hook.mjs
@@ -30225,7 +30225,7 @@ This message will only show in development mode. It won't appear in production. 
   // packages/components/build-module/color-palette/index.mjs
   var import_compose35 = __toESM(require_compose(), 1);
   var import_i18n28 = __toESM(require_i18n(), 1);
-  var import_element127 = __toESM(require_element(), 1);
+  var import_element128 = __toESM(require_element(), 1);
 
   // packages/components/build-module/dropdown/index.mjs
   var import_element65 = __toESM(require_element(), 1);
@@ -30333,7 +30333,7 @@ This message will only show in development mode. It won't appear in production. 
   var dropdown_default = Dropdown;
 
   // packages/components/build-module/color-picker/component.mjs
-  var import_element122 = __toESM(require_element(), 1);
+  var import_element123 = __toESM(require_element(), 1);
   var import_compose32 = __toESM(require_compose(), 1);
   var import_i18n24 = __toESM(require_i18n(), 1);
 
@@ -48088,6 +48088,43 @@ This message will only show in development mode. It won't appear in production. 
     return /* @__PURE__ */ (0, import_jsx_runtime183.jsx)(DirectionProvider, { direction: (0, import_i18n13.isRTL)() ? "rtl" : "ltr", children });
   }
 
+  // packages/ui/build-module/utils/use-close-on-frame-focus.mjs
+  var import_element98 = __toESM(require_element(), 1);
+  function useCloseOnFrameFocus({
+    actionsRef,
+    defaultOpen,
+    onOpenChange,
+    open: open2
+  }) {
+    const ownActionsRef = (0, import_element98.useRef)(null);
+    const resolvedActionsRef = actionsRef ?? ownActionsRef;
+    const [uncontrolledOpen, setUncontrolledOpen] = (0, import_element98.useState)(
+      defaultOpen ?? false
+    );
+    const isOpen = open2 ?? uncontrolledOpen;
+    (0, import_element98.useEffect)(() => {
+      if (!isOpen) {
+        return;
+      }
+      function closeOnFrameFocus() {
+        if (document.hasFocus()) {
+          resolvedActionsRef.current?.close();
+        }
+      }
+      window.addEventListener("blur", closeOnFrameFocus);
+      return () => window.removeEventListener("blur", closeOnFrameFocus);
+    }, [isOpen, resolvedActionsRef]);
+    return {
+      actionsRef: resolvedActionsRef,
+      onOpenChange(nextOpen, eventDetails) {
+        onOpenChange?.(nextOpen, eventDetails);
+        if (!eventDetails.isCanceled) {
+          setUncontrolledOpen(nextOpen);
+        }
+      }
+    };
+  }
+
   // packages/ui/build-module/menu/root.mjs
   var import_jsx_runtime184 = __toESM(require_jsx_runtime(), 1);
   function Root(props) {
@@ -48104,17 +48141,12 @@ This message will only show in development mode. It won't appear in production. 
         trigger.focus();
       }
     };
-    return /* @__PURE__ */ (0, import_jsx_runtime184.jsx)(DirectionProvider3, { children: /* @__PURE__ */ (0, import_jsx_runtime184.jsx)(MenuContext.Provider, { value: { isSubmenu: false }, children: /* @__PURE__ */ (0, import_jsx_runtime184.jsx)(MenuGroupContext2.Provider, { value: null, children: /* @__PURE__ */ (0, import_jsx_runtime184.jsx)(
-      index_parts_exports.Root,
-      {
-        ...props,
-        onOpenChange: handleOpenChange
-      }
-    ) }) }) });
+    const frameFocusProps = useCloseOnFrameFocus({ ...props, onOpenChange: handleOpenChange });
+    return /* @__PURE__ */ (0, import_jsx_runtime184.jsx)(DirectionProvider3, { children: /* @__PURE__ */ (0, import_jsx_runtime184.jsx)(MenuContext.Provider, { value: { isSubmenu: false }, children: /* @__PURE__ */ (0, import_jsx_runtime184.jsx)(MenuGroupContext2.Provider, { value: null, children: /* @__PURE__ */ (0, import_jsx_runtime184.jsx)(index_parts_exports.Root, { ...props, ...frameFocusProps }) }) }) });
   }
 
   // packages/ui/build-module/menu/separator.mjs
-  var import_element98 = __toESM(require_element(), 1);
+  var import_element99 = __toESM(require_element(), 1);
   var import_jsx_runtime185 = __toESM(require_jsx_runtime(), 1);
   var STYLE_HASH_ATTRIBUTE38 = "data-wp-hash";
   function getRuntime38() {
@@ -48200,7 +48232,7 @@ This message will only show in development mode. It won't appear in production. 
     registerStyle37("6ea01d6030", '@layer wp-ui{@layer utilities, components, compositions, overrides;@layer utilities{._069972d5e326bada__dropdown-motion,._66136bf671f00b1f__dropdown-motion--fade-only{--wp-ui-dropdown-slide-distance:4px;--wp-ui-dropdown-slide-duration:var(--wpds-motion-duration-md,200ms);--wp-ui-dropdown-slide-easing:var(--wpds-motion-easing-expressive,cubic-bezier(0.25,0,0,1));--wp-ui-dropdown-fade-duration:var(--wpds-motion-duration-sm,100ms);--wp-ui-dropdown-fade-easing:linear;@media not (prefers-reduced-motion){transition-duration:var(--wp-ui-dropdown-slide-duration),var(--wp-ui-dropdown-fade-duration);transition-property:transform,opacity;transition-timing-function:var(--wp-ui-dropdown-slide-easing),var(--wp-ui-dropdown-fade-easing);will-change:transform,opacity}opacity:1;&[data-instant]{transition:none}&[data-ending-style],&[data-starting-style]{opacity:0}}._069972d5e326bada__dropdown-motion{transform:translate(0);&[data-side=bottom][data-ending-style],&[data-side=bottom][data-starting-style]{transform:translateY(calc(var(--wp-ui-dropdown-slide-distance)*-1))}&[data-side=top][data-ending-style],&[data-side=top][data-starting-style]{transform:translateY(var(--wp-ui-dropdown-slide-distance))}&[data-side=left][data-ending-style],&[data-side=left][data-starting-style]{transform:translateX(var(--wp-ui-dropdown-slide-distance))}&[data-side=right][data-ending-style],&[data-side=right][data-starting-style]{transform:translateX(calc(var(--wp-ui-dropdown-slide-distance)*-1))}&[data-side=inline-start][data-ending-style],&[data-side=inline-start][data-starting-style]{transform:translateX(var(--wp-ui-dropdown-slide-distance))}&[data-side=inline-end][data-ending-style],&[data-side=inline-end][data-starting-style]{transform:translateX(calc(var(--wp-ui-dropdown-slide-distance)*-1))}&:dir(rtl)[data-side=inline-start][data-ending-style],&:dir(rtl)[data-side=inline-start][data-starting-style]{transform:translateX(calc(var(--wp-ui-dropdown-slide-distance)*-1))}&:dir(rtl)[data-side=inline-end][data-ending-style],&:dir(rtl)[data-side=inline-end][data-starting-style]{transform:translateX(var(--wp-ui-dropdown-slide-distance))}}}}@layer wp-ui{@layer utilities, components, compositions, overrides;@layer components{._1094d29b1d68df17__positioner{z-index:var(--wp-ui-menu-z-index,initial)}.b0033b5034e8531c__popup{--wp-ui-menu-popup-padding:var(--wpds-dimension-padding-xs,4px);--wp-ui-menu-min-width:160px;--wp-ui-menu-max-width:var(--wpds-dimension-surface-width-sm,320px);--_wp-ui-menu-item-padding-inline-start:var(--wpds-dimension-padding-sm,8px);--_wp-ui-menu-item-padding-inline-end:var(--wpds-dimension-padding-sm,8px);--_wp-ui-menu-group-head-padding-base:var(--wpds-dimension-padding-sm,8px);--wp-ui-menu-group-head-padding-inline:var(--_wp-ui-menu-group-head-padding-base);--wp-ui-menu-selection-indicator-track-size:0px;--wp-ui-menu-selection-indicator-size:var(--wpds-dimension-size-2xs,16px);--wp-ui-menu-selection-indicator-gap:0px;--_wp-ui-menu-elevation-md:0px 2px 3px 0px #0000000d,0px 4px 5px 0px #0000000a,0px 12px 12px 0px #00000008,0px 16px 16px 0px #00000005;background-color:var(--wpds-color-background-surface-neutral-strong,#fff);border:var(--wpds-border-width-xs,1px) solid var(--wpds-color-stroke-surface-neutral,#dbdbdb);border-radius:var(--wpds-border-radius-md,4px);box-shadow:var(--_wp-ui-menu-elevation-md);max-height:min(var(--available-height),480px,60dvh);max-width:min(var(--available-width),var(--wp-ui-menu-max-width));min-width:min(var(--available-width),var(--wp-ui-menu-min-width));outline:none;overflow-block:auto;overscroll-behavior:none;padding:var(--wp-ui-menu-popup-padding);scroll-padding:var(--wp-ui-menu-popup-padding);&:has(._5d18178a87169fa7__item-selection-indicator){--_wp-ui-menu-item-padding-inline-start:var(--wpds-dimension-padding-xs,4px);--wp-ui-menu-selection-indicator-track-size:var(--wpds-dimension-size-2xs,16px)}}._435b87e9c9dec00c__list{--_wp-ui-menu-item-label-line-height:var(--wpds-typography-line-height-sm,20px);color:var(--wpds-color-foreground-interactive-neutral,#1e1e1e);font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,"Segoe UI","Roboto","Oxygen-Sans","Ubuntu","Cantarell","Helvetica Neue",sans-serif);font-size:var(--wpds-typography-font-size-md,13px);line-height:var(--_wp-ui-menu-item-label-line-height)}._1d722d53e1c1850b__radio-group,._435b87e9c9dec00c__list,._7c71af6b82649e7d__group{--wp-ui-menu-group-prefix-gap:0px;display:grid;grid-template-columns:[item-padding-start] var(--wp-ui-menu-item-padding-inline,var(--_wp-ui-menu-item-padding-inline-start)) [selection-start] var(--wp-ui-menu-selection-indicator-track-size) [selection-end] var(--wp-ui-menu-selection-indicator-gap) [prefix-start] max-content [prefix-end] var(--wp-ui-menu-group-prefix-gap) [content-start] minmax(0,1fr) [content-end] var(--wp-ui-menu-item-padding-inline,var(--_wp-ui-menu-item-padding-inline-end)) [item-padding-end];min-width:0}._1d722d53e1c1850b__radio-group,._7c71af6b82649e7d__group{grid-column:1/-1}._1d722d53e1c1850b__radio-group:has(>._5d75fdeb692cb443__item>._5614b29df27f39f4__item-prefix),._435b87e9c9dec00c__list:has(>._5d75fdeb692cb443__item>._5614b29df27f39f4__item-prefix),._7c71af6b82649e7d__group:has(>._5d75fdeb692cb443__item>._5614b29df27f39f4__item-prefix){--wp-ui-menu-group-prefix-gap:var(--wpds-dimension-gap-xs,4px)}._56eb3186457d1c36__group-label{align-items:center;color:var(--wpds-color-foreground-content-neutral-weak,#707070);display:flex;font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,"Segoe UI","Roboto","Oxygen-Sans","Ubuntu","Cantarell","Helvetica Neue",sans-serif);font-size:var(--wpds-typography-font-size-xs,11px);font-weight:var(--wpds-typography-font-weight-emphasis,600);grid-column:prefix-start/content-end;line-height:var(--wpds-typography-line-height-xs,16px);margin-inline:calc(var(--wp-ui-menu-group-head-padding-inline) - var(--_wp-ui-menu-group-head-padding-base));min-height:var(--wpds-dimension-size-sm,24px);min-width:0;padding-block:var(--wpds-dimension-padding-xs,4px);text-transform:uppercase}.e3a98066a7a2267f__separator{background-color:var(--wpds-color-stroke-surface-neutral-weak,#f0f0f0);grid-column:prefix-start/content-end;height:var(--wpds-border-width-xs,1px);margin-block:var(--wpds-dimension-gap-xs,4px);margin-inline:calc(var(--wp-ui-menu-group-head-padding-inline) - var(--_wp-ui-menu-group-head-padding-base));@media (forced-colors:active){background-color:CanvasText}}._5d75fdeb692cb443__item{--wp-ui-menu-item-height:var(--wpds-dimension-size-md,32px);--wp-ui-menu-item-padding-block:var(--wpds-dimension-padding-xs,4px);--_gcd-a-border-radius:var(--wpds-border-radius-sm,2px);align-content:center;align-items:start;border-radius:var(--wpds-border-radius-sm,2px);display:grid;gap:0;grid-column:1/-1;grid-template-columns:[item-padding-start] var(--wp-ui-menu-item-padding-inline,var(--_wp-ui-menu-item-padding-inline-start)) [selection-start] var(--wp-ui-menu-selection-indicator-track-size) [selection-end] var(--wp-ui-menu-selection-indicator-gap) [prefix-start] max-content [prefix-end] var(--wp-ui-menu-group-prefix-gap) [content-start] minmax(0,1fr) [content-end] var(--wp-ui-menu-item-padding-inline,var(--_wp-ui-menu-item-padding-inline-end)) [item-padding-end];justify-content:stretch;min-height:var(--wp-ui-menu-item-height);min-width:0;padding-block:var(--wp-ui-menu-item-padding-block);scroll-margin:var(--wp-ui-menu-popup-padding);text-decoration:none;user-select:none;&:not([data-disabled]){cursor:var(--wpds-cursor-control,pointer)}&[href]{cursor:pointer}@supports (grid-template-columns:subgrid){grid-template-columns:subgrid}&[data-popup-open]:not([data-highlighted],[data-disabled],[aria-disabled=true]){background-color:var(--wpds-color-background-interactive-neutral-weak-active,#ededed);@media (forced-colors:active){--_gcd-div-outline:var(--wpds-border-width-xs,1px) solid GrayText}}&[data-highlighted]:not([data-disabled],[aria-disabled=true]){--_gcd-a-color:var(--wpds-color-foreground-interactive-brand-strong-active,#fff);background-color:var(--wpds-color-background-interactive-brand-strong-active,color-mix(in oklch,var(--wp-admin-theme-color,#3858e9) 93%,#000));color:var(--wpds-color-foreground-interactive-brand-strong-active,#fff);outline:none;@media (forced-colors:active){--_gcd-a-color:HighlightText;background-color:Highlight;color:HighlightText;forced-color-adjust:none}}&:is([data-disabled],[aria-disabled=true]){--_gcd-a-color:var(--wpds-color-foreground-interactive-neutral-disabled,#8d8d8d);background-color:var(--wpds-color-background-interactive-neutral-weak-disabled,#0000);color:var(--wpds-color-foreground-interactive-neutral-disabled,#8d8d8d);&:focus-visible{--_gcd-div-outline:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)) solid var(--focus-color,var(--wpds-color-stroke-focus,var(--wp-admin-theme-color,#3858e9)));--_gcd-a-outline:var(--_gcd-div-outline)}@media (forced-colors:active){--_gcd-a-color:GrayText;color:GrayText}}}._5614b29df27f39f4__item-prefix,._5d18178a87169fa7__item-selection-indicator,._642c7e435a86580c__item-content{grid-row:1}._5d18178a87169fa7__item-selection-indicator{align-items:center;color:var(--wpds-color-foreground-content-neutral-weak,#707070);display:flex;grid-column:selection-start/selection-end;height:var(--_wp-ui-menu-item-label-line-height);justify-content:center;justify-self:center;margin-inline-end:var(--wpds-dimension-gap-xs,4px);pointer-events:none;width:var(--wp-ui-menu-selection-indicator-size);&[data-unchecked]{opacity:0}}.f9262b3f40feb262__checkbox-selection-icon{translate:0 1px}._684ac045afdf4baf__radio-selection-icon{fill:currentColor;height:var(--wpds-dimension-size-2xs,16px);width:var(--wpds-dimension-size-2xs,16px)}._5614b29df27f39f4__item-prefix{align-items:center;display:flex;gap:var(--wpds-dimension-gap-xs,4px);grid-column:prefix-start/prefix-end;justify-content:center;min-width:0}.d85300aa9fdb277c__prefix-icon{align-self:flex-start;flex-shrink:0;margin-block-start:calc((var(--_wp-ui-menu-item-label-line-height) - var(--_wp-ui-menu-prefix-icon-size))/2)}._642c7e435a86580c__item-content{align-items:center;align-self:stretch;box-sizing:border-box;display:grid;grid-column:prefix-start/content-end;grid-template-columns:[label-start] minmax(0,1fr) [label-end suffix-start] auto [suffix-end shortcut-start] auto [shortcut-end trailing-start] auto [trailing-end];min-width:0;pointer-events:none;&._1b342dc0d7e1d359__has-prefix{grid-column:content-start/content-end}}._8ad08abc200ee1d7__item-descriptions{display:flex;flex-direction:column;grid-column:prefix-start/content-end;grid-row:2;min-width:0;padding-block-end:var(--wpds-dimension-padding-xs,4px);pointer-events:none}._34ea63be597cb586__item-label{--_gcd-heading-color:currentColor;--_gcd-p-line-height:var(--_wp-ui-menu-item-label-line-height);color:inherit;grid-column:label-start/label-end;line-height:var(--_wp-ui-menu-item-label-line-height);min-width:0;overflow-wrap:anywhere}._00a2e202b2fd1f3f__item-description{--_gcd-heading-color:var(--wpds-color-foreground-content-neutral-weak,#707070);color:var(--wpds-color-foreground-content-neutral-weak,#707070);overflow-wrap:anywhere}._642c7e435a86580c__item-content>._890a7d4be00d4b75__item-suffix{align-items:center;color:var(--wpds-color-foreground-content-neutral-weak,#707070);display:flex;gap:var(--wpds-dimension-gap-xs,4px);grid-column:suffix-start/suffix-end;margin-inline-start:var(--wpds-dimension-gap-md,12px)}._642c7e435a86580c__item-content>.d06c0bfd8b23b345__item-shortcut{grid-column:shortcut-start/shortcut-end}._642c7e435a86580c__item-content>.d06c0bfd8b23b345__item-shortcut,._93308f16bd1c5cad__item-trailing{color:var(--wpds-color-foreground-content-neutral-weak,#707070);margin-inline-start:var(--wpds-dimension-gap-md,12px)}._93308f16bd1c5cad__item-trailing{align-items:center;display:flex;grid-column:trailing-start/trailing-end}._34ea63be597cb586__item-label+:is(._890a7d4be00d4b75__item-suffix,.d06c0bfd8b23b345__item-shortcut,._93308f16bd1c5cad__item-trailing){margin-inline-start:var(--wpds-dimension-gap-xl,24px)}.d06c0bfd8b23b345__item-shortcut+._93308f16bd1c5cad__item-trailing{margin-inline-start:var(--wpds-dimension-gap-xs,4px)}.ceed5efc4ab5e46f__submenu-chevron{margin-inline-end:calc(var(--wpds-dimension-gap-sm, 8px)*-1)}.ceed5efc4ab5e46f__submenu-chevron:dir(rtl){transform:rotate(180deg)}._3a3c062c80390ce9__external-link-indicator{display:inline-block;font-weight:var(--wpds-typography-font-weight-default,400);line-height:1;margin-inline-start:var(--wpds-dimension-gap-xs,4px);text-decoration:none}._3a3c062c80390ce9__external-link-indicator:after{content:"\\2197"}._3a3c062c80390ce9__external-link-indicator:dir(rtl):after{content:"\\2196"}._5d75fdeb692cb443__item:is([data-highlighted],[data-disabled],[aria-disabled=true]) ._5d18178a87169fa7__item-selection-indicator,._5d75fdeb692cb443__item:is([data-highlighted],[data-popup-open],[data-disabled],[aria-disabled=true]) :is(._00a2e202b2fd1f3f__item-description,._890a7d4be00d4b75__item-suffix,.d06c0bfd8b23b345__item-shortcut,._93308f16bd1c5cad__item-trailing){--_gcd-heading-color:currentColor;color:inherit}}}');
   }
   var style_default16 = { "positioner": "_1094d29b1d68df17__positioner", "popup": "b0033b5034e8531c__popup", "item-selection-indicator": "_5d18178a87169fa7__item-selection-indicator", "is-root": "a3b87618ff461e0b__is-root _069972d5e326bada__dropdown-motion", "is-submenu": "f996099426988ae2__is-submenu _66136bf671f00b1f__dropdown-motion--fade-only", "list": "_435b87e9c9dec00c__list", "group": "_7c71af6b82649e7d__group", "radio-group": "_1d722d53e1c1850b__radio-group", "item": "_5d75fdeb692cb443__item", "item-prefix": "_5614b29df27f39f4__item-prefix", "group-label": "_56eb3186457d1c36__group-label", "separator": "e3a98066a7a2267f__separator", "item-content": "_642c7e435a86580c__item-content", "checkbox-selection-icon": "f9262b3f40feb262__checkbox-selection-icon", "radio-selection-icon": "_684ac045afdf4baf__radio-selection-icon", "prefix-icon": "d85300aa9fdb277c__prefix-icon", "has-prefix": "_1b342dc0d7e1d359__has-prefix", "item-descriptions": "_8ad08abc200ee1d7__item-descriptions", "item-label": "_34ea63be597cb586__item-label", "item-description": "_00a2e202b2fd1f3f__item-description", "item-suffix": "_890a7d4be00d4b75__item-suffix", "item-shortcut": "d06c0bfd8b23b345__item-shortcut", "item-trailing": "_93308f16bd1c5cad__item-trailing", "submenu-chevron": "ceed5efc4ab5e46f__submenu-chevron", "external-link-indicator": "_3a3c062c80390ce9__external-link-indicator" };
-  var Separator4 = (0, import_element98.forwardRef)(
+  var Separator4 = (0, import_element99.forwardRef)(
     function MenuSeparator3({ className, ...props }, ref) {
       return /* @__PURE__ */ (0, import_jsx_runtime185.jsx)(
         index_parts_exports.Separator,
@@ -48214,15 +48246,15 @@ This message will only show in development mode. It won't appear in production. 
   );
 
   // packages/ui/build-module/menu/submenu-root.mjs
-  var import_element99 = __toESM(require_element(), 1);
+  var import_element100 = __toESM(require_element(), 1);
   var import_jsx_runtime186 = __toESM(require_jsx_runtime(), 1);
   function SubmenuRoot(props) {
-    const submenuTriggerRef = (0, import_element99.useRef)(null);
+    const submenuTriggerRef = (0, import_element100.useRef)(null);
     return /* @__PURE__ */ (0, import_jsx_runtime186.jsx)(MenuContext.Provider, { value: { isSubmenu: true, submenuTriggerRef }, children: /* @__PURE__ */ (0, import_jsx_runtime186.jsx)(MenuGroupContext2.Provider, { value: null, children: /* @__PURE__ */ (0, import_jsx_runtime186.jsx)(index_parts_exports.SubmenuRoot, { ...props }) }) });
   }
 
   // packages/ui/build-module/menu/submenu-trigger.mjs
-  var import_element100 = __toESM(require_element(), 1);
+  var import_element101 = __toESM(require_element(), 1);
   var import_compose29 = __toESM(require_compose(), 1);
   var import_jsx_runtime187 = __toESM(require_jsx_runtime(), 1);
   var STYLE_HASH_ATTRIBUTE39 = "data-wp-hash";
@@ -48317,7 +48349,7 @@ This message will only show in development mode. It won't appear in production. 
     registerStyle38("6ea01d6030", '@layer wp-ui{@layer utilities, components, compositions, overrides;@layer utilities{._069972d5e326bada__dropdown-motion,._66136bf671f00b1f__dropdown-motion--fade-only{--wp-ui-dropdown-slide-distance:4px;--wp-ui-dropdown-slide-duration:var(--wpds-motion-duration-md,200ms);--wp-ui-dropdown-slide-easing:var(--wpds-motion-easing-expressive,cubic-bezier(0.25,0,0,1));--wp-ui-dropdown-fade-duration:var(--wpds-motion-duration-sm,100ms);--wp-ui-dropdown-fade-easing:linear;@media not (prefers-reduced-motion){transition-duration:var(--wp-ui-dropdown-slide-duration),var(--wp-ui-dropdown-fade-duration);transition-property:transform,opacity;transition-timing-function:var(--wp-ui-dropdown-slide-easing),var(--wp-ui-dropdown-fade-easing);will-change:transform,opacity}opacity:1;&[data-instant]{transition:none}&[data-ending-style],&[data-starting-style]{opacity:0}}._069972d5e326bada__dropdown-motion{transform:translate(0);&[data-side=bottom][data-ending-style],&[data-side=bottom][data-starting-style]{transform:translateY(calc(var(--wp-ui-dropdown-slide-distance)*-1))}&[data-side=top][data-ending-style],&[data-side=top][data-starting-style]{transform:translateY(var(--wp-ui-dropdown-slide-distance))}&[data-side=left][data-ending-style],&[data-side=left][data-starting-style]{transform:translateX(var(--wp-ui-dropdown-slide-distance))}&[data-side=right][data-ending-style],&[data-side=right][data-starting-style]{transform:translateX(calc(var(--wp-ui-dropdown-slide-distance)*-1))}&[data-side=inline-start][data-ending-style],&[data-side=inline-start][data-starting-style]{transform:translateX(var(--wp-ui-dropdown-slide-distance))}&[data-side=inline-end][data-ending-style],&[data-side=inline-end][data-starting-style]{transform:translateX(calc(var(--wp-ui-dropdown-slide-distance)*-1))}&:dir(rtl)[data-side=inline-start][data-ending-style],&:dir(rtl)[data-side=inline-start][data-starting-style]{transform:translateX(calc(var(--wp-ui-dropdown-slide-distance)*-1))}&:dir(rtl)[data-side=inline-end][data-ending-style],&:dir(rtl)[data-side=inline-end][data-starting-style]{transform:translateX(var(--wp-ui-dropdown-slide-distance))}}}}@layer wp-ui{@layer utilities, components, compositions, overrides;@layer components{._1094d29b1d68df17__positioner{z-index:var(--wp-ui-menu-z-index,initial)}.b0033b5034e8531c__popup{--wp-ui-menu-popup-padding:var(--wpds-dimension-padding-xs,4px);--wp-ui-menu-min-width:160px;--wp-ui-menu-max-width:var(--wpds-dimension-surface-width-sm,320px);--_wp-ui-menu-item-padding-inline-start:var(--wpds-dimension-padding-sm,8px);--_wp-ui-menu-item-padding-inline-end:var(--wpds-dimension-padding-sm,8px);--_wp-ui-menu-group-head-padding-base:var(--wpds-dimension-padding-sm,8px);--wp-ui-menu-group-head-padding-inline:var(--_wp-ui-menu-group-head-padding-base);--wp-ui-menu-selection-indicator-track-size:0px;--wp-ui-menu-selection-indicator-size:var(--wpds-dimension-size-2xs,16px);--wp-ui-menu-selection-indicator-gap:0px;--_wp-ui-menu-elevation-md:0px 2px 3px 0px #0000000d,0px 4px 5px 0px #0000000a,0px 12px 12px 0px #00000008,0px 16px 16px 0px #00000005;background-color:var(--wpds-color-background-surface-neutral-strong,#fff);border:var(--wpds-border-width-xs,1px) solid var(--wpds-color-stroke-surface-neutral,#dbdbdb);border-radius:var(--wpds-border-radius-md,4px);box-shadow:var(--_wp-ui-menu-elevation-md);max-height:min(var(--available-height),480px,60dvh);max-width:min(var(--available-width),var(--wp-ui-menu-max-width));min-width:min(var(--available-width),var(--wp-ui-menu-min-width));outline:none;overflow-block:auto;overscroll-behavior:none;padding:var(--wp-ui-menu-popup-padding);scroll-padding:var(--wp-ui-menu-popup-padding);&:has(._5d18178a87169fa7__item-selection-indicator){--_wp-ui-menu-item-padding-inline-start:var(--wpds-dimension-padding-xs,4px);--wp-ui-menu-selection-indicator-track-size:var(--wpds-dimension-size-2xs,16px)}}._435b87e9c9dec00c__list{--_wp-ui-menu-item-label-line-height:var(--wpds-typography-line-height-sm,20px);color:var(--wpds-color-foreground-interactive-neutral,#1e1e1e);font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,"Segoe UI","Roboto","Oxygen-Sans","Ubuntu","Cantarell","Helvetica Neue",sans-serif);font-size:var(--wpds-typography-font-size-md,13px);line-height:var(--_wp-ui-menu-item-label-line-height)}._1d722d53e1c1850b__radio-group,._435b87e9c9dec00c__list,._7c71af6b82649e7d__group{--wp-ui-menu-group-prefix-gap:0px;display:grid;grid-template-columns:[item-padding-start] var(--wp-ui-menu-item-padding-inline,var(--_wp-ui-menu-item-padding-inline-start)) [selection-start] var(--wp-ui-menu-selection-indicator-track-size) [selection-end] var(--wp-ui-menu-selection-indicator-gap) [prefix-start] max-content [prefix-end] var(--wp-ui-menu-group-prefix-gap) [content-start] minmax(0,1fr) [content-end] var(--wp-ui-menu-item-padding-inline,var(--_wp-ui-menu-item-padding-inline-end)) [item-padding-end];min-width:0}._1d722d53e1c1850b__radio-group,._7c71af6b82649e7d__group{grid-column:1/-1}._1d722d53e1c1850b__radio-group:has(>._5d75fdeb692cb443__item>._5614b29df27f39f4__item-prefix),._435b87e9c9dec00c__list:has(>._5d75fdeb692cb443__item>._5614b29df27f39f4__item-prefix),._7c71af6b82649e7d__group:has(>._5d75fdeb692cb443__item>._5614b29df27f39f4__item-prefix){--wp-ui-menu-group-prefix-gap:var(--wpds-dimension-gap-xs,4px)}._56eb3186457d1c36__group-label{align-items:center;color:var(--wpds-color-foreground-content-neutral-weak,#707070);display:flex;font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,"Segoe UI","Roboto","Oxygen-Sans","Ubuntu","Cantarell","Helvetica Neue",sans-serif);font-size:var(--wpds-typography-font-size-xs,11px);font-weight:var(--wpds-typography-font-weight-emphasis,600);grid-column:prefix-start/content-end;line-height:var(--wpds-typography-line-height-xs,16px);margin-inline:calc(var(--wp-ui-menu-group-head-padding-inline) - var(--_wp-ui-menu-group-head-padding-base));min-height:var(--wpds-dimension-size-sm,24px);min-width:0;padding-block:var(--wpds-dimension-padding-xs,4px);text-transform:uppercase}.e3a98066a7a2267f__separator{background-color:var(--wpds-color-stroke-surface-neutral-weak,#f0f0f0);grid-column:prefix-start/content-end;height:var(--wpds-border-width-xs,1px);margin-block:var(--wpds-dimension-gap-xs,4px);margin-inline:calc(var(--wp-ui-menu-group-head-padding-inline) - var(--_wp-ui-menu-group-head-padding-base));@media (forced-colors:active){background-color:CanvasText}}._5d75fdeb692cb443__item{--wp-ui-menu-item-height:var(--wpds-dimension-size-md,32px);--wp-ui-menu-item-padding-block:var(--wpds-dimension-padding-xs,4px);--_gcd-a-border-radius:var(--wpds-border-radius-sm,2px);align-content:center;align-items:start;border-radius:var(--wpds-border-radius-sm,2px);display:grid;gap:0;grid-column:1/-1;grid-template-columns:[item-padding-start] var(--wp-ui-menu-item-padding-inline,var(--_wp-ui-menu-item-padding-inline-start)) [selection-start] var(--wp-ui-menu-selection-indicator-track-size) [selection-end] var(--wp-ui-menu-selection-indicator-gap) [prefix-start] max-content [prefix-end] var(--wp-ui-menu-group-prefix-gap) [content-start] minmax(0,1fr) [content-end] var(--wp-ui-menu-item-padding-inline,var(--_wp-ui-menu-item-padding-inline-end)) [item-padding-end];justify-content:stretch;min-height:var(--wp-ui-menu-item-height);min-width:0;padding-block:var(--wp-ui-menu-item-padding-block);scroll-margin:var(--wp-ui-menu-popup-padding);text-decoration:none;user-select:none;&:not([data-disabled]){cursor:var(--wpds-cursor-control,pointer)}&[href]{cursor:pointer}@supports (grid-template-columns:subgrid){grid-template-columns:subgrid}&[data-popup-open]:not([data-highlighted],[data-disabled],[aria-disabled=true]){background-color:var(--wpds-color-background-interactive-neutral-weak-active,#ededed);@media (forced-colors:active){--_gcd-div-outline:var(--wpds-border-width-xs,1px) solid GrayText}}&[data-highlighted]:not([data-disabled],[aria-disabled=true]){--_gcd-a-color:var(--wpds-color-foreground-interactive-brand-strong-active,#fff);background-color:var(--wpds-color-background-interactive-brand-strong-active,color-mix(in oklch,var(--wp-admin-theme-color,#3858e9) 93%,#000));color:var(--wpds-color-foreground-interactive-brand-strong-active,#fff);outline:none;@media (forced-colors:active){--_gcd-a-color:HighlightText;background-color:Highlight;color:HighlightText;forced-color-adjust:none}}&:is([data-disabled],[aria-disabled=true]){--_gcd-a-color:var(--wpds-color-foreground-interactive-neutral-disabled,#8d8d8d);background-color:var(--wpds-color-background-interactive-neutral-weak-disabled,#0000);color:var(--wpds-color-foreground-interactive-neutral-disabled,#8d8d8d);&:focus-visible{--_gcd-div-outline:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)) solid var(--focus-color,var(--wpds-color-stroke-focus,var(--wp-admin-theme-color,#3858e9)));--_gcd-a-outline:var(--_gcd-div-outline)}@media (forced-colors:active){--_gcd-a-color:GrayText;color:GrayText}}}._5614b29df27f39f4__item-prefix,._5d18178a87169fa7__item-selection-indicator,._642c7e435a86580c__item-content{grid-row:1}._5d18178a87169fa7__item-selection-indicator{align-items:center;color:var(--wpds-color-foreground-content-neutral-weak,#707070);display:flex;grid-column:selection-start/selection-end;height:var(--_wp-ui-menu-item-label-line-height);justify-content:center;justify-self:center;margin-inline-end:var(--wpds-dimension-gap-xs,4px);pointer-events:none;width:var(--wp-ui-menu-selection-indicator-size);&[data-unchecked]{opacity:0}}.f9262b3f40feb262__checkbox-selection-icon{translate:0 1px}._684ac045afdf4baf__radio-selection-icon{fill:currentColor;height:var(--wpds-dimension-size-2xs,16px);width:var(--wpds-dimension-size-2xs,16px)}._5614b29df27f39f4__item-prefix{align-items:center;display:flex;gap:var(--wpds-dimension-gap-xs,4px);grid-column:prefix-start/prefix-end;justify-content:center;min-width:0}.d85300aa9fdb277c__prefix-icon{align-self:flex-start;flex-shrink:0;margin-block-start:calc((var(--_wp-ui-menu-item-label-line-height) - var(--_wp-ui-menu-prefix-icon-size))/2)}._642c7e435a86580c__item-content{align-items:center;align-self:stretch;box-sizing:border-box;display:grid;grid-column:prefix-start/content-end;grid-template-columns:[label-start] minmax(0,1fr) [label-end suffix-start] auto [suffix-end shortcut-start] auto [shortcut-end trailing-start] auto [trailing-end];min-width:0;pointer-events:none;&._1b342dc0d7e1d359__has-prefix{grid-column:content-start/content-end}}._8ad08abc200ee1d7__item-descriptions{display:flex;flex-direction:column;grid-column:prefix-start/content-end;grid-row:2;min-width:0;padding-block-end:var(--wpds-dimension-padding-xs,4px);pointer-events:none}._34ea63be597cb586__item-label{--_gcd-heading-color:currentColor;--_gcd-p-line-height:var(--_wp-ui-menu-item-label-line-height);color:inherit;grid-column:label-start/label-end;line-height:var(--_wp-ui-menu-item-label-line-height);min-width:0;overflow-wrap:anywhere}._00a2e202b2fd1f3f__item-description{--_gcd-heading-color:var(--wpds-color-foreground-content-neutral-weak,#707070);color:var(--wpds-color-foreground-content-neutral-weak,#707070);overflow-wrap:anywhere}._642c7e435a86580c__item-content>._890a7d4be00d4b75__item-suffix{align-items:center;color:var(--wpds-color-foreground-content-neutral-weak,#707070);display:flex;gap:var(--wpds-dimension-gap-xs,4px);grid-column:suffix-start/suffix-end;margin-inline-start:var(--wpds-dimension-gap-md,12px)}._642c7e435a86580c__item-content>.d06c0bfd8b23b345__item-shortcut{grid-column:shortcut-start/shortcut-end}._642c7e435a86580c__item-content>.d06c0bfd8b23b345__item-shortcut,._93308f16bd1c5cad__item-trailing{color:var(--wpds-color-foreground-content-neutral-weak,#707070);margin-inline-start:var(--wpds-dimension-gap-md,12px)}._93308f16bd1c5cad__item-trailing{align-items:center;display:flex;grid-column:trailing-start/trailing-end}._34ea63be597cb586__item-label+:is(._890a7d4be00d4b75__item-suffix,.d06c0bfd8b23b345__item-shortcut,._93308f16bd1c5cad__item-trailing){margin-inline-start:var(--wpds-dimension-gap-xl,24px)}.d06c0bfd8b23b345__item-shortcut+._93308f16bd1c5cad__item-trailing{margin-inline-start:var(--wpds-dimension-gap-xs,4px)}.ceed5efc4ab5e46f__submenu-chevron{margin-inline-end:calc(var(--wpds-dimension-gap-sm, 8px)*-1)}.ceed5efc4ab5e46f__submenu-chevron:dir(rtl){transform:rotate(180deg)}._3a3c062c80390ce9__external-link-indicator{display:inline-block;font-weight:var(--wpds-typography-font-weight-default,400);line-height:1;margin-inline-start:var(--wpds-dimension-gap-xs,4px);text-decoration:none}._3a3c062c80390ce9__external-link-indicator:after{content:"\\2197"}._3a3c062c80390ce9__external-link-indicator:dir(rtl):after{content:"\\2196"}._5d75fdeb692cb443__item:is([data-highlighted],[data-disabled],[aria-disabled=true]) ._5d18178a87169fa7__item-selection-indicator,._5d75fdeb692cb443__item:is([data-highlighted],[data-popup-open],[data-disabled],[aria-disabled=true]) :is(._00a2e202b2fd1f3f__item-description,._890a7d4be00d4b75__item-suffix,.d06c0bfd8b23b345__item-shortcut,._93308f16bd1c5cad__item-trailing){--_gcd-heading-color:currentColor;color:inherit}}}');
   }
   var style_default17 = { "positioner": "_1094d29b1d68df17__positioner", "popup": "b0033b5034e8531c__popup", "item-selection-indicator": "_5d18178a87169fa7__item-selection-indicator", "is-root": "a3b87618ff461e0b__is-root _069972d5e326bada__dropdown-motion", "is-submenu": "f996099426988ae2__is-submenu _66136bf671f00b1f__dropdown-motion--fade-only", "list": "_435b87e9c9dec00c__list", "group": "_7c71af6b82649e7d__group", "radio-group": "_1d722d53e1c1850b__radio-group", "item": "_5d75fdeb692cb443__item", "item-prefix": "_5614b29df27f39f4__item-prefix", "group-label": "_56eb3186457d1c36__group-label", "separator": "e3a98066a7a2267f__separator", "item-content": "_642c7e435a86580c__item-content", "checkbox-selection-icon": "f9262b3f40feb262__checkbox-selection-icon", "radio-selection-icon": "_684ac045afdf4baf__radio-selection-icon", "prefix-icon": "d85300aa9fdb277c__prefix-icon", "has-prefix": "_1b342dc0d7e1d359__has-prefix", "item-descriptions": "_8ad08abc200ee1d7__item-descriptions", "item-label": "_34ea63be597cb586__item-label", "item-description": "_00a2e202b2fd1f3f__item-description", "item-suffix": "_890a7d4be00d4b75__item-suffix", "item-shortcut": "d06c0bfd8b23b345__item-shortcut", "item-trailing": "_93308f16bd1c5cad__item-trailing", "submenu-chevron": "ceed5efc4ab5e46f__submenu-chevron", "external-link-indicator": "_3a3c062c80390ce9__external-link-indicator" };
-  var SubmenuTrigger = (0, import_element100.forwardRef)(
+  var SubmenuTrigger = (0, import_element101.forwardRef)(
     function MenuSubmenuTrigger3({
       children,
       className,
@@ -48381,9 +48413,9 @@ This message will only show in development mode. It won't appear in production. 
   );
 
   // packages/ui/build-module/menu/trigger.mjs
-  var import_element101 = __toESM(require_element(), 1);
+  var import_element102 = __toESM(require_element(), 1);
   var import_jsx_runtime188 = __toESM(require_jsx_runtime(), 1);
-  var Trigger = (0, import_element101.forwardRef)(
+  var Trigger = (0, import_element102.forwardRef)(
     function MenuTrigger3(props, ref) {
       return /* @__PURE__ */ (0, import_jsx_runtime188.jsx)(index_parts_exports.Trigger, { ref, ...props });
     }
@@ -48720,7 +48752,7 @@ This message will only show in development mode. It won't appear in production. 
   }
 
   // packages/ui/build-module/stack/stack.mjs
-  var import_element102 = __toESM(require_element(), 1);
+  var import_element103 = __toESM(require_element(), 1);
   var STYLE_HASH_ATTRIBUTE40 = "data-wp-hash";
   function getRuntime40() {
     const globalScope = globalThis;
@@ -48814,7 +48846,7 @@ This message will only show in development mode. It won't appear in production. 
     "2xl": "var(--wpds-dimension-gap-2xl, 32px)",
     "3xl": "var(--wpds-dimension-gap-3xl, 40px)"
   };
-  var Stack = (0, import_element102.forwardRef)(
+  var Stack = (0, import_element103.forwardRef)(
     function UnforwardedStack({ direction, gap, align, justify, wrap, render, ...props }, ref) {
       const style2 = {
         gap: gap && gapTokens[gap],
@@ -48836,7 +48868,7 @@ This message will only show in development mode. It won't appear in production. 
   );
 
   // packages/ui/build-module/form/primitives/input-layout/input-layout.mjs
-  var import_element103 = __toESM(require_element(), 1);
+  var import_element104 = __toESM(require_element(), 1);
   var import_jsx_runtime189 = __toESM(require_jsx_runtime(), 1);
   var STYLE_HASH_ATTRIBUTE41 = "data-wp-hash";
   function getRuntime41() {
@@ -48930,7 +48962,7 @@ This message will only show in development mode. It won't appear in production. 
     registerStyle40("a933c8f665", '@layer wp-ui{@layer utilities, components, compositions, overrides;@layer components{.b58f09bec1a5dbde__input-layout{--wp-ui-input-layout-padding-inline:var(--wpds-dimension-padding-md,12px);background-color:var(--wpds-color-background-interactive-neutral,var(--wpds-color-background-surface-neutral-strong,#fff));border-color:var(--wpds-color-stroke-interactive-neutral,#8d8d8d);border-radius:var(--wpds-border-radius-sm,2px);border-style:solid;border-width:var(--wpds-border-width-xs,1px);color:var(--wpds-color-foreground-interactive-neutral,#1e1e1e);display:flex;font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,"Segoe UI","Roboto","Oxygen-Sans","Ubuntu","Cantarell","Helvetica Neue",sans-serif);font-size:var(--wpds-typography-font-size-md,13px);height:var(--wpds-dimension-size-lg,40px);line-height:1;&.c6959524c70627d6__is-size-compact{height:var(--wpds-dimension-size-md,32px)}&.aa52ad890a16cc91__is-size-small,&.c6959524c70627d6__is-size-compact{--wp-ui-input-layout-padding-inline:var(--wpds-dimension-padding-sm,8px)}&.aa52ad890a16cc91__is-size-small{height:var(--wpds-dimension-size-sm,24px)}&._50a72abb47530e8a__is-disabled,&:has([data-can-disable-input-layout][data-disabled]){color:var(--wpds-color-foreground-interactive-neutral-disabled,#8d8d8d);@media (forced-colors:active){color:GrayText}&:not(._33a5f404fc55a9f2__is-borderless){background-color:var(--wpds-color-background-interactive-neutral-disabled,var(--wpds-color-background-surface-neutral-strong,#fff));border-color:var(--wpds-color-stroke-interactive-neutral-disabled,#dbdbdb);@media (forced-colors:active){border-bottom-color:GrayText;border-left-color:GrayText;border-right-color:GrayText;border-top-color:GrayText}}}&._33a5f404fc55a9f2__is-borderless{background-color:var(--wpds-color-background-interactive-neutral-weak,#0000);border-color:transparent}&:has(._7ef4bcd6bfde61ae__input-layout-slot:focus-within){--_gcd-div-outline:none;outline:none}&:hover:not(._50a72abb47530e8a__is-disabled,:has([data-can-disable-input-layout][data-disabled]),._33a5f404fc55a9f2__is-borderless){background-color:var(--wpds-color-background-interactive-neutral-active,var(--wpds-color-background-surface-neutral-strong,#fff));border-color:var(--wpds-color-stroke-interactive-neutral-active,#6e6e6e)}&:has(:invalid[data-validity-visible]){--focus-color:var(--wpds-color-stroke-interactive-error,#cc1818);border-color:var(--wpds-color-stroke-interactive-error,#cc1818);&:hover{border-color:var(--wpds-color-stroke-interactive-error-active,#9d0000)}}}._7c0c0ce7b5c57b8f__slot-wrapper{display:contents}._7ef4bcd6bfde61ae__input-layout-slot{align-items:center;display:flex;&._50d0eced305893d5__is-padding-minimal{--wp-ui-input-layout-prefix-padding-start:calc(var(--wp-ui-input-layout-padding-inline) - var(--wpds-dimension-padding-xs, 4px));--wp-ui-input-layout-suffix-padding-end:calc(var(--wp-ui-input-layout-padding-inline) - var(--wpds-dimension-padding-xs, 4px))}[data-slot-type=prefix] &{padding-inline-start:var(--wp-ui-input-layout-prefix-padding-start,var(--wp-ui-input-layout-padding-inline))}[data-slot-type=suffix] &{padding-inline-end:var(--wp-ui-input-layout-suffix-padding-end,var(--wp-ui-input-layout-padding-inline))}}}}');
   }
   var style_default19 = { "input-layout": "b58f09bec1a5dbde__input-layout", "is-size-compact": "c6959524c70627d6__is-size-compact", "is-size-small": "aa52ad890a16cc91__is-size-small", "is-disabled": "_50a72abb47530e8a__is-disabled", "is-borderless": "_33a5f404fc55a9f2__is-borderless", "input-layout-slot": "_7ef4bcd6bfde61ae__input-layout-slot", "slot-wrapper": "_7c0c0ce7b5c57b8f__slot-wrapper", "is-padding-minimal": "_50d0eced305893d5__is-padding-minimal" };
-  var InputLayout = (0, import_element103.forwardRef)(
+  var InputLayout = (0, import_element104.forwardRef)(
     function UnforwardedInputLayout({
       className,
       children,
@@ -48956,7 +48988,7 @@ This message will only show in development mode. It won't appear in production. 
           ),
           ...restProps,
           children: [
-            import_element103.Children.count(prefix) > 0 && /* @__PURE__ */ (0, import_jsx_runtime189.jsx)(
+            import_element104.Children.count(prefix) > 0 && /* @__PURE__ */ (0, import_jsx_runtime189.jsx)(
               "div",
               {
                 className: style_default19["slot-wrapper"],
@@ -48965,7 +48997,7 @@ This message will only show in development mode. It won't appear in production. 
               }
             ),
             children,
-            import_element103.Children.count(suffix) > 0 && /* @__PURE__ */ (0, import_jsx_runtime189.jsx)(
+            import_element104.Children.count(suffix) > 0 && /* @__PURE__ */ (0, import_jsx_runtime189.jsx)(
               "div",
               {
                 className: style_default19["slot-wrapper"],
@@ -48980,7 +49012,7 @@ This message will only show in development mode. It won't appear in production. 
   );
 
   // packages/ui/build-module/form/primitives/input-layout/slot.mjs
-  var import_element104 = __toESM(require_element(), 1);
+  var import_element105 = __toESM(require_element(), 1);
   var import_jsx_runtime190 = __toESM(require_jsx_runtime(), 1);
   var STYLE_HASH_ATTRIBUTE42 = "data-wp-hash";
   function getRuntime42() {
@@ -49066,7 +49098,7 @@ This message will only show in development mode. It won't appear in production. 
     registerStyle41("a933c8f665", '@layer wp-ui{@layer utilities, components, compositions, overrides;@layer components{.b58f09bec1a5dbde__input-layout{--wp-ui-input-layout-padding-inline:var(--wpds-dimension-padding-md,12px);background-color:var(--wpds-color-background-interactive-neutral,var(--wpds-color-background-surface-neutral-strong,#fff));border-color:var(--wpds-color-stroke-interactive-neutral,#8d8d8d);border-radius:var(--wpds-border-radius-sm,2px);border-style:solid;border-width:var(--wpds-border-width-xs,1px);color:var(--wpds-color-foreground-interactive-neutral,#1e1e1e);display:flex;font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,"Segoe UI","Roboto","Oxygen-Sans","Ubuntu","Cantarell","Helvetica Neue",sans-serif);font-size:var(--wpds-typography-font-size-md,13px);height:var(--wpds-dimension-size-lg,40px);line-height:1;&.c6959524c70627d6__is-size-compact{height:var(--wpds-dimension-size-md,32px)}&.aa52ad890a16cc91__is-size-small,&.c6959524c70627d6__is-size-compact{--wp-ui-input-layout-padding-inline:var(--wpds-dimension-padding-sm,8px)}&.aa52ad890a16cc91__is-size-small{height:var(--wpds-dimension-size-sm,24px)}&._50a72abb47530e8a__is-disabled,&:has([data-can-disable-input-layout][data-disabled]){color:var(--wpds-color-foreground-interactive-neutral-disabled,#8d8d8d);@media (forced-colors:active){color:GrayText}&:not(._33a5f404fc55a9f2__is-borderless){background-color:var(--wpds-color-background-interactive-neutral-disabled,var(--wpds-color-background-surface-neutral-strong,#fff));border-color:var(--wpds-color-stroke-interactive-neutral-disabled,#dbdbdb);@media (forced-colors:active){border-bottom-color:GrayText;border-left-color:GrayText;border-right-color:GrayText;border-top-color:GrayText}}}&._33a5f404fc55a9f2__is-borderless{background-color:var(--wpds-color-background-interactive-neutral-weak,#0000);border-color:transparent}&:has(._7ef4bcd6bfde61ae__input-layout-slot:focus-within){--_gcd-div-outline:none;outline:none}&:hover:not(._50a72abb47530e8a__is-disabled,:has([data-can-disable-input-layout][data-disabled]),._33a5f404fc55a9f2__is-borderless){background-color:var(--wpds-color-background-interactive-neutral-active,var(--wpds-color-background-surface-neutral-strong,#fff));border-color:var(--wpds-color-stroke-interactive-neutral-active,#6e6e6e)}&:has(:invalid[data-validity-visible]){--focus-color:var(--wpds-color-stroke-interactive-error,#cc1818);border-color:var(--wpds-color-stroke-interactive-error,#cc1818);&:hover{border-color:var(--wpds-color-stroke-interactive-error-active,#9d0000)}}}._7c0c0ce7b5c57b8f__slot-wrapper{display:contents}._7ef4bcd6bfde61ae__input-layout-slot{align-items:center;display:flex;&._50d0eced305893d5__is-padding-minimal{--wp-ui-input-layout-prefix-padding-start:calc(var(--wp-ui-input-layout-padding-inline) - var(--wpds-dimension-padding-xs, 4px));--wp-ui-input-layout-suffix-padding-end:calc(var(--wp-ui-input-layout-padding-inline) - var(--wpds-dimension-padding-xs, 4px))}[data-slot-type=prefix] &{padding-inline-start:var(--wp-ui-input-layout-prefix-padding-start,var(--wp-ui-input-layout-padding-inline))}[data-slot-type=suffix] &{padding-inline-end:var(--wp-ui-input-layout-suffix-padding-end,var(--wp-ui-input-layout-padding-inline))}}}}');
   }
   var style_default20 = { "input-layout": "b58f09bec1a5dbde__input-layout", "is-size-compact": "c6959524c70627d6__is-size-compact", "is-size-small": "aa52ad890a16cc91__is-size-small", "is-disabled": "_50a72abb47530e8a__is-disabled", "is-borderless": "_33a5f404fc55a9f2__is-borderless", "input-layout-slot": "_7ef4bcd6bfde61ae__input-layout-slot", "slot-wrapper": "_7c0c0ce7b5c57b8f__slot-wrapper", "is-padding-minimal": "_50d0eced305893d5__is-padding-minimal" };
-  var InputLayoutSlot = (0, import_element104.forwardRef)(function UnforwardedInputLayoutSlot({ padding = "default", className, ...restProps }, ref) {
+  var InputLayoutSlot = (0, import_element105.forwardRef)(function UnforwardedInputLayoutSlot({ padding = "default", className, ...restProps }, ref) {
     return /* @__PURE__ */ (0, import_jsx_runtime190.jsx)(
       "div",
       {
@@ -49193,7 +49225,7 @@ This message will only show in development mode. It won't appear in production. 
 
   // packages/ui/build-module/form/primitives/control-with-error/control-with-error.mjs
   var import_i18n14 = __toESM(require_i18n(), 1);
-  var import_element105 = __toESM(require_element(), 1);
+  var import_element106 = __toESM(require_element(), 1);
 
   // packages/ui/build-module/form/primitives/validity-indicator/validity-indicator.mjs
   var import_jsx_runtime191 = __toESM(require_jsx_runtime(), 1);
@@ -49342,7 +49374,7 @@ This message will only show in development mode. It won't appear in production. 
     ] });
   }
   var VALIDITY_VISIBLE_ATTRIBUTE = "data-validity-visible";
-  var ControlWithError = (0, import_element105.forwardRef)(function UnforwardedControlWithError({
+  var ControlWithError = (0, import_element106.forwardRef)(function UnforwardedControlWithError({
     required,
     markWhenOptional,
     customValidity,
@@ -49351,12 +49383,12 @@ This message will only show in development mode. It won't appear in production. 
     render = DEFAULT_RENDER,
     ...restProps
   }, forwardedRef) {
-    const [errorMessage, setErrorMessage] = (0, import_element105.useState)();
-    const [statusMessage, setStatusMessage] = (0, import_element105.useState)();
-    const [showMessage, setShowMessage] = (0, import_element105.useState)(false);
-    const [isTouched, setIsTouched] = (0, import_element105.useState)(false);
-    const wrapperRef = (0, import_element105.useRef)(null);
-    (0, import_element105.useEffect)(() => {
+    const [errorMessage, setErrorMessage] = (0, import_element106.useState)();
+    const [statusMessage, setStatusMessage] = (0, import_element106.useState)();
+    const [showMessage, setShowMessage] = (0, import_element106.useState)(false);
+    const [isTouched, setIsTouched] = (0, import_element106.useState)(false);
+    const wrapperRef = (0, import_element106.useRef)(null);
+    (0, import_element106.useEffect)(() => {
       const validityTarget = getValidityTarget();
       const handler = () => {
         if (customValidity?.type !== "validating") {
@@ -49368,7 +49400,7 @@ This message will only show in development mode. It won't appear in production. 
       validityTarget?.addEventListener("invalid", handler);
       return () => validityTarget?.removeEventListener("invalid", handler);
     }, [customValidity?.type, getValidityTarget]);
-    (0, import_element105.useEffect)(() => {
+    (0, import_element106.useEffect)(() => {
       const validityTarget = getValidityTarget();
       const suppressNativePopover = (event) => {
         event.preventDefault();
@@ -49402,7 +49434,7 @@ This message will only show in development mode. It won't appear in production. 
         );
       };
     }, [getValidityTarget]);
-    (0, import_element105.useEffect)(() => {
+    (0, import_element106.useEffect)(() => {
       const validityTarget = getValidityTarget();
       if (!customValidity?.type) {
         validityTarget?.setCustomValidity("");
@@ -49439,7 +49471,7 @@ This message will only show in development mode. It won't appear in production. 
         }
       }
     }, [customValidity, getValidityTarget]);
-    (0, import_element105.useEffect)(() => {
+    (0, import_element106.useEffect)(() => {
       if (!isTouched || showMessage) {
         return;
       }
@@ -49467,7 +49499,7 @@ This message will only show in development mode. It won't appear in production. 
         }
       });
     };
-    const messageId = (0, import_element105.useId)();
+    const messageId = (0, import_element106.useId)();
     const message = (() => {
       if (errorMessage) {
         return /* @__PURE__ */ (0, import_jsx_runtime192.jsx)(
@@ -49492,7 +49524,7 @@ This message will only show in development mode. It won't appear in production. 
       return null;
     })();
     const visibleMessage = showMessage ? message : null;
-    (0, import_element105.useEffect)(() => {
+    (0, import_element106.useEffect)(() => {
       const target = getValidityTarget();
       if (!target) {
         return;
@@ -49517,7 +49549,7 @@ This message will only show in development mode. It won't appear in production. 
       props: mergeProps2(restProps, {
         onBlur,
         children: /* @__PURE__ */ (0, import_jsx_runtime192.jsxs)(import_jsx_runtime192.Fragment, { children: [
-          (0, import_element105.cloneElement)(children, {
+          (0, import_element106.cloneElement)(children, {
             label: appendRequiredIndicator(
               children.props.label,
               required,
@@ -49548,7 +49580,7 @@ This message will only show in development mode. It won't appear in production. 
   });
 
   // packages/ui/build-module/form/primitives/select/group.mjs
-  var import_element106 = __toESM(require_element(), 1);
+  var import_element107 = __toESM(require_element(), 1);
   var import_jsx_runtime193 = __toESM(require_jsx_runtime(), 1);
   var STYLE_HASH_ATTRIBUTE45 = "data-wp-hash";
   function getRuntime45() {
@@ -49634,7 +49666,7 @@ This message will only show in development mode. It won't appear in production. 
     registerStyle44("7ad1c0f17c", '@layer wp-ui{@layer utilities, components, compositions, overrides;@layer utilities{._069972d5e326bada__dropdown-motion,._66136bf671f00b1f__dropdown-motion--fade-only{--wp-ui-dropdown-slide-distance:4px;--wp-ui-dropdown-slide-duration:var(--wpds-motion-duration-md,200ms);--wp-ui-dropdown-slide-easing:var(--wpds-motion-easing-expressive,cubic-bezier(0.25,0,0,1));--wp-ui-dropdown-fade-duration:var(--wpds-motion-duration-sm,100ms);--wp-ui-dropdown-fade-easing:linear;@media not (prefers-reduced-motion){transition-duration:var(--wp-ui-dropdown-slide-duration),var(--wp-ui-dropdown-fade-duration);transition-property:transform,opacity;transition-timing-function:var(--wp-ui-dropdown-slide-easing),var(--wp-ui-dropdown-fade-easing);will-change:transform,opacity}opacity:1;&[data-instant]{transition:none}&[data-ending-style],&[data-starting-style]{opacity:0}}._069972d5e326bada__dropdown-motion{transform:translate(0);&[data-side=bottom][data-ending-style],&[data-side=bottom][data-starting-style]{transform:translateY(calc(var(--wp-ui-dropdown-slide-distance)*-1))}&[data-side=top][data-ending-style],&[data-side=top][data-starting-style]{transform:translateY(var(--wp-ui-dropdown-slide-distance))}&[data-side=left][data-ending-style],&[data-side=left][data-starting-style]{transform:translateX(var(--wp-ui-dropdown-slide-distance))}&[data-side=right][data-ending-style],&[data-side=right][data-starting-style]{transform:translateX(calc(var(--wp-ui-dropdown-slide-distance)*-1))}&[data-side=inline-start][data-ending-style],&[data-side=inline-start][data-starting-style]{transform:translateX(var(--wp-ui-dropdown-slide-distance))}&[data-side=inline-end][data-ending-style],&[data-side=inline-end][data-starting-style]{transform:translateX(calc(var(--wp-ui-dropdown-slide-distance)*-1))}&:dir(rtl)[data-side=inline-start][data-ending-style],&:dir(rtl)[data-side=inline-start][data-starting-style]{transform:translateX(calc(var(--wp-ui-dropdown-slide-distance)*-1))}&:dir(rtl)[data-side=inline-end][data-ending-style],&:dir(rtl)[data-side=inline-end][data-starting-style]{transform:translateX(var(--wp-ui-dropdown-slide-distance))}}}}@layer wp-ui{@layer utilities, components, compositions, overrides;@layer utilities{.db3b5361087077bf__popup{--wp-ui-popup-padding:var(--wpds-dimension-padding-xs,4px);--_wp-ui-elevation-md:0 2px 3px rgba(0,0,0,.05),0 4px 5px rgba(0,0,0,.04),0 12px 12px rgba(0,0,0,.03),0 16px 16px rgba(0,0,0,.02);background-color:var(--wpds-color-background-surface-neutral-strong,#fff);border:var(--wpds-border-width-xs,1px) solid var(--wpds-color-stroke-surface-neutral,#dbdbdb);border-radius:var(--wpds-border-radius-md,4px);box-shadow:var(--_wp-ui-elevation-md);display:grid;grid-template-areas:"header" "status" "main";grid-template-rows:auto auto minmax(0,1fr);max-height:min(var(--available-height),480px,60dvh);max-width:var(--available-width);min-width:var(--anchor-width);&._55f74d412c3e00e8__is-width-anchor{width:var(--anchor-width)}&._90e0b62205351f85__is-width-content{width:auto}&._30ba87899c0b11ce__is-width-sm{width:min(var(--available-width),var(--wpds-dimension-surface-width-sm,320px))}&._402d4db0488da324__is-width-md{width:min(var(--available-width),var(--wpds-dimension-surface-width-md,400px))}&._34ead52b2d60b21d__is-width-lg{width:min(var(--available-width),var(--wpds-dimension-surface-width-lg,560px))}&._3fec17b6dc9029c3__is-width-available{width:var(--available-width)}}._89cf8b0bb3319c7e__is-align-item-with-trigger[data-side=none] .db3b5361087077bf__popup{max-height:none}._66636b371582ead4__list-chrome{--_wp-ui-popup-selection-offset:0px;color:var(--wpds-color-foreground-interactive-neutral,#1e1e1e);font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,"Segoe UI","Roboto","Oxygen-Sans","Ubuntu","Cantarell","Helvetica Neue",sans-serif);font-size:var(--wpds-typography-font-size-md,13px);grid-area:main;line-height:var(--wpds-typography-line-height-sm,20px);&:has(.b6aeb640498fae5d__item-icon){--_wp-ui-popup-selection-offset:calc(var(--wpds-dimension-size-2xs, 16px) + var(--wpds-dimension-gap-xs, 4px) - var(--wpds-dimension-padding-xs, 4px))}}._325f1b7764907c29__list{display:grid;grid-template-areas:"scrollable" "footer";grid-template-rows:minmax(0,1fr) auto}._597ea43c6bec63d8__list-scrollable-container{grid-area:scrollable;overflow-block:auto;overscroll-behavior:contain;scroll-padding-block:var(--wp-ui-popup-padding);&:not(:empty){padding-block:var(--wp-ui-popup-padding)}}._5865110cf5678449__list-footer{grid-area:footer;padding-block:var(--wp-ui-popup-padding);._597ea43c6bec63d8__list-scrollable-container:not(:empty)+&{border-block-start:var(--wpds-border-width-xs,1px) solid var(--wpds-color-stroke-surface-neutral,#dbdbdb)}}._09c9c50e605390ff__group:not(:first-child){margin-block-start:var(--wpds-dimension-gap-sm,8px)}._6361da5eb54e618d__group-label{align-items:center;color:var(--wpds-color-foreground-content-neutral-weak,#707070);display:flex;min-height:var(--wpds-dimension-size-sm,24px);padding-inline-end:calc(var(--wp-ui-popup-padding) + var(--wpds-dimension-padding-sm, 8px));padding-inline-start:calc(var(--wp-ui-popup-padding) + var(--wpds-dimension-padding-sm, 8px) + var(--_wp-ui-popup-selection-offset))}._88cf016d20b4f2ef__separator{background-color:var(--wpds-color-stroke-surface-neutral-weak,#f0f0f0);height:var(--wpds-border-width-xs,1px);margin-block:var(--wpds-dimension-gap-xs,4px);margin-inline-end:calc(var(--wp-ui-popup-padding) + var(--wpds-dimension-padding-sm, 8px));margin-inline-start:calc(var(--wp-ui-popup-padding) + var(--wpds-dimension-padding-sm, 8px) + var(--_wp-ui-popup-selection-offset));@media (forced-colors:active){background-color:CanvasText}}.c466e5465a76d4f6__item-layout{--wp-ui-popup-item-height:var(--wpds-dimension-size-md,32px);--wp-ui-popup-item-padding-inline:var(--wpds-dimension-padding-sm,8px);--wp-ui-popup-item-padding-block:var(--wpds-dimension-padding-xs,4px);align-items:center;border-radius:var(--wpds-border-radius-sm,2px);display:flex;gap:var(--wpds-dimension-gap-xs,4px);justify-content:flex-start;margin-inline:var(--wp-ui-popup-padding);min-height:var(--wp-ui-popup-item-height);min-width:0;overflow-wrap:anywhere;padding-block:var(--wp-ui-popup-item-padding-block);padding-inline:var(--wp-ui-popup-item-padding-inline);&:has(>.b6aeb640498fae5d__item-icon){align-content:center;align-items:start;display:grid;grid-template-columns:auto minmax(0,1fr);padding-inline-start:calc(var(--wp-ui-popup-item-padding-inline) - var(--wpds-dimension-padding-xs, 4px))}}.b9c803da5aae76d5__item{user-select:none;&:not([data-disabled]){cursor:var(--wpds-cursor-control,pointer)}&._8931f3eb02e2e0ad__is-size-small{--wp-ui-popup-item-height:var(--wpds-dimension-size-sm,24px);--wp-ui-popup-item-padding-inline:var(--wpds-dimension-padding-sm,8px);--wp-ui-popup-item-padding-block:2px}&:not([data-selected]){._494b2a9f2e72b67f__item-indicator-icon{opacity:0}}&[data-highlighted]:not([data-disabled]){background-color:var(--wpds-color-background-interactive-brand-strong-active,color-mix(in oklch,var(--wp-admin-theme-color,#3858e9) 93%,#000));color:var(--wpds-color-foreground-interactive-brand-strong-active,#fff);outline:none;@media (forced-colors:active){background-color:Highlight;color:HighlightText;forced-color-adjust:none}}&[data-disabled]{background-color:var(--wpds-color-background-interactive-neutral-weak-disabled,#0000);color:var(--wpds-color-foreground-interactive-neutral-disabled,#8d8d8d);&:focus-visible{--_gcd-div-outline:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)) solid var(--focus-color,var(--wpds-color-stroke-focus,var(--wp-admin-theme-color,#3858e9)));outline:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)) solid var(--focus-color,var(--wpds-color-stroke-focus,var(--wp-admin-theme-color,#3858e9)));outline-offset:0}@media (forced-colors:active){color:GrayText}}}.b6aeb640498fae5d__item-icon{align-items:center;display:flex;height:var(--wpds-typography-line-height-sm,20px);justify-content:center;pointer-events:none;width:var(--wpds-dimension-size-2xs,16px)}._494b2a9f2e72b67f__item-indicator-icon{translate:0 1px}.b40c7d58965ce4a5__item-content{align-items:center;display:flex;gap:var(--wpds-dimension-gap-xs,4px);min-width:0}._3c629930ceb193c7__item-text{display:flex;flex-direction:column;min-width:0}._5c4aad98ed7a8382__item-label{--_gcd-heading-color:currentColor;min-width:0}.deb952050541c0e4__item-description{color:var(--wpds-color-foreground-content-neutral-weak,#707070)}.b9c803da5aae76d5__item[data-disabled] .deb952050541c0e4__item-description,.b9c803da5aae76d5__item[data-highlighted]:not([data-disabled]) .deb952050541c0e4__item-description{--_gcd-heading-color:currentColor;color:inherit}._5f8e4a2a04ecdade__loading-indicator{color:var(--wpds-color-foreground-content-neutral-weak,#707070);font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,"Segoe UI","Roboto","Oxygen-Sans","Ubuntu","Cantarell","Helvetica Neue",sans-serif);font-size:var(--wpds-typography-font-size-md,13px);line-height:var(--wpds-typography-line-height-sm,20px)}.c1bf7c14e9600f0a__status{grid-area:status;&:has(._5f8e4a2a04ecdade__loading-indicator){padding-block:var(--wp-ui-popup-padding)}}._0850de87108c9441__empty:not(:empty){grid-area:main}._0850de87108c9441__empty:not(:empty),.c1bf7c14e9600f0a__status:not(:empty):not(:has([data-visually-hidden],._5f8e4a2a04ecdade__loading-indicator)){--wp-ui-popup-empty-min-height:var(--wpds-dimension-size-md,32px);--wp-ui-popup-empty-padding-inline:var(--wpds-dimension-padding-md,12px);align-items:center;color:var(--wpds-color-foreground-content-neutral-weak,#707070);display:flex;font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,"Segoe UI","Roboto","Oxygen-Sans","Ubuntu","Cantarell","Helvetica Neue",sans-serif);font-size:var(--wpds-typography-font-size-md,13px);line-height:var(--wpds-typography-line-height-sm,20px);min-height:var(--wp-ui-popup-empty-min-height);padding-inline:var(--wp-ui-popup-empty-padding-inline)}}@layer compositions{.eaec70f7db4a63ef__loading-spinner{height:var(--wpds-dimension-size-3xs,12px);width:var(--wpds-dimension-size-3xs,12px)}}}');
   }
   var item_popup_default2 = { "popup": "db3b5361087077bf__popup _069972d5e326bada__dropdown-motion", "is-width-anchor": "_55f74d412c3e00e8__is-width-anchor", "is-width-content": "_90e0b62205351f85__is-width-content", "is-width-sm": "_30ba87899c0b11ce__is-width-sm", "is-width-md": "_402d4db0488da324__is-width-md", "is-width-lg": "_34ead52b2d60b21d__is-width-lg", "is-width-available": "_3fec17b6dc9029c3__is-width-available", "is-align-item-with-trigger": "_89cf8b0bb3319c7e__is-align-item-with-trigger", "list-chrome": "_66636b371582ead4__list-chrome", "item-icon": "b6aeb640498fae5d__item-icon", "list": "_325f1b7764907c29__list _66636b371582ead4__list-chrome", "list-scrollable-container": "_597ea43c6bec63d8__list-scrollable-container", "list-footer": "_5865110cf5678449__list-footer", "group": "_09c9c50e605390ff__group", "group-label": "_6361da5eb54e618d__group-label", "separator": "_88cf016d20b4f2ef__separator", "item-layout": "c466e5465a76d4f6__item-layout", "item": "b9c803da5aae76d5__item c466e5465a76d4f6__item-layout", "is-size-small": "_8931f3eb02e2e0ad__is-size-small", "item-indicator-icon": "_494b2a9f2e72b67f__item-indicator-icon", "item-content": "b40c7d58965ce4a5__item-content", "item-text": "_3c629930ceb193c7__item-text", "item-label": "_5c4aad98ed7a8382__item-label", "item-description": "deb952050541c0e4__item-description", "loading-indicator": "_5f8e4a2a04ecdade__loading-indicator c466e5465a76d4f6__item-layout", "status": "c1bf7c14e9600f0a__status", "empty": "_0850de87108c9441__empty", "loading-spinner": "eaec70f7db4a63ef__loading-spinner" };
-  var Group4 = (0, import_element106.forwardRef)(
+  var Group4 = (0, import_element107.forwardRef)(
     function UnforwardedGroup({ className, children, ...restProps }, ref) {
       return /* @__PURE__ */ (0, import_jsx_runtime193.jsx)(
         index_parts_exports2.Group,
@@ -49649,7 +49681,7 @@ This message will only show in development mode. It won't appear in production. 
   );
 
   // packages/ui/build-module/form/primitives/select/group-label.mjs
-  var import_element107 = __toESM(require_element(), 1);
+  var import_element108 = __toESM(require_element(), 1);
   var import_jsx_runtime194 = __toESM(require_jsx_runtime(), 1);
   var STYLE_HASH_ATTRIBUTE46 = "data-wp-hash";
   function getRuntime46() {
@@ -49735,7 +49767,7 @@ This message will only show in development mode. It won't appear in production. 
     registerStyle45("7ad1c0f17c", '@layer wp-ui{@layer utilities, components, compositions, overrides;@layer utilities{._069972d5e326bada__dropdown-motion,._66136bf671f00b1f__dropdown-motion--fade-only{--wp-ui-dropdown-slide-distance:4px;--wp-ui-dropdown-slide-duration:var(--wpds-motion-duration-md,200ms);--wp-ui-dropdown-slide-easing:var(--wpds-motion-easing-expressive,cubic-bezier(0.25,0,0,1));--wp-ui-dropdown-fade-duration:var(--wpds-motion-duration-sm,100ms);--wp-ui-dropdown-fade-easing:linear;@media not (prefers-reduced-motion){transition-duration:var(--wp-ui-dropdown-slide-duration),var(--wp-ui-dropdown-fade-duration);transition-property:transform,opacity;transition-timing-function:var(--wp-ui-dropdown-slide-easing),var(--wp-ui-dropdown-fade-easing);will-change:transform,opacity}opacity:1;&[data-instant]{transition:none}&[data-ending-style],&[data-starting-style]{opacity:0}}._069972d5e326bada__dropdown-motion{transform:translate(0);&[data-side=bottom][data-ending-style],&[data-side=bottom][data-starting-style]{transform:translateY(calc(var(--wp-ui-dropdown-slide-distance)*-1))}&[data-side=top][data-ending-style],&[data-side=top][data-starting-style]{transform:translateY(var(--wp-ui-dropdown-slide-distance))}&[data-side=left][data-ending-style],&[data-side=left][data-starting-style]{transform:translateX(var(--wp-ui-dropdown-slide-distance))}&[data-side=right][data-ending-style],&[data-side=right][data-starting-style]{transform:translateX(calc(var(--wp-ui-dropdown-slide-distance)*-1))}&[data-side=inline-start][data-ending-style],&[data-side=inline-start][data-starting-style]{transform:translateX(var(--wp-ui-dropdown-slide-distance))}&[data-side=inline-end][data-ending-style],&[data-side=inline-end][data-starting-style]{transform:translateX(calc(var(--wp-ui-dropdown-slide-distance)*-1))}&:dir(rtl)[data-side=inline-start][data-ending-style],&:dir(rtl)[data-side=inline-start][data-starting-style]{transform:translateX(calc(var(--wp-ui-dropdown-slide-distance)*-1))}&:dir(rtl)[data-side=inline-end][data-ending-style],&:dir(rtl)[data-side=inline-end][data-starting-style]{transform:translateX(var(--wp-ui-dropdown-slide-distance))}}}}@layer wp-ui{@layer utilities, components, compositions, overrides;@layer utilities{.db3b5361087077bf__popup{--wp-ui-popup-padding:var(--wpds-dimension-padding-xs,4px);--_wp-ui-elevation-md:0 2px 3px rgba(0,0,0,.05),0 4px 5px rgba(0,0,0,.04),0 12px 12px rgba(0,0,0,.03),0 16px 16px rgba(0,0,0,.02);background-color:var(--wpds-color-background-surface-neutral-strong,#fff);border:var(--wpds-border-width-xs,1px) solid var(--wpds-color-stroke-surface-neutral,#dbdbdb);border-radius:var(--wpds-border-radius-md,4px);box-shadow:var(--_wp-ui-elevation-md);display:grid;grid-template-areas:"header" "status" "main";grid-template-rows:auto auto minmax(0,1fr);max-height:min(var(--available-height),480px,60dvh);max-width:var(--available-width);min-width:var(--anchor-width);&._55f74d412c3e00e8__is-width-anchor{width:var(--anchor-width)}&._90e0b62205351f85__is-width-content{width:auto}&._30ba87899c0b11ce__is-width-sm{width:min(var(--available-width),var(--wpds-dimension-surface-width-sm,320px))}&._402d4db0488da324__is-width-md{width:min(var(--available-width),var(--wpds-dimension-surface-width-md,400px))}&._34ead52b2d60b21d__is-width-lg{width:min(var(--available-width),var(--wpds-dimension-surface-width-lg,560px))}&._3fec17b6dc9029c3__is-width-available{width:var(--available-width)}}._89cf8b0bb3319c7e__is-align-item-with-trigger[data-side=none] .db3b5361087077bf__popup{max-height:none}._66636b371582ead4__list-chrome{--_wp-ui-popup-selection-offset:0px;color:var(--wpds-color-foreground-interactive-neutral,#1e1e1e);font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,"Segoe UI","Roboto","Oxygen-Sans","Ubuntu","Cantarell","Helvetica Neue",sans-serif);font-size:var(--wpds-typography-font-size-md,13px);grid-area:main;line-height:var(--wpds-typography-line-height-sm,20px);&:has(.b6aeb640498fae5d__item-icon){--_wp-ui-popup-selection-offset:calc(var(--wpds-dimension-size-2xs, 16px) + var(--wpds-dimension-gap-xs, 4px) - var(--wpds-dimension-padding-xs, 4px))}}._325f1b7764907c29__list{display:grid;grid-template-areas:"scrollable" "footer";grid-template-rows:minmax(0,1fr) auto}._597ea43c6bec63d8__list-scrollable-container{grid-area:scrollable;overflow-block:auto;overscroll-behavior:contain;scroll-padding-block:var(--wp-ui-popup-padding);&:not(:empty){padding-block:var(--wp-ui-popup-padding)}}._5865110cf5678449__list-footer{grid-area:footer;padding-block:var(--wp-ui-popup-padding);._597ea43c6bec63d8__list-scrollable-container:not(:empty)+&{border-block-start:var(--wpds-border-width-xs,1px) solid var(--wpds-color-stroke-surface-neutral,#dbdbdb)}}._09c9c50e605390ff__group:not(:first-child){margin-block-start:var(--wpds-dimension-gap-sm,8px)}._6361da5eb54e618d__group-label{align-items:center;color:var(--wpds-color-foreground-content-neutral-weak,#707070);display:flex;min-height:var(--wpds-dimension-size-sm,24px);padding-inline-end:calc(var(--wp-ui-popup-padding) + var(--wpds-dimension-padding-sm, 8px));padding-inline-start:calc(var(--wp-ui-popup-padding) + var(--wpds-dimension-padding-sm, 8px) + var(--_wp-ui-popup-selection-offset))}._88cf016d20b4f2ef__separator{background-color:var(--wpds-color-stroke-surface-neutral-weak,#f0f0f0);height:var(--wpds-border-width-xs,1px);margin-block:var(--wpds-dimension-gap-xs,4px);margin-inline-end:calc(var(--wp-ui-popup-padding) + var(--wpds-dimension-padding-sm, 8px));margin-inline-start:calc(var(--wp-ui-popup-padding) + var(--wpds-dimension-padding-sm, 8px) + var(--_wp-ui-popup-selection-offset));@media (forced-colors:active){background-color:CanvasText}}.c466e5465a76d4f6__item-layout{--wp-ui-popup-item-height:var(--wpds-dimension-size-md,32px);--wp-ui-popup-item-padding-inline:var(--wpds-dimension-padding-sm,8px);--wp-ui-popup-item-padding-block:var(--wpds-dimension-padding-xs,4px);align-items:center;border-radius:var(--wpds-border-radius-sm,2px);display:flex;gap:var(--wpds-dimension-gap-xs,4px);justify-content:flex-start;margin-inline:var(--wp-ui-popup-padding);min-height:var(--wp-ui-popup-item-height);min-width:0;overflow-wrap:anywhere;padding-block:var(--wp-ui-popup-item-padding-block);padding-inline:var(--wp-ui-popup-item-padding-inline);&:has(>.b6aeb640498fae5d__item-icon){align-content:center;align-items:start;display:grid;grid-template-columns:auto minmax(0,1fr);padding-inline-start:calc(var(--wp-ui-popup-item-padding-inline) - var(--wpds-dimension-padding-xs, 4px))}}.b9c803da5aae76d5__item{user-select:none;&:not([data-disabled]){cursor:var(--wpds-cursor-control,pointer)}&._8931f3eb02e2e0ad__is-size-small{--wp-ui-popup-item-height:var(--wpds-dimension-size-sm,24px);--wp-ui-popup-item-padding-inline:var(--wpds-dimension-padding-sm,8px);--wp-ui-popup-item-padding-block:2px}&:not([data-selected]){._494b2a9f2e72b67f__item-indicator-icon{opacity:0}}&[data-highlighted]:not([data-disabled]){background-color:var(--wpds-color-background-interactive-brand-strong-active,color-mix(in oklch,var(--wp-admin-theme-color,#3858e9) 93%,#000));color:var(--wpds-color-foreground-interactive-brand-strong-active,#fff);outline:none;@media (forced-colors:active){background-color:Highlight;color:HighlightText;forced-color-adjust:none}}&[data-disabled]{background-color:var(--wpds-color-background-interactive-neutral-weak-disabled,#0000);color:var(--wpds-color-foreground-interactive-neutral-disabled,#8d8d8d);&:focus-visible{--_gcd-div-outline:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)) solid var(--focus-color,var(--wpds-color-stroke-focus,var(--wp-admin-theme-color,#3858e9)));outline:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)) solid var(--focus-color,var(--wpds-color-stroke-focus,var(--wp-admin-theme-color,#3858e9)));outline-offset:0}@media (forced-colors:active){color:GrayText}}}.b6aeb640498fae5d__item-icon{align-items:center;display:flex;height:var(--wpds-typography-line-height-sm,20px);justify-content:center;pointer-events:none;width:var(--wpds-dimension-size-2xs,16px)}._494b2a9f2e72b67f__item-indicator-icon{translate:0 1px}.b40c7d58965ce4a5__item-content{align-items:center;display:flex;gap:var(--wpds-dimension-gap-xs,4px);min-width:0}._3c629930ceb193c7__item-text{display:flex;flex-direction:column;min-width:0}._5c4aad98ed7a8382__item-label{--_gcd-heading-color:currentColor;min-width:0}.deb952050541c0e4__item-description{color:var(--wpds-color-foreground-content-neutral-weak,#707070)}.b9c803da5aae76d5__item[data-disabled] .deb952050541c0e4__item-description,.b9c803da5aae76d5__item[data-highlighted]:not([data-disabled]) .deb952050541c0e4__item-description{--_gcd-heading-color:currentColor;color:inherit}._5f8e4a2a04ecdade__loading-indicator{color:var(--wpds-color-foreground-content-neutral-weak,#707070);font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,"Segoe UI","Roboto","Oxygen-Sans","Ubuntu","Cantarell","Helvetica Neue",sans-serif);font-size:var(--wpds-typography-font-size-md,13px);line-height:var(--wpds-typography-line-height-sm,20px)}.c1bf7c14e9600f0a__status{grid-area:status;&:has(._5f8e4a2a04ecdade__loading-indicator){padding-block:var(--wp-ui-popup-padding)}}._0850de87108c9441__empty:not(:empty){grid-area:main}._0850de87108c9441__empty:not(:empty),.c1bf7c14e9600f0a__status:not(:empty):not(:has([data-visually-hidden],._5f8e4a2a04ecdade__loading-indicator)){--wp-ui-popup-empty-min-height:var(--wpds-dimension-size-md,32px);--wp-ui-popup-empty-padding-inline:var(--wpds-dimension-padding-md,12px);align-items:center;color:var(--wpds-color-foreground-content-neutral-weak,#707070);display:flex;font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,"Segoe UI","Roboto","Oxygen-Sans","Ubuntu","Cantarell","Helvetica Neue",sans-serif);font-size:var(--wpds-typography-font-size-md,13px);line-height:var(--wpds-typography-line-height-sm,20px);min-height:var(--wp-ui-popup-empty-min-height);padding-inline:var(--wp-ui-popup-empty-padding-inline)}}@layer compositions{.eaec70f7db4a63ef__loading-spinner{height:var(--wpds-dimension-size-3xs,12px);width:var(--wpds-dimension-size-3xs,12px)}}}');
   }
   var item_popup_default3 = { "popup": "db3b5361087077bf__popup _069972d5e326bada__dropdown-motion", "is-width-anchor": "_55f74d412c3e00e8__is-width-anchor", "is-width-content": "_90e0b62205351f85__is-width-content", "is-width-sm": "_30ba87899c0b11ce__is-width-sm", "is-width-md": "_402d4db0488da324__is-width-md", "is-width-lg": "_34ead52b2d60b21d__is-width-lg", "is-width-available": "_3fec17b6dc9029c3__is-width-available", "is-align-item-with-trigger": "_89cf8b0bb3319c7e__is-align-item-with-trigger", "list-chrome": "_66636b371582ead4__list-chrome", "item-icon": "b6aeb640498fae5d__item-icon", "list": "_325f1b7764907c29__list _66636b371582ead4__list-chrome", "list-scrollable-container": "_597ea43c6bec63d8__list-scrollable-container", "list-footer": "_5865110cf5678449__list-footer", "group": "_09c9c50e605390ff__group", "group-label": "_6361da5eb54e618d__group-label", "separator": "_88cf016d20b4f2ef__separator", "item-layout": "c466e5465a76d4f6__item-layout", "item": "b9c803da5aae76d5__item c466e5465a76d4f6__item-layout", "is-size-small": "_8931f3eb02e2e0ad__is-size-small", "item-indicator-icon": "_494b2a9f2e72b67f__item-indicator-icon", "item-content": "b40c7d58965ce4a5__item-content", "item-text": "_3c629930ceb193c7__item-text", "item-label": "_5c4aad98ed7a8382__item-label", "item-description": "deb952050541c0e4__item-description", "loading-indicator": "_5f8e4a2a04ecdade__loading-indicator c466e5465a76d4f6__item-layout", "status": "c1bf7c14e9600f0a__status", "empty": "_0850de87108c9441__empty", "loading-spinner": "eaec70f7db4a63ef__loading-spinner" };
-  var GroupLabel4 = (0, import_element107.forwardRef)(
+  var GroupLabel4 = (0, import_element108.forwardRef)(
     function UnforwardedGroupLabel({ className, children, ...restProps }, ref) {
       return /* @__PURE__ */ (0, import_jsx_runtime194.jsx)(
         Text2,
@@ -49753,10 +49785,10 @@ This message will only show in development mode. It won't appear in production. 
   );
 
   // packages/ui/build-module/form/primitives/select/item.mjs
-  var import_element110 = __toESM(require_element(), 1);
+  var import_element111 = __toESM(require_element(), 1);
 
   // packages/ui/build-module/form/primitives/select/item-description.mjs
-  var import_element108 = __toESM(require_element(), 1);
+  var import_element109 = __toESM(require_element(), 1);
   var import_jsx_runtime195 = __toESM(require_jsx_runtime(), 1);
   var STYLE_HASH_ATTRIBUTE47 = "data-wp-hash";
   function getRuntime47() {
@@ -49843,7 +49875,7 @@ This message will only show in development mode. It won't appear in production. 
   }
   var item_popup_default4 = { "popup": "db3b5361087077bf__popup _069972d5e326bada__dropdown-motion", "is-width-anchor": "_55f74d412c3e00e8__is-width-anchor", "is-width-content": "_90e0b62205351f85__is-width-content", "is-width-sm": "_30ba87899c0b11ce__is-width-sm", "is-width-md": "_402d4db0488da324__is-width-md", "is-width-lg": "_34ead52b2d60b21d__is-width-lg", "is-width-available": "_3fec17b6dc9029c3__is-width-available", "is-align-item-with-trigger": "_89cf8b0bb3319c7e__is-align-item-with-trigger", "list-chrome": "_66636b371582ead4__list-chrome", "item-icon": "b6aeb640498fae5d__item-icon", "list": "_325f1b7764907c29__list _66636b371582ead4__list-chrome", "list-scrollable-container": "_597ea43c6bec63d8__list-scrollable-container", "list-footer": "_5865110cf5678449__list-footer", "group": "_09c9c50e605390ff__group", "group-label": "_6361da5eb54e618d__group-label", "separator": "_88cf016d20b4f2ef__separator", "item-layout": "c466e5465a76d4f6__item-layout", "item": "b9c803da5aae76d5__item c466e5465a76d4f6__item-layout", "is-size-small": "_8931f3eb02e2e0ad__is-size-small", "item-indicator-icon": "_494b2a9f2e72b67f__item-indicator-icon", "item-content": "b40c7d58965ce4a5__item-content", "item-text": "_3c629930ceb193c7__item-text", "item-label": "_5c4aad98ed7a8382__item-label", "item-description": "deb952050541c0e4__item-description", "loading-indicator": "_5f8e4a2a04ecdade__loading-indicator c466e5465a76d4f6__item-layout", "status": "c1bf7c14e9600f0a__status", "empty": "_0850de87108c9441__empty", "loading-spinner": "eaec70f7db4a63ef__loading-spinner" };
   var ITEM_DESCRIPTION_DIRECT_CHILD2 = /* @__PURE__ */ Symbol();
-  var ItemDescription2 = (0, import_element108.forwardRef)(function UnforwardedItemDescription(props, ref) {
+  var ItemDescription2 = (0, import_element109.forwardRef)(function UnforwardedItemDescription(props, ref) {
     const { className, validationToken, ...restProps } = props;
     if (validationToken !== ITEM_DESCRIPTION_DIRECT_CHILD2) {
       throw new Error(
@@ -49865,7 +49897,7 @@ This message will only show in development mode. It won't appear in production. 
   });
 
   // packages/ui/build-module/form/primitives/select/item-label.mjs
-  var import_element109 = __toESM(require_element(), 1);
+  var import_element110 = __toESM(require_element(), 1);
   var import_jsx_runtime196 = __toESM(require_jsx_runtime(), 1);
   var STYLE_HASH_ATTRIBUTE48 = "data-wp-hash";
   function getRuntime48() {
@@ -49951,7 +49983,7 @@ This message will only show in development mode. It won't appear in production. 
     registerStyle47("7ad1c0f17c", '@layer wp-ui{@layer utilities, components, compositions, overrides;@layer utilities{._069972d5e326bada__dropdown-motion,._66136bf671f00b1f__dropdown-motion--fade-only{--wp-ui-dropdown-slide-distance:4px;--wp-ui-dropdown-slide-duration:var(--wpds-motion-duration-md,200ms);--wp-ui-dropdown-slide-easing:var(--wpds-motion-easing-expressive,cubic-bezier(0.25,0,0,1));--wp-ui-dropdown-fade-duration:var(--wpds-motion-duration-sm,100ms);--wp-ui-dropdown-fade-easing:linear;@media not (prefers-reduced-motion){transition-duration:var(--wp-ui-dropdown-slide-duration),var(--wp-ui-dropdown-fade-duration);transition-property:transform,opacity;transition-timing-function:var(--wp-ui-dropdown-slide-easing),var(--wp-ui-dropdown-fade-easing);will-change:transform,opacity}opacity:1;&[data-instant]{transition:none}&[data-ending-style],&[data-starting-style]{opacity:0}}._069972d5e326bada__dropdown-motion{transform:translate(0);&[data-side=bottom][data-ending-style],&[data-side=bottom][data-starting-style]{transform:translateY(calc(var(--wp-ui-dropdown-slide-distance)*-1))}&[data-side=top][data-ending-style],&[data-side=top][data-starting-style]{transform:translateY(var(--wp-ui-dropdown-slide-distance))}&[data-side=left][data-ending-style],&[data-side=left][data-starting-style]{transform:translateX(var(--wp-ui-dropdown-slide-distance))}&[data-side=right][data-ending-style],&[data-side=right][data-starting-style]{transform:translateX(calc(var(--wp-ui-dropdown-slide-distance)*-1))}&[data-side=inline-start][data-ending-style],&[data-side=inline-start][data-starting-style]{transform:translateX(var(--wp-ui-dropdown-slide-distance))}&[data-side=inline-end][data-ending-style],&[data-side=inline-end][data-starting-style]{transform:translateX(calc(var(--wp-ui-dropdown-slide-distance)*-1))}&:dir(rtl)[data-side=inline-start][data-ending-style],&:dir(rtl)[data-side=inline-start][data-starting-style]{transform:translateX(calc(var(--wp-ui-dropdown-slide-distance)*-1))}&:dir(rtl)[data-side=inline-end][data-ending-style],&:dir(rtl)[data-side=inline-end][data-starting-style]{transform:translateX(var(--wp-ui-dropdown-slide-distance))}}}}@layer wp-ui{@layer utilities, components, compositions, overrides;@layer utilities{.db3b5361087077bf__popup{--wp-ui-popup-padding:var(--wpds-dimension-padding-xs,4px);--_wp-ui-elevation-md:0 2px 3px rgba(0,0,0,.05),0 4px 5px rgba(0,0,0,.04),0 12px 12px rgba(0,0,0,.03),0 16px 16px rgba(0,0,0,.02);background-color:var(--wpds-color-background-surface-neutral-strong,#fff);border:var(--wpds-border-width-xs,1px) solid var(--wpds-color-stroke-surface-neutral,#dbdbdb);border-radius:var(--wpds-border-radius-md,4px);box-shadow:var(--_wp-ui-elevation-md);display:grid;grid-template-areas:"header" "status" "main";grid-template-rows:auto auto minmax(0,1fr);max-height:min(var(--available-height),480px,60dvh);max-width:var(--available-width);min-width:var(--anchor-width);&._55f74d412c3e00e8__is-width-anchor{width:var(--anchor-width)}&._90e0b62205351f85__is-width-content{width:auto}&._30ba87899c0b11ce__is-width-sm{width:min(var(--available-width),var(--wpds-dimension-surface-width-sm,320px))}&._402d4db0488da324__is-width-md{width:min(var(--available-width),var(--wpds-dimension-surface-width-md,400px))}&._34ead52b2d60b21d__is-width-lg{width:min(var(--available-width),var(--wpds-dimension-surface-width-lg,560px))}&._3fec17b6dc9029c3__is-width-available{width:var(--available-width)}}._89cf8b0bb3319c7e__is-align-item-with-trigger[data-side=none] .db3b5361087077bf__popup{max-height:none}._66636b371582ead4__list-chrome{--_wp-ui-popup-selection-offset:0px;color:var(--wpds-color-foreground-interactive-neutral,#1e1e1e);font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,"Segoe UI","Roboto","Oxygen-Sans","Ubuntu","Cantarell","Helvetica Neue",sans-serif);font-size:var(--wpds-typography-font-size-md,13px);grid-area:main;line-height:var(--wpds-typography-line-height-sm,20px);&:has(.b6aeb640498fae5d__item-icon){--_wp-ui-popup-selection-offset:calc(var(--wpds-dimension-size-2xs, 16px) + var(--wpds-dimension-gap-xs, 4px) - var(--wpds-dimension-padding-xs, 4px))}}._325f1b7764907c29__list{display:grid;grid-template-areas:"scrollable" "footer";grid-template-rows:minmax(0,1fr) auto}._597ea43c6bec63d8__list-scrollable-container{grid-area:scrollable;overflow-block:auto;overscroll-behavior:contain;scroll-padding-block:var(--wp-ui-popup-padding);&:not(:empty){padding-block:var(--wp-ui-popup-padding)}}._5865110cf5678449__list-footer{grid-area:footer;padding-block:var(--wp-ui-popup-padding);._597ea43c6bec63d8__list-scrollable-container:not(:empty)+&{border-block-start:var(--wpds-border-width-xs,1px) solid var(--wpds-color-stroke-surface-neutral,#dbdbdb)}}._09c9c50e605390ff__group:not(:first-child){margin-block-start:var(--wpds-dimension-gap-sm,8px)}._6361da5eb54e618d__group-label{align-items:center;color:var(--wpds-color-foreground-content-neutral-weak,#707070);display:flex;min-height:var(--wpds-dimension-size-sm,24px);padding-inline-end:calc(var(--wp-ui-popup-padding) + var(--wpds-dimension-padding-sm, 8px));padding-inline-start:calc(var(--wp-ui-popup-padding) + var(--wpds-dimension-padding-sm, 8px) + var(--_wp-ui-popup-selection-offset))}._88cf016d20b4f2ef__separator{background-color:var(--wpds-color-stroke-surface-neutral-weak,#f0f0f0);height:var(--wpds-border-width-xs,1px);margin-block:var(--wpds-dimension-gap-xs,4px);margin-inline-end:calc(var(--wp-ui-popup-padding) + var(--wpds-dimension-padding-sm, 8px));margin-inline-start:calc(var(--wp-ui-popup-padding) + var(--wpds-dimension-padding-sm, 8px) + var(--_wp-ui-popup-selection-offset));@media (forced-colors:active){background-color:CanvasText}}.c466e5465a76d4f6__item-layout{--wp-ui-popup-item-height:var(--wpds-dimension-size-md,32px);--wp-ui-popup-item-padding-inline:var(--wpds-dimension-padding-sm,8px);--wp-ui-popup-item-padding-block:var(--wpds-dimension-padding-xs,4px);align-items:center;border-radius:var(--wpds-border-radius-sm,2px);display:flex;gap:var(--wpds-dimension-gap-xs,4px);justify-content:flex-start;margin-inline:var(--wp-ui-popup-padding);min-height:var(--wp-ui-popup-item-height);min-width:0;overflow-wrap:anywhere;padding-block:var(--wp-ui-popup-item-padding-block);padding-inline:var(--wp-ui-popup-item-padding-inline);&:has(>.b6aeb640498fae5d__item-icon){align-content:center;align-items:start;display:grid;grid-template-columns:auto minmax(0,1fr);padding-inline-start:calc(var(--wp-ui-popup-item-padding-inline) - var(--wpds-dimension-padding-xs, 4px))}}.b9c803da5aae76d5__item{user-select:none;&:not([data-disabled]){cursor:var(--wpds-cursor-control,pointer)}&._8931f3eb02e2e0ad__is-size-small{--wp-ui-popup-item-height:var(--wpds-dimension-size-sm,24px);--wp-ui-popup-item-padding-inline:var(--wpds-dimension-padding-sm,8px);--wp-ui-popup-item-padding-block:2px}&:not([data-selected]){._494b2a9f2e72b67f__item-indicator-icon{opacity:0}}&[data-highlighted]:not([data-disabled]){background-color:var(--wpds-color-background-interactive-brand-strong-active,color-mix(in oklch,var(--wp-admin-theme-color,#3858e9) 93%,#000));color:var(--wpds-color-foreground-interactive-brand-strong-active,#fff);outline:none;@media (forced-colors:active){background-color:Highlight;color:HighlightText;forced-color-adjust:none}}&[data-disabled]{background-color:var(--wpds-color-background-interactive-neutral-weak-disabled,#0000);color:var(--wpds-color-foreground-interactive-neutral-disabled,#8d8d8d);&:focus-visible{--_gcd-div-outline:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)) solid var(--focus-color,var(--wpds-color-stroke-focus,var(--wp-admin-theme-color,#3858e9)));outline:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)) solid var(--focus-color,var(--wpds-color-stroke-focus,var(--wp-admin-theme-color,#3858e9)));outline-offset:0}@media (forced-colors:active){color:GrayText}}}.b6aeb640498fae5d__item-icon{align-items:center;display:flex;height:var(--wpds-typography-line-height-sm,20px);justify-content:center;pointer-events:none;width:var(--wpds-dimension-size-2xs,16px)}._494b2a9f2e72b67f__item-indicator-icon{translate:0 1px}.b40c7d58965ce4a5__item-content{align-items:center;display:flex;gap:var(--wpds-dimension-gap-xs,4px);min-width:0}._3c629930ceb193c7__item-text{display:flex;flex-direction:column;min-width:0}._5c4aad98ed7a8382__item-label{--_gcd-heading-color:currentColor;min-width:0}.deb952050541c0e4__item-description{color:var(--wpds-color-foreground-content-neutral-weak,#707070)}.b9c803da5aae76d5__item[data-disabled] .deb952050541c0e4__item-description,.b9c803da5aae76d5__item[data-highlighted]:not([data-disabled]) .deb952050541c0e4__item-description{--_gcd-heading-color:currentColor;color:inherit}._5f8e4a2a04ecdade__loading-indicator{color:var(--wpds-color-foreground-content-neutral-weak,#707070);font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,"Segoe UI","Roboto","Oxygen-Sans","Ubuntu","Cantarell","Helvetica Neue",sans-serif);font-size:var(--wpds-typography-font-size-md,13px);line-height:var(--wpds-typography-line-height-sm,20px)}.c1bf7c14e9600f0a__status{grid-area:status;&:has(._5f8e4a2a04ecdade__loading-indicator){padding-block:var(--wp-ui-popup-padding)}}._0850de87108c9441__empty:not(:empty){grid-area:main}._0850de87108c9441__empty:not(:empty),.c1bf7c14e9600f0a__status:not(:empty):not(:has([data-visually-hidden],._5f8e4a2a04ecdade__loading-indicator)){--wp-ui-popup-empty-min-height:var(--wpds-dimension-size-md,32px);--wp-ui-popup-empty-padding-inline:var(--wpds-dimension-padding-md,12px);align-items:center;color:var(--wpds-color-foreground-content-neutral-weak,#707070);display:flex;font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,"Segoe UI","Roboto","Oxygen-Sans","Ubuntu","Cantarell","Helvetica Neue",sans-serif);font-size:var(--wpds-typography-font-size-md,13px);line-height:var(--wpds-typography-line-height-sm,20px);min-height:var(--wp-ui-popup-empty-min-height);padding-inline:var(--wp-ui-popup-empty-padding-inline)}}@layer compositions{.eaec70f7db4a63ef__loading-spinner{height:var(--wpds-dimension-size-3xs,12px);width:var(--wpds-dimension-size-3xs,12px)}}}');
   }
   var item_popup_default5 = { "popup": "db3b5361087077bf__popup _069972d5e326bada__dropdown-motion", "is-width-anchor": "_55f74d412c3e00e8__is-width-anchor", "is-width-content": "_90e0b62205351f85__is-width-content", "is-width-sm": "_30ba87899c0b11ce__is-width-sm", "is-width-md": "_402d4db0488da324__is-width-md", "is-width-lg": "_34ead52b2d60b21d__is-width-lg", "is-width-available": "_3fec17b6dc9029c3__is-width-available", "is-align-item-with-trigger": "_89cf8b0bb3319c7e__is-align-item-with-trigger", "list-chrome": "_66636b371582ead4__list-chrome", "item-icon": "b6aeb640498fae5d__item-icon", "list": "_325f1b7764907c29__list _66636b371582ead4__list-chrome", "list-scrollable-container": "_597ea43c6bec63d8__list-scrollable-container", "list-footer": "_5865110cf5678449__list-footer", "group": "_09c9c50e605390ff__group", "group-label": "_6361da5eb54e618d__group-label", "separator": "_88cf016d20b4f2ef__separator", "item-layout": "c466e5465a76d4f6__item-layout", "item": "b9c803da5aae76d5__item c466e5465a76d4f6__item-layout", "is-size-small": "_8931f3eb02e2e0ad__is-size-small", "item-indicator-icon": "_494b2a9f2e72b67f__item-indicator-icon", "item-content": "b40c7d58965ce4a5__item-content", "item-text": "_3c629930ceb193c7__item-text", "item-label": "_5c4aad98ed7a8382__item-label", "item-description": "deb952050541c0e4__item-description", "loading-indicator": "_5f8e4a2a04ecdade__loading-indicator c466e5465a76d4f6__item-layout", "status": "c1bf7c14e9600f0a__status", "empty": "_0850de87108c9441__empty", "loading-spinner": "eaec70f7db4a63ef__loading-spinner" };
-  var ItemLabel2 = (0, import_element109.forwardRef)(
+  var ItemLabel2 = (0, import_element110.forwardRef)(
     function UnforwardedItemLabel({ children, className, render, ...restProps }, ref) {
       return /* @__PURE__ */ (0, import_jsx_runtime196.jsx)(
         Text2,
@@ -50067,7 +50099,7 @@ This message will only show in development mode. It won't appear in production. 
     descriptionValidationToken: ITEM_DESCRIPTION_DIRECT_CHILD2,
     validationMessage: "Select.ItemLabel must be the first direct child of every select item, followed only by Select.ItemDescription components."
   };
-  var Item2 = (0, import_element110.forwardRef)(
+  var Item2 = (0, import_element111.forwardRef)(
     function UnforwardedItem({
       className,
       value,
@@ -50118,12 +50150,12 @@ This message will only show in development mode. It won't appear in production. 
   );
 
   // packages/ui/build-module/form/primitives/select/popup.mjs
-  var import_element113 = __toESM(require_element(), 1);
+  var import_element114 = __toESM(require_element(), 1);
 
   // packages/ui/build-module/form/primitives/select/portal.mjs
-  var import_element111 = __toESM(require_element(), 1);
+  var import_element112 = __toESM(require_element(), 1);
   var import_jsx_runtime198 = __toESM(require_jsx_runtime(), 1);
-  var Portal4 = (0, import_element111.forwardRef)(function SelectPortal3({ container, ...restProps }, ref) {
+  var Portal4 = (0, import_element112.forwardRef)(function SelectPortal3({ container, ...restProps }, ref) {
     return /* @__PURE__ */ (0, import_jsx_runtime198.jsx)(
       index_parts_exports2.Portal,
       {
@@ -50135,7 +50167,7 @@ This message will only show in development mode. It won't appear in production. 
   });
 
   // packages/ui/build-module/form/primitives/select/positioner.mjs
-  var import_element112 = __toESM(require_element(), 1);
+  var import_element113 = __toESM(require_element(), 1);
   var import_jsx_runtime199 = __toESM(require_jsx_runtime(), 1);
   var STYLE_HASH_ATTRIBUTE50 = "data-wp-hash";
   function getRuntime50() {
@@ -50229,7 +50261,7 @@ This message will only show in development mode. It won't appear in production. 
     registerStyle49("656946f66b", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer components{.cc0f09fba19eb669__positioner{z-index:var(--wp-ui-select-z-index,initial)}._3a3c25e09f4fd1ec__list{display:block;min-block-size:0;overflow-block:auto;overscroll-behavior:contain;scroll-padding-block:var(--wp-ui-popup-padding);&:not(:empty){padding-block:var(--wp-ui-popup-padding)}}}}");
   }
   var style_default22 = { "positioner": "cc0f09fba19eb669__positioner", "list": "_3a3c25e09f4fd1ec__list" };
-  var Positioner2 = (0, import_element112.forwardRef)(
+  var Positioner2 = (0, import_element113.forwardRef)(
     function SelectPositioner3({ className, alignItemWithTrigger = true, ...props }, ref) {
       return /* @__PURE__ */ (0, import_jsx_runtime199.jsx)(
         index_parts_exports2.Positioner,
@@ -50339,7 +50371,7 @@ This message will only show in development mode. It won't appear in production. 
     registerStyle50("656946f66b", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer components{.cc0f09fba19eb669__positioner{z-index:var(--wp-ui-select-z-index,initial)}._3a3c25e09f4fd1ec__list{display:block;min-block-size:0;overflow-block:auto;overscroll-behavior:contain;scroll-padding-block:var(--wp-ui-popup-padding);&:not(:empty){padding-block:var(--wp-ui-popup-padding)}}}}");
   }
   var style_default23 = { "positioner": "cc0f09fba19eb669__positioner", "list": "_3a3c25e09f4fd1ec__list" };
-  var Popup2 = (0, import_element113.forwardRef)(
+  var Popup2 = (0, import_element114.forwardRef)(
     function UnforwardedPopup({ className, portal, positioner, width, children, ...restProps }, ref) {
       const popupContent = /* @__PURE__ */ (0, import_jsx_runtime200.jsx)(
         index_parts_exports2.Popup,
@@ -50375,11 +50407,12 @@ This message will only show in development mode. It won't appear in production. 
   // packages/ui/build-module/form/primitives/select/root.mjs
   var import_jsx_runtime201 = __toESM(require_jsx_runtime(), 1);
   function Root2(props) {
-    return /* @__PURE__ */ (0, import_jsx_runtime201.jsx)(DirectionProvider3, { children: /* @__PURE__ */ (0, import_jsx_runtime201.jsx)(index_parts_exports2.Root, { ...props }) });
+    const frameFocusProps = useCloseOnFrameFocus(props);
+    return /* @__PURE__ */ (0, import_jsx_runtime201.jsx)(DirectionProvider3, { children: /* @__PURE__ */ (0, import_jsx_runtime201.jsx)(index_parts_exports2.Root, { ...props, ...frameFocusProps }) });
   }
 
   // packages/ui/build-module/form/primitives/select/separator.mjs
-  var import_element114 = __toESM(require_element(), 1);
+  var import_element115 = __toESM(require_element(), 1);
   var import_jsx_runtime202 = __toESM(require_jsx_runtime(), 1);
   var STYLE_HASH_ATTRIBUTE52 = "data-wp-hash";
   function getRuntime52() {
@@ -50465,7 +50498,7 @@ This message will only show in development mode. It won't appear in production. 
     registerStyle51("7ad1c0f17c", '@layer wp-ui{@layer utilities, components, compositions, overrides;@layer utilities{._069972d5e326bada__dropdown-motion,._66136bf671f00b1f__dropdown-motion--fade-only{--wp-ui-dropdown-slide-distance:4px;--wp-ui-dropdown-slide-duration:var(--wpds-motion-duration-md,200ms);--wp-ui-dropdown-slide-easing:var(--wpds-motion-easing-expressive,cubic-bezier(0.25,0,0,1));--wp-ui-dropdown-fade-duration:var(--wpds-motion-duration-sm,100ms);--wp-ui-dropdown-fade-easing:linear;@media not (prefers-reduced-motion){transition-duration:var(--wp-ui-dropdown-slide-duration),var(--wp-ui-dropdown-fade-duration);transition-property:transform,opacity;transition-timing-function:var(--wp-ui-dropdown-slide-easing),var(--wp-ui-dropdown-fade-easing);will-change:transform,opacity}opacity:1;&[data-instant]{transition:none}&[data-ending-style],&[data-starting-style]{opacity:0}}._069972d5e326bada__dropdown-motion{transform:translate(0);&[data-side=bottom][data-ending-style],&[data-side=bottom][data-starting-style]{transform:translateY(calc(var(--wp-ui-dropdown-slide-distance)*-1))}&[data-side=top][data-ending-style],&[data-side=top][data-starting-style]{transform:translateY(var(--wp-ui-dropdown-slide-distance))}&[data-side=left][data-ending-style],&[data-side=left][data-starting-style]{transform:translateX(var(--wp-ui-dropdown-slide-distance))}&[data-side=right][data-ending-style],&[data-side=right][data-starting-style]{transform:translateX(calc(var(--wp-ui-dropdown-slide-distance)*-1))}&[data-side=inline-start][data-ending-style],&[data-side=inline-start][data-starting-style]{transform:translateX(var(--wp-ui-dropdown-slide-distance))}&[data-side=inline-end][data-ending-style],&[data-side=inline-end][data-starting-style]{transform:translateX(calc(var(--wp-ui-dropdown-slide-distance)*-1))}&:dir(rtl)[data-side=inline-start][data-ending-style],&:dir(rtl)[data-side=inline-start][data-starting-style]{transform:translateX(calc(var(--wp-ui-dropdown-slide-distance)*-1))}&:dir(rtl)[data-side=inline-end][data-ending-style],&:dir(rtl)[data-side=inline-end][data-starting-style]{transform:translateX(var(--wp-ui-dropdown-slide-distance))}}}}@layer wp-ui{@layer utilities, components, compositions, overrides;@layer utilities{.db3b5361087077bf__popup{--wp-ui-popup-padding:var(--wpds-dimension-padding-xs,4px);--_wp-ui-elevation-md:0 2px 3px rgba(0,0,0,.05),0 4px 5px rgba(0,0,0,.04),0 12px 12px rgba(0,0,0,.03),0 16px 16px rgba(0,0,0,.02);background-color:var(--wpds-color-background-surface-neutral-strong,#fff);border:var(--wpds-border-width-xs,1px) solid var(--wpds-color-stroke-surface-neutral,#dbdbdb);border-radius:var(--wpds-border-radius-md,4px);box-shadow:var(--_wp-ui-elevation-md);display:grid;grid-template-areas:"header" "status" "main";grid-template-rows:auto auto minmax(0,1fr);max-height:min(var(--available-height),480px,60dvh);max-width:var(--available-width);min-width:var(--anchor-width);&._55f74d412c3e00e8__is-width-anchor{width:var(--anchor-width)}&._90e0b62205351f85__is-width-content{width:auto}&._30ba87899c0b11ce__is-width-sm{width:min(var(--available-width),var(--wpds-dimension-surface-width-sm,320px))}&._402d4db0488da324__is-width-md{width:min(var(--available-width),var(--wpds-dimension-surface-width-md,400px))}&._34ead52b2d60b21d__is-width-lg{width:min(var(--available-width),var(--wpds-dimension-surface-width-lg,560px))}&._3fec17b6dc9029c3__is-width-available{width:var(--available-width)}}._89cf8b0bb3319c7e__is-align-item-with-trigger[data-side=none] .db3b5361087077bf__popup{max-height:none}._66636b371582ead4__list-chrome{--_wp-ui-popup-selection-offset:0px;color:var(--wpds-color-foreground-interactive-neutral,#1e1e1e);font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,"Segoe UI","Roboto","Oxygen-Sans","Ubuntu","Cantarell","Helvetica Neue",sans-serif);font-size:var(--wpds-typography-font-size-md,13px);grid-area:main;line-height:var(--wpds-typography-line-height-sm,20px);&:has(.b6aeb640498fae5d__item-icon){--_wp-ui-popup-selection-offset:calc(var(--wpds-dimension-size-2xs, 16px) + var(--wpds-dimension-gap-xs, 4px) - var(--wpds-dimension-padding-xs, 4px))}}._325f1b7764907c29__list{display:grid;grid-template-areas:"scrollable" "footer";grid-template-rows:minmax(0,1fr) auto}._597ea43c6bec63d8__list-scrollable-container{grid-area:scrollable;overflow-block:auto;overscroll-behavior:contain;scroll-padding-block:var(--wp-ui-popup-padding);&:not(:empty){padding-block:var(--wp-ui-popup-padding)}}._5865110cf5678449__list-footer{grid-area:footer;padding-block:var(--wp-ui-popup-padding);._597ea43c6bec63d8__list-scrollable-container:not(:empty)+&{border-block-start:var(--wpds-border-width-xs,1px) solid var(--wpds-color-stroke-surface-neutral,#dbdbdb)}}._09c9c50e605390ff__group:not(:first-child){margin-block-start:var(--wpds-dimension-gap-sm,8px)}._6361da5eb54e618d__group-label{align-items:center;color:var(--wpds-color-foreground-content-neutral-weak,#707070);display:flex;min-height:var(--wpds-dimension-size-sm,24px);padding-inline-end:calc(var(--wp-ui-popup-padding) + var(--wpds-dimension-padding-sm, 8px));padding-inline-start:calc(var(--wp-ui-popup-padding) + var(--wpds-dimension-padding-sm, 8px) + var(--_wp-ui-popup-selection-offset))}._88cf016d20b4f2ef__separator{background-color:var(--wpds-color-stroke-surface-neutral-weak,#f0f0f0);height:var(--wpds-border-width-xs,1px);margin-block:var(--wpds-dimension-gap-xs,4px);margin-inline-end:calc(var(--wp-ui-popup-padding) + var(--wpds-dimension-padding-sm, 8px));margin-inline-start:calc(var(--wp-ui-popup-padding) + var(--wpds-dimension-padding-sm, 8px) + var(--_wp-ui-popup-selection-offset));@media (forced-colors:active){background-color:CanvasText}}.c466e5465a76d4f6__item-layout{--wp-ui-popup-item-height:var(--wpds-dimension-size-md,32px);--wp-ui-popup-item-padding-inline:var(--wpds-dimension-padding-sm,8px);--wp-ui-popup-item-padding-block:var(--wpds-dimension-padding-xs,4px);align-items:center;border-radius:var(--wpds-border-radius-sm,2px);display:flex;gap:var(--wpds-dimension-gap-xs,4px);justify-content:flex-start;margin-inline:var(--wp-ui-popup-padding);min-height:var(--wp-ui-popup-item-height);min-width:0;overflow-wrap:anywhere;padding-block:var(--wp-ui-popup-item-padding-block);padding-inline:var(--wp-ui-popup-item-padding-inline);&:has(>.b6aeb640498fae5d__item-icon){align-content:center;align-items:start;display:grid;grid-template-columns:auto minmax(0,1fr);padding-inline-start:calc(var(--wp-ui-popup-item-padding-inline) - var(--wpds-dimension-padding-xs, 4px))}}.b9c803da5aae76d5__item{user-select:none;&:not([data-disabled]){cursor:var(--wpds-cursor-control,pointer)}&._8931f3eb02e2e0ad__is-size-small{--wp-ui-popup-item-height:var(--wpds-dimension-size-sm,24px);--wp-ui-popup-item-padding-inline:var(--wpds-dimension-padding-sm,8px);--wp-ui-popup-item-padding-block:2px}&:not([data-selected]){._494b2a9f2e72b67f__item-indicator-icon{opacity:0}}&[data-highlighted]:not([data-disabled]){background-color:var(--wpds-color-background-interactive-brand-strong-active,color-mix(in oklch,var(--wp-admin-theme-color,#3858e9) 93%,#000));color:var(--wpds-color-foreground-interactive-brand-strong-active,#fff);outline:none;@media (forced-colors:active){background-color:Highlight;color:HighlightText;forced-color-adjust:none}}&[data-disabled]{background-color:var(--wpds-color-background-interactive-neutral-weak-disabled,#0000);color:var(--wpds-color-foreground-interactive-neutral-disabled,#8d8d8d);&:focus-visible{--_gcd-div-outline:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)) solid var(--focus-color,var(--wpds-color-stroke-focus,var(--wp-admin-theme-color,#3858e9)));outline:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)) solid var(--focus-color,var(--wpds-color-stroke-focus,var(--wp-admin-theme-color,#3858e9)));outline-offset:0}@media (forced-colors:active){color:GrayText}}}.b6aeb640498fae5d__item-icon{align-items:center;display:flex;height:var(--wpds-typography-line-height-sm,20px);justify-content:center;pointer-events:none;width:var(--wpds-dimension-size-2xs,16px)}._494b2a9f2e72b67f__item-indicator-icon{translate:0 1px}.b40c7d58965ce4a5__item-content{align-items:center;display:flex;gap:var(--wpds-dimension-gap-xs,4px);min-width:0}._3c629930ceb193c7__item-text{display:flex;flex-direction:column;min-width:0}._5c4aad98ed7a8382__item-label{--_gcd-heading-color:currentColor;min-width:0}.deb952050541c0e4__item-description{color:var(--wpds-color-foreground-content-neutral-weak,#707070)}.b9c803da5aae76d5__item[data-disabled] .deb952050541c0e4__item-description,.b9c803da5aae76d5__item[data-highlighted]:not([data-disabled]) .deb952050541c0e4__item-description{--_gcd-heading-color:currentColor;color:inherit}._5f8e4a2a04ecdade__loading-indicator{color:var(--wpds-color-foreground-content-neutral-weak,#707070);font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,"Segoe UI","Roboto","Oxygen-Sans","Ubuntu","Cantarell","Helvetica Neue",sans-serif);font-size:var(--wpds-typography-font-size-md,13px);line-height:var(--wpds-typography-line-height-sm,20px)}.c1bf7c14e9600f0a__status{grid-area:status;&:has(._5f8e4a2a04ecdade__loading-indicator){padding-block:var(--wp-ui-popup-padding)}}._0850de87108c9441__empty:not(:empty){grid-area:main}._0850de87108c9441__empty:not(:empty),.c1bf7c14e9600f0a__status:not(:empty):not(:has([data-visually-hidden],._5f8e4a2a04ecdade__loading-indicator)){--wp-ui-popup-empty-min-height:var(--wpds-dimension-size-md,32px);--wp-ui-popup-empty-padding-inline:var(--wpds-dimension-padding-md,12px);align-items:center;color:var(--wpds-color-foreground-content-neutral-weak,#707070);display:flex;font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,"Segoe UI","Roboto","Oxygen-Sans","Ubuntu","Cantarell","Helvetica Neue",sans-serif);font-size:var(--wpds-typography-font-size-md,13px);line-height:var(--wpds-typography-line-height-sm,20px);min-height:var(--wp-ui-popup-empty-min-height);padding-inline:var(--wp-ui-popup-empty-padding-inline)}}@layer compositions{.eaec70f7db4a63ef__loading-spinner{height:var(--wpds-dimension-size-3xs,12px);width:var(--wpds-dimension-size-3xs,12px)}}}');
   }
   var item_popup_default9 = { "popup": "db3b5361087077bf__popup _069972d5e326bada__dropdown-motion", "is-width-anchor": "_55f74d412c3e00e8__is-width-anchor", "is-width-content": "_90e0b62205351f85__is-width-content", "is-width-sm": "_30ba87899c0b11ce__is-width-sm", "is-width-md": "_402d4db0488da324__is-width-md", "is-width-lg": "_34ead52b2d60b21d__is-width-lg", "is-width-available": "_3fec17b6dc9029c3__is-width-available", "is-align-item-with-trigger": "_89cf8b0bb3319c7e__is-align-item-with-trigger", "list-chrome": "_66636b371582ead4__list-chrome", "item-icon": "b6aeb640498fae5d__item-icon", "list": "_325f1b7764907c29__list _66636b371582ead4__list-chrome", "list-scrollable-container": "_597ea43c6bec63d8__list-scrollable-container", "list-footer": "_5865110cf5678449__list-footer", "group": "_09c9c50e605390ff__group", "group-label": "_6361da5eb54e618d__group-label", "separator": "_88cf016d20b4f2ef__separator", "item-layout": "c466e5465a76d4f6__item-layout", "item": "b9c803da5aae76d5__item c466e5465a76d4f6__item-layout", "is-size-small": "_8931f3eb02e2e0ad__is-size-small", "item-indicator-icon": "_494b2a9f2e72b67f__item-indicator-icon", "item-content": "b40c7d58965ce4a5__item-content", "item-text": "_3c629930ceb193c7__item-text", "item-label": "_5c4aad98ed7a8382__item-label", "item-description": "deb952050541c0e4__item-description", "loading-indicator": "_5f8e4a2a04ecdade__loading-indicator c466e5465a76d4f6__item-layout", "status": "c1bf7c14e9600f0a__status", "empty": "_0850de87108c9441__empty", "loading-spinner": "eaec70f7db4a63ef__loading-spinner" };
-  var Separator5 = (0, import_element114.forwardRef)(
+  var Separator5 = (0, import_element115.forwardRef)(
     function SelectSeparator3({
       className,
       orientation: _orientation,
@@ -50483,7 +50516,7 @@ This message will only show in development mode. It won't appear in production. 
   );
 
   // packages/ui/build-module/form/primitives/select/trigger.mjs
-  var import_element115 = __toESM(require_element(), 1);
+  var import_element116 = __toESM(require_element(), 1);
   var import_i18n15 = __toESM(require_i18n(), 1);
   var import_jsx_runtime203 = __toESM(require_jsx_runtime(), 1);
   var STYLE_HASH_ATTRIBUTE53 = "data-wp-hash";
@@ -50574,7 +50607,7 @@ This message will only show in development mode. It won't appear in production. 
     registerStyle52("56b0509c70", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer utilities{.f19aaaa579fccf54__trigger-wrapper{&.bfac6d240be543bd__is-minimal{width:fit-content}}.e1f5987e5bdc9112__trigger{align-items:center;background-color:transparent;border:none;color:var(--wpds-color-foreground-interactive-neutral,#1e1e1e);display:flex;font-family:inherit;font-size:inherit;gap:var(--wpds-dimension-gap-xs,4px);justify-content:space-between;line-height:1.4;padding-block:4px;padding-inline-end:calc(var(--wp-ui-input-layout-padding-inline) - 4px);padding-inline-start:var(--wp-ui-input-layout-padding-inline);text-align:start;user-select:none;width:100%;&:not([data-disabled]){cursor:var(--wpds-cursor-control,pointer)}&.bfac6d240be543bd__is-minimal{width:auto}&:focus{outline:none}&[data-disabled]{background-color:var(--wpds-color-background-interactive-neutral-weak-disabled,#0000);color:var(--wpds-color-foreground-interactive-neutral-disabled,#8d8d8d)}}.ba63264311039401__trigger-value{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;.e1f5987e5bdc9112__trigger[data-placeholder]:not([data-disabled]) &{color:var(--wpds-color-foreground-interactive-neutral-weak,#707070)}}.cb34834e4f533240__trigger-caret{flex:0 0 auto}}}");
   }
   var select_trigger_default = { "trigger-wrapper": "f19aaaa579fccf54__trigger-wrapper", "is-minimal": "bfac6d240be543bd__is-minimal", "trigger": "e1f5987e5bdc9112__trigger", "trigger-value": "ba63264311039401__trigger-value", "trigger-caret": "cb34834e4f533240__trigger-caret" };
-  var Trigger2 = (0, import_element115.forwardRef)(
+  var Trigger2 = (0, import_element116.forwardRef)(
     function UnforwardedTrigger({
       className,
       size: size4,
@@ -50642,13 +50675,13 @@ This message will only show in development mode. It won't appear in production. 
 
   // packages/components/build-module/color-picker/color-copy-button.mjs
   var import_compose30 = __toESM(require_compose(), 1);
-  var import_element116 = __toESM(require_element(), 1);
+  var import_element117 = __toESM(require_element(), 1);
   var import_i18n16 = __toESM(require_i18n(), 1);
   var import_jsx_runtime204 = __toESM(require_jsx_runtime(), 1);
   var ColorCopyButton = (props) => {
     const { color: color2, colorType } = props;
-    const [copiedColor, setCopiedColor] = (0, import_element116.useState)(null);
-    const copyTimerRef = (0, import_element116.useRef)(void 0);
+    const [copiedColor, setCopiedColor] = (0, import_element117.useState)(null);
+    const copyTimerRef = (0, import_element117.useRef)(void 0);
     const copyRef = (0, import_compose30.useCopyToClipboard)(
       () => {
         switch (colorType) {
@@ -50675,7 +50708,7 @@ This message will only show in development mode. It won't appear in production. 
         }, 3e3);
       }
     );
-    (0, import_element116.useEffect)(() => {
+    (0, import_element117.useEffect)(() => {
       return () => {
         if (copyTimerRef.current) {
           clearTimeout(copyTimerRef.current);
@@ -50701,11 +50734,11 @@ This message will only show in development mode. It won't appear in production. 
 
   // packages/components/build-module/range-control/index.mjs
   var import_i18n20 = __toESM(require_i18n(), 1);
-  var import_element120 = __toESM(require_element(), 1);
+  var import_element121 = __toESM(require_element(), 1);
   var import_compose31 = __toESM(require_compose(), 1);
 
   // packages/components/build-module/range-control/utils.mjs
-  var import_element117 = __toESM(require_element(), 1);
+  var import_element118 = __toESM(require_element(), 1);
   function floatClamp(value, min2, max2) {
     if (typeof value !== "number") {
       return null;
@@ -50721,7 +50754,7 @@ This message will only show in development mode. It won't appear in production. 
         fallback: null
       }
     );
-    const setState = (0, import_element117.useCallback)(
+    const setState = (0, import_element118.useCallback)(
       (nextValue) => {
         if (nextValue === null) {
           setInternalState(null);
@@ -50760,7 +50793,7 @@ This message will only show in development mode. It won't appear in production. 
   }
 
   // packages/components/build-module/range-control/input-range.mjs
-  var import_element118 = __toESM(require_element(), 1);
+  var import_element119 = __toESM(require_element(), 1);
   var import_jsx_runtime205 = __toESM(require_jsx_runtime(), 1);
   var STYLE_HASH_ATTRIBUTE54 = "data-wp-hash";
   function getRuntime54() {
@@ -50864,7 +50897,7 @@ This message will only show in development mode. It won't appear in production. 
       }
     );
   }
-  var ForwardedComponent2 = (0, import_element118.forwardRef)(InputRange);
+  var ForwardedComponent2 = (0, import_element119.forwardRef)(InputRange);
   var input_range_default = ForwardedComponent2;
 
   // packages/components/build-module/range-control/rail.mjs
@@ -51207,7 +51240,7 @@ This message will only show in development mode. It won't appear in production. 
 
   // packages/components/build-module/range-control/tooltip.mjs
   var import_i18n19 = __toESM(require_i18n(), 1);
-  var import_element119 = __toESM(require_element(), 1);
+  var import_element120 = __toESM(require_element(), 1);
   var import_jsx_runtime208 = __toESM(require_jsx_runtime(), 1);
   var STYLE_HASH_ATTRIBUTE57 = "data-wp-hash";
   function getRuntime57() {
@@ -51334,16 +51367,16 @@ This message will only show in development mode. It won't appear in production. 
     );
   }
   function useTooltipPlacement({ inputRef, tooltipPlacement }) {
-    const [placement, setPlacement] = (0, import_element119.useState)();
-    const setTooltipPlacement = (0, import_element119.useCallback)(() => {
+    const [placement, setPlacement] = (0, import_element120.useState)();
+    const setTooltipPlacement = (0, import_element120.useCallback)(() => {
       if (inputRef && inputRef.current) {
         setPlacement(tooltipPlacement);
       }
     }, [tooltipPlacement, inputRef]);
-    (0, import_element119.useEffect)(() => {
+    (0, import_element120.useEffect)(() => {
       setTooltipPlacement();
     }, [setTooltipPlacement]);
-    (0, import_element119.useEffect)(() => {
+    (0, import_element120.useEffect)(() => {
       window.addEventListener("resize", setTooltipPlacement);
       return () => {
         window.removeEventListener("resize", setTooltipPlacement);
@@ -51496,16 +51529,16 @@ This message will only show in development mode. It won't appear in production. 
       value: valueProp ?? null,
       initial: initialPosition
     });
-    const isResetPendent = (0, import_element120.useRef)(false);
+    const isResetPendent = (0, import_element121.useRef)(false);
     let hasTooltip = showTooltipProp;
     let hasInputField = withInputField;
     if (step === "any") {
       hasTooltip = false;
       hasInputField = false;
     }
-    const [showTooltip, setShowTooltip] = (0, import_element120.useState)(hasTooltip);
-    const [isFocused, setIsFocused] = (0, import_element120.useState)(false);
-    const inputRef = (0, import_element120.useRef)(null);
+    const [showTooltip, setShowTooltip] = (0, import_element121.useState)(hasTooltip);
+    const [isFocused, setIsFocused] = (0, import_element121.useState)(false);
+    const inputRef = (0, import_element121.useRef)(null);
     const isCurrentlyFocused = inputRef.current?.matches(":focus");
     const isThumbFocused = !disabled2 && isFocused;
     const isValueReset = value === null;
@@ -51736,7 +51769,7 @@ This message will only show in development mode. It won't appear in production. 
       }
     );
   }
-  var RangeControl = (0, import_element120.forwardRef)(UnforwardedRangeControl);
+  var RangeControl = (0, import_element121.forwardRef)(UnforwardedRangeControl);
   RangeControl.displayName = "RangeControl";
   var range_control_default = RangeControl;
 
@@ -52162,7 +52195,7 @@ This message will only show in development mode. It won't appear in production. 
   };
 
   // packages/components/build-module/color-picker/picker.mjs
-  var import_element121 = __toESM(require_element(), 1);
+  var import_element122 = __toESM(require_element(), 1);
 
   // node_modules/.store/react-colorful@5.8.1-ZlsHdwpPAIiwA4_AEInjJA/node_modules/react-colorful/dist/index.mjs
   var import_react91 = __toESM(require_react(), 1);
@@ -52400,11 +52433,11 @@ This message will only show in development mode. It won't appear in production. 
     onInteractionStart,
     onInteractionEnd
   }) => {
-    const [hsva, setHsva] = (0, import_element121.useState)(() => toHsva(hsla2));
-    const pickerOriginHslaRef = (0, import_element121.useRef)(null);
-    const prevHslaRef = (0, import_element121.useRef)(hsla2);
-    const isPointerInteractingRef = (0, import_element121.useRef)(false);
-    (0, import_element121.useEffect)(() => {
+    const [hsva, setHsva] = (0, import_element122.useState)(() => toHsva(hsla2));
+    const pickerOriginHslaRef = (0, import_element122.useRef)(null);
+    const prevHslaRef = (0, import_element122.useRef)(hsla2);
+    const isPointerInteractingRef = (0, import_element122.useRef)(false);
+    (0, import_element122.useEffect)(() => {
       if (isPointerInteractingRef.current) {
         prevHslaRef.current = hsla2;
         return;
@@ -52582,16 +52615,16 @@ This message will only show in development mode. It won't appear in production. 
       value: colorProp,
       defaultValue: defaultValue2
     });
-    const safeColordColor = (0, import_element122.useMemo)(() => {
+    const safeColordColor = (0, import_element123.useMemo)(() => {
       return A(color2 || "");
     }, [color2]);
     const debouncedSetColor = (0, import_compose32.useDebounce)(setColor);
-    const [internalHSLA, setInternalHSLA] = (0, import_element122.useState)(() => ({
+    const [internalHSLA, setInternalHSLA] = (0, import_element123.useState)(() => ({
       ...safeColordColor.toHsl()
     }));
-    const lastProducedHexRef = (0, import_element122.useRef)(safeColordColor.toHex());
-    const isPickerInteractingRef = (0, import_element122.useRef)(false);
-    (0, import_element122.useEffect)(() => {
+    const lastProducedHexRef = (0, import_element123.useRef)(safeColordColor.toHex());
+    const isPickerInteractingRef = (0, import_element123.useRef)(false);
+    (0, import_element123.useEffect)(() => {
       if (isPickerInteractingRef.current) {
         return;
       }
@@ -52602,7 +52635,7 @@ This message will only show in development mode. It won't appear in production. 
       const externalHSLA = safeColordColor.toHsl();
       setInternalHSLA((prev) => mergeHSLA(externalHSLA, prev));
     }, [safeColordColor]);
-    const handleHSLAChange = (0, import_element122.useCallback)(
+    const handleHSLAChange = (0, import_element123.useCallback)(
       (nextHSLA) => {
         setInternalHSLA(nextHSLA);
         const previousHex = lastProducedHexRef.current;
@@ -52614,7 +52647,7 @@ This message will only show in development mode. It won't appear in production. 
       },
       [setColor]
     );
-    const handleChange = (0, import_element122.useCallback)(
+    const handleChange = (0, import_element123.useCallback)(
       (nextValue) => {
         const nextHSLA = nextValue.toHsl();
         setInternalHSLA((prev) => mergeHSLA(nextHSLA, prev));
@@ -52624,10 +52657,10 @@ This message will only show in development mode. It won't appear in production. 
       },
       [debouncedSetColor]
     );
-    const [colorType, setColorType] = (0, import_element122.useState)(
+    const [colorType, setColorType] = (0, import_element123.useState)(
       copyFormat || "hex"
     );
-    const maybeHandlePaste = (0, import_element122.useCallback)(
+    const maybeHandlePaste = (0, import_element123.useCallback)(
       (event) => {
         const pastedText = event.clipboardData?.getData("text")?.trim();
         if (!pastedText) {
@@ -52747,7 +52780,7 @@ This message will only show in development mode. It won't appear in production. 
   var component_default17 = ColorPicker;
 
   // packages/components/build-module/color-picker/use-deprecated-props.mjs
-  var import_element123 = __toESM(require_element(), 1);
+  var import_element124 = __toESM(require_element(), 1);
   function isLegacyProps(props) {
     return typeof props.onChangeComplete !== "undefined" || typeof props.disableAlpha !== "undefined" || typeof props.color?.hex === "string";
   }
@@ -52782,7 +52815,7 @@ This message will only show in development mode. It won't appear in production. 
   );
   function useDeprecatedProps3(props) {
     const { onChangeComplete } = props;
-    const legacyChangeHandler = (0, import_element123.useCallback)(
+    const legacyChangeHandler = (0, import_element124.useCallback)(
       (color2) => {
         onChangeComplete(transformColorStringToLegacyColor(color2));
       },
@@ -52812,16 +52845,16 @@ This message will only show in development mode. It won't appear in production. 
   // packages/components/build-module/circular-option-picker/circular-option-picker.mjs
   var import_compose34 = __toESM(require_compose(), 1);
   var import_i18n26 = __toESM(require_i18n(), 1);
-  var import_element126 = __toESM(require_element(), 1);
+  var import_element127 = __toESM(require_element(), 1);
 
   // packages/components/build-module/circular-option-picker/circular-option-picker-context.mjs
-  var import_element124 = __toESM(require_element(), 1);
-  var CircularOptionPickerContext = (0, import_element124.createContext)({});
+  var import_element125 = __toESM(require_element(), 1);
+  var CircularOptionPickerContext = (0, import_element125.createContext)({});
   CircularOptionPickerContext.displayName = "CircularOptionPickerContext";
 
   // packages/components/build-module/circular-option-picker/circular-option-picker-option.mjs
   var import_compose33 = __toESM(require_compose(), 1);
-  var import_element125 = __toESM(require_element(), 1);
+  var import_element126 = __toESM(require_element(), 1);
   var import_jsx_runtime218 = __toESM(require_jsx_runtime(), 1);
   function UnforwardedOptionAsButton(props, forwardedRef) {
     const { isPressed, label, ...additionalProps } = props;
@@ -52836,11 +52869,11 @@ This message will only show in development mode. It won't appear in production. 
       }
     );
   }
-  var OptionAsButton = (0, import_element125.forwardRef)(UnforwardedOptionAsButton);
+  var OptionAsButton = (0, import_element126.forwardRef)(UnforwardedOptionAsButton);
   function UnforwardedOptionAsOption(props, forwardedRef) {
     const { id: id3, isSelected: isSelected2, label, ...additionalProps } = props;
-    const { setActiveId, activeId } = (0, import_element125.useContext)(CircularOptionPickerContext);
-    (0, import_element125.useEffect)(() => {
+    const { setActiveId, activeId } = (0, import_element126.useContext)(CircularOptionPickerContext);
+    (0, import_element126.useEffect)(() => {
       if (isSelected2 && !activeId) {
         window.setTimeout(() => setActiveId?.(id3), 0);
       }
@@ -52863,7 +52896,7 @@ This message will only show in development mode. It won't appear in production. 
       }
     );
   }
-  var OptionAsOption = (0, import_element125.forwardRef)(UnforwardedOptionAsOption);
+  var OptionAsOption = (0, import_element126.forwardRef)(UnforwardedOptionAsOption);
   function Option({
     className,
     isSelected: isSelected2,
@@ -52871,7 +52904,7 @@ This message will only show in development mode. It won't appear in production. 
     tooltipText,
     ...additionalProps
   }) {
-    const { baseId, presentation = "toggle-buttons" } = (0, import_element125.useContext)(
+    const { baseId, presentation = "toggle-buttons" } = (0, import_element126.useContext)(
       CircularOptionPickerContext
     );
     const id3 = (0, import_compose33.useInstanceId)(
@@ -53027,10 +53060,10 @@ This message will only show in development mode. It won't appear in production. 
       children,
       ...additionalProps
     } = props;
-    const [activeId, setActiveId] = (0, import_element126.useState)(
+    const [activeId, setActiveId] = (0, import_element127.useState)(
       void 0
     );
-    const contextValue = (0, import_element126.useMemo)(
+    const contextValue = (0, import_element127.useMemo)(
       () => ({
         baseId,
         activeId,
@@ -53066,7 +53099,7 @@ This message will only show in development mode. It won't appear in production. 
       presentation,
       ...additionalProps
     } = props;
-    const contextValue = (0, import_element126.useMemo)(
+    const contextValue = (0, import_element127.useMemo)(
       () => ({
         baseId,
         presentation
@@ -53461,7 +53494,7 @@ This message will only show in development mode. It won't appear in production. 
     presentation,
     ...additionalProps
   }) {
-    const colorOptions = (0, import_element127.useMemo)(() => {
+    const colorOptions = (0, import_element128.useMemo)(() => {
       return colors.map(({ color: color2, name, slug }, index2) => {
         const colordColor = A(color2);
         const isSelected2 = presentation !== "command-buttons" && (selectedSlug ? slug === selectedSlug : value === color2);
@@ -53536,7 +53569,7 @@ This message will only show in development mode. It won't appear in production. 
     popoverProps: receivedPopoverProps,
     ...props
   }) {
-    const popoverProps = (0, import_element127.useMemo)(
+    const popoverProps = (0, import_element128.useMemo)(
       () => ({
         shift: true,
         // Disabling resize as it would otherwise cause the popover to show
@@ -53585,16 +53618,16 @@ This message will only show in development mode. It won't appear in production. 
       ...additionalProps
     } = props;
     warnIfCircularOptionPickerAsButtonsIsSet("ColorPalette", asButtons);
-    const [normalizedColorValue, setNormalizedColorValue] = (0, import_element127.useState)(value);
-    const clearColor = (0, import_element127.useCallback)(() => onChange(void 0), [onChange]);
-    const customColorPaletteCallbackRef = (0, import_element127.useCallback)(
+    const [normalizedColorValue, setNormalizedColorValue] = (0, import_element128.useState)(value);
+    const clearColor = (0, import_element128.useCallback)(() => onChange(void 0), [onChange]);
+    const customColorPaletteCallbackRef = (0, import_element128.useCallback)(
       (node) => {
         setNormalizedColorValue(normalizeColorValue(value, node));
       },
       [value]
     );
     const hasMultipleColorOrigins = isMultiplePaletteArray(colors);
-    const buttonLabelName = (0, import_element127.useMemo)(
+    const buttonLabelName = (0, import_element128.useMemo)(
       () => extractColorNameFromCurrentValue(
         value,
         colors,
@@ -53727,7 +53760,7 @@ This message will only show in development mode. It won't appear in production. 
       )
     ] });
   }
-  var ColorPalette = (0, import_element127.forwardRef)(UnforwardedColorPalette);
+  var ColorPalette = (0, import_element128.forwardRef)(UnforwardedColorPalette);
   ColorPalette.displayName = "ColorPalette";
   var color_palette_default = ColorPalette;
 
@@ -54357,11 +54390,11 @@ This message will only show in development mode. It won't appear in production. 
 
   // packages/components/build-module/unit-control/index.mjs
   var import_deprecated9 = __toESM(require_deprecated(), 1);
-  var import_element129 = __toESM(require_element(), 1);
+  var import_element130 = __toESM(require_element(), 1);
   var import_i18n31 = __toESM(require_i18n(), 1);
 
   // packages/components/build-module/unit-control/unit-select-control.mjs
-  var import_element128 = __toESM(require_element(), 1);
+  var import_element129 = __toESM(require_element(), 1);
   var import_jsx_runtime227 = __toESM(require_jsx_runtime(), 1);
   var STYLE_HASH_ATTRIBUTE65 = "data-wp-hash";
   function getRuntime65() {
@@ -54493,7 +54526,7 @@ This message will only show in development mode. It won't appear in production. 
       }
     );
   }
-  var unit_select_control_default = (0, import_element128.forwardRef)(UnitSelectControl);
+  var unit_select_control_default = (0, import_element129.forwardRef)(UnitSelectControl);
 
   // packages/components/build-module/unit-control/index.mjs
   var import_jsx_runtime228 = __toESM(require_jsx_runtime(), 1);
@@ -54611,7 +54644,7 @@ This message will only show in development mode. It won't appear in production. 
       });
     }
     const nonNullValueProp = valueProp ?? void 0;
-    const [units, reFirstCharacterOfUnits] = (0, import_element129.useMemo)(() => {
+    const [units, reFirstCharacterOfUnits] = (0, import_element130.useMemo)(() => {
       const list = getUnitsWithCurrentUnit(
         nonNullValueProp,
         unitProp,
@@ -54639,7 +54672,7 @@ This message will only show in development mode. It won't appear in production. 
         fallback: ""
       }
     );
-    (0, import_element129.useEffect)(() => {
+    (0, import_element130.useEffect)(() => {
       if (parsedUnit !== void 0) {
         setUnit(parsedUnit);
       }
@@ -54685,7 +54718,7 @@ This message will only show in development mode. It won't appear in production. 
         }
       };
     }
-    const refInputSuffix = (0, import_element129.useRef)(null);
+    const refInputSuffix = (0, import_element130.useRef)(null);
     const inputSuffix = !disableUnits ? /* @__PURE__ */ (0, import_jsx_runtime228.jsx)(
       unit_select_control_default,
       {
@@ -54729,12 +54762,12 @@ This message will only show in development mode. It won't appear in production. 
       }
     );
   }
-  var UnitControl = (0, import_element129.forwardRef)(UnforwardedUnitControl);
+  var UnitControl = (0, import_element130.forwardRef)(UnforwardedUnitControl);
   UnitControl.displayName = "UnitControl";
   var unit_control_default = UnitControl;
 
   // packages/components/build-module/border-control/border-control/hook.mjs
-  var import_element130 = __toESM(require_element(), 1);
+  var import_element131 = __toESM(require_element(), 1);
   var STYLE_HASH_ATTRIBUTE67 = "data-wp-hash";
   function getRuntime67() {
     const globalScope = globalThis;
@@ -54846,10 +54879,10 @@ This message will only show in development mode. It won't appear in production. 
     );
     const widthUnit = originalWidthUnit || "px";
     const hadPreviousZeroWidth = widthValue === 0;
-    const [colorSelection, setColorSelection] = (0, import_element130.useState)();
-    const [styleSelection, setStyleSelection] = (0, import_element130.useState)();
+    const [colorSelection, setColorSelection] = (0, import_element131.useState)();
+    const [styleSelection, setStyleSelection] = (0, import_element131.useState)();
     const isStyleSettable = shouldSanitizeBorder ? isValidBorder(border) : true;
-    const onBorderChange = (0, import_element130.useCallback)(
+    const onBorderChange = (0, import_element131.useCallback)(
       (newBorder) => {
         if (shouldSanitizeBorder && !isValidBorder(newBorder)) {
           onChange(void 0);
@@ -54859,7 +54892,7 @@ This message will only show in development mode. It won't appear in production. 
       },
       [onChange, shouldSanitizeBorder]
     );
-    const onWidthChange = (0, import_element130.useCallback)(
+    const onWidthChange = (0, import_element131.useCallback)(
       (newWidth) => {
         const newWidthValue = newWidth === "" ? void 0 : newWidth;
         const [parsedValue] = parseQuantityAndUnitFromRawValue(newWidth);
@@ -54889,7 +54922,7 @@ This message will only show in development mode. It won't appear in production. 
         onBorderChange
       ]
     );
-    const onSliderChange = (0, import_element130.useCallback)(
+    const onSliderChange = (0, import_element131.useCallback)(
       (value) => {
         onWidthChange(`${value}${widthUnit}`);
       },
@@ -55350,10 +55383,10 @@ This message will only show in development mode. It won't appear in production. 
       __experimentalIsRenderedInSidebar,
       ...otherProps
     } = useBorderBoxControlSplitControls(props);
-    const [popoverAnchor, setPopoverAnchor] = (0, import_element131.useState)(
+    const [popoverAnchor, setPopoverAnchor] = (0, import_element132.useState)(
       null
     );
-    const popoverProps = (0, import_element131.useMemo)(
+    const popoverProps = (0, import_element132.useMemo)(
       () => popoverPlacement ? {
         placement: popoverPlacement,
         offset: popoverOffset,
@@ -55429,7 +55462,7 @@ This message will only show in development mode. It won't appear in production. 
   var component_default23 = ConnectedBorderBoxControlSplitControls;
 
   // packages/components/build-module/border-box-control/border-box-control/hook.mjs
-  var import_element132 = __toESM(require_element(), 1);
+  var import_element133 = __toESM(require_element(), 1);
 
   // packages/components/build-module/utils/unit-values.mjs
   var UNITED_VALUE_REGEX = /^([\d.\-+]*)\s*(fr|cm|mm|Q|in|pc|pt|px|em|ex|ch|rem|lh|vw|vh|vmin|vmax|%|cap|ic|rlh|vi|vb|deg|grad|rad|turn|s|ms|Hz|kHz|dpi|dpcm|dppx|svw|lvw|dvw|svh|lvh|dvh|svi|lvi|dvi|svb|lvb|dvb|svmin|lvmin|dvmin|svmax|lvmax|dvmax)?$/;
@@ -55757,7 +55790,7 @@ This message will only show in development mode. It won't appear in production. 
     const linkedValue = splitBorders ? getCommonBorder(value) : value;
     const splitValue = splitBorders ? value : getSplitBorders(value);
     const hasWidthValue = !isNaN(parseFloat(`${linkedValue?.width}`));
-    const [isLinked, setIsLinked] = (0, import_element132.useState)(!mixedBorders);
+    const [isLinked, setIsLinked] = (0, import_element133.useState)(!mixedBorders);
     const toggleLinked = () => setIsLinked(!isLinked);
     const onLinkedChange = (newBorder) => {
       if (!newBorder) {
@@ -55863,10 +55896,10 @@ This message will only show in development mode. It won't appear in production. 
       "border-box-control-label"
     );
     const labelId = label && !ariaLabel && !ariaLabelledBy ? generatedLabelId : void 0;
-    const [popoverAnchor, setPopoverAnchor] = (0, import_element133.useState)(
+    const [popoverAnchor, setPopoverAnchor] = (0, import_element134.useState)(
       null
     );
-    const popoverProps = (0, import_element133.useMemo)(
+    const popoverProps = (0, import_element134.useMemo)(
       () => popoverPlacement ? {
         placement: popoverPlacement,
         offset: popoverOffset,
@@ -55977,14 +56010,14 @@ This message will only show in development mode. It won't appear in production. 
 
   // packages/components/build-module/box-control/index.mjs
   var import_compose39 = __toESM(require_compose(), 1);
-  var import_element135 = __toESM(require_element(), 1);
+  var import_element136 = __toESM(require_element(), 1);
   var import_i18n38 = __toESM(require_i18n(), 1);
   var import_warning6 = __toESM(require_warning(), 1);
 
   // packages/components/build-module/box-control/box-input-control.mjs
   var import_compose38 = __toESM(require_compose(), 1);
   var import_i18n36 = __toESM(require_i18n(), 1);
-  var import_element134 = __toESM(require_element(), 1);
+  var import_element135 = __toESM(require_element(), 1);
 
   // packages/components/build-module/box-control/utils.mjs
   var import_i18n35 = __toESM(require_i18n(), 1);
@@ -56473,7 +56506,7 @@ This message will only show in development mode. It won't appear in production. 
     const mixedPlaceholder = isMixed || isMixedUnit ? (0, import_i18n36.__)("Mixed") : void 0;
     const hasPresets = presets && presets.length > 0 && presetKey;
     const hasPresetValue = hasPresets && mergedValue !== void 0 && !isMixed && isValuePreset(mergedValue, presetKey);
-    const [showCustomValueControl, setShowCustomValueControl] = (0, import_element134.useState)(
+    const [showCustomValueControl, setShowCustomValueControl] = (0, import_element135.useState)(
       !hasPresets || !hasPresetValue && !isMixed && mergedValue !== void 0
     );
     const presetIndex = hasPresetValue ? getPresetIndexFromValue(mergedValue, presetKey, presets) : void 0;
@@ -56729,11 +56762,11 @@ This message will only show in development mode. It won't appear in production. 
     const inputValues = values || DEFAULT_VALUES;
     const hasInitialValue = isValuesDefined(valuesProp);
     const hasOneSide = sides3?.length === 1;
-    const [isDirty, setIsDirty] = (0, import_element135.useState)(hasInitialValue);
-    const [isLinked, setIsLinked] = (0, import_element135.useState)(
+    const [isDirty, setIsDirty] = (0, import_element136.useState)(hasInitialValue);
+    const [isLinked, setIsLinked] = (0, import_element136.useState)(
       !hasInitialValue || !isValueMixed(inputValues) || hasOneSide
     );
-    const [selectedUnits, setSelectedUnits] = (0, import_element135.useState)({
+    const [selectedUnits, setSelectedUnits] = (0, import_element136.useState)({
       top: parseQuantityAndUnitFromRawValue(valuesProp?.top)[1],
       right: parseQuantityAndUnitFromRawValue(valuesProp?.right)[1],
       bottom: parseQuantityAndUnitFromRawValue(valuesProp?.bottom)[1],
@@ -56833,7 +56866,7 @@ This message will only show in development mode. It won't appear in production. 
   var box_control_default = BoxControl;
 
   // packages/components/build-module/button-group/index.mjs
-  var import_element136 = __toESM(require_element(), 1);
+  var import_element137 = __toESM(require_element(), 1);
   var import_deprecated10 = __toESM(require_deprecated(), 1);
   var import_jsx_runtime237 = __toESM(require_jsx_runtime(), 1);
   function UnforwardedButtonGroup(props, ref) {
@@ -56847,12 +56880,12 @@ This message will only show in development mode. It won't appear in production. 
     }
     return /* @__PURE__ */ (0, import_jsx_runtime237.jsx)("div", { ref, role: "group", className: classes, ...restProps });
   }
-  var ButtonGroup = (0, import_element136.forwardRef)(UnforwardedButtonGroup);
+  var ButtonGroup = (0, import_element137.forwardRef)(UnforwardedButtonGroup);
   ButtonGroup.displayName = "ButtonGroup";
   var button_group_default = ButtonGroup;
 
   // packages/components/build-module/card/card/component.mjs
-  var import_element137 = __toESM(require_element(), 1);
+  var import_element138 = __toESM(require_element(), 1);
 
   // packages/components/build-module/elevation/hook.mjs
   var STYLE_HASH_ATTRIBUTE74 = "data-wp-hash";
@@ -57377,7 +57410,7 @@ This message will only show in development mode. It won't appear in production. 
       size: size4,
       ...otherProps
     } = useCard(props);
-    const contextProviderValue = (0, import_element137.useMemo)(() => {
+    const contextProviderValue = (0, import_element138.useMemo)(() => {
       const contextProps = {
         size: size4,
         isBorderless
@@ -58329,7 +58362,7 @@ This message will only show in development mode. It won't appear in production. 
   var component_default34 = CardMedia;
 
   // packages/components/build-module/checkbox-control/index.mjs
-  var import_element138 = __toESM(require_element(), 1);
+  var import_element139 = __toESM(require_element(), 1);
   var import_compose40 = __toESM(require_compose(), 1);
   var import_deprecated13 = __toESM(require_deprecated(), 1);
   var import_jsx_runtime248 = __toESM(require_jsx_runtime(), 1);
@@ -58354,8 +58387,8 @@ This message will only show in development mode. It won't appear in production. 
         since: "5.8"
       });
     }
-    const [showCheckedIcon, setShowCheckedIcon] = (0, import_element138.useState)(false);
-    const [showIndeterminateIcon, setShowIndeterminateIcon] = (0, import_element138.useState)(false);
+    const [showCheckedIcon, setShowCheckedIcon] = (0, import_element139.useState)(false);
+    const [showIndeterminateIcon, setShowIndeterminateIcon] = (0, import_element139.useState)(false);
     const ref = (0, import_compose40.useRefEffect)(
       (node) => {
         if (!node) {
@@ -58436,7 +58469,7 @@ This message will only show in development mode. It won't appear in production. 
   var checkbox_control_default = CheckboxControl;
 
   // packages/components/build-module/clipboard-button/index.mjs
-  var import_element139 = __toESM(require_element(), 1);
+  var import_element140 = __toESM(require_element(), 1);
   var import_compose41 = __toESM(require_compose(), 1);
   var import_deprecated14 = __toESM(require_deprecated(), 1);
   var import_jsx_runtime249 = __toESM(require_jsx_runtime(), 1);
@@ -58453,7 +58486,7 @@ This message will only show in development mode. It won't appear in production. 
       since: "5.8",
       alternative: "wp.compose.useCopyToClipboard"
     });
-    const timeoutIdRef = (0, import_element139.useRef)(void 0);
+    const timeoutIdRef = (0, import_element140.useRef)(void 0);
     const ref = (0, import_compose41.useCopyToClipboard)(text, () => {
       onCopy();
       if (timeoutIdRef.current) {
@@ -58463,7 +58496,7 @@ This message will only show in development mode. It won't appear in production. 
         timeoutIdRef.current = setTimeout(() => onFinishCopy(), TIMEOUT);
       }
     });
-    (0, import_element139.useEffect)(() => {
+    (0, import_element140.useEffect)(() => {
       return () => {
         if (timeoutIdRef.current) {
           clearTimeout(timeoutIdRef.current);
@@ -58491,21 +58524,21 @@ This message will only show in development mode. It won't appear in production. 
   }
 
   // packages/components/build-module/palette-edit/index.mjs
-  var import_element149 = __toESM(require_element(), 1);
+  var import_element150 = __toESM(require_element(), 1);
   var import_i18n47 = __toESM(require_i18n(), 1);
   var import_compose46 = __toESM(require_compose(), 1);
 
   // packages/components/build-module/item-group/item/component.mjs
-  var import_element141 = __toESM(require_element(), 1);
+  var import_element142 = __toESM(require_element(), 1);
 
   // packages/components/build-module/item-group/context.mjs
-  var import_element140 = __toESM(require_element(), 1);
-  var ItemGroupContext = (0, import_element140.createContext)({
+  var import_element141 = __toESM(require_element(), 1);
+  var ItemGroupContext = (0, import_element141.createContext)({
     isList: false,
     size: "medium"
   });
   ItemGroupContext.displayName = "ItemGroupContext";
-  var useItemGroupContext = () => (0, import_element140.useContext)(ItemGroupContext);
+  var useItemGroupContext = () => (0, import_element141.useContext)(ItemGroupContext);
 
   // packages/components/build-module/item-group/item/hook.mjs
   var STYLE_HASH_ATTRIBUTE86 = "data-wp-hash";
@@ -58632,9 +58665,9 @@ This message will only show in development mode. It won't appear in production. 
   var import_jsx_runtime250 = __toESM(require_jsx_runtime(), 1);
   function UnconnectedItem(props, forwardedRef) {
     const { role, wrapperClassName, ...otherProps } = useItem(props);
-    const itemRef = (0, import_element141.useRef)(null);
+    const itemRef = (0, import_element142.useRef)(null);
     const { isList } = useItemGroupContext();
-    (0, import_element141.useEffect)(() => {
+    (0, import_element142.useEffect)(() => {
       if (isList && role === "listitem" && !itemRef.current?.closest(
         'ol, ul, menu, [role="list"], [role="directory"]'
       )) {
@@ -58785,18 +58818,18 @@ This message will only show in development mode. It won't appear in production. 
   // packages/components/build-module/gradient-picker/index.mjs
   var import_i18n44 = __toESM(require_i18n(), 1);
   var import_compose44 = __toESM(require_compose(), 1);
-  var import_element146 = __toESM(require_element(), 1);
+  var import_element147 = __toESM(require_element(), 1);
 
   // packages/components/build-module/custom-gradient-picker/index.mjs
   var import_i18n43 = __toESM(require_i18n(), 1);
-  var import_element145 = __toESM(require_element(), 1);
+  var import_element146 = __toESM(require_element(), 1);
 
   // packages/components/build-module/custom-gradient-picker/gradient-bar/index.mjs
-  var import_element143 = __toESM(require_element(), 1);
+  var import_element144 = __toESM(require_element(), 1);
 
   // packages/components/build-module/custom-gradient-picker/gradient-bar/control-points.mjs
   var import_compose42 = __toESM(require_compose(), 1);
-  var import_element142 = __toESM(require_element(), 1);
+  var import_element143 = __toESM(require_element(), 1);
   var import_i18n39 = __toESM(require_i18n(), 1);
 
   // packages/components/build-module/custom-gradient-picker/gradient-bar/constants.mjs
@@ -58914,7 +58947,7 @@ This message will only show in development mode. It won't appear in production. 
     className,
     ...props
   }) {
-    const popoverProps = (0, import_element142.useMemo)(
+    const popoverProps = (0, import_element143.useMemo)(
       () => ({
         placement: "bottom",
         offset: 8,
@@ -58951,7 +58984,7 @@ This message will only show in development mode. It won't appear in production. 
     onStopControlPointChange,
     __experimentalIsRenderedInSidebar
   }) {
-    const controlPointMoveStateRef = (0, import_element142.useRef)(void 0);
+    const controlPointMoveStateRef = (0, import_element143.useRef)(void 0);
     const onMouseMove = (event) => {
       if (controlPointMoveStateRef.current === void 0 || gradientPickerDomRef.current === null) {
         return;
@@ -58976,9 +59009,9 @@ This message will only show in development mode. It won't appear in production. 
         controlPointMoveStateRef.current.listenersActivated = false;
       }
     };
-    const cleanEventListenersRef = (0, import_element142.useRef)(void 0);
+    const cleanEventListenersRef = (0, import_element143.useRef)(void 0);
     cleanEventListenersRef.current = cleanEventListeners;
-    (0, import_element142.useEffect)(() => {
+    (0, import_element143.useEffect)(() => {
       return () => {
         cleanEventListenersRef.current?.();
       };
@@ -59127,7 +59160,7 @@ This message will only show in development mode. It won't appear in production. 
     disableAlpha,
     __experimentalIsRenderedInSidebar
   }) {
-    const [alreadyInsertedPoint, setAlreadyInsertedPoint] = (0, import_element142.useState)(false);
+    const [alreadyInsertedPoint, setAlreadyInsertedPoint] = (0, import_element143.useState)(false);
     return /* @__PURE__ */ (0, import_jsx_runtime252.jsx)(
       GradientColorPickerDropdown,
       {
@@ -59255,8 +59288,8 @@ This message will only show in development mode. It won't appear in production. 
     disablePositioning = false,
     __experimentalIsRenderedInSidebar = false
   }) {
-    const gradientMarkersContainerDomRef = (0, import_element143.useRef)(null);
-    const [gradientBarState, gradientBarStateDispatch] = (0, import_element143.useReducer)(
+    const gradientMarkersContainerDomRef = (0, import_element144.useRef)(null);
+    const [gradientBarState, gradientBarStateDispatch] = (0, import_element144.useReducer)(
       customGradientBarReducer,
       customGradientBarReducerInitialState
     );
@@ -59363,7 +59396,7 @@ This message will only show in development mode. It won't appear in production. 
 
   // packages/components/build-module/select-control/index.mjs
   var import_compose43 = __toESM(require_compose(), 1);
-  var import_element144 = __toESM(require_element(), 1);
+  var import_element145 = __toESM(require_element(), 1);
   var import_i18n41 = __toESM(require_i18n(), 1);
 
   // packages/components/build-module/select-control/chevron-down.mjs
@@ -59654,7 +59687,7 @@ This message will only show in development mode. It won't appear in production. 
       }
     ) });
   }
-  var SelectControl = (0, import_element144.forwardRef)(UnforwardedSelectControl);
+  var SelectControl = (0, import_element145.forwardRef)(UnforwardedSelectControl);
   SelectControl.displayName = "SelectControl";
   var select_control_default = SelectControl;
 
@@ -60704,7 +60737,7 @@ This message will only show in development mode. It won't appear in production. 
     onChange
   }) => {
     const { type } = gradientAST;
-    const lastLinearOrientationAngle = (0, import_element145.useRef)(
+    const lastLinearOrientationAngle = (0, import_element146.useRef)(
       Number(HORIZONTAL_GRADIENT_ORIENTATION.value)
     );
     if (type === "linear-gradient" && gradientAST.orientation) {
@@ -60921,7 +60954,7 @@ This message will only show in development mode. It won't appear in production. 
     presentation,
     ...additionalProps
   }) {
-    const gradientOptions = (0, import_element146.useMemo)(() => {
+    const gradientOptions = (0, import_element147.useMemo)(() => {
       return gradients.map(({ gradient, name, slug }, index2) => {
         const isSelected2 = presentation !== "command-buttons" && (selectedSlug ? slug === selectedSlug : value === gradient);
         return /* @__PURE__ */ (0, import_jsx_runtime257.jsx)(
@@ -61057,7 +61090,7 @@ This message will only show in development mode. It won't appear in production. 
     headingLevel = 2,
     ...additionalProps
   }) {
-    const clearGradient = (0, import_element146.useCallback)(
+    const clearGradient = (0, import_element147.useCallback)(
       () => onChange(void 0),
       [onChange]
     );
@@ -61098,11 +61131,11 @@ This message will only show in development mode. It won't appear in production. 
 
   // packages/components/build-module/duotone-picker/duotone-picker.mjs
   var import_es62 = __toESM(require_es6(), 1);
-  var import_element148 = __toESM(require_element(), 1);
+  var import_element149 = __toESM(require_element(), 1);
   var import_i18n46 = __toESM(require_i18n(), 1);
 
   // packages/components/build-module/duotone-picker/color-list-picker/index.mjs
-  var import_element147 = __toESM(require_element(), 1);
+  var import_element148 = __toESM(require_element(), 1);
   var import_i18n45 = __toESM(require_i18n(), 1);
   var import_compose45 = __toESM(require_compose(), 1);
   var import_jsx_runtime258 = __toESM(require_jsx_runtime(), 1);
@@ -61114,7 +61147,7 @@ This message will only show in development mode. It won't appear in production. 
     enableAlpha,
     onChange
   }) {
-    const [isOpen, setIsOpen] = (0, import_element147.useState)(false);
+    const [isOpen, setIsOpen] = (0, import_element148.useState)(false);
     const idRoot = (0, import_compose45.useInstanceId)(ColorOption, "color-list-picker-option");
     const labelId = `${idRoot}__label`;
     const contentId = `${idRoot}__content`;
@@ -61280,7 +61313,7 @@ This message will only show in development mode. It won't appear in production. 
       ariaLabelledby,
       presentation
     );
-    const [defaultDark, defaultLight] = (0, import_element148.useMemo)(
+    const [defaultDark, defaultLight] = (0, import_element149.useMemo)(
       () => getDefaultColors(colorPalette),
       [colorPalette]
     );
@@ -61649,7 +61682,7 @@ This message will only show in development mode. It won't appear in production. 
         children: (0, import_i18n47.__)("Close")
       }
     );
-    const popoverProps = (0, import_element149.useMemo)(
+    const popoverProps = (0, import_element150.useMemo)(
       () => ({
         shift: true,
         offset: 20,
@@ -61756,9 +61789,9 @@ This message will only show in development mode. It won't appear in production. 
     colorPalette
   }) {
     const value = getElementValue(element, variant);
-    const [isEditingColor, setIsEditingColor] = (0, import_element149.useState)(false);
-    const [popoverAnchor, setPopoverAnchor] = (0, import_element149.useState)(null);
-    const popoverProps = (0, import_element149.useMemo)(
+    const [isEditingColor, setIsEditingColor] = (0, import_element150.useState)(false);
+    const [popoverAnchor, setPopoverAnchor] = (0, import_element150.useState)(null);
+    const popoverProps = (0, import_element150.useMemo)(
       () => ({
         ...receivedPopoverProps,
         // Use the custom palette color item as the popover anchor.
@@ -61840,8 +61873,8 @@ This message will only show in development mode. It won't appear in production. 
     popoverProps,
     addColorRef
   }) {
-    const elementsReferenceRef = (0, import_element149.useRef)(void 0);
-    (0, import_element149.useEffect)(() => {
+    const elementsReferenceRef = (0, import_element150.useRef)(void 0);
+    (0, import_element150.useEffect)(() => {
       elementsReferenceRef.current = elements2;
     }, [elements2]);
     const debounceOnChange = (0, import_compose46.useDebounce)(
@@ -61909,17 +61942,17 @@ This message will only show in development mode. It won't appear in production. 
       variant = "duotone";
     }
     const elements2 = gradients ?? duotones ?? colors;
-    const duotoneColorPalette = (0, import_element149.useMemo)(
+    const duotoneColorPalette = (0, import_element150.useMemo)(
       () => getUsableDuotoneColors(colorPalette),
       [colorPalette]
     );
-    const [isEditing, setIsEditing] = (0, import_element149.useState)(false);
-    const [editingElement, setEditingElement] = (0, import_element149.useState)(null);
+    const [isEditing, setIsEditing] = (0, import_element150.useState)(false);
+    const [editingElement, setEditingElement] = (0, import_element150.useState)(null);
     const isAdding = isEditing && !!editingElement && elements2[editingElement] && !elements2[editingElement].slug;
     const elementsLength = elements2.length;
     const hasElements = elementsLength > 0;
     const debounceOnChange = (0, import_compose46.useDebounce)(onChange, 100);
-    const onSelectPaletteItem = (0, import_element149.useCallback)(
+    const onSelectPaletteItem = (0, import_element150.useCallback)(
       (value, newEditingElementIndex) => {
         const selectedElement = newEditingElementIndex === void 0 ? void 0 : elements2[newEditingElementIndex];
         const key = variant === "gradient" ? "gradient" : "color";
@@ -61931,7 +61964,7 @@ This message will only show in development mode. It won't appear in production. 
       },
       [variant, elements2]
     );
-    const onSelectDuotoneItem = (0, import_element149.useCallback)(
+    const onSelectDuotoneItem = (0, import_element150.useCallback)(
       (value, newEditingElementIndex) => {
         if (newEditingElementIndex !== void 0 && (duotones ?? [])[newEditingElementIndex]) {
           setEditingElement(newEditingElementIndex);
@@ -61941,7 +61974,7 @@ This message will only show in development mode. It won't appear in production. 
       },
       [duotones]
     );
-    const addColorRef = (0, import_element149.useRef)(null);
+    const addColorRef = (0, import_element150.useRef)(null);
     const paletteLabelId = (0, import_compose46.useInstanceId)(
       PaletteEdit,
       "components-palette-edit__heading"
@@ -62153,13 +62186,13 @@ This message will only show in development mode. It won't appear in production. 
 
   // packages/components/build-module/combobox-control/index.mjs
   var import_i18n49 = __toESM(require_i18n(), 1);
-  var import_element153 = __toESM(require_element(), 1);
+  var import_element154 = __toESM(require_element(), 1);
   var import_compose49 = __toESM(require_compose(), 1);
   var import_a11y5 = __toESM(require_a11y(), 1);
   var import_keycodes3 = __toESM(require_keycodes(), 1);
 
   // packages/components/build-module/form-token-field/token-input.mjs
-  var import_element150 = __toESM(require_element(), 1);
+  var import_element151 = __toESM(require_element(), 1);
   var import_jsx_runtime263 = __toESM(require_jsx_runtime(), 1);
   function UnForwardedTokenInput(props, ref) {
     const {
@@ -62174,7 +62207,7 @@ This message will only show in development mode. It won't appear in production. 
       "aria-describedby": ariaDescribedBy,
       ...restProps
     } = props;
-    const [hasFocus2, setHasFocus] = (0, import_element150.useState)(false);
+    const [hasFocus2, setHasFocus] = (0, import_element151.useState)(false);
     const size4 = value ? value.length + 1 : 0;
     const onChangeHandler = (event) => {
       if (onChange) {
@@ -62223,7 +62256,7 @@ This message will only show in development mode. It won't appear in production. 
       }
     );
   }
-  var TokenInput = (0, import_element150.forwardRef)(UnForwardedTokenInput);
+  var TokenInput = (0, import_element151.forwardRef)(UnForwardedTokenInput);
   TokenInput.displayName = "TokenInput";
   var token_input_default = TokenInput;
 
@@ -62343,13 +62376,13 @@ This message will only show in development mode. It won't appear in production. 
   var suggestions_list_default = SuggestionsList;
 
   // packages/components/build-module/higher-order/with-focus-outside/index.mjs
-  var import_element151 = __toESM(require_element(), 1);
+  var import_element152 = __toESM(require_element(), 1);
   var import_compose48 = __toESM(require_compose(), 1);
   var import_jsx_runtime265 = __toESM(require_jsx_runtime(), 1);
   var with_focus_outside_default = (0, import_compose48.createHigherOrderComponent)(
     (WrappedComponent) => function WithFocusOutside(props) {
-      const [handleFocusOutside, setHandleFocusOutside] = (0, import_element151.useState)(void 0);
-      const bindFocusOutsideHandler = (0, import_element151.useCallback)(
+      const [handleFocusOutside, setHandleFocusOutside] = (0, import_element152.useState)(void 0);
+      const bindFocusOutsideHandler = (0, import_element152.useCallback)(
         (node) => setHandleFocusOutside(
           () => node?.handleFocusOutside ? node.handleFocusOutside.bind(node) : void 0
         ),
@@ -62367,7 +62400,7 @@ This message will only show in development mode. It won't appear in production. 
   );
 
   // packages/components/build-module/spinner/index.mjs
-  var import_element152 = __toESM(require_element(), 1);
+  var import_element153 = __toESM(require_element(), 1);
   var import_jsx_runtime266 = __toESM(require_jsx_runtime(), 1);
   var STYLE_HASH_ATTRIBUTE93 = "data-wp-hash";
   function getRuntime93() {
@@ -62493,7 +62526,7 @@ This message will only show in development mode. It won't appear in production. 
       }
     );
   }
-  var Spinner2 = (0, import_element152.forwardRef)(UnforwardedSpinner2);
+  var Spinner2 = (0, import_element153.forwardRef)(UnforwardedSpinner2);
   Spinner2.displayName = "Spinner";
   var spinner_default = Spinner2;
 
@@ -62586,7 +62619,7 @@ This message will only show in development mode. It won't appear in production. 
   var noop13 = () => {
   };
   var DetectOutside = with_focus_outside_default(
-    class DetectOutsideComponent extends import_element153.Component {
+    class DetectOutsideComponent extends import_element154.Component {
       handleFocusOutside(event) {
         this.props.onFocusOutside(event);
       }
@@ -62622,14 +62655,14 @@ This message will only show in development mode. It won't appear in production. 
     const currentOption = options2.find((option) => option.value === value);
     const currentLabel = currentOption?.label ?? "";
     const instanceId = (0, import_compose49.useInstanceId)(ComboboxControl, "combobox-control");
-    const [selectedSuggestion, setSelectedSuggestion] = (0, import_element153.useState)(
+    const [selectedSuggestion, setSelectedSuggestion] = (0, import_element154.useState)(
       currentOption || null
     );
-    const [isExpanded, setIsExpanded] = (0, import_element153.useState)(false);
-    const [inputHasFocus, setInputHasFocus] = (0, import_element153.useState)(false);
-    const [inputValue, setInputValue] = (0, import_element153.useState)("");
-    const inputContainer = (0, import_element153.useRef)(null);
-    const matchingSuggestions = (0, import_element153.useMemo)(() => {
+    const [isExpanded, setIsExpanded] = (0, import_element154.useState)(false);
+    const [inputHasFocus, setInputHasFocus] = (0, import_element154.useState)(false);
+    const [inputValue, setInputValue] = (0, import_element154.useState)("");
+    const inputContainer = (0, import_element154.useRef)(null);
+    const matchingSuggestions = (0, import_element154.useMemo)(() => {
       const startsWithMatch = [];
       const containsMatch = [];
       const match2 = normalizeTextString(inputValue);
@@ -62731,7 +62764,7 @@ This message will only show in development mode. It won't appear in production. 
     const handleResetStopPropagation = (event) => {
       event.stopPropagation();
     };
-    (0, import_element153.useEffect)(() => {
+    (0, import_element154.useEffect)(() => {
       const hasMatchingSuggestions = matchingSuggestions.length > 0;
       const hasSelectedMatchingSuggestions = getIndexOfMatchingSuggestion(
         selectedSuggestion,
@@ -62741,7 +62774,7 @@ This message will only show in development mode. It won't appear in production. 
         setSelectedSuggestion(matchingSuggestions[0]);
       }
     }, [matchingSuggestions, selectedSuggestion]);
-    (0, import_element153.useEffect)(() => {
+    (0, import_element154.useEffect)(() => {
       const hasMatchingSuggestions = matchingSuggestions.length > 0;
       if (isExpanded) {
         const message = hasMatchingSuggestions ? (0, import_i18n49.sprintf)(
@@ -62833,7 +62866,7 @@ This message will only show in development mode. It won't appear in production. 
   var combobox_control_default = ComboboxControl;
 
   // packages/components/build-module/composite/legacy/index.mjs
-  var import_element154 = __toESM(require_element(), 1);
+  var import_element155 = __toESM(require_element(), 1);
   var import_compose50 = __toESM(require_compose(), 1);
   var import_deprecated15 = __toESM(require_deprecated(), 1);
   var import_jsx_runtime268 = __toESM(require_jsx_runtime(), 1);
@@ -62878,7 +62911,7 @@ This message will only show in development mode. It won't appear in production. 
     Component7.displayName = displayName;
     return Component7;
   }
-  var UnproxiedCompositeGroup = (0, import_element154.forwardRef)(({ role, ...props }, ref) => {
+  var UnproxiedCompositeGroup = (0, import_element155.forwardRef)(({ role, ...props }, ref) => {
     const Component7 = role === "row" ? Composite22.Row : Composite22.Group;
     return /* @__PURE__ */ (0, import_jsx_runtime268.jsx)(Component7, { ref, role, ...props });
   });
@@ -62930,10 +62963,10 @@ This message will only show in development mode. It won't appear in production. 
 
   // packages/components/build-module/confirm-dialog/component.mjs
   var import_i18n51 = __toESM(require_i18n(), 1);
-  var import_element158 = __toESM(require_element(), 1);
+  var import_element159 = __toESM(require_element(), 1);
 
   // packages/components/build-module/modal/index.mjs
-  var import_element157 = __toESM(require_element(), 1);
+  var import_element158 = __toESM(require_element(), 1);
   var import_compose52 = __toESM(require_compose(), 1);
   var import_i18n50 = __toESM(require_i18n(), 1);
   var import_dom31 = __toESM(require_dom(), 1);
@@ -62978,14 +63011,14 @@ This message will only show in development mode. It won't appear in production. 
 
   // packages/components/build-module/modal/use-modal-exit-animation.mjs
   var import_compose51 = __toESM(require_compose(), 1);
-  var import_element155 = __toESM(require_element(), 1);
+  var import_element156 = __toESM(require_element(), 1);
   var import_warning7 = __toESM(require_warning(), 1);
   var EXIT_ANIMATION_NAME = "components-modal__disappear-animation";
   function useModalExitAnimation() {
-    const frameRef = (0, import_element155.useRef)(null);
-    const [isAnimatingOut, setIsAnimatingOut] = (0, import_element155.useState)(false);
+    const frameRef = (0, import_element156.useRef)(null);
+    const [isAnimatingOut, setIsAnimatingOut] = (0, import_element156.useState)(false);
     const isReducedMotion = (0, import_compose51.useReducedMotion)();
-    const closeModal = (0, import_element155.useCallback)(
+    const closeModal = (0, import_element156.useCallback)(
       () => new Promise((closeModalResolve) => {
         const frameEl = frameRef.current;
         if (isReducedMotion) {
@@ -63049,8 +63082,8 @@ This message will only show in development mode. It won't appear in production. 
   }
 
   // packages/components/build-module/modal/context.mjs
-  var import_element156 = __toESM(require_element(), 1);
-  var ModalContext = (0, import_element156.createContext)(/* @__PURE__ */ new Set());
+  var import_element157 = __toESM(require_element(), 1);
+  var ModalContext = (0, import_element157.createContext)(/* @__PURE__ */ new Set());
   ModalContext.displayName = "ModalContext";
 
   // packages/components/build-module/modal/index.mjs
@@ -63084,7 +63117,7 @@ This message will only show in development mode. It won't appear in production. 
       headerActions = null,
       __experimentalHideHeader = false
     } = props;
-    const ref = (0, import_element157.useRef)(null);
+    const ref = (0, import_element158.useRef)(null);
     const instanceId = (0, import_compose52.useInstanceId)(Modal);
     const headingId = title ? `components-modal-header-${instanceId}` : aria.labelledby;
     const dialogLabel = contentLabel ?? (__experimentalHideHeader && title ? title : void 0);
@@ -63094,8 +63127,8 @@ This message will only show in development mode. It won't appear in production. 
     );
     const constrainedTabbingRef = (0, import_compose52.useConstrainedTabbing)();
     const focusReturnRef = (0, import_compose52.useFocusReturn)();
-    const contentRef = (0, import_element157.useRef)(null);
-    const childrenContainerRef = (0, import_element157.useRef)(null);
+    const contentRef = (0, import_element158.useRef)(null);
+    const childrenContainerRef = (0, import_element158.useRef)(null);
     const focusContentRef = (0, import_compose52.useRefEffect)(
       (node) => {
         if (!shouldFocusContent || node.contains(node.ownerDocument.activeElement)) {
@@ -63110,15 +63143,15 @@ This message will only show in development mode. It won't appear in production. 
       },
       [shouldFocusContent]
     );
-    const [hasScrolledContent, setHasScrolledContent] = (0, import_element157.useState)(false);
-    const [hasScrollableContent, setHasScrollableContent] = (0, import_element157.useState)(false);
+    const [hasScrolledContent, setHasScrolledContent] = (0, import_element158.useState)(false);
+    const [hasScrollableContent, setHasScrollableContent] = (0, import_element158.useState)(false);
     let sizeClass;
     if (isFullScreen || size4 === "fill") {
       sizeClass = "is-full-screen";
     } else if (size4) {
       sizeClass = `has-size-${size4}`;
     }
-    const isContentScrollable = (0, import_element157.useCallback)(() => {
+    const isContentScrollable = (0, import_element158.useCallback)(() => {
       if (!contentRef.current) {
         return;
       }
@@ -63129,17 +63162,17 @@ This message will only show in development mode. It won't appear in production. 
         setHasScrollableContent(false);
       }
     }, [contentRef]);
-    (0, import_element157.useEffect)(() => {
+    (0, import_element158.useEffect)(() => {
       modalize(ref.current);
       return () => unmodalize();
     }, []);
-    const onRequestCloseRef = (0, import_element157.useRef)(void 0);
-    (0, import_element157.useEffect)(() => {
+    const onRequestCloseRef = (0, import_element158.useRef)(void 0);
+    (0, import_element158.useEffect)(() => {
       onRequestCloseRef.current = onRequestClose;
     }, [onRequestClose]);
-    const dismissers = (0, import_element157.useContext)(ModalContext);
-    const [nestedDismissers] = (0, import_element157.useState)(() => /* @__PURE__ */ new Set());
-    (0, import_element157.useEffect)(() => {
+    const dismissers = (0, import_element158.useContext)(ModalContext);
+    const [nestedDismissers] = (0, import_element158.useState)(() => /* @__PURE__ */ new Set());
+    (0, import_element158.useEffect)(() => {
       dismissers.add(onRequestCloseRef);
       for (const dismisser of dismissers) {
         if (dismisser !== onRequestCloseRef) {
@@ -63153,7 +63186,7 @@ This message will only show in development mode. It won't appear in production. 
         dismissers.delete(onRequestCloseRef);
       };
     }, [dismissers, nestedDismissers]);
-    (0, import_element157.useEffect)(() => {
+    (0, import_element158.useEffect)(() => {
       const theClass = bodyOpenClassName;
       const oneMore = 1 + (bodyOpenClasses.get(theClass) ?? 0);
       bodyOpenClasses.set(theClass, oneMore);
@@ -63169,7 +63202,7 @@ This message will only show in development mode. It won't appear in production. 
       };
     }, [bodyOpenClassName]);
     const { closeModal, frameRef, overlayClassname } = useModalExitAnimation();
-    (0, import_element157.useLayoutEffect)(() => {
+    (0, import_element158.useLayoutEffect)(() => {
       if (!window.ResizeObserver || !childrenContainerRef.current) {
         return;
       }
@@ -63187,7 +63220,7 @@ This message will only show in development mode. It won't appear in production. 
         closeModal().then(() => onRequestClose(event));
       }
     }
-    const onContentContainerScroll = (0, import_element157.useCallback)(
+    const onContentContainerScroll = (0, import_element158.useCallback)(
       (e3) => {
         const scrollY = e3?.currentTarget?.scrollTop ?? -1;
         if (!hasScrolledContent && scrollY > 0) {
@@ -63325,12 +63358,12 @@ This message will only show in development mode. It won't appear in production. 
         }
       )
     );
-    return (0, import_element157.createPortal)(
+    return (0, import_element158.createPortal)(
       /* @__PURE__ */ (0, import_jsx_runtime269.jsx)(ModalContext.Provider, { value: nestedDismissers, children: modal }),
       document.body
     );
   }
-  var Modal = (0, import_element157.forwardRef)(UnforwardedModal);
+  var Modal = (0, import_element158.forwardRef)(UnforwardedModal);
   Modal.displayName = "Modal";
   var modal_default = Modal;
 
@@ -63434,16 +63467,16 @@ This message will only show in development mode. It won't appear in production. 
       ...otherProps
     } = useContextSystem(props, "ConfirmDialog");
     const wrapperClassName = style_module_default62.wrapper;
-    const cancelButtonRef = (0, import_element158.useRef)(null);
-    const confirmButtonRef = (0, import_element158.useRef)(null);
-    const [isOpen, setIsOpen] = (0, import_element158.useState)();
-    const [shouldSelfClose, setShouldSelfClose] = (0, import_element158.useState)();
-    (0, import_element158.useEffect)(() => {
+    const cancelButtonRef = (0, import_element159.useRef)(null);
+    const confirmButtonRef = (0, import_element159.useRef)(null);
+    const [isOpen, setIsOpen] = (0, import_element159.useState)();
+    const [shouldSelfClose, setShouldSelfClose] = (0, import_element159.useState)();
+    (0, import_element159.useEffect)(() => {
       const isIsOpenSet = typeof isOpenProp !== "undefined";
       setIsOpen(isIsOpenSet ? isOpenProp : true);
       setShouldSelfClose(!isIsOpenSet);
     }, [isOpenProp]);
-    const handleEvent = (0, import_element158.useCallback)(
+    const handleEvent = (0, import_element159.useCallback)(
       (callback) => (event) => {
         callback?.(event);
         if (shouldSelfClose) {
@@ -63452,7 +63485,7 @@ This message will only show in development mode. It won't appear in production. 
       },
       [shouldSelfClose, setIsOpen]
     );
-    const handleEnter = (0, import_element158.useCallback)(
+    const handleEnter = (0, import_element159.useCallback)(
       (event) => {
         const isConfirmOrCancelButton = event.target === cancelButtonRef.current || event.target === confirmButtonRef.current;
         if (!isConfirmOrCancelButton && event.key === "Enter") {
@@ -63519,7 +63552,7 @@ This message will only show in development mode. It won't appear in production. 
   var import_i18n53 = __toESM(require_i18n(), 1);
 
   // packages/components/build-module/custom-select-control-v2/custom-select.mjs
-  var import_element159 = __toESM(require_element(), 1);
+  var import_element160 = __toESM(require_element(), 1);
   var import_i18n52 = __toESM(require_i18n(), 1);
   var import_jsx_runtime271 = __toESM(require_jsx_runtime(), 1);
   var STYLE_HASH_ATTRIBUTE96 = "data-wp-hash";
@@ -63606,7 +63639,7 @@ This message will only show in development mode. It won't appear in production. 
     registerStyle95("76420af14b", "._4f33dd4cb8bedb68__select{background-color:var(--wp-components-color-background,var(--wpds-color-background-surface-neutral-strong,#fff));border:none;color:var(--wp-components-color-foreground,var(--wpds-color-foreground-content-neutral,#1e1e1e));cursor:var(--wpds-cursor-control,pointer);display:block;font-family:inherit;font-size:16px;text-align:start;user-select:none;width:100%}._4f33dd4cb8bedb68__select[data-focus-visible]{outline:none}._4f33dd4cb8bedb68__select:where(:not(._47936d2dd848073a__has-custom-render)){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}@media (min-width:600px){._4f33dd4cb8bedb68__select{font-size:13px}._4f33dd4cb8bedb68__select:where(._5c3c28c8059fa0d2__is-small){font-size:11px}}._4f33dd4cb8bedb68__select{padding-inline-end:30px;padding-inline-start:12px}._4f33dd4cb8bedb68__select:where(._47936d2dd848073a__has-custom-render){min-height:40px}._4f33dd4cb8bedb68__select:where(:not(._47936d2dd848073a__has-custom-render)){height:40px}._3c17a5247c11fecf__item{padding-inline-end:6px;padding-inline-start:12px}._4f33dd4cb8bedb68__select:where(._9f52899cd994bd4d__is-compact){padding-inline-end:26px;padding-inline-start:8px}._4f33dd4cb8bedb68__select:where(._9f52899cd994bd4d__is-compact):where(._47936d2dd848073a__has-custom-render){min-height:32px}._4f33dd4cb8bedb68__select:where(._9f52899cd994bd4d__is-compact):where(:not(._47936d2dd848073a__has-custom-render)){height:32px}._3c17a5247c11fecf__item:where(._9f52899cd994bd4d__is-compact){padding-inline-end:2px;padding-inline-start:8px}._4f33dd4cb8bedb68__select:where(._5c3c28c8059fa0d2__is-small){padding-inline-end:26px;padding-inline-start:8px}._4f33dd4cb8bedb68__select:where(._5c3c28c8059fa0d2__is-small):where(._47936d2dd848073a__has-custom-render){min-height:24px}._4f33dd4cb8bedb68__select:where(._5c3c28c8059fa0d2__is-small):where(:not(._47936d2dd848073a__has-custom-render)){height:24px}._3c17a5247c11fecf__item:where(._5c3c28c8059fa0d2__is-small){padding-inline-end:2px;padding-inline-start:8px}@keyframes _1bddf1ad690bcd54__slide-down{0%{transform:translateY(-4px)}to{transform:translateY(0)}}@keyframes _5974b31448efbf07__fade-in{0%{opacity:0}to{opacity:1}}.dd5e2fbfa045bfb4__popover{background-color:var(--wp-components-color-background,var(--wpds-color-background-surface-neutral-strong,#fff));border:1px solid var(--wp-components-color-foreground,var(--wpds-color-foreground-content-neutral,#1e1e1e));border-radius:2px;box-shadow:0 2px 3px rgba(0,0,0,.05),0 4px 5px rgba(0,0,0,.04),0 12px 12px rgba(0,0,0,.03),0 16px 16px rgba(0,0,0,.02);display:flex;flex-direction:column;max-height:min(var(--popover-available-height,400px),400px);min-width:min-content;overflow:auto;overscroll-behavior:contain;z-index:1000000}@media not (prefers-reduced-motion){.dd5e2fbfa045bfb4__popover[data-open]{animation-duration:var(--wpds-motion-duration-md,.2s),var(--wpds-motion-duration-sm,.1s);animation-name:_1bddf1ad690bcd54__slide-down,_5974b31448efbf07__fade-in;animation-timing-function:var(--wpds-motion-easing-expressive,cubic-bezier(.25,0,0,1)),linear;will-change:transform,opacity}}.dd5e2fbfa045bfb4__popover[data-focus-visible]{outline:none}._3c17a5247c11fecf__item{align-items:center;cursor:default;display:flex;font-size:13px;justify-content:space-between;line-height:28px;padding-block:8px;scroll-margin:4px;user-select:none}._3c17a5247c11fecf__item[aria-disabled=true]{cursor:not-allowed}._3c17a5247c11fecf__item[data-active-item]:not([aria-disabled=true]){background-color:var(--wpds-color-background-interactive-brand-strong-active,color-mix(in oklch,var(--wp-admin-theme-color,#3858e9) 93%,#000))!important;box-shadow:none;color:var(--wpds-color-foreground-interactive-brand-strong-active,#fff)!important;outline:none}@media (forced-colors:active){._3c17a5247c11fecf__item[data-active-item]:not([aria-disabled=true]){background-color:Highlight!important;color:HighlightText!important;forced-color-adjust:none}}._3c17a5247c11fecf__item[data-active-item]:not([aria-disabled=true]) ._7feaf3a9bc5da64c__item-hint{color:inherit}._12502ce2988a5616__selected-hint-wrapper{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}._883628b6ce5ca235__selected-hint{color:var(--wpds-color-foreground-content-neutral-weak,#707070);margin-inline-start:8px}._453a4a1da97b9cda__hint-wrapper{align-items:center;column-gap:16px;display:flex;flex:1;flex-wrap:wrap;justify-content:space-between}._7feaf3a9bc5da64c__item-hint{color:var(--wpds-color-foreground-content-neutral-weak,#707070);line-height:1.4;margin-block:4px;padding-inline-end:4px;text-align:initial}._44f51a134d64482d__item-check{fill:currentColor;align-items:center;align-self:start;display:flex;font-size:0;margin-block-start:2px;margin-inline-start:8px}._44f51a134d64482d__item-check:not(:empty),._453a4a1da97b9cda__hint-wrapper~._44f51a134d64482d__item-check{font-size:24px}");
   }
   var style_module_default63 = { "select": "_4f33dd4cb8bedb68__select", "has-custom-render": "_47936d2dd848073a__has-custom-render", "is-small": "_5c3c28c8059fa0d2__is-small", "item": "_3c17a5247c11fecf__item", "is-compact": "_9f52899cd994bd4d__is-compact", "popover": "dd5e2fbfa045bfb4__popover", "slide-down": "_1bddf1ad690bcd54__slide-down", "fade-in": "_5974b31448efbf07__fade-in", "item-hint": "_7feaf3a9bc5da64c__item-hint", "selected-hint-wrapper": "_12502ce2988a5616__selected-hint-wrapper", "selected-hint": "_883628b6ce5ca235__selected-hint", "hint-wrapper": "_453a4a1da97b9cda__hint-wrapper", "item-check": "_44f51a134d64482d__item-check" };
-  var CustomSelectContext = (0, import_element159.createContext)(void 0);
+  var CustomSelectContext = (0, import_element160.createContext)(void 0);
   CustomSelectContext.displayName = "CustomSelectContext";
   function defaultRenderSelectedValue(value) {
     const isValueEmpty2 = Array.isArray(value) ? value.length === 0 : value === void 0 || value === null;
@@ -63630,7 +63663,7 @@ This message will only show in development mode. It won't appear in production. 
     ...restProps
   }) => {
     const { value: currentValue } = useStoreState(store);
-    const computedRenderSelectedValue = (0, import_element159.useMemo)(
+    const computedRenderSelectedValue = (0, import_element160.useMemo)(
       () => renderSelectedValue ?? defaultRenderSelectedValue,
       [renderSelectedValue]
     );
@@ -63659,7 +63692,7 @@ This message will only show in development mode. It won't appear in production. 
       isLegacy = false,
       ...restProps
     } = props;
-    const onSelectPopoverKeyDown = (0, import_element159.useCallback)(
+    const onSelectPopoverKeyDown = (0, import_element160.useCallback)(
       (e3) => {
         if (isLegacy) {
           e3.stopPropagation();
@@ -63667,7 +63700,7 @@ This message will only show in development mode. It won't appear in production. 
       },
       [isLegacy]
     );
-    const contextValue = (0, import_element159.useMemo)(() => ({ store, size: size4 }), [store, size4]);
+    const contextValue = (0, import_element160.useMemo)(() => ({ store, size: size4 }), [store, size4]);
     return (
       // Where should `restProps` be forwarded to?
       /* @__PURE__ */ (0, import_jsx_runtime271.jsxs)("div", { className, children: [
@@ -63715,7 +63748,7 @@ This message will only show in development mode. It won't appear in production. 
   var custom_select_default = CustomSelect;
 
   // packages/components/build-module/custom-select-control-v2/item.mjs
-  var import_element160 = __toESM(require_element(), 1);
+  var import_element161 = __toESM(require_element(), 1);
   var import_jsx_runtime272 = __toESM(require_jsx_runtime(), 1);
   var STYLE_HASH_ATTRIBUTE97 = "data-wp-hash";
   function getRuntime97() {
@@ -63806,7 +63839,7 @@ This message will only show in development mode. It won't appear in production. 
     className,
     ...props
   }) {
-    const customSelectContext = (0, import_element160.useContext)(CustomSelectContext);
+    const customSelectContext = (0, import_element161.useContext)(CustomSelectContext);
     const size4 = customSelectContext?.size ?? "default";
     return /* @__PURE__ */ (0, import_jsx_runtime272.jsxs)(
       SelectItem,
@@ -64060,10 +64093,10 @@ This message will only show in development mode. It won't appear in production. 
   // packages/components/build-module/date-time/date-picker/index.mjs
   var import_i18n54 = __toESM(require_i18n(), 1);
   var import_date3 = __toESM(require_date(), 1);
-  var import_element162 = __toESM(require_element(), 1);
+  var import_element163 = __toESM(require_element(), 1);
 
   // packages/components/build-module/date-time/date-picker/use-lilius/index.mjs
-  var import_element161 = __toESM(require_element(), 1);
+  var import_element162 = __toESM(require_element(), 1);
   var inRange = (date, min2, max2) => (isEqual(date, min2) || isAfter(date, min2)) && (isEqual(date, max2) || isBefore(date, max2));
   var clearTime2 = (date) => set(date, { hours: 0, minutes: 0, seconds: 0, milliseconds: 0 });
   var useLilius = ({
@@ -64072,44 +64105,44 @@ This message will only show in development mode. It won't appear in production. 
     selected: initialSelected = [],
     numberOfMonths = 1
   } = {}) => {
-    const [viewing, setViewing] = (0, import_element161.useState)(initialViewing);
-    const viewToday = (0, import_element161.useCallback)(
+    const [viewing, setViewing] = (0, import_element162.useState)(initialViewing);
+    const viewToday = (0, import_element162.useCallback)(
       () => setViewing(startOfToday()),
       [setViewing]
     );
-    const viewMonth = (0, import_element161.useCallback)(
+    const viewMonth = (0, import_element162.useCallback)(
       (month) => setViewing((v3) => setMonth(v3, month)),
       []
     );
-    const viewPreviousMonth = (0, import_element161.useCallback)(
+    const viewPreviousMonth = (0, import_element162.useCallback)(
       () => setViewing((v3) => subMonths(v3, 1)),
       []
     );
-    const viewNextMonth = (0, import_element161.useCallback)(
+    const viewNextMonth = (0, import_element162.useCallback)(
       () => setViewing((v3) => addMonths(v3, 1)),
       []
     );
-    const viewYear = (0, import_element161.useCallback)(
+    const viewYear = (0, import_element162.useCallback)(
       (year) => setViewing((v3) => setYear(v3, year)),
       []
     );
-    const viewPreviousYear = (0, import_element161.useCallback)(
+    const viewPreviousYear = (0, import_element162.useCallback)(
       () => setViewing((v3) => subYears(v3, 1)),
       []
     );
-    const viewNextYear = (0, import_element161.useCallback)(
+    const viewNextYear = (0, import_element162.useCallback)(
       () => setViewing((v3) => addYears(v3, 1)),
       []
     );
-    const [selected, setSelected] = (0, import_element161.useState)(
+    const [selected, setSelected] = (0, import_element162.useState)(
       initialSelected.map(clearTime2)
     );
     const clearSelected = () => setSelected([]);
-    const isSelected2 = (0, import_element161.useCallback)(
+    const isSelected2 = (0, import_element162.useCallback)(
       (date) => selected.findIndex((s2) => isEqual(s2, date)) > -1,
       [selected]
     );
-    const select = (0, import_element161.useCallback)(
+    const select = (0, import_element162.useCallback)(
       (date, replaceExisting) => {
         if (replaceExisting) {
           setSelected(Array.isArray(date) ? date : [date]);
@@ -64123,7 +64156,7 @@ This message will only show in development mode. It won't appear in production. 
       },
       []
     );
-    const deselect = (0, import_element161.useCallback)(
+    const deselect = (0, import_element162.useCallback)(
       (date) => setSelected(
         (selectedItems) => Array.isArray(date) ? selectedItems.filter(
           (s2) => !date.map((d2) => d2.getTime()).includes(s2.getTime())
@@ -64131,11 +64164,11 @@ This message will only show in development mode. It won't appear in production. 
       ),
       []
     );
-    const toggle = (0, import_element161.useCallback)(
+    const toggle = (0, import_element162.useCallback)(
       (date, replaceExisting) => isSelected2(date) ? deselect(date) : select(date, replaceExisting),
       [deselect, isSelected2, select]
     );
-    const selectRange = (0, import_element161.useCallback)(
+    const selectRange = (0, import_element162.useCallback)(
       (start, end, replaceExisting) => {
         if (replaceExisting) {
           setSelected(eachDayOfInterval({ start, end }));
@@ -64147,14 +64180,14 @@ This message will only show in development mode. It won't appear in production. 
       },
       []
     );
-    const deselectRange = (0, import_element161.useCallback)((start, end) => {
+    const deselectRange = (0, import_element162.useCallback)((start, end) => {
       setSelected(
         (selectedItems) => selectedItems.filter(
           (s2) => !eachDayOfInterval({ start, end }).map((d2) => d2.getTime()).includes(s2.getTime())
         )
       );
     }, []);
-    const calendar = (0, import_element161.useMemo)(
+    const calendar = (0, import_element162.useMemo)(
       () => eachMonthOfInterval({
         start: startOfMonth(viewing),
         end: endOfMonth(addMonths(viewing, numberOfMonths - 1))
@@ -64419,11 +64452,11 @@ This message will only show in development mode. It won't appear in production. 
       viewing: startOfDayInConfiguredTimezone(date),
       weekStartsOn
     });
-    const [focusable2, setFocusable] = (0, import_element162.useState)(
+    const [focusable2, setFocusable] = (0, import_element163.useState)(
       startOfDayInConfiguredTimezone(date)
     );
-    const [isFocusWithinCalendar, setIsFocusWithinCalendar] = (0, import_element162.useState)(false);
-    const [prevCurrentDate, setPrevCurrentDate] = (0, import_element162.useState)(currentDate);
+    const [isFocusWithinCalendar, setIsFocusWithinCalendar] = (0, import_element163.useState)(false);
+    const [prevCurrentDate, setPrevCurrentDate] = (0, import_element163.useState)(currentDate);
     if (currentDate !== prevCurrentDate) {
       setPrevCurrentDate(currentDate);
       setSelected([startOfDayInConfiguredTimezone(date)]);
@@ -64630,8 +64663,8 @@ This message will only show in development mode. It won't appear in production. 
     onClick,
     onKeyDown
   }) {
-    const ref = (0, import_element162.useRef)(null);
-    (0, import_element162.useEffect)(() => {
+    const ref = (0, import_element163.useRef)(null);
+    (0, import_element163.useEffect)(() => {
       if (ref.current && isFocusable2 && isFocusAllowed) {
         ref.current.focus();
       }
@@ -64695,7 +64728,7 @@ This message will only show in development mode. It won't appear in production. 
   var date_picker_default = DatePicker;
 
   // packages/components/build-module/date-time/time-picker/index.mjs
-  var import_element164 = __toESM(require_element(), 1);
+  var import_element165 = __toESM(require_element(), 1);
   var import_i18n57 = __toESM(require_i18n(), 1);
   var import_date5 = __toESM(require_date(), 1);
 
@@ -64822,7 +64855,7 @@ This message will only show in development mode. It won't appear in production. 
 
   // packages/components/build-module/date-time/time-picker/time-input/index.mjs
   var import_i18n56 = __toESM(require_i18n(), 1);
-  var import_element163 = __toESM(require_element(), 1);
+  var import_element164 = __toESM(require_element(), 1);
   var import_jsx_runtime276 = __toESM(require_jsx_runtime(), 1);
   var STYLE_HASH_ATTRIBUTE101 = "data-wp-hash";
   function getRuntime101() {
@@ -64955,7 +64988,7 @@ This message will only show in development mode. It won't appear in production. 
     function parseDayPeriod(_hours) {
       return _hours < 12 ? "AM" : "PM";
     }
-    const Wrapper2 = label ? "fieldset" : import_element163.Fragment;
+    const Wrapper2 = label ? "fieldset" : import_element164.Fragment;
     return /* @__PURE__ */ (0, import_jsx_runtime276.jsxs)(Wrapper2, { ...label ? { className: style_module_default68.fieldset } : {}, children: [
       label && /* @__PURE__ */ (0, import_jsx_runtime276.jsx)(base_control_default.VisualLabel, { as: "legend", children: label }),
       /* @__PURE__ */ (0, import_jsx_runtime276.jsxs)(component_default9, { alignment: "left", expanded: false, children: [
@@ -65166,13 +65199,13 @@ This message will only show in development mode. It won't appear in production. 
     dateOrder: dateOrderProp,
     hideLabelFromVision = false
   }) {
-    const [date, setDate] = (0, import_element164.useState)(
+    const [date, setDate] = (0, import_element165.useState)(
       () => (
         // Truncate the date at the minutes, see: #15495.
         startOfMinute(inputToDate(currentTime ?? /* @__PURE__ */ new Date()))
       )
     );
-    (0, import_element164.useEffect)(() => {
+    (0, import_element165.useEffect)(() => {
       setDate(startOfMinute(inputToDate(currentTime ?? /* @__PURE__ */ new Date())));
     }, [currentTime]);
     const monthOptions = [
@@ -65189,7 +65222,7 @@ This message will only show in development mode. It won't appear in production. 
       { value: "11", label: (0, import_i18n57.__)("November") },
       { value: "12", label: (0, import_i18n57.__)("December") }
     ];
-    const { day, month, year, minutes, hours } = (0, import_element164.useMemo)(
+    const { day, month, year, minutes, hours } = (0, import_element165.useMemo)(
       () => ({
         day: (0, import_date5.date)("d", date),
         month: (0, import_date5.date)(
@@ -65365,7 +65398,7 @@ This message will only show in development mode. It won't appear in production. 
   var time_picker_default = TimePicker;
 
   // packages/components/build-module/date-time/date-time/index.mjs
-  var import_element165 = __toESM(require_element(), 1);
+  var import_element166 = __toESM(require_element(), 1);
   var import_jsx_runtime278 = __toESM(require_jsx_runtime(), 1);
   var STYLE_HASH_ATTRIBUTE103 = "data-wp-hash";
   function getRuntime103() {
@@ -65494,7 +65527,7 @@ This message will only show in development mode. It won't appear in production. 
       }
     );
   }
-  var DateTimePicker = (0, import_element165.forwardRef)(UnforwardedDateTimePicker);
+  var DateTimePicker = (0, import_element166.forwardRef)(UnforwardedDateTimePicker);
   DateTimePicker.displayName = "DateTimePicker";
   var date_time_default = DateTimePicker;
 
@@ -65502,8 +65535,8 @@ This message will only show in development mode. It won't appear in production. 
   var date_time_default2 = date_time_default;
 
   // packages/components/build-module/disabled/context.mjs
-  var import_element166 = __toESM(require_element(), 1);
-  var Context = (0, import_element166.createContext)(false);
+  var import_element167 = __toESM(require_element(), 1);
+  var Context = (0, import_element167.createContext)(false);
   Context.displayName = "DisabledContext";
   var context_default3 = Context;
 
@@ -65618,7 +65651,7 @@ This message will only show in development mode. It won't appear in production. 
   var disabled_default = Disabled;
 
   // packages/components/build-module/disclosure/index.mjs
-  var import_element167 = __toESM(require_element(), 1);
+  var import_element168 = __toESM(require_element(), 1);
   var import_jsx_runtime280 = __toESM(require_jsx_runtime(), 1);
   var UnforwardedDisclosureContent = ({
     visible,
@@ -65636,7 +65669,7 @@ This message will only show in development mode. It won't appear in production. 
       }
     );
   };
-  var DisclosureContent22 = (0, import_element167.forwardRef)(UnforwardedDisclosureContent);
+  var DisclosureContent22 = (0, import_element168.forwardRef)(UnforwardedDisclosureContent);
   DisclosureContent22.displayName = "DisclosureContent";
 
   // packages/components/build-module/divider/deprecated.mjs
@@ -65656,7 +65689,7 @@ This message will only show in development mode. It won't appear in production. 
 
   // packages/components/build-module/draggable/index.mjs
   var import_compose54 = __toESM(require_compose(), 1);
-  var import_element168 = __toESM(require_element(), 1);
+  var import_element169 = __toESM(require_element(), 1);
   var import_jsx_runtime281 = __toESM(require_jsx_runtime(), 1);
   var STYLE_HASH_ATTRIBUTE105 = "data-wp-hash";
   function getRuntime105() {
@@ -65764,9 +65797,9 @@ This message will only show in development mode. It won't appear in production. 
     __experimentalTransferDataType: transferDataType = "text",
     __experimentalDragComponent: dragComponent
   }) {
-    const cleanupRef = (0, import_element168.useRef)(() => {
+    const cleanupRef = (0, import_element169.useRef)(() => {
     });
-    const [dragComponentContainer, setDragComponentContainer] = (0, import_element168.useState)(null);
+    const [dragComponentContainer, setDragComponentContainer] = (0, import_element169.useState)(null);
     function end(event) {
       event.preventDefault();
       cleanupRef.current();
@@ -65860,20 +65893,20 @@ This message will only show in development mode. It won't appear in production. 
         };
       };
     }
-    (0, import_element168.useEffect)(() => () => cleanupRef.current(), []);
+    (0, import_element169.useEffect)(() => () => cleanupRef.current(), []);
     return /* @__PURE__ */ (0, import_jsx_runtime281.jsxs)(import_jsx_runtime281.Fragment, { children: [
       children({
         onDraggableStart: start,
         onDraggableEnd: end
       }),
-      dragComponentContainer && (0, import_element168.createPortal)(dragComponent, dragComponentContainer)
+      dragComponentContainer && (0, import_element169.createPortal)(dragComponent, dragComponentContainer)
     ] });
   }
   var draggable_default = Draggable;
 
   // packages/components/build-module/drop-zone/index.mjs
   var import_i18n58 = __toESM(require_i18n(), 1);
-  var import_element169 = __toESM(require_element(), 1);
+  var import_element170 = __toESM(require_element(), 1);
   var import_dom32 = __toESM(require_dom(), 1);
   var import_compose55 = __toESM(require_compose(), 1);
   var import_jsx_runtime282 = __toESM(require_jsx_runtime(), 1);
@@ -65887,9 +65920,9 @@ This message will only show in development mode. It won't appear in production. 
     isEligible = () => true,
     ...restProps
   }) {
-    const [isDraggingOverDocument, setIsDraggingOverDocument] = (0, import_element169.useState)();
-    const [isDraggingOverElement, setIsDraggingOverElement] = (0, import_element169.useState)();
-    const [isActive, setIsActive] = (0, import_element169.useState)();
+    const [isDraggingOverDocument, setIsDraggingOverDocument] = (0, import_element170.useState)();
+    const [isDraggingOverElement, setIsDraggingOverElement] = (0, import_element170.useState)();
+    const [isActive, setIsActive] = (0, import_element170.useState)();
     const ref = (0, import_compose55.__experimentalUseDropZone)({
       onDrop(event) {
         if (!event.dataTransfer) {
@@ -65965,13 +65998,13 @@ This message will only show in development mode. It won't appear in production. 
   }
 
   // packages/components/build-module/dropdown-menu/index.mjs
-  var import_element173 = __toESM(require_element(), 1);
+  var import_element174 = __toESM(require_element(), 1);
 
   // packages/components/build-module/navigable-container/menu.mjs
-  var import_element171 = __toESM(require_element(), 1);
+  var import_element172 = __toESM(require_element(), 1);
 
   // packages/components/build-module/navigable-container/container.mjs
-  var import_element170 = __toESM(require_element(), 1);
+  var import_element171 = __toESM(require_element(), 1);
   var import_compose56 = __toESM(require_compose(), 1);
   var import_dom33 = __toESM(require_dom(), 1);
   var import_jsx_runtime283 = __toESM(require_jsx_runtime(), 1);
@@ -66006,8 +66039,8 @@ This message will only show in development mode. It won't appear in production. 
     onlyBrowserTabstops,
     ...restProps
   }, ref) {
-    const containerRef = (0, import_element170.useRef)(null);
-    (0, import_element170.useEffect)(() => {
+    const containerRef = (0, import_element171.useRef)(null);
+    (0, import_element171.useEffect)(() => {
       const container = containerRef.current;
       if (!container) {
         return;
@@ -66070,7 +66103,7 @@ This message will only show in development mode. It won't appear in production. 
     const mergedRef = (0, import_compose56.useMergeRefs)([containerRef, ref]);
     return /* @__PURE__ */ (0, import_jsx_runtime283.jsx)("div", { ref: mergedRef, ...restProps, children });
   }
-  var NavigableContainer = (0, import_element170.forwardRef)(UnforwardedNavigableContainer);
+  var NavigableContainer = (0, import_element171.forwardRef)(UnforwardedNavigableContainer);
   NavigableContainer.displayName = "NavigableContainer";
   var container_default = NavigableContainer;
 
@@ -66113,12 +66146,12 @@ This message will only show in development mode. It won't appear in production. 
       }
     );
   }
-  var NavigableMenu = (0, import_element171.forwardRef)(UnforwardedNavigableMenu);
+  var NavigableMenu = (0, import_element172.forwardRef)(UnforwardedNavigableMenu);
   NavigableMenu.displayName = "NavigableMenu";
   var menu_default2 = NavigableMenu;
 
   // packages/components/build-module/navigable-container/tabbable.mjs
-  var import_element172 = __toESM(require_element(), 1);
+  var import_element173 = __toESM(require_element(), 1);
   var import_jsx_runtime285 = __toESM(require_jsx_runtime(), 1);
   function UnforwardedTabbableContainer({ eventToOffset, ...props }, ref) {
     const innerEventToOffset = (evt) => {
@@ -66142,7 +66175,7 @@ This message will only show in development mode. It won't appear in production. 
       }
     );
   }
-  var TabbableContainer = (0, import_element172.forwardRef)(UnforwardedTabbableContainer);
+  var TabbableContainer = (0, import_element173.forwardRef)(UnforwardedTabbableContainer);
   TabbableContainer.displayName = "TabbableContainer";
   var tabbable_default = TabbableContainer;
 
@@ -66183,8 +66216,8 @@ This message will only show in development mode. It won't appear in production. 
       dropdownMenuProps,
       "DropdownMenu"
     );
-    const [focusFirstItem, setFocusFirstItem] = (0, import_element173.useState)(true);
-    (0, import_element173.useEffect)(() => {
+    const [focusFirstItem, setFocusFirstItem] = (0, import_element174.useState)(true);
+    (0, import_element174.useEffect)(() => {
       if (open2 === false) {
         setFocusFirstItem(true);
       }
@@ -66361,7 +66394,7 @@ This message will only show in development mode. It won't appear in production. 
 
   // packages/components/build-module/external-link/index.mjs
   var import_i18n59 = __toESM(require_i18n(), 1);
-  var import_element174 = __toESM(require_element(), 1);
+  var import_element175 = __toESM(require_element(), 1);
   var import_jsx_runtime287 = __toESM(require_jsx_runtime(), 1);
   function UnforwardedExternalLink(props, ref) {
     const { href, children, className, ...additionalProps } = props;
@@ -66408,13 +66441,13 @@ This message will only show in development mode. It won't appear in production. 
       )
     );
   }
-  var ExternalLink = (0, import_element174.forwardRef)(UnforwardedExternalLink);
+  var ExternalLink = (0, import_element175.forwardRef)(UnforwardedExternalLink);
   ExternalLink.displayName = "ExternalLink";
   var external_link_default = ExternalLink;
 
   // packages/components/build-module/focal-point-picker/index.mjs
   var import_i18n61 = __toESM(require_i18n(), 1);
-  var import_element175 = __toESM(require_element(), 1);
+  var import_element176 = __toESM(require_element(), 1);
   var import_compose57 = __toESM(require_compose(), 1);
 
   // packages/components/build-module/focal-point-picker/controls.mjs
@@ -67116,8 +67149,8 @@ This message will only show in development mode. It won't appear in production. 
     },
     ...restProps
   }) {
-    const [point, setPoint] = (0, import_element175.useState)(valueProp);
-    const [showGridOverlay, setShowGridOverlay] = (0, import_element175.useState)(false);
+    const [point, setPoint] = (0, import_element176.useState)(valueProp);
+    const [showGridOverlay, setShowGridOverlay] = (0, import_element176.useState)(false);
     const { startDrag, endDrag, isDragging: isDragging2 } = (0, import_compose57.__experimentalUseDragging)({
       onDragStart: (event) => {
         dragAreaRef.current?.focus();
@@ -67143,9 +67176,9 @@ This message will only show in development mode. It won't appear in production. 
       }
     });
     const { x: x2, y: y3 } = isDragging2 ? point : valueProp;
-    const dragAreaRef = (0, import_element175.useRef)(null);
-    const [bounds, setBounds] = (0, import_element175.useState)(INITIAL_BOUNDS);
-    const refUpdateBounds = (0, import_element175.useRef)(() => {
+    const dragAreaRef = (0, import_element176.useRef)(null);
+    const [bounds, setBounds] = (0, import_element176.useState)(INITIAL_BOUNDS);
+    const refUpdateBounds = (0, import_element176.useRef)(() => {
       if (!dragAreaRef.current) {
         return;
       }
@@ -67154,7 +67187,7 @@ This message will only show in development mode. It won't appear in production. 
         width > 0 && height > 0 ? { width, height } : { ...INITIAL_BOUNDS }
       );
     });
-    (0, import_element175.useEffect)(() => {
+    (0, import_element176.useEffect)(() => {
       const updateBounds = refUpdateBounds.current;
       if (!dragAreaRef.current) {
         return;
@@ -67312,12 +67345,12 @@ This message will only show in development mode. It won't appear in production. 
 
   // packages/components/build-module/font-size-picker/index.mjs
   var import_i18n65 = __toESM(require_i18n(), 1);
-  var import_element177 = __toESM(require_element(), 1);
+  var import_element178 = __toESM(require_element(), 1);
   var import_compose59 = __toESM(require_compose(), 1);
 
   // packages/components/build-module/font-size-picker/font-size-picker-select.mjs
   var import_i18n62 = __toESM(require_i18n(), 1);
-  var import_element176 = __toESM(require_element(), 1);
+  var import_element177 = __toESM(require_element(), 1);
 
   // packages/components/build-module/font-size-picker/utils.mjs
   function isSimpleCssValue(value) {
@@ -67439,7 +67472,7 @@ This message will only show in development mode. It won't appear in production. 
         };
       })
     ];
-    const selectedOption = (0, import_element176.useMemo)(() => {
+    const selectedOption = (0, import_element177.useMemo)(() => {
       if (value === void 0) {
         return DEFAULT_OPTION;
       }
@@ -67684,7 +67717,7 @@ This message will only show in development mode. It won't appear in production. 
       return fontSizes.find((fontSize) => fontSize.size === value);
     })();
     const isCustomValue2 = !!value && !selectedFontSize;
-    const [userRequestedCustom, setUserRequestedCustom] = (0, import_element177.useState)(isCustomValue2);
+    const [userRequestedCustom, setUserRequestedCustom] = (0, import_element178.useState)(isCustomValue2);
     const resolvedValueForControls = valueMode === "slug" ? selectedFontSize?.size : value;
     let currentPickerType;
     if (!disableCustomFontSizes && userRequestedCustom) {
@@ -67849,12 +67882,12 @@ This message will only show in development mode. It won't appear in production. 
       }
     );
   };
-  var FontSizePicker = (0, import_element177.forwardRef)(UnforwardedFontSizePicker);
+  var FontSizePicker = (0, import_element178.forwardRef)(UnforwardedFontSizePicker);
   FontSizePicker.displayName = "FontSizePicker";
   var font_size_picker_default = FontSizePicker;
 
   // packages/components/build-module/form-file-upload/index.mjs
-  var import_element178 = __toESM(require_element(), 1);
+  var import_element179 = __toESM(require_element(), 1);
   var import_jsx_runtime297 = __toESM(require_jsx_runtime(), 1);
   function FormFileUpload({
     accept,
@@ -67866,7 +67899,7 @@ This message will only show in development mode. It won't appear in production. 
     __next40pxDefaultSize: _next40pxDefaultSize,
     ...props
   }) {
-    const ref = (0, import_element178.useRef)(null);
+    const ref = (0, import_element179.useRef)(null);
     const openFileDialog = () => {
       ref.current?.click();
     };
@@ -67892,7 +67925,7 @@ This message will only show in development mode. It won't appear in production. 
   var form_file_upload_default = FormFileUpload;
 
   // packages/components/build-module/form-toggle/index.mjs
-  var import_element179 = __toESM(require_element(), 1);
+  var import_element180 = __toESM(require_element(), 1);
   var import_jsx_runtime298 = __toESM(require_jsx_runtime(), 1);
   var noop17 = () => {
   };
@@ -67932,12 +67965,12 @@ This message will only show in development mode. It won't appear in production. 
       /* @__PURE__ */ (0, import_jsx_runtime298.jsx)("span", { className: "components-form-toggle__thumb" })
     ] });
   }
-  var FormToggle = (0, import_element179.forwardRef)(UnforwardedFormToggle);
+  var FormToggle = (0, import_element180.forwardRef)(UnforwardedFormToggle);
   FormToggle.displayName = "FormToggle";
   var form_toggle_default = FormToggle;
 
   // packages/components/build-module/form-token-field/index.mjs
-  var import_element180 = __toESM(require_element(), 1);
+  var import_element181 = __toESM(require_element(), 1);
   var import_i18n67 = __toESM(require_i18n(), 1);
   var import_compose61 = __toESM(require_compose(), 1);
   var import_a11y6 = __toESM(require_a11y(), 1);
@@ -68156,23 +68189,23 @@ This message will only show in development mode. It won't appear in production. 
       }
     }
     const instanceId = (0, import_compose61.useInstanceId)(FormTokenField);
-    const [incompleteTokenValue, setIncompleteTokenValue] = (0, import_element180.useState)("");
-    const [inputOffsetFromEnd, setInputOffsetFromEnd] = (0, import_element180.useState)(0);
-    const [isActive, setIsActive] = (0, import_element180.useState)(false);
-    const [isExpanded, setIsExpanded] = (0, import_element180.useState)(false);
-    const [selectedSuggestionIndex, setSelectedSuggestionIndex] = (0, import_element180.useState)(-1);
-    const [selectedSuggestionScroll, setSelectedSuggestionScroll] = (0, import_element180.useState)(false);
+    const [incompleteTokenValue, setIncompleteTokenValue] = (0, import_element181.useState)("");
+    const [inputOffsetFromEnd, setInputOffsetFromEnd] = (0, import_element181.useState)(0);
+    const [isActive, setIsActive] = (0, import_element181.useState)(false);
+    const [isExpanded, setIsExpanded] = (0, import_element181.useState)(false);
+    const [selectedSuggestionIndex, setSelectedSuggestionIndex] = (0, import_element181.useState)(-1);
+    const [selectedSuggestionScroll, setSelectedSuggestionScroll] = (0, import_element181.useState)(false);
     const prevSuggestions = (0, import_compose61.usePrevious)(suggestions);
     const prevValue = (0, import_compose61.usePrevious)(value);
-    const input = (0, import_element180.useRef)(null);
-    const tokensAndInput = (0, import_element180.useRef)(null);
+    const input = (0, import_element181.useRef)(null);
+    const tokensAndInput = (0, import_element181.useRef)(null);
     const debouncedSpeak = (0, import_compose61.useDebounce)(import_a11y6.speak, 500);
-    (0, import_element180.useEffect)(() => {
+    (0, import_element181.useEffect)(() => {
       if (isActive && !hasFocus2()) {
         focus5();
       }
     }, [isActive]);
-    (0, import_element180.useEffect)(() => {
+    (0, import_element181.useEffect)(() => {
       const suggestionsDidUpdate = !(0, import_is_shallow_equal2.isShallowEqual)(
         suggestions,
         prevSuggestions || []
@@ -68181,10 +68214,10 @@ This message will only show in development mode. It won't appear in production. 
         updateSuggestions(suggestionsDidUpdate);
       }
     }, [suggestions, prevSuggestions, value, prevValue]);
-    (0, import_element180.useEffect)(() => {
+    (0, import_element181.useEffect)(() => {
       updateSuggestions();
     }, [incompleteTokenValue]);
-    (0, import_element180.useEffect)(() => {
+    (0, import_element181.useEffect)(() => {
       updateSuggestions();
     }, [__experimentalAutoSelectFirstMatch]);
     if (disabled2 && isActive) {
@@ -68713,7 +68746,7 @@ This message will only show in development mode. It won't appear in production. 
   var form_token_field_default = FormTokenField;
 
   // packages/components/build-module/guide/index.mjs
-  var import_element181 = __toESM(require_element(), 1);
+  var import_element182 = __toESM(require_element(), 1);
   var import_deprecated21 = __toESM(require_deprecated(), 1);
   var import_i18n69 = __toESM(require_i18n(), 1);
 
@@ -68775,24 +68808,24 @@ This message will only show in development mode. It won't appear in production. 
     onFinish,
     pages = []
   }) {
-    const ref = (0, import_element181.useRef)(null);
-    const [currentPage, setCurrentPage] = (0, import_element181.useState)(0);
-    (0, import_element181.useEffect)(() => {
+    const ref = (0, import_element182.useRef)(null);
+    const [currentPage, setCurrentPage] = (0, import_element182.useState)(0);
+    (0, import_element182.useEffect)(() => {
       const frame2 = ref.current?.querySelector(".components-guide");
       if (frame2 instanceof HTMLElement) {
         frame2.focus();
       }
     }, [currentPage]);
-    (0, import_element181.useEffect)(() => {
-      if (import_element181.Children.count(children)) {
+    (0, import_element182.useEffect)(() => {
+      if (import_element182.Children.count(children)) {
         (0, import_deprecated21.default)("Passing children to <Guide>", {
           since: "5.5",
           alternative: "the `pages` prop"
         });
       }
     }, [children]);
-    if (import_element181.Children.count(children)) {
-      pages = import_element181.Children.map(children, (child) => ({
+    if (import_element182.Children.count(children)) {
+      pages = import_element182.Children.map(children, (child) => ({
         content: child
       })) ?? [];
     }
@@ -68880,11 +68913,11 @@ This message will only show in development mode. It won't appear in production. 
   var guide_default = Guide;
 
   // packages/components/build-module/guide/page.mjs
-  var import_element182 = __toESM(require_element(), 1);
+  var import_element183 = __toESM(require_element(), 1);
   var import_deprecated22 = __toESM(require_deprecated(), 1);
   var import_jsx_runtime304 = __toESM(require_jsx_runtime(), 1);
   function GuidePage(props) {
-    (0, import_element182.useEffect)(() => {
+    (0, import_element183.useEffect)(() => {
       (0, import_deprecated22.default)("<GuidePage>", {
         since: "5.5",
         alternative: "the `pages` prop in <Guide>"
@@ -68895,7 +68928,7 @@ This message will only show in development mode. It won't appear in production. 
 
   // packages/components/build-module/button/deprecated.mjs
   var import_deprecated23 = __toESM(require_deprecated(), 1);
-  var import_element183 = __toESM(require_element(), 1);
+  var import_element184 = __toESM(require_element(), 1);
   var import_jsx_runtime305 = __toESM(require_jsx_runtime(), 1);
   function UnforwardedIconButton({
     label,
@@ -68925,10 +68958,10 @@ This message will only show in development mode. It won't appear in production. 
       )
     );
   }
-  var deprecated_default3 = (0, import_element183.forwardRef)(UnforwardedIconButton);
+  var deprecated_default3 = (0, import_element184.forwardRef)(UnforwardedIconButton);
 
   // packages/components/build-module/keyboard-shortcuts/index.mjs
-  var import_element184 = __toESM(require_element(), 1);
+  var import_element185 = __toESM(require_element(), 1);
   var import_compose62 = __toESM(require_compose(), 1);
   var import_jsx_runtime306 = __toESM(require_jsx_runtime(), 1);
   function KeyboardShortcut({
@@ -68951,7 +68984,7 @@ This message will only show in development mode. It won't appear in production. 
     bindGlobal,
     eventName
   }) {
-    const target = (0, import_element184.useRef)(null);
+    const target = (0, import_element185.useRef)(null);
     const element = Object.entries(shortcuts ?? {}).map(
       ([shortcut, callback]) => /* @__PURE__ */ (0, import_jsx_runtime306.jsx)(
         KeyboardShortcut,
@@ -68965,7 +68998,7 @@ This message will only show in development mode. It won't appear in production. 
         shortcut
       )
     );
-    if (!import_element184.Children.count(children)) {
+    if (!import_element185.Children.count(children)) {
       return /* @__PURE__ */ (0, import_jsx_runtime306.jsx)(import_jsx_runtime306.Fragment, { children: element });
     }
     return /* @__PURE__ */ (0, import_jsx_runtime306.jsxs)("div", { ref: target, children: [
@@ -68976,13 +69009,13 @@ This message will only show in development mode. It won't appear in production. 
   var keyboard_shortcuts_default = KeyboardShortcuts;
 
   // packages/components/build-module/menu-group/index.mjs
-  var import_element185 = __toESM(require_element(), 1);
+  var import_element186 = __toESM(require_element(), 1);
   var import_compose63 = __toESM(require_compose(), 1);
   var import_jsx_runtime307 = __toESM(require_jsx_runtime(), 1);
   function MenuGroup6(props) {
     const { children, className = "", label, hideSeparator } = props;
     const instanceId = (0, import_compose63.useInstanceId)(MenuGroup6);
-    if (!import_element185.Children.count(children)) {
+    if (!import_element186.Children.count(children)) {
       return null;
     }
     const labelId = `components-menu-group-label-${instanceId}`;
@@ -69005,7 +69038,7 @@ This message will only show in development mode. It won't appear in production. 
   var menu_group_default = MenuGroup6;
 
   // packages/components/build-module/menu-item/index.mjs
-  var import_element186 = __toESM(require_element(), 1);
+  var import_element187 = __toESM(require_element(), 1);
   var import_jsx_runtime308 = __toESM(require_jsx_runtime(), 1);
   function UnforwardedMenuItem(props, ref) {
     let {
@@ -69029,7 +69062,7 @@ This message will only show in development mode. It won't appear in production. 
       ] });
     }
     if (icon && typeof icon !== "string") {
-      icon = (0, import_element186.cloneElement)(icon, {
+      icon = (0, import_element187.cloneElement)(icon, {
         className: clsx_default("components-menu-items__item-icon", {
           "has-icon-right": iconPosition === "right"
         })
@@ -69070,7 +69103,7 @@ This message will only show in development mode. It won't appear in production. 
       }
     );
   }
-  var MenuItem6 = (0, import_element186.forwardRef)(UnforwardedMenuItem);
+  var MenuItem6 = (0, import_element187.forwardRef)(UnforwardedMenuItem);
   MenuItem6.displayName = "MenuItem";
   var menu_item_default = MenuItem6;
 
@@ -69114,7 +69147,7 @@ This message will only show in development mode. It won't appear in production. 
 
   // packages/components/build-module/navigator/navigator/component.mjs
   var import_deprecated24 = __toESM(require_deprecated(), 1);
-  var import_element188 = __toESM(require_element(), 1);
+  var import_element189 = __toESM(require_element(), 1);
   var import_is_shallow_equal3 = __toESM(require_is_shallow_equal(), 1);
   var import_warning8 = __toESM(require_warning(), 1);
 
@@ -69468,7 +69501,7 @@ This message will only show in development mode. It won't appear in production. 
   }
 
   // packages/components/build-module/navigator/context.mjs
-  var import_element187 = __toESM(require_element(), 1);
+  var import_element188 = __toESM(require_element(), 1);
   var initialContextValue = {
     location: {},
     goTo: () => {
@@ -69483,7 +69516,7 @@ This message will only show in development mode. It won't appear in production. 
     },
     params: {}
   };
-  var NavigatorContext = (0, import_element187.createContext)(initialContextValue);
+  var NavigatorContext = (0, import_element188.createContext)(initialContextValue);
   NavigatorContext.displayName = "NavigatorContext";
 
   // packages/components/build-module/navigator/navigator/component.mjs
@@ -69700,7 +69733,7 @@ The screen with id ${screen.id} will not be added.`
       className,
       ...otherProps
     } = useContextSystem(props, "Navigator");
-    const [routerState, dispatch] = (0, import_element188.useReducer)(
+    const [routerState, dispatch] = (0, import_element189.useReducer)(
       routerReducer,
       initialPathProp,
       (path) => ({
@@ -69711,7 +69744,7 @@ The screen with id ${screen.id} will not be added.`
         initialPath: initialPathProp
       })
     );
-    const methods = (0, import_element188.useMemo)(
+    const methods = (0, import_element189.useMemo)(
       () => ({
         // Note: calling goBack calls `goToParent` internally, as it was established
         // that `goBack` should behave like `goToParent`, and `goToParent` should
@@ -69731,7 +69764,7 @@ The screen with id ${screen.id} will not be added.`
       []
     );
     const { currentLocation, matchedPath } = routerState;
-    const navigatorContextValue = (0, import_element188.useMemo)(
+    const navigatorContextValue = (0, import_element189.useMemo)(
       () => ({
         location: currentLocation,
         params: matchedPath?.params ?? {},
@@ -69747,13 +69780,13 @@ The screen with id ${screen.id} will not be added.`
 
   // packages/components/build-module/navigator/navigator-screen/component.mjs
   var import_dom34 = __toESM(require_dom(), 1);
-  var import_element190 = __toESM(require_element(), 1);
+  var import_element191 = __toESM(require_element(), 1);
   var import_compose65 = __toESM(require_compose(), 1);
   var import_escape_html = __toESM(require_escape_html(), 1);
   var import_warning9 = __toESM(require_warning(), 1);
 
   // packages/components/build-module/navigator/navigator-screen/use-screen-animate-presence.mjs
-  var import_element189 = __toESM(require_element(), 1);
+  var import_element190 = __toESM(require_element(), 1);
   var import_compose64 = __toESM(require_compose(), 1);
   var import_i18n70 = __toESM(require_i18n(), 1);
 
@@ -69869,10 +69902,10 @@ The screen with id ${screen.id} will not be added.`
   }) {
     const isRTL23 = (0, import_i18n70.isRTL)();
     const prefersReducedMotion2 = (0, import_compose64.useReducedMotion)();
-    const [animationStatus, setAnimationStatus] = (0, import_element189.useState)("INITIAL");
+    const [animationStatus, setAnimationStatus] = (0, import_element190.useState)("INITIAL");
     const becameSelected = animationStatus !== "ANIMATING_IN" && animationStatus !== "IN" && isMatch;
     const becameUnselected = animationStatus !== "ANIMATING_OUT" && animationStatus !== "OUT" && !isMatch;
-    (0, import_element189.useLayoutEffect)(() => {
+    (0, import_element190.useLayoutEffect)(() => {
       if (becameSelected) {
         setAnimationStatus(
           skipAnimation || prefersReducedMotion2 ? "IN" : "ANIMATING_IN"
@@ -69897,7 +69930,7 @@ The screen with id ${screen.id} will not be added.`
     } else if (isAnimatingOut) {
       animationType = "out";
     }
-    const onScreenAnimationEnd = (0, import_element189.useCallback)(
+    const onScreenAnimationEnd = (0, import_element190.useCallback)(
       (e3) => {
         onAnimationEnd?.(e3);
         if (isExitAnimation(
@@ -69916,7 +69949,7 @@ The screen with id ${screen.id} will not be added.`
       },
       [onAnimationEnd, animationStatus, animationDirection]
     );
-    (0, import_element189.useEffect)(() => {
+    (0, import_element190.useEffect)(() => {
       let animationTimeout;
       if (isAnimatingOut) {
         animationTimeout = window.setTimeout(() => {
@@ -70041,7 +70074,7 @@ The screen with id ${screen.id} will not be added.`
         "wp.components.Navigator.Screen: the `path` should follow a URL-like scheme; it should start with and be separated by the `/` character."
       );
     }
-    const screenId = (0, import_element190.useId)();
+    const screenId = (0, import_element191.useId)();
     const {
       children,
       className,
@@ -70049,12 +70082,12 @@ The screen with id ${screen.id} will not be added.`
       onAnimationEnd: onAnimationEndProp,
       ...otherProps
     } = useContextSystem(props, "Navigator.Screen");
-    const { location, match: match2, addScreen: addScreen2, removeScreen: removeScreen2 } = (0, import_element190.useContext)(NavigatorContext);
+    const { location, match: match2, addScreen: addScreen2, removeScreen: removeScreen2 } = (0, import_element191.useContext)(NavigatorContext);
     const { isInitial, isBack, focusTargetSelector, skipFocus } = location;
     const isMatch = match2 === screenId;
-    const wrapperRef = (0, import_element190.useRef)(null);
+    const wrapperRef = (0, import_element191.useRef)(null);
     const skipAnimationAndFocusRestoration = !!isInitial && !isBack;
-    (0, import_element190.useEffect)(() => {
+    (0, import_element191.useEffect)(() => {
       const screen = {
         id: screenId,
         path: (0, import_escape_html.escapeAttribute)(path)
@@ -70073,11 +70106,11 @@ The screen with id ${screen.id} will not be added.`
       style_module_default83["screen-animation"],
       className
     );
-    const locationRef = (0, import_element190.useRef)(location);
-    (0, import_element190.useEffect)(() => {
+    const locationRef = (0, import_element191.useRef)(location);
+    (0, import_element191.useEffect)(() => {
       locationRef.current = location;
     }, [location]);
-    (0, import_element190.useEffect)(() => {
+    (0, import_element191.useEffect)(() => {
       const wrapperEl = wrapperRef.current;
       if (skipAnimationAndFocusRestoration || !isMatch || !wrapperEl || locationRef.current.hasRestoredFocus || skipFocus) {
         return;
@@ -70121,13 +70154,13 @@ The screen with id ${screen.id} will not be added.`
   );
 
   // packages/components/build-module/navigator/navigator-button/hook.mjs
-  var import_element192 = __toESM(require_element(), 1);
+  var import_element193 = __toESM(require_element(), 1);
   var import_escape_html2 = __toESM(require_escape_html(), 1);
 
   // packages/components/build-module/navigator/use-navigator.mjs
-  var import_element191 = __toESM(require_element(), 1);
+  var import_element192 = __toESM(require_element(), 1);
   function useNavigator() {
-    const { location, params, goTo: goTo2, goBack, goToParent: goToParent2 } = (0, import_element191.useContext)(NavigatorContext);
+    const { location, params, goTo: goTo2, goBack, goToParent: goToParent2 } = (0, import_element192.useContext)(NavigatorContext);
     return {
       location,
       goTo: goTo2,
@@ -70149,7 +70182,7 @@ The screen with id ${screen.id} will not be added.`
     } = useContextSystem(props, "Navigator.Button");
     const escapedPath = (0, import_escape_html2.escapeAttribute)(path);
     const { goTo: goTo2 } = useNavigator();
-    const handleClick = (0, import_element192.useCallback)(
+    const handleClick = (0, import_element193.useCallback)(
       (e3) => {
         e3.preventDefault();
         goTo2(escapedPath, {
@@ -70182,7 +70215,7 @@ The screen with id ${screen.id} will not be added.`
   );
 
   // packages/components/build-module/navigator/navigator-back-button/hook.mjs
-  var import_element193 = __toESM(require_element(), 1);
+  var import_element194 = __toESM(require_element(), 1);
   function useNavigatorBackButton(props) {
     const {
       onClick,
@@ -70190,7 +70223,7 @@ The screen with id ${screen.id} will not be added.`
       ...otherProps
     } = useContextSystem(props, "Navigator.BackButton");
     const { goBack } = useNavigator();
-    const handleClick = (0, import_element193.useCallback)(
+    const handleClick = (0, import_element194.useCallback)(
       (e3) => {
         e3.preventDefault();
         goBack();
@@ -70350,14 +70383,14 @@ The screen with id ${screen.id} will not be added.`
 
   // packages/components/build-module/notice/index.mjs
   var import_i18n71 = __toESM(require_i18n(), 1);
-  var import_element194 = __toESM(require_element(), 1);
+  var import_element195 = __toESM(require_element(), 1);
   var import_a11y7 = __toESM(require_a11y(), 1);
   var import_jsx_runtime315 = __toESM(require_jsx_runtime(), 1);
   var noop20 = () => {
   };
   function useSpokenMessage(message, politeness) {
-    const spokenMessage = typeof message === "string" ? message : (0, import_element194.renderToString)(message);
-    (0, import_element194.useEffect)(() => {
+    const spokenMessage = typeof message === "string" ? message : (0, import_element195.renderToString)(message);
+    (0, import_element195.useEffect)(() => {
       if (spokenMessage) {
         (0, import_a11y7.speak)(spokenMessage, politeness);
       }
@@ -70405,7 +70438,7 @@ The screen with id ${screen.id} will not be added.`
     useSpokenMessage(spokenMessage, politeness);
     const classes = clsx_default(className, "components-notice", "is-" + status);
     if (__unstableHTML && typeof children === "string") {
-      children = /* @__PURE__ */ (0, import_jsx_runtime315.jsx)(import_element194.RawHTML, { children });
+      children = /* @__PURE__ */ (0, import_jsx_runtime315.jsx)(import_element195.RawHTML, { children });
     }
     const onDismissNotice = () => {
       onDismiss();
@@ -70497,7 +70530,7 @@ The screen with id ${screen.id} will not be added.`
   var list_default = NoticeList;
 
   // packages/components/build-module/panel/index.mjs
-  var import_element195 = __toESM(require_element(), 1);
+  var import_element196 = __toESM(require_element(), 1);
 
   // packages/components/build-module/panel/header.mjs
   var import_jsx_runtime317 = __toESM(require_jsx_runtime(), 1);
@@ -70518,13 +70551,13 @@ The screen with id ${screen.id} will not be added.`
       children
     ] });
   }
-  var Panel = (0, import_element195.forwardRef)(UnforwardedPanel);
+  var Panel = (0, import_element196.forwardRef)(UnforwardedPanel);
   Panel.displayName = "Panel";
   var panel_default = Panel;
 
   // packages/components/build-module/panel/body.mjs
   var import_compose66 = __toESM(require_compose(), 1);
-  var import_element196 = __toESM(require_element(), 1);
+  var import_element197 = __toESM(require_element(), 1);
   var import_jsx_runtime319 = __toESM(require_jsx_runtime(), 1);
   var noop22 = () => {
   };
@@ -70547,7 +70580,7 @@ The screen with id ${screen.id} will not be added.`
         fallback: false
       }
     );
-    const nodeRef = (0, import_element196.useRef)(null);
+    const nodeRef = (0, import_element197.useRef)(null);
     const scrollBehavior = (0, import_compose66.useReducedMotion)() ? "auto" : "smooth";
     const handleOnToggle = (event) => {
       event.preventDefault();
@@ -70555,7 +70588,7 @@ The screen with id ${screen.id} will not be added.`
       setIsOpened(next);
       onToggle(next);
     };
-    const scrollAfterOpenRef = (0, import_element196.useRef)(void 0);
+    const scrollAfterOpenRef = (0, import_element197.useRef)(void 0);
     scrollAfterOpenRef.current = scrollAfterOpen;
     use_update_effect_default(() => {
       if (isOpened && scrollAfterOpenRef.current && nodeRef.current?.scrollIntoView) {
@@ -70583,7 +70616,7 @@ The screen with id ${screen.id} will not be added.`
       typeof children === "function" ? children({ opened: Boolean(isOpened) }) : isOpened && children
     ] });
   }
-  var PanelBodyTitle = (0, import_element196.forwardRef)(
+  var PanelBodyTitle = (0, import_element197.forwardRef)(
     ({
       isOpened,
       icon,
@@ -70623,12 +70656,12 @@ The screen with id ${screen.id} will not be added.`
       ) });
     }
   );
-  var PanelBody = (0, import_element196.forwardRef)(UnforwardedPanelBody);
+  var PanelBody = (0, import_element197.forwardRef)(UnforwardedPanelBody);
   PanelBody.displayName = "PanelBody";
   var body_default = PanelBody;
 
   // packages/components/build-module/panel/row.mjs
-  var import_element197 = __toESM(require_element(), 1);
+  var import_element198 = __toESM(require_element(), 1);
   var import_jsx_runtime320 = __toESM(require_jsx_runtime(), 1);
   function UnforwardedPanelRow({ className, children }, ref) {
     return /* @__PURE__ */ (0, import_jsx_runtime320.jsx)(
@@ -70640,14 +70673,14 @@ The screen with id ${screen.id} will not be added.`
       }
     );
   }
-  var PanelRow = (0, import_element197.forwardRef)(UnforwardedPanelRow);
+  var PanelRow = (0, import_element198.forwardRef)(UnforwardedPanelRow);
   PanelRow.displayName = "PanelRow";
   var row_default = PanelRow;
 
   // packages/components/build-module/placeholder/index.mjs
   var import_compose67 = __toESM(require_compose(), 1);
   var import_primitives34 = __toESM(require_primitives(), 1);
-  var import_element198 = __toESM(require_element(), 1);
+  var import_element199 = __toESM(require_element(), 1);
   var import_a11y8 = __toESM(require_a11y(), 1);
   var import_jsx_runtime321 = __toESM(require_jsx_runtime(), 1);
   var PlaceholderIllustration = /* @__PURE__ */ (0, import_jsx_runtime321.jsx)(
@@ -70692,7 +70725,7 @@ The screen with id ${screen.id} will not be added.`
     const fieldsetClasses = clsx_default("components-placeholder__fieldset", {
       "is-column-layout": isColumnLayout
     });
-    (0, import_element198.useEffect)(() => {
+    (0, import_element199.useEffect)(() => {
       if (instructions) {
         (0, import_a11y8.speak)(instructions);
       }
@@ -70714,7 +70747,7 @@ The screen with id ${screen.id} will not be added.`
 
   // packages/components/build-module/progress-bar/index.mjs
   var import_i18n72 = __toESM(require_i18n(), 1);
-  var import_element199 = __toESM(require_element(), 1);
+  var import_element200 = __toESM(require_element(), 1);
   var import_jsx_runtime322 = __toESM(require_jsx_runtime(), 1);
   var STYLE_HASH_ATTRIBUTE117 = "data-wp-hash";
   function getRuntime117() {
@@ -70828,7 +70861,7 @@ The screen with id ${screen.id} will not be added.`
       )
     ] });
   }
-  var ProgressBar = (0, import_element199.forwardRef)(UnforwardedProgressBar);
+  var ProgressBar = (0, import_element200.forwardRef)(UnforwardedProgressBar);
   ProgressBar.displayName = "ProgressBar";
   var progress_bar_default = ProgressBar;
 
@@ -70873,7 +70906,7 @@ The screen with id ${screen.id} will not be added.`
   }
 
   // packages/components/build-module/tree-select/index.mjs
-  var import_element200 = __toESM(require_element(), 1);
+  var import_element201 = __toESM(require_element(), 1);
   var import_html_entities = __toESM(require_html_entities(), 1);
   var import_jsx_runtime323 = __toESM(require_jsx_runtime(), 1);
   function getSelectOptions(tree, level = 0) {
@@ -70897,7 +70930,7 @@ The screen with id ${screen.id} will not be added.`
       tree = [],
       ...restProps
     } = props;
-    const options2 = (0, import_element200.useMemo)(() => {
+    const options2 = (0, import_element201.useMemo)(() => {
       return [
         noOptionLabel && { value: "", label: noOptionLabel },
         ...getSelectOptions(tree)
@@ -70942,7 +70975,7 @@ The screen with id ${screen.id} will not be added.`
   }
 
   // packages/components/build-module/query-controls/category-select.mjs
-  var import_element201 = __toESM(require_element(), 1);
+  var import_element202 = __toESM(require_element(), 1);
   var import_jsx_runtime325 = __toESM(require_jsx_runtime(), 1);
   function CategorySelect({
     label,
@@ -70952,7 +70985,7 @@ The screen with id ${screen.id} will not be added.`
     onChange: onChangeProp,
     ...props
   }) {
-    const termsTree = (0, import_element201.useMemo)(() => {
+    const termsTree = (0, import_element202.useMemo)(() => {
       return buildTermsTree(categoriesList);
     }, [categoriesList]);
     return /* @__PURE__ */ (0, import_jsx_runtime325.jsx)(
@@ -71103,11 +71136,11 @@ The screen with id ${screen.id} will not be added.`
   var query_controls_default = QueryControls;
 
   // packages/components/build-module/radio-group/radio.mjs
-  var import_element203 = __toESM(require_element(), 1);
+  var import_element204 = __toESM(require_element(), 1);
 
   // packages/components/build-module/radio-group/context.mjs
-  var import_element202 = __toESM(require_element(), 1);
-  var RadioGroupContext = (0, import_element202.createContext)({
+  var import_element203 = __toESM(require_element(), 1);
+  var RadioGroupContext = (0, import_element203.createContext)({
     store: void 0,
     disabled: void 0
   });
@@ -71121,7 +71154,7 @@ The screen with id ${screen.id} will not be added.`
     __next40pxDefaultSize: _next40pxDefaultSize,
     ...props
   }, ref) {
-    const { store, disabled: disabled2 } = (0, import_element203.useContext)(RadioGroupContext);
+    const { store, disabled: disabled2 } = (0, import_element204.useContext)(RadioGroupContext);
     const selectedValue = useStoreState(store, "value");
     const isChecked = selectedValue !== void 0 && selectedValue === value;
     return /* @__PURE__ */ (0, import_jsx_runtime327.jsx)(
@@ -71143,13 +71176,13 @@ The screen with id ${screen.id} will not be added.`
       }
     );
   }
-  var Radio22 = (0, import_element203.forwardRef)(UnforwardedRadio);
+  var Radio22 = (0, import_element204.forwardRef)(UnforwardedRadio);
   Radio22.displayName = "Radio";
   var radio_default = Radio22;
 
   // packages/components/build-module/radio-group/index.mjs
   var import_deprecated26 = __toESM(require_deprecated(), 1);
-  var import_element204 = __toESM(require_element(), 1);
+  var import_element205 = __toESM(require_element(), 1);
   var import_i18n74 = __toESM(require_i18n(), 1);
   var import_jsx_runtime328 = __toESM(require_jsx_runtime(), 1);
   function UnforwardedRadioGroup({
@@ -71169,7 +71202,7 @@ The screen with id ${screen.id} will not be added.`
       },
       rtl: (0, import_i18n74.isRTL)()
     });
-    const contextValue = (0, import_element204.useMemo)(
+    const contextValue = (0, import_element205.useMemo)(
       () => ({
         store: radioStore,
         disabled: disabled2
@@ -71191,7 +71224,7 @@ The screen with id ${screen.id} will not be added.`
       }
     ) });
   }
-  var RadioGroup22 = (0, import_element204.forwardRef)(UnforwardedRadioGroup);
+  var RadioGroup22 = (0, import_element205.forwardRef)(UnforwardedRadioGroup);
   RadioGroup22.displayName = "RadioGroup";
   var radio_group_default = RadioGroup22;
 
@@ -71308,7 +71341,7 @@ The screen with id ${screen.id} will not be added.`
   var radio_control_default = RadioControl;
 
   // packages/components/build-module/resizable-box/index.mjs
-  var import_element208 = __toESM(require_element(), 1);
+  var import_element209 = __toESM(require_element(), 1);
 
   // node_modules/.store/re-resizable@6.11.2--pqjxATea960vZjT2lthEA/node_modules/re-resizable/lib/index.js
   var import_jsx_runtime331 = __toESM(require_jsx_runtime());
@@ -72116,14 +72149,14 @@ The screen with id ${screen.id} will not be added.`
   );
 
   // packages/components/build-module/resizable-box/resize-tooltip/index.mjs
-  var import_element207 = __toESM(require_element(), 1);
+  var import_element208 = __toESM(require_element(), 1);
 
   // packages/components/build-module/resizable-box/resize-tooltip/label.mjs
-  var import_element206 = __toESM(require_element(), 1);
+  var import_element207 = __toESM(require_element(), 1);
   var import_i18n75 = __toESM(require_i18n(), 1);
 
   // packages/components/build-module/resizable-box/resize-tooltip/utils.mjs
-  var import_element205 = __toESM(require_element(), 1);
+  var import_element206 = __toESM(require_element(), 1);
   var import_compose69 = __toESM(require_compose(), 1);
   var noop23 = () => {
   };
@@ -72140,13 +72173,13 @@ The screen with id ${screen.id} will not be added.`
   }) {
     const [resizeListener, sizes] = (0, import_compose69.useResizeObserver)();
     const isAxisControlled = !!axis;
-    const [moveX, setMoveX] = (0, import_element205.useState)(false);
-    const [moveY, setMoveY] = (0, import_element205.useState)(false);
+    const [moveX, setMoveX] = (0, import_element206.useState)(false);
+    const [moveY, setMoveY] = (0, import_element206.useState)(false);
     const { width, height } = sizes;
-    const heightRef = (0, import_element205.useRef)(height);
-    const widthRef = (0, import_element205.useRef)(width);
-    const moveTimeoutRef = (0, import_element205.useRef)(void 0);
-    const debounceUnsetMoveXY = (0, import_element205.useCallback)(() => {
+    const heightRef = (0, import_element206.useRef)(height);
+    const widthRef = (0, import_element206.useRef)(width);
+    const moveTimeoutRef = (0, import_element206.useRef)(void 0);
+    const debounceUnsetMoveXY = (0, import_element206.useCallback)(() => {
       const unsetMoveXY = () => {
         if (isAxisControlled) {
           return;
@@ -72159,7 +72192,7 @@ The screen with id ${screen.id} will not be added.`
       }
       moveTimeoutRef.current = window.setTimeout(unsetMoveXY, fadeTimeout);
     }, [fadeTimeout, isAxisControlled]);
-    (0, import_element205.useEffect)(() => {
+    (0, import_element206.useEffect)(() => {
       const isRendered = width !== null || height !== null;
       if (!isRendered) {
         return;
@@ -72381,7 +72414,7 @@ The screen with id ${screen.id} will not be added.`
       }
     );
   }
-  var ForwardedComponent3 = (0, import_element206.forwardRef)(Label2);
+  var ForwardedComponent3 = (0, import_element207.forwardRef)(Label2);
   var label_default = ForwardedComponent3;
 
   // packages/components/build-module/resizable-box/resize-tooltip/index.mjs
@@ -72520,7 +72553,7 @@ The screen with id ${screen.id} will not be added.`
       }
     );
   }
-  var ForwardedComponent4 = (0, import_element207.forwardRef)(ResizeTooltip);
+  var ForwardedComponent4 = (0, import_element208.forwardRef)(ResizeTooltip);
   var resize_tooltip_default = ForwardedComponent4;
 
   // packages/components/build-module/resizable-box/index.mjs
@@ -72625,13 +72658,13 @@ The screen with id ${screen.id} will not be added.`
       }
     );
   }
-  var ResizableBox = (0, import_element208.forwardRef)(UnforwardedResizableBox);
+  var ResizableBox = (0, import_element209.forwardRef)(UnforwardedResizableBox);
   ResizableBox.displayName = "ResizableBox";
   var resizable_box_default = ResizableBox;
 
   // packages/components/build-module/responsive-wrapper/index.mjs
   var import_deprecated27 = __toESM(require_deprecated(), 1);
-  var import_element209 = __toESM(require_element(), 1);
+  var import_element210 = __toESM(require_element(), 1);
   var import_jsx_runtime335 = __toESM(require_jsx_runtime(), 1);
   function ResponsiveWrapper({
     naturalWidth,
@@ -72644,7 +72677,7 @@ The screen with id ${screen.id} will not be added.`
       version: "7.4",
       alternative: "the CSS aspect-ratio property"
     });
-    if (import_element209.Children.count(children) !== 1) {
+    if (import_element210.Children.count(children) !== 1) {
       return null;
     }
     const TagName58 = isInline ? "span" : "div";
@@ -72653,7 +72686,7 @@ The screen with id ${screen.id} will not be added.`
       aspectRatio2 = `${naturalWidth} / ${naturalHeight}`;
     }
     const ch = children;
-    return /* @__PURE__ */ (0, import_jsx_runtime335.jsx)(TagName58, { className: "components-responsive-wrapper", children: /* @__PURE__ */ (0, import_jsx_runtime335.jsx)("div", { children: (0, import_element209.cloneElement)(ch, {
+    return /* @__PURE__ */ (0, import_jsx_runtime335.jsx)(TagName58, { className: "components-responsive-wrapper", children: /* @__PURE__ */ (0, import_jsx_runtime335.jsx)("div", { children: (0, import_element210.cloneElement)(ch, {
       className: clsx_default(
         "components-responsive-wrapper__content",
         ch.props.className
@@ -72667,7 +72700,7 @@ The screen with id ${screen.id} will not be added.`
   var responsive_wrapper_default = ResponsiveWrapper;
 
   // packages/components/build-module/sandbox/index.mjs
-  var import_element210 = __toESM(require_element(), 1);
+  var import_element211 = __toESM(require_element(), 1);
   var import_compose70 = __toESM(require_compose(), 1);
   var import_jsx_runtime336 = __toESM(require_jsx_runtime(), 1);
   var observeAndResizeJS = function() {
@@ -72806,7 +72839,7 @@ The screen with id ${screen.id} will not be added.`
         }
       )
     ] });
-    return "<!DOCTYPE html>" + (0, import_element210.renderToString)(htmlDoc);
+    return "<!DOCTYPE html>" + (0, import_element211.renderToString)(htmlDoc);
   }
   function IsolatedSandBox({
     html = "",
@@ -72819,14 +72852,14 @@ The screen with id ${screen.id} will not be added.`
     allowPopups = false,
     allowForms = false
   }) {
-    const ref = (0, import_element210.useRef)(null);
-    const [width, setWidth] = (0, import_element210.useState)(0);
-    const [height, setHeight] = (0, import_element210.useState)(0);
+    const ref = (0, import_element211.useRef)(null);
+    const [width, setWidth] = (0, import_element211.useState)(0);
+    const [height, setHeight] = (0, import_element211.useState)(0);
     const sandbox = clsx_default("allow-scripts", "allow-presentation", {
       "allow-popups": allowPopups,
       "allow-forms": allowForms
     });
-    const srcDoc = (0, import_element210.useMemo)(
+    const srcDoc = (0, import_element211.useMemo)(
       () => buildSandBoxDocument({
         html,
         title,
@@ -72840,7 +72873,7 @@ The screen with id ${screen.id} will not be added.`
       }),
       [html, title, type, styles2, scripts]
     );
-    (0, import_element210.useEffect)(() => {
+    (0, import_element211.useEffect)(() => {
       const iframe = ref.current;
       if (!iframe) {
         return;
@@ -72911,9 +72944,9 @@ The screen with id ${screen.id} will not be added.`
     allowPopups = false,
     allowForms = false
   }) {
-    const ref = (0, import_element210.useRef)(null);
-    const [width, setWidth] = (0, import_element210.useState)(0);
-    const [height, setHeight] = (0, import_element210.useState)(0);
+    const ref = (0, import_element211.useRef)(null);
+    const [width, setWidth] = (0, import_element211.useState)(0);
+    const [height, setHeight] = (0, import_element211.useState)(0);
     const sandbox = clsx_default(
       "allow-scripts",
       "allow-same-origin",
@@ -72961,7 +72994,7 @@ The screen with id ${screen.id} will not be added.`
       );
       contentDocument.close();
     }
-    (0, import_element210.useEffect)(() => {
+    (0, import_element211.useEffect)(() => {
       trySandBox();
       function tryNoForceSandBox() {
         trySandBox(false);
@@ -72996,10 +73029,10 @@ The screen with id ${screen.id} will not be added.`
         );
       };
     }, []);
-    (0, import_element210.useEffect)(() => {
+    (0, import_element211.useEffect)(() => {
       trySandBox();
     }, [title, styles2, scripts]);
-    (0, import_element210.useEffect)(() => {
+    (0, import_element211.useEffect)(() => {
       trySandBox(true);
     }, [html, type]);
     return /* @__PURE__ */ (0, import_jsx_runtime336.jsx)(
@@ -73027,7 +73060,7 @@ The screen with id ${screen.id} will not be added.`
   // packages/components/build-module/search-control/index.mjs
   var import_compose71 = __toESM(require_compose(), 1);
   var import_i18n76 = __toESM(require_i18n(), 1);
-  var import_element211 = __toESM(require_element(), 1);
+  var import_element212 = __toESM(require_element(), 1);
   var import_deprecated28 = __toESM(require_deprecated(), 1);
   var import_jsx_runtime337 = __toESM(require_jsx_runtime(), 1);
   var STYLE_HASH_ATTRIBUTE120 = "data-wp-hash";
@@ -73149,7 +73182,7 @@ The screen with id ${screen.id} will not be added.`
     ...restProps
   }, forwardedRef) {
     const { disabled: disabled2, ...filteredRestProps } = restProps;
-    const searchRef = (0, import_element211.useRef)(null);
+    const searchRef = (0, import_element212.useRef)(null);
     const instanceId = (0, import_compose71.useInstanceId)(
       SearchControl,
       "components-search-control"
@@ -73193,22 +73226,22 @@ The screen with id ${screen.id} will not be added.`
       }
     );
   }
-  var SearchControl = (0, import_element211.forwardRef)(UnforwardedSearchControl);
+  var SearchControl = (0, import_element212.forwardRef)(UnforwardedSearchControl);
   SearchControl.displayName = "SearchControl";
   var search_control_default = SearchControl;
 
   // packages/components/build-module/snackbar/index.mjs
   var import_a11y9 = __toESM(require_a11y(), 1);
   var import_compose72 = __toESM(require_compose(), 1);
-  var import_element212 = __toESM(require_element(), 1);
+  var import_element213 = __toESM(require_element(), 1);
   var import_i18n77 = __toESM(require_i18n(), 1);
   var import_warning10 = __toESM(require_warning(), 1);
   var import_jsx_runtime338 = __toESM(require_jsx_runtime(), 1);
   var NOTICE_TIMEOUT = 6e3;
   var NOTICE_TIMEOUT_WITH_ACTIONS = 1e4;
   function useSpokenMessage2(message, politeness) {
-    const spokenMessage = typeof message === "string" ? message : (0, import_element212.renderToString)(message);
-    (0, import_element212.useEffect)(() => {
+    const spokenMessage = typeof message === "string" ? message : (0, import_element213.renderToString)(message);
+    (0, import_element213.useEffect)(() => {
       if (spokenMessage) {
         (0, import_a11y9.speak)(spokenMessage, politeness);
       }
@@ -73230,9 +73263,9 @@ The screen with id ${screen.id} will not be added.`
     listRef
   }, ref) {
     const isPresent2 = useIsPresent();
-    const snackbarRef = (0, import_element212.useRef)(null);
+    const snackbarRef = (0, import_element213.useRef)(null);
     const mergedRef = (0, import_compose72.useMergeRefs)([snackbarRef, ref]);
-    const focusReturnRef = (0, import_element212.useRef)(null);
+    const focusReturnRef = (0, import_element213.useRef)(null);
     function onFocus(event) {
       if (!event.currentTarget.contains(event.relatedTarget)) {
         focusReturnRef.current = event.relatedTarget;
@@ -73262,12 +73295,12 @@ The screen with id ${screen.id} will not be added.`
       }
     }
     useSpokenMessage2(spokenMessage, politeness);
-    const callbacksRef = (0, import_element212.useRef)({ onDismiss, onRemove });
-    (0, import_element212.useLayoutEffect)(() => {
+    const callbacksRef = (0, import_element213.useRef)({ onDismiss, onRemove });
+    (0, import_element213.useLayoutEffect)(() => {
       callbacksRef.current = { onDismiss, onRemove };
     });
     const timeout = actions.length > 0 ? NOTICE_TIMEOUT_WITH_ACTIONS : NOTICE_TIMEOUT;
-    (0, import_element212.useEffect)(() => {
+    (0, import_element213.useEffect)(() => {
       if (explicitDismiss || !isPresent2) {
         return;
       }
@@ -73343,13 +73376,13 @@ The screen with id ${screen.id} will not be added.`
       }
     );
   }
-  var Snackbar = (0, import_element212.forwardRef)(UnforwardedSnackbar);
+  var Snackbar = (0, import_element213.forwardRef)(UnforwardedSnackbar);
   Snackbar.displayName = "Snackbar";
   var snackbar_default = Snackbar;
 
   // packages/components/build-module/snackbar/list.mjs
   var import_compose73 = __toESM(require_compose(), 1);
-  var import_element213 = __toESM(require_element(), 1);
+  var import_element214 = __toESM(require_element(), 1);
   var import_jsx_runtime339 = __toESM(require_jsx_runtime(), 1);
   var SNACKBAR_VARIANTS = {
     init: {
@@ -73384,7 +73417,7 @@ The screen with id ${screen.id} will not be added.`
     children,
     onRemove
   }) {
-    const listRef = (0, import_element213.useRef)(null);
+    const listRef = (0, import_element214.useRef)(null);
     const isReducedMotion = (0, import_compose73.useReducedMotion)();
     className = clsx_default("components-snackbar-list", className);
     const removeNotice = (notice) => () => onRemove?.(notice.id);
@@ -73443,7 +73476,7 @@ The screen with id ${screen.id} will not be added.`
   var deprecated_default4 = DeprecatedScrollable;
 
   // packages/components/build-module/tab-panel/index.mjs
-  var import_element214 = __toESM(require_element(), 1);
+  var import_element215 = __toESM(require_element(), 1);
   var import_compose74 = __toESM(require_compose(), 1);
   var import_i18n78 = __toESM(require_i18n(), 1);
   var import_jsx_runtime340 = __toESM(require_jsx_runtime(), 1);
@@ -73464,7 +73497,7 @@ The screen with id ${screen.id} will not be added.`
     onSelect
   }, ref) => {
     const instanceId = (0, import_compose74.useInstanceId)(TabPanel22, "tab-panel");
-    const prependInstanceId = (0, import_element214.useCallback)(
+    const prependInstanceId = (0, import_element215.useCallback)(
       (tabName) => {
         if (typeof tabName === "undefined") {
           return;
@@ -73498,7 +73531,7 @@ The screen with id ${screen.id} will not be added.`
     const selectedTabName = extractTabName(
       useStoreState(tabStore, "selectedId")
     );
-    const setTabStoreSelectedId = (0, import_element214.useCallback)(
+    const setTabStoreSelectedId = (0, import_element215.useCallback)(
       (tabName) => {
         tabStore.setState("selectedId", prependInstanceId(tabName));
       },
@@ -73506,12 +73539,12 @@ The screen with id ${screen.id} will not be added.`
     );
     const selectedTab = tabs.find(({ name }) => name === selectedTabName);
     const previousSelectedTabName = (0, import_compose74.usePrevious)(selectedTabName);
-    (0, import_element214.useEffect)(() => {
+    (0, import_element215.useEffect)(() => {
       if (previousSelectedTabName !== selectedTabName && selectedTabName === initialTabName && !!selectedTabName) {
         onSelect?.(selectedTabName);
       }
     }, [selectedTabName, initialTabName, onSelect, previousSelectedTabName]);
-    (0, import_element214.useLayoutEffect)(() => {
+    (0, import_element215.useLayoutEffect)(() => {
       if (selectedTab) {
         return;
       }
@@ -73534,7 +73567,7 @@ The screen with id ${screen.id} will not be added.`
       instanceId,
       setTabStoreSelectedId
     ]);
-    (0, import_element214.useEffect)(() => {
+    (0, import_element215.useEffect)(() => {
       if (!selectedTab?.disabled) {
         return;
       }
@@ -73593,13 +73626,13 @@ The screen with id ${screen.id} will not be added.`
       )
     ] });
   };
-  var TabPanel22 = (0, import_element214.forwardRef)(UnforwardedTabPanel);
+  var TabPanel22 = (0, import_element215.forwardRef)(UnforwardedTabPanel);
   TabPanel22.displayName = "TabPanel";
   var tab_panel_default = TabPanel22;
 
   // packages/components/build-module/text-control/index.mjs
   var import_compose75 = __toESM(require_compose(), 1);
-  var import_element215 = __toESM(require_element(), 1);
+  var import_element216 = __toESM(require_element(), 1);
   var import_jsx_runtime341 = __toESM(require_jsx_runtime(), 1);
   function UnforwardedTextControl(props, ref) {
     const {
@@ -73642,13 +73675,13 @@ The screen with id ${screen.id} will not be added.`
       }
     );
   }
-  var TextControl = (0, import_element215.forwardRef)(UnforwardedTextControl);
+  var TextControl = (0, import_element216.forwardRef)(UnforwardedTextControl);
   TextControl.displayName = "TextControl";
   var text_control_default = TextControl;
 
   // packages/components/build-module/textarea-control/index.mjs
   var import_compose76 = __toESM(require_compose(), 1);
-  var import_element216 = __toESM(require_element(), 1);
+  var import_element217 = __toESM(require_element(), 1);
   var import_jsx_runtime342 = __toESM(require_jsx_runtime(), 1);
   var STYLE_HASH_ATTRIBUTE121 = "data-wp-hash";
   function getRuntime121() {
@@ -73778,12 +73811,12 @@ The screen with id ${screen.id} will not be added.`
       }
     );
   }
-  var TextareaControl = (0, import_element216.forwardRef)(UnforwardedTextareaControl);
+  var TextareaControl = (0, import_element217.forwardRef)(UnforwardedTextareaControl);
   TextareaControl.displayName = "TextareaControl";
   var textarea_control_default = TextareaControl;
 
   // packages/components/build-module/text-highlight/index.mjs
-  var import_element217 = __toESM(require_element(), 1);
+  var import_element218 = __toESM(require_element(), 1);
   var import_jsx_runtime343 = __toESM(require_jsx_runtime(), 1);
   var TextHighlight = (props) => {
     const { text = "", highlight = "" } = props;
@@ -73795,7 +73828,7 @@ The screen with id ${screen.id} will not be added.`
       `(${escapeRegExp(trimmedHighlightText)})`,
       "gi"
     );
-    return (0, import_element217.createInterpolateElement)(text.replace(regex, "<mark>$&</mark>"), {
+    return (0, import_element218.createInterpolateElement)(text.replace(regex, "<mark>$&</mark>"), {
       mark: /* @__PURE__ */ (0, import_jsx_runtime343.jsx)("mark", {})
     });
   };
@@ -73820,7 +73853,7 @@ The screen with id ${screen.id} will not be added.`
   var tip_default2 = Tip;
 
   // packages/components/build-module/toggle-control/index.mjs
-  var import_element218 = __toESM(require_element(), 1);
+  var import_element219 = __toESM(require_element(), 1);
   var import_compose77 = __toESM(require_compose(), 1);
   var import_jsx_runtime345 = __toESM(require_jsx_runtime(), 1);
   function UnforwardedToggleControl({
@@ -73886,27 +73919,27 @@ The screen with id ${screen.id} will not be added.`
       }
     );
   }
-  var ToggleControl = (0, import_element218.forwardRef)(UnforwardedToggleControl);
+  var ToggleControl = (0, import_element219.forwardRef)(UnforwardedToggleControl);
   ToggleControl.displayName = "ToggleControl";
   var toggle_control_default = ToggleControl;
 
   // packages/components/build-module/toolbar/toolbar/index.mjs
-  var import_element225 = __toESM(require_element(), 1);
+  var import_element226 = __toESM(require_element(), 1);
   var import_deprecated31 = __toESM(require_deprecated(), 1);
 
   // packages/components/build-module/toolbar/toolbar-group/index.mjs
-  var import_element223 = __toESM(require_element(), 1);
+  var import_element224 = __toESM(require_element(), 1);
 
   // packages/components/build-module/toolbar/toolbar-button/index.mjs
-  var import_element221 = __toESM(require_element(), 1);
+  var import_element222 = __toESM(require_element(), 1);
 
   // packages/components/build-module/toolbar/toolbar-item/index.mjs
-  var import_element220 = __toESM(require_element(), 1);
+  var import_element221 = __toESM(require_element(), 1);
   var import_warning11 = __toESM(require_warning(), 1);
 
   // packages/components/build-module/toolbar/toolbar-context/index.mjs
-  var import_element219 = __toESM(require_element(), 1);
-  var ToolbarContext = (0, import_element219.createContext)(
+  var import_element220 = __toESM(require_element(), 1);
+  var ToolbarContext = (0, import_element220.createContext)(
     void 0
   );
   ToolbarContext.displayName = "ToolbarContext";
@@ -73915,7 +73948,7 @@ The screen with id ${screen.id} will not be added.`
   // packages/components/build-module/toolbar/toolbar-item/index.mjs
   var import_jsx_runtime346 = __toESM(require_jsx_runtime(), 1);
   function UnforwardedToolbarItem({ children, as: Component7, ...props }, ref) {
-    const accessibleToolbarStore = (0, import_element220.useContext)(toolbar_context_default);
+    const accessibleToolbarStore = (0, import_element221.useContext)(toolbar_context_default);
     const isRenderProp = typeof children === "function";
     if (!isRenderProp && !Component7) {
       (0, import_warning11.default)(
@@ -73944,7 +73977,7 @@ The screen with id ${screen.id} will not be added.`
       }
     );
   }
-  var ToolbarItem22 = (0, import_element220.forwardRef)(UnforwardedToolbarItem);
+  var ToolbarItem22 = (0, import_element221.forwardRef)(UnforwardedToolbarItem);
   ToolbarItem22.displayName = "ToolbarItem";
   var toolbar_item_default = ToolbarItem22;
 
@@ -73977,7 +74010,7 @@ The screen with id ${screen.id} will not be added.`
       title,
       ...restProps
     } = useDeprecatedProps6(props);
-    const accessibleToolbarState = (0, import_element221.useContext)(toolbar_context_default);
+    const accessibleToolbarState = (0, import_element222.useContext)(toolbar_context_default);
     if (!accessibleToolbarState) {
       return /* @__PURE__ */ (0, import_jsx_runtime348.jsx)(toolbar_button_container_default, { className: containerClassName, children: /* @__PURE__ */ (0, import_jsx_runtime348.jsx)(
         button_default,
@@ -74027,7 +74060,7 @@ The screen with id ${screen.id} will not be added.`
       }
     );
   }
-  var ToolbarButton = (0, import_element221.forwardRef)(UnforwardedToolbarButton);
+  var ToolbarButton = (0, import_element222.forwardRef)(UnforwardedToolbarButton);
   ToolbarButton.displayName = "ToolbarButton";
   var toolbar_button_default = ToolbarButton;
 
@@ -74041,14 +74074,14 @@ The screen with id ${screen.id} will not be added.`
   var toolbar_group_container_default = ToolbarGroupContainer;
 
   // packages/components/build-module/toolbar/toolbar-group/toolbar-group-collapsed.mjs
-  var import_element222 = __toESM(require_element(), 1);
+  var import_element223 = __toESM(require_element(), 1);
   var import_jsx_runtime350 = __toESM(require_jsx_runtime(), 1);
   function ToolbarGroupCollapsed({
     controls = [],
     toggleProps,
     ...props
   }) {
-    const accessibleToolbarState = (0, import_element222.useContext)(toolbar_context_default);
+    const accessibleToolbarState = (0, import_element223.useContext)(toolbar_context_default);
     const renderDropdownMenu = (internalToggleProps) => /* @__PURE__ */ (0, import_jsx_runtime350.jsx)(
       dropdown_menu_default,
       {
@@ -74080,7 +74113,7 @@ The screen with id ${screen.id} will not be added.`
     title,
     ...props
   }) {
-    const accessibleToolbarState = (0, import_element223.useContext)(toolbar_context_default);
+    const accessibleToolbarState = (0, import_element224.useContext)(toolbar_context_default);
     if ((!controls || !controls.length) && !children) {
       return null;
     }
@@ -74125,7 +74158,7 @@ The screen with id ${screen.id} will not be added.`
   var toolbar_group_default = ToolbarGroup;
 
   // packages/components/build-module/toolbar/toolbar/toolbar-container.mjs
-  var import_element224 = __toESM(require_element(), 1);
+  var import_element225 = __toESM(require_element(), 1);
   var import_i18n79 = __toESM(require_i18n(), 1);
   var import_jsx_runtime352 = __toESM(require_jsx_runtime(), 1);
   function UnforwardedToolbarContainer({ label, ...props }, ref) {
@@ -74146,7 +74179,7 @@ The screen with id ${screen.id} will not be added.`
       ) })
     );
   }
-  var ToolbarContainer2 = (0, import_element224.forwardRef)(UnforwardedToolbarContainer);
+  var ToolbarContainer2 = (0, import_element225.forwardRef)(UnforwardedToolbarContainer);
   ToolbarContainer2.displayName = "ToolbarContainer";
   var toolbar_container_default = ToolbarContainer2;
 
@@ -74159,7 +74192,7 @@ The screen with id ${screen.id} will not be added.`
     ...props
   }, ref) {
     const isVariantDefined = variant !== void 0;
-    const contextSystemValue = (0, import_element225.useMemo)(() => {
+    const contextSystemValue = (0, import_element226.useMemo)(() => {
       if (isVariantDefined) {
         return {};
       }
@@ -74206,15 +74239,15 @@ The screen with id ${screen.id} will not be added.`
       }
     ) });
   }
-  var Toolbar3 = (0, import_element225.forwardRef)(UnforwardedToolbar);
+  var Toolbar3 = (0, import_element226.forwardRef)(UnforwardedToolbar);
   Toolbar3.displayName = "Toolbar";
   var toolbar_default = Toolbar3;
 
   // packages/components/build-module/toolbar/toolbar-dropdown-menu/index.mjs
-  var import_element226 = __toESM(require_element(), 1);
+  var import_element227 = __toESM(require_element(), 1);
   var import_jsx_runtime354 = __toESM(require_jsx_runtime(), 1);
   function UnforwardedToolbarDropdownMenu(props, ref) {
-    const accessibleToolbarState = (0, import_element226.useContext)(toolbar_context_default);
+    const accessibleToolbarState = (0, import_element227.useContext)(toolbar_context_default);
     if (!accessibleToolbarState) {
       return /* @__PURE__ */ (0, import_jsx_runtime354.jsx)(dropdown_menu_default, { ...props });
     }
@@ -74229,7 +74262,7 @@ The screen with id ${screen.id} will not be added.`
       }
     ) });
   }
-  var ToolbarDropdownMenu = (0, import_element226.forwardRef)(UnforwardedToolbarDropdownMenu);
+  var ToolbarDropdownMenu = (0, import_element227.forwardRef)(UnforwardedToolbarDropdownMenu);
   ToolbarDropdownMenu.displayName = "ToolbarDropdownMenu";
   var toolbar_dropdown_menu_default = ToolbarDropdownMenu;
 
@@ -74238,9 +74271,9 @@ The screen with id ${screen.id} will not be added.`
   var import_i18n80 = __toESM(require_i18n(), 1);
 
   // packages/components/build-module/tools-panel/context.mjs
-  var import_element227 = __toESM(require_element(), 1);
+  var import_element228 = __toESM(require_element(), 1);
   var noop25 = () => void 0;
-  var ToolsPanelContext = (0, import_element227.createContext)({
+  var ToolsPanelContext = (0, import_element228.createContext)({
     menuItems: { default: {}, optional: {} },
     hasMenuItems: false,
     isResetting: false,
@@ -74253,7 +74286,7 @@ The screen with id ${screen.id} will not be added.`
     areAllOptionalControlsHidden: true
   });
   ToolsPanelContext.displayName = "ToolsPanelContext";
-  var useToolsPanelContext = () => (0, import_element227.useContext)(ToolsPanelContext);
+  var useToolsPanelContext = () => (0, import_element228.useContext)(ToolsPanelContext);
 
   // packages/components/build-module/tools-panel/tools-panel-header/hook.mjs
   var STYLE_HASH_ATTRIBUTE122 = "data-wp-hash";
@@ -74640,7 +74673,7 @@ The screen with id ${screen.id} will not be added.`
   var component_default38 = ConnectedToolsPanelHeader;
 
   // packages/components/build-module/tools-panel/tools-panel/hook.mjs
-  var import_element228 = __toESM(require_element(), 1);
+  var import_element229 = __toESM(require_element(), 1);
   var STYLE_HASH_ATTRIBUTE124 = "data-wp-hash";
   function getRuntime124() {
     const globalScope = globalThis;
@@ -74851,45 +74884,45 @@ The screen with id ${screen.id} will not be added.`
       __experimentalLastVisibleItemClass,
       ...otherProps
     } = useContextSystem(props, "ToolsPanel");
-    const [isResetting, setIsResetting] = (0, import_element228.useState)(false);
-    (0, import_element228.useEffect)(() => {
+    const [isResetting, setIsResetting] = (0, import_element229.useState)(false);
+    (0, import_element229.useEffect)(() => {
       if (isResetting) {
         setIsResetting(false);
       }
     }, [isResetting]);
-    const [{ panelItems, menuItemOrder, menuItemValues }, panelDispatch] = (0, import_element228.useReducer)(panelReducer, void 0, emptyState);
-    const [externalResetAllFilters, dispatchResetAllFilters] = (0, import_element228.useReducer)(
+    const [{ panelItems, menuItemOrder, menuItemValues }, panelDispatch] = (0, import_element229.useReducer)(panelReducer, void 0, emptyState);
+    const [externalResetAllFilters, dispatchResetAllFilters] = (0, import_element229.useReducer)(
       resetAllFiltersReducer,
       []
     );
-    const registerPanelItem = (0, import_element228.useCallback)(
+    const registerPanelItem = (0, import_element229.useCallback)(
       (item) => {
         panelDispatch({ type: "REGISTER_PANEL", item });
       },
       []
     );
-    const deregisterPanelItem = (0, import_element228.useCallback)(
+    const deregisterPanelItem = (0, import_element229.useCallback)(
       (label, item) => {
         panelDispatch({ type: "UNREGISTER_PANEL", label, item });
       },
       []
     );
-    const registerResetAllFilter = (0, import_element228.useCallback)((filter2) => {
+    const registerResetAllFilter = (0, import_element229.useCallback)((filter2) => {
       dispatchResetAllFilters({ type: "REGISTER", filter: filter2 });
     }, []);
-    const deregisterResetAllFilter = (0, import_element228.useCallback)(
+    const deregisterResetAllFilter = (0, import_element229.useCallback)(
       (filter2) => {
         dispatchResetAllFilters({ type: "UNREGISTER", filter: filter2 });
       },
       []
     );
-    const flagItemCustomization = (0, import_element228.useCallback)(
+    const flagItemCustomization = (0, import_element229.useCallback)(
       (value, label) => {
         panelDispatch({ type: "UPDATE_VALUE", label, value });
       },
       []
     );
-    const menuItems = (0, import_element228.useMemo)(() => {
+    const menuItems = (0, import_element229.useMemo)(() => {
       const result = { default: {}, optional: {} };
       const byLabel = new Map(
         panelItems.map((item) => [item.label, item])
@@ -74903,7 +74936,7 @@ The screen with id ${screen.id} will not be added.`
       });
       return result;
     }, [panelItems, menuItemOrder, menuItemValues]);
-    const areAllOptionalControlsHidden = (0, import_element228.useMemo)(() => {
+    const areAllOptionalControlsHidden = (0, import_element229.useMemo)(() => {
       return isMenuItemTypeEmpty(menuItems.default) && !isMenuItemTypeEmpty(menuItems.optional) && Object.values(menuItems.optional).every(
         (isSelected2) => !isSelected2
       );
@@ -74914,7 +74947,7 @@ The screen with id ${screen.id} will not be added.`
       areAllOptionalControlsHidden && style_module_default91["tools-panel-hidden-inner-wrapper"],
       className
     );
-    const toggleItem = (0, import_element228.useCallback)(
+    const toggleItem = (0, import_element229.useCallback)(
       (label) => {
         const currentItem = panelItems.find(
           (item) => item.label === label
@@ -74930,11 +74963,11 @@ The screen with id ${screen.id} will not be added.`
       },
       [menuItems, panelItems]
     );
-    const resetAllFilters = (0, import_element228.useMemo)(() => {
+    const resetAllFilters = (0, import_element229.useMemo)(() => {
       const itemFilters = panelItems.map((item) => item.resetAllFilter).filter((filter2) => !!filter2);
       return [...itemFilters, ...externalResetAllFilters];
     }, [panelItems, externalResetAllFilters]);
-    const resetAllItems = (0, import_element228.useCallback)(() => {
+    const resetAllItems = (0, import_element229.useCallback)(() => {
       if (typeof resetAll === "function") {
         setIsResetting(true);
         resetAll(resetAllFilters);
@@ -74953,7 +74986,7 @@ The screen with id ${screen.id} will not be added.`
       [...panelItems].reverse()
     );
     const hasMenuItems = panelItems.length > 0;
-    const panelContext = (0, import_element228.useMemo)(
+    const panelContext = (0, import_element229.useMemo)(
       () => ({
         areAllOptionalControlsHidden,
         deregisterPanelItem,
@@ -75043,7 +75076,7 @@ The screen with id ${screen.id} will not be added.`
 
   // packages/components/build-module/tools-panel/tools-panel-item/hook.mjs
   var import_compose78 = __toESM(require_compose(), 1);
-  var import_element229 = __toESM(require_element(), 1);
+  var import_element230 = __toESM(require_element(), 1);
   var STYLE_HASH_ATTRIBUTE125 = "data-wp-hash";
   function getRuntime125() {
     const globalScope = globalThis;
@@ -75157,15 +75190,15 @@ The screen with id ${screen.id} will not be added.`
       __experimentalFirstVisibleItemClass,
       __experimentalLastVisibleItemClass
     } = useToolsPanelContext();
-    const hasValueCallback = (0, import_element229.useCallback)(hasValue, [panelId]);
+    const hasValueCallback = (0, import_element230.useCallback)(hasValue, [panelId]);
     const resetAllFilterCallback = (0, import_compose78.useEvent)(resetAllFilter);
-    const defaultShownRef = (0, import_element229.useRef)(defaultShown);
-    (0, import_element229.useLayoutEffect)(() => {
+    const defaultShownRef = (0, import_element230.useRef)(defaultShown);
+    (0, import_element230.useLayoutEffect)(() => {
       defaultShownRef.current = defaultShown;
     });
     const onShownChangeCallback = (0, import_compose78.useEvent)(onShownChange);
     const hasMatchingPanel = currentPanelId === panelId || currentPanelId === null;
-    (0, import_element229.useLayoutEffect)(() => {
+    (0, import_element230.useLayoutEffect)(() => {
       if (!hasMatchingPanel) {
         return;
       }
@@ -75196,9 +75229,9 @@ The screen with id ${screen.id} will not be added.`
     const menuGroup = isShownByDefault ? "default" : "optional";
     const isMenuItemChecked = menuItems?.[menuGroup]?.[label];
     const isRegistered = isMenuItemChecked !== void 0;
-    const wasMenuItemCheckedRef = (0, import_element229.useRef)(void 0);
+    const wasMenuItemCheckedRef = (0, import_element230.useRef)(void 0);
     const isValueSet = hasValue();
-    (0, import_element229.useLayoutEffect)(() => {
+    (0, import_element230.useLayoutEffect)(() => {
       if (!hasMatchingPanel || !isShownByDefault && !isValueSet) {
         return;
       }
@@ -75210,7 +75243,7 @@ The screen with id ${screen.id} will not be added.`
       flagItemCustomization,
       isShownByDefault
     ]);
-    (0, import_element229.useEffect)(() => {
+    (0, import_element230.useEffect)(() => {
       const wasMenuItemChecked = wasMenuItemCheckedRef.current;
       wasMenuItemCheckedRef.current = isMenuItemChecked;
       const wasRegistered = wasMenuItemChecked !== void 0;
@@ -75271,17 +75304,17 @@ The screen with id ${screen.id} will not be added.`
 
   // packages/components/build-module/tree-grid/index.mjs
   var import_dom35 = __toESM(require_dom(), 1);
-  var import_element237 = __toESM(require_element(), 1);
+  var import_element238 = __toESM(require_element(), 1);
   var import_keycodes6 = __toESM(require_keycodes(), 1);
 
   // packages/components/build-module/tree-grid/roving-tab-index.mjs
-  var import_element231 = __toESM(require_element(), 1);
+  var import_element232 = __toESM(require_element(), 1);
 
   // packages/components/build-module/tree-grid/roving-tab-index-context.mjs
-  var import_element230 = __toESM(require_element(), 1);
-  var RovingTabIndexContext = (0, import_element230.createContext)(void 0);
+  var import_element231 = __toESM(require_element(), 1);
+  var RovingTabIndexContext = (0, import_element231.createContext)(void 0);
   RovingTabIndexContext.displayName = "RovingTabIndexContext";
-  var useRovingTabIndexContext = () => (0, import_element230.useContext)(RovingTabIndexContext);
+  var useRovingTabIndexContext = () => (0, import_element231.useContext)(RovingTabIndexContext);
   var RovingTabIndexProvider = RovingTabIndexContext.Provider;
 
   // packages/components/build-module/tree-grid/roving-tab-index.mjs
@@ -75289,8 +75322,8 @@ The screen with id ${screen.id} will not be added.`
   function RovingTabIndex({
     children
   }) {
-    const [lastFocusedElement, setLastFocusedElement] = (0, import_element231.useState)();
-    const providerValue = (0, import_element231.useMemo)(
+    const [lastFocusedElement, setLastFocusedElement] = (0, import_element232.useState)();
+    const providerValue = (0, import_element232.useMemo)(
       () => ({ lastFocusedElement, setLastFocusedElement }),
       [lastFocusedElement]
     );
@@ -75299,10 +75332,10 @@ The screen with id ${screen.id} will not be added.`
 
   // packages/components/build-module/tree-grid/row.mjs
   var import_compose79 = __toESM(require_compose(), 1);
-  var import_element233 = __toESM(require_element(), 1);
+  var import_element234 = __toESM(require_element(), 1);
 
   // packages/components/build-module/tree-grid/use-validate-tree-grid-structure.mjs
-  var import_element232 = __toESM(require_element(), 1);
+  var import_element233 = __toESM(require_element(), 1);
   var ROW_SELECTOR = 'tr:not([role]), [role="row"]';
   var TREE_GRID_SELECTOR = '[role="treegrid"]';
   function getAriaOwners(element) {
@@ -75347,7 +75380,7 @@ The screen with id ${screen.id} will not be added.`
     return element.parentElement ? isOwnedByRowInTreeGrid(element.parentElement, visited) : false;
   }
   function useValidateTreeGridStructure(componentName, elementRef) {
-    (0, import_element232.useEffect)(() => {
+    (0, import_element233.useEffect)(() => {
       const element = elementRef.current;
       if (!element) {
         return;
@@ -75372,7 +75405,7 @@ The screen with id ${screen.id} will not be added.`
     isExpanded,
     ...props
   }, ref) {
-    const rowRef = (0, import_element233.useRef)(null);
+    const rowRef = (0, import_element234.useRef)(null);
     const refs = (0, import_compose79.useMergeRefs)([rowRef, ref]);
     useValidateTreeGridStructure("TreeGridRow", rowRef);
     return /* @__PURE__ */ (0, import_jsx_runtime359.jsx)(
@@ -75389,22 +75422,22 @@ The screen with id ${screen.id} will not be added.`
       }
     );
   }
-  var TreeGridRow = (0, import_element233.forwardRef)(UnforwardedTreeGridRow);
+  var TreeGridRow = (0, import_element234.forwardRef)(UnforwardedTreeGridRow);
   TreeGridRow.displayName = "TreeGridRow";
   var row_default2 = TreeGridRow;
 
   // packages/components/build-module/tree-grid/cell.mjs
-  var import_element236 = __toESM(require_element(), 1);
+  var import_element237 = __toESM(require_element(), 1);
 
   // packages/components/build-module/tree-grid/item.mjs
-  var import_element235 = __toESM(require_element(), 1);
+  var import_element236 = __toESM(require_element(), 1);
 
   // packages/components/build-module/tree-grid/roving-tab-index-item.mjs
-  var import_element234 = __toESM(require_element(), 1);
+  var import_element235 = __toESM(require_element(), 1);
   var import_jsx_runtime360 = __toESM(require_jsx_runtime(), 1);
-  var RovingTabIndexItem = (0, import_element234.forwardRef)(
+  var RovingTabIndexItem = (0, import_element235.forwardRef)(
     function UnforwardedRovingTabIndexItem({ children, as: Component7, ...props }, forwardedRef) {
-      const localRef = (0, import_element234.useRef)(null);
+      const localRef = (0, import_element235.useRef)(null);
       const ref = forwardedRef || localRef;
       const context = useRovingTabIndexContext();
       if (!context) {
@@ -75440,7 +75473,7 @@ The screen with id ${screen.id} will not be added.`
   function UnforwardedTreeGridItem({ children, ...props }, ref) {
     return /* @__PURE__ */ (0, import_jsx_runtime361.jsx)(roving_tab_index_item_default, { ref, ...props, children });
   }
-  var TreeGridItem = (0, import_element235.forwardRef)(UnforwardedTreeGridItem);
+  var TreeGridItem = (0, import_element236.forwardRef)(UnforwardedTreeGridItem);
   TreeGridItem.displayName = "TreeGridItem";
   var item_default2 = TreeGridItem;
 
@@ -75451,11 +75484,11 @@ The screen with id ${screen.id} will not be added.`
     withoutGridItem = false,
     ...props
   }, ref) {
-    const cellRef = (0, import_element236.useRef)(null);
+    const cellRef = (0, import_element237.useRef)(null);
     useValidateTreeGridStructure("TreeGridCell", cellRef);
     return /* @__PURE__ */ (0, import_jsx_runtime362.jsx)("td", { ref: cellRef, ...props, role: "gridcell", children: withoutGridItem ? /* @__PURE__ */ (0, import_jsx_runtime362.jsx)(import_jsx_runtime362.Fragment, { children: typeof children === "function" ? children({ ...props, ref }) : children }) : /* @__PURE__ */ (0, import_jsx_runtime362.jsx)(item_default2, { ref, children }) });
   }
-  var TreeGridCell = (0, import_element236.forwardRef)(UnforwardedTreeGridCell);
+  var TreeGridCell = (0, import_element237.forwardRef)(UnforwardedTreeGridCell);
   TreeGridCell.displayName = "TreeGridCell";
   var cell_default = TreeGridCell;
 
@@ -75480,7 +75513,7 @@ The screen with id ${screen.id} will not be added.`
     applicationAriaLabel,
     ...props
   }, ref) {
-    const onKeyDown = (0, import_element237.useCallback)(
+    const onKeyDown = (0, import_element238.useCallback)(
       (event) => {
         const { keyCode, metaKey, ctrlKey, altKey } = event;
         const hasModifierKeyPressed = metaKey || ctrlKey || altKey;
@@ -75644,18 +75677,18 @@ The screen with id ${screen.id} will not be added.`
       }
     ) }) });
   }
-  var TreeGrid = (0, import_element237.forwardRef)(UnforwardedTreeGrid);
+  var TreeGrid = (0, import_element238.forwardRef)(UnforwardedTreeGrid);
   TreeGrid.displayName = "TreeGrid";
   var tree_grid_default = TreeGrid;
 
   // packages/components/build-module/isolated-event-container/index.mjs
-  var import_element238 = __toESM(require_element(), 1);
+  var import_element239 = __toESM(require_element(), 1);
   var import_deprecated32 = __toESM(require_deprecated(), 1);
   var import_jsx_runtime364 = __toESM(require_jsx_runtime(), 1);
   function stopPropagation(event) {
     event.stopPropagation();
   }
-  var IsolatedEventContainer = (0, import_element238.forwardRef)(
+  var IsolatedEventContainer = (0, import_element239.forwardRef)(
     (props, ref) => {
       (0, import_deprecated32.default)("wp.components.IsolatedEventContainer", {
         since: "5.7"
@@ -75667,7 +75700,7 @@ The screen with id ${screen.id} will not be added.`
 
   // packages/components/build-module/z-stack/component.mjs
   var import_deprecated33 = __toESM(require_deprecated(), 1);
-  var import_element239 = __toESM(require_element(), 1);
+  var import_element240 = __toESM(require_element(), 1);
   var import_jsx_runtime365 = __toESM(require_jsx_runtime(), 1);
   var STYLE_HASH_ATTRIBUTE126 = "data-wp-hash";
   function getRuntime126() {
@@ -75772,7 +75805,7 @@ The screen with id ${screen.id} will not be added.`
     const clonedChildren = validChildren.map((child, index2) => {
       const zIndex = isReversed ? childrenLastIndex - index2 : index2;
       const offsetAmount = isLayered ? offset4 * index2 : offset4;
-      const key = (0, import_element239.isValidElement)(child) ? child.key : index2;
+      const key = (0, import_element240.isValidElement)(child) ? child.key : index2;
       return /* @__PURE__ */ (0, import_jsx_runtime365.jsx)(
         "div",
         {
@@ -75804,7 +75837,7 @@ The screen with id ${screen.id} will not be added.`
   var component_default41 = ZStack;
 
   // packages/components/build-module/higher-order/navigate-regions/index.mjs
-  var import_element240 = __toESM(require_element(), 1);
+  var import_element241 = __toESM(require_element(), 1);
   var import_compose80 = __toESM(require_compose(), 1);
   var import_keycodes7 = __toESM(require_keycodes(), 1);
   var import_jsx_runtime366 = __toESM(require_jsx_runtime(), 1);
@@ -75835,8 +75868,8 @@ The screen with id ${screen.id} will not be added.`
     ]
   };
   function useNavigateRegions(shortcuts = defaultShortcuts) {
-    const ref = (0, import_element240.useRef)(null);
-    const [isFocusingRegions, setIsFocusingRegions] = (0, import_element240.useState)(false);
+    const ref = (0, import_element241.useRef)(null);
+    const [isFocusingRegions, setIsFocusingRegions] = (0, import_element241.useState)(false);
     function focusRegion(offset4) {
       const regions = Array.from(
         ref.current?.querySelectorAll(
@@ -75909,13 +75942,13 @@ The screen with id ${screen.id} will not be added.`
 
   // packages/components/build-module/higher-order/with-fallback-styles/index.mjs
   var import_es63 = __toESM(require_es6(), 1);
-  var import_element241 = __toESM(require_element(), 1);
+  var import_element242 = __toESM(require_element(), 1);
   var import_compose82 = __toESM(require_compose(), 1);
   var import_jsx_runtime368 = __toESM(require_jsx_runtime(), 1);
   var with_fallback_styles_default = (mapNodeToProps) => (0, import_compose82.createHigherOrderComponent)((WrappedComponent) => {
     return function WithFallbackStyles(props) {
-      const [fallbackStyles, setFallbackStyles] = (0, import_element241.useState)(void 0);
-      const nodeRef = (0, import_element241.useRef)(null);
+      const [fallbackStyles, setFallbackStyles] = (0, import_element242.useState)(void 0);
+      const nodeRef = (0, import_element242.useRef)(null);
       (0, import_compose82.useIsomorphicLayoutEffect)(() => {
         const node = props.node ?? nodeRef.current;
         const grabStylesCompleted = !!fallbackStyles && Object.values(fallbackStyles).every(Boolean);
@@ -75936,7 +75969,7 @@ The screen with id ${screen.id} will not be added.`
   }, "withFallbackStyles");
 
   // packages/components/build-module/higher-order/with-filters/index.mjs
-  var import_element242 = __toESM(require_element(), 1);
+  var import_element243 = __toESM(require_element(), 1);
   var import_hooks9 = __toESM(require_hooks(), 1);
   var import_compose83 = __toESM(require_compose(), 1);
   var import_jsx_runtime369 = __toESM(require_jsx_runtime(), 1);
@@ -75953,7 +75986,7 @@ The screen with id ${screen.id} will not be added.`
           );
         }
       }
-      class FilteredComponentRenderer extends import_element242.Component {
+      class FilteredComponentRenderer extends import_element243.Component {
         static instances;
         constructor(props) {
           super(props);
@@ -75999,12 +76032,12 @@ The screen with id ${screen.id} will not be added.`
   }
 
   // packages/components/build-module/higher-order/with-focus-return/index.mjs
-  var import_element243 = __toESM(require_element(), 1);
+  var import_element244 = __toESM(require_element(), 1);
   var import_compose84 = __toESM(require_compose(), 1);
   var import_deprecated34 = __toESM(require_deprecated(), 1);
   var import_jsx_runtime370 = __toESM(require_jsx_runtime(), 1);
   function isComponentLike(object) {
-    return object instanceof import_element243.Component || typeof object === "function";
+    return object instanceof import_element244.Component || typeof object === "function";
   }
   var with_focus_return_default = (0, import_compose84.createHigherOrderComponent)(
     // @ts-expect-error TODO: Reconcile with intended `createHigherOrderComponent` types
@@ -76077,13 +76110,13 @@ The screen with id ${screen.id} will not be added.`
   var v4_default = v4;
 
   // packages/components/build-module/higher-order/with-notices/index.mjs
-  var import_element244 = __toESM(require_element(), 1);
+  var import_element245 = __toESM(require_element(), 1);
   var import_compose85 = __toESM(require_compose(), 1);
   var import_jsx_runtime371 = __toESM(require_jsx_runtime(), 1);
   var with_notices_default = (0, import_compose85.createHigherOrderComponent)((OriginalComponent) => {
     function Component7(props, ref) {
-      const [noticeList, setNoticeList] = (0, import_element244.useState)([]);
-      const noticeOperations = (0, import_element244.useMemo)(() => {
+      const [noticeList, setNoticeList] = (0, import_element245.useState)([]);
+      const noticeOperations = (0, import_element245.useMemo)(() => {
         const createNotice = (notice) => {
           const noticeToAdd = notice.id ? notice : { ...notice, id: v4_default() };
           setNoticeList((current) => [...current, noticeToAdd]);
@@ -76125,7 +76158,7 @@ The screen with id ${screen.id} will not be added.`
     const { render } = OriginalComponent;
     if (typeof render === "function") {
       isForwardRef = true;
-      return (0, import_element244.forwardRef)(Component7);
+      return (0, import_element245.forwardRef)(Component7);
     }
     return Component7;
   }, "withNotices");
@@ -76152,19 +76185,19 @@ The screen with id ${screen.id} will not be added.`
   var import_deprecated38 = __toESM(require_deprecated(), 1);
 
   // packages/components/build-module/menu/index.mjs
-  var import_element258 = __toESM(require_element(), 1);
+  var import_element259 = __toESM(require_element(), 1);
   var import_i18n82 = __toESM(require_i18n(), 1);
 
   // packages/components/build-module/menu/context.mjs
-  var import_element245 = __toESM(require_element(), 1);
-  var Context2 = (0, import_element245.createContext)(void 0);
+  var import_element246 = __toESM(require_element(), 1);
+  var Context2 = (0, import_element246.createContext)(void 0);
   Context2.displayName = "MenuContext";
 
   // packages/components/build-module/menu/item.mjs
-  var import_element247 = __toESM(require_element(), 1);
+  var import_element248 = __toESM(require_element(), 1);
 
   // packages/components/build-module/menu/use-menu-item-hide-on-click.mjs
-  var import_element246 = __toESM(require_element(), 1);
+  var import_element247 = __toESM(require_element(), 1);
   function focusDisclosureElement(disclosureElement) {
     disclosureElement.focus();
     if (disclosureElement.ownerDocument.activeElement === disclosureElement) {
@@ -76179,7 +76212,7 @@ The screen with id ${screen.id} will not be added.`
     );
   }
   function useMenuItemHideOnClick(store, hideOnClick) {
-    return (0, import_element246.useCallback)(
+    return (0, import_element247.useCallback)(
       (event) => {
         const shouldHide = typeof hideOnClick === "function" ? hideOnClick(event) : hideOnClick;
         if (!shouldHide) {
@@ -76292,7 +76325,7 @@ The screen with id ${screen.id} will not be added.`
     registerStyle126("cea6a9750f", ".d1697d4eac194ccf__menu{outline:2px solid transparent!important;position:relative;z-index:1000000}.a7db705f8b40de1a__menu-surface{background-color:var(--wp-components-color-background,var(--wpds-color-background-surface-neutral-strong,#fff));border-radius:4px;box-shadow:0 0 0 1px var(--wp-components-color-gray-300,var(--wpds-color-stroke-surface-neutral,#dbdbdb)),0 2px 3px rgba(0,0,0,.05),0 4px 5px rgba(0,0,0,.04),0 12px 12px rgba(0,0,0,.03),0 16px 16px rgba(0,0,0,.02);box-sizing:border-box;display:grid;grid-template-columns:minmax(0,max-content) 1fr;grid-template-rows:auto;max-height:var(--popover-available-height);max-width:320px;min-width:160px;overflow:auto;overscroll-behavior:contain;padding:4px}.a7db705f8b40de1a__menu-surface:where(._270e0859ed2eacfc__is-toolbar){box-shadow:0 0 0 1px var(--wp-components-color-foreground,var(--wpds-color-foreground-content-neutral,#1e1e1e))}@media not (prefers-reduced-motion){._4fa58cf9712c946c__menu-motion-root{transition-duration:var(--wpds-motion-duration-md,.2s),var(--wpds-motion-duration-sm,.1s);transition-property:transform,opacity;transition-timing-function:var(--wpds-motion-easing-expressive,cubic-bezier(.25,0,0,1)),linear;will-change:transform,opacity}._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])){opacity:0}._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-enter]){opacity:1}._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-side=bottom]){transform:translateY(-4px)}._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-side=top]){transform:translateY(4px)}._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-side=left]){transform:translateX(4px)}._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-side=right]){transform:translateX(-4px)}._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-enter][data-side=bottom]),._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-enter][data-side=top]){transform:translateY(0)}._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-enter][data-side=left]),._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-enter][data-side=right]){transform:translateX(0)}}._0ddba371e00f08e0__item{all:unset;align-items:center;box-sizing:border-box;cursor:var(--wpds-cursor-control,pointer);display:grid;grid-column:1/-1;grid-template-columns:minmax(0,max-content) 1fr;min-height:32px;position:relative}@supports (grid-template-columns:subgrid){._0ddba371e00f08e0__item{grid-template-columns:subgrid}}._0ddba371e00f08e0__item{border-radius:2px;color:var(--wpds-color-foreground-interactive-neutral,#1e1e1e);font-family:inherit;font-size:13px;font-weight:400;line-height:20px;outline:none;padding-block:4px;padding-inline:12px;scroll-margin:4px;user-select:none}._0ddba371e00f08e0__item[aria-disabled=true]{color:var(--wpds-color-foreground-interactive-neutral-disabled,#8d8d8d)}._0ddba371e00f08e0__item[aria-disabled=true]:focus-visible{outline:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)) solid var(--focus-color,var(--wpds-color-stroke-focus,var(--wp-admin-theme-color,#3858e9)));outline-offset:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px));outline-offset:0}._0ddba371e00f08e0__item:is(:focus,[data-focus]):not([aria-disabled=true]){background-color:var(--wpds-color-background-interactive-brand-strong-active,color-mix(in oklch,var(--wp-admin-theme-color,#3858e9) 93%,#000));box-shadow:none;color:var(--wpds-color-foreground-interactive-brand-strong-active,#fff);outline:none}@media (forced-colors:active){._0ddba371e00f08e0__item:is(:focus,[data-focus]):not([aria-disabled=true]){background-color:Highlight;color:HighlightText;forced-color-adjust:none}}._0ddba371e00f08e0__item[aria-expanded=true]:not(:focus,[data-focus],[aria-disabled=true]){background-color:var(--wpds-color-background-interactive-neutral-weak-active,#ededed)}@media (forced-colors:active){._0ddba371e00f08e0__item[aria-expanded=true]:not(:focus,[data-focus],[aria-disabled=true]){outline:var(--wpds-border-width-xs,1px) solid GrayText;outline-offset:0}}._0ddba371e00f08e0__item svg{fill:currentColor}._9dbb61f738fef838__item-prefix-wrapper{grid-column:1}._1c95618aa3f53546__checkbox-item>._9dbb61f738fef838__item-prefix-wrapper,._907b3b2c0bac288c__radio-item>._9dbb61f738fef838__item-prefix-wrapper{min-width:24px}._1c95618aa3f53546__checkbox-item>._9dbb61f738fef838__item-prefix-wrapper,._907b3b2c0bac288c__radio-item>._9dbb61f738fef838__item-prefix-wrapper,._9dbb61f738fef838__item-prefix-wrapper:not(:empty){margin-inline-end:8px}._9dbb61f738fef838__item-prefix-wrapper{align-items:center;color:var(--wpds-color-foreground-content-neutral-weak,#707070);display:flex;justify-content:center}[aria-disabled=true]>._9dbb61f738fef838__item-prefix-wrapper,[aria-expanded=true]>._9dbb61f738fef838__item-prefix-wrapper,[data-active-item]>._9dbb61f738fef838__item-prefix-wrapper{color:inherit}._660ec9c357c07150__item-content-wrapper{align-items:center;display:flex;gap:12px;grid-column:2;justify-content:space-between;pointer-events:none}._770a0b38cdfaedf6__item-children-wrapper{display:inline-flex;flex:1;flex-direction:column;gap:4px}._230de06499a16d6a__item-suffix-wrapper{align-items:center;color:var(--wpds-color-foreground-content-neutral-weak,#707070);display:flex;flex:0 1 fit-content;gap:12px;justify-content:center;min-width:0;width:fit-content}[aria-disabled=true] :not(.d1697d4eac194ccf__menu) ._230de06499a16d6a__item-suffix-wrapper,[aria-expanded=true] :not(.d1697d4eac194ccf__menu) ._230de06499a16d6a__item-suffix-wrapper,[data-active-item] :not(.d1697d4eac194ccf__menu) ._230de06499a16d6a__item-suffix-wrapper{color:inherit}._4f03d07255fb1141__group{display:contents}._3c03873a0437096f__group-label{grid-column:1/-1;padding-block-end:8px;padding-block-start:12px;padding-inline:12px}._8d5101c1e8ae9465__separator{background-color:var(--wp-components-color-gray-200,var(--wpds-color-stroke-surface-neutral,#dbdbdb));border:none;grid-column:1/-1;height:1px;margin-block:8px;margin-inline:12px;outline:2px solid transparent}._8d5101c1e8ae9465__separator:where(._270e0859ed2eacfc__is-toolbar){background-color:var(--wp-components-color-foreground,var(--wpds-color-foreground-content-neutral,#1e1e1e))}._8908a66c6dd78e61__submenu-chevron-icon{transform:scaleX(1);width:6px}._8908a66c6dd78e61__submenu-chevron-icon:where(._1fcdb1904c00bc4a__is-rtl){transform:scaleX(-1)}._65dd3e907a79f14e__item-label{color:inherit;font-size:13px;line-height:20px}._1d21fdc85865995e__item-help-text{color:var(--wpds-color-foreground-content-neutral-weak,#707070);font-size:12px;line-height:16px;overflow-wrap:anywhere}[aria-disabled=true] :not(.d1697d4eac194ccf__menu) ._1d21fdc85865995e__item-help-text,[aria-expanded=true] :not(.d1697d4eac194ccf__menu) ._1d21fdc85865995e__item-help-text,[data-active-item] :not(.d1697d4eac194ccf__menu) ._1d21fdc85865995e__item-help-text{color:inherit}");
   }
   var style_module_default94 = { "menu": "d1697d4eac194ccf__menu", "menu-surface": "a7db705f8b40de1a__menu-surface", "is-toolbar": "_270e0859ed2eacfc__is-toolbar", "menu-motion-root": "_4fa58cf9712c946c__menu-motion-root", "item": "_0ddba371e00f08e0__item", "item-prefix-wrapper": "_9dbb61f738fef838__item-prefix-wrapper", "checkbox-item": "_1c95618aa3f53546__checkbox-item", "radio-item": "_907b3b2c0bac288c__radio-item", "item-content-wrapper": "_660ec9c357c07150__item-content-wrapper", "item-children-wrapper": "_770a0b38cdfaedf6__item-children-wrapper", "item-suffix-wrapper": "_230de06499a16d6a__item-suffix-wrapper", "group": "_4f03d07255fb1141__group", "group-label": "_3c03873a0437096f__group-label", "separator": "_8d5101c1e8ae9465__separator", "submenu-chevron-icon": "_8908a66c6dd78e61__submenu-chevron-icon", "is-rtl": "_1fcdb1904c00bc4a__is-rtl", "item-label": "_65dd3e907a79f14e__item-label", "item-help-text": "_1d21fdc85865995e__item-help-text" };
-  var Item4 = (0, import_element247.forwardRef)(function UnforwardedItem2({
+  var Item4 = (0, import_element248.forwardRef)(function UnforwardedItem2({
     className,
     prefix,
     suffix,
@@ -76302,7 +76335,7 @@ The screen with id ${screen.id} will not be added.`
     store,
     ...props
   }, ref) {
-    const menuContext = (0, import_element247.useContext)(Context2);
+    const menuContext = (0, import_element248.useContext)(Context2);
     const computedStore = store ?? menuContext?.store;
     const computedHideOnClick = useMenuItemHideOnClick(
       computedStore,
@@ -76335,7 +76368,7 @@ The screen with id ${screen.id} will not be added.`
   });
 
   // packages/components/build-module/menu/checkbox-item.mjs
-  var import_element248 = __toESM(require_element(), 1);
+  var import_element249 = __toESM(require_element(), 1);
   var import_jsx_runtime374 = __toESM(require_jsx_runtime(), 1);
   var STYLE_HASH_ATTRIBUTE128 = "data-wp-hash";
   function getRuntime128() {
@@ -76421,7 +76454,7 @@ The screen with id ${screen.id} will not be added.`
     registerStyle127("cea6a9750f", ".d1697d4eac194ccf__menu{outline:2px solid transparent!important;position:relative;z-index:1000000}.a7db705f8b40de1a__menu-surface{background-color:var(--wp-components-color-background,var(--wpds-color-background-surface-neutral-strong,#fff));border-radius:4px;box-shadow:0 0 0 1px var(--wp-components-color-gray-300,var(--wpds-color-stroke-surface-neutral,#dbdbdb)),0 2px 3px rgba(0,0,0,.05),0 4px 5px rgba(0,0,0,.04),0 12px 12px rgba(0,0,0,.03),0 16px 16px rgba(0,0,0,.02);box-sizing:border-box;display:grid;grid-template-columns:minmax(0,max-content) 1fr;grid-template-rows:auto;max-height:var(--popover-available-height);max-width:320px;min-width:160px;overflow:auto;overscroll-behavior:contain;padding:4px}.a7db705f8b40de1a__menu-surface:where(._270e0859ed2eacfc__is-toolbar){box-shadow:0 0 0 1px var(--wp-components-color-foreground,var(--wpds-color-foreground-content-neutral,#1e1e1e))}@media not (prefers-reduced-motion){._4fa58cf9712c946c__menu-motion-root{transition-duration:var(--wpds-motion-duration-md,.2s),var(--wpds-motion-duration-sm,.1s);transition-property:transform,opacity;transition-timing-function:var(--wpds-motion-easing-expressive,cubic-bezier(.25,0,0,1)),linear;will-change:transform,opacity}._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])){opacity:0}._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-enter]){opacity:1}._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-side=bottom]){transform:translateY(-4px)}._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-side=top]){transform:translateY(4px)}._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-side=left]){transform:translateX(4px)}._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-side=right]){transform:translateX(-4px)}._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-enter][data-side=bottom]),._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-enter][data-side=top]){transform:translateY(0)}._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-enter][data-side=left]),._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-enter][data-side=right]){transform:translateX(0)}}._0ddba371e00f08e0__item{all:unset;align-items:center;box-sizing:border-box;cursor:var(--wpds-cursor-control,pointer);display:grid;grid-column:1/-1;grid-template-columns:minmax(0,max-content) 1fr;min-height:32px;position:relative}@supports (grid-template-columns:subgrid){._0ddba371e00f08e0__item{grid-template-columns:subgrid}}._0ddba371e00f08e0__item{border-radius:2px;color:var(--wpds-color-foreground-interactive-neutral,#1e1e1e);font-family:inherit;font-size:13px;font-weight:400;line-height:20px;outline:none;padding-block:4px;padding-inline:12px;scroll-margin:4px;user-select:none}._0ddba371e00f08e0__item[aria-disabled=true]{color:var(--wpds-color-foreground-interactive-neutral-disabled,#8d8d8d)}._0ddba371e00f08e0__item[aria-disabled=true]:focus-visible{outline:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)) solid var(--focus-color,var(--wpds-color-stroke-focus,var(--wp-admin-theme-color,#3858e9)));outline-offset:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px));outline-offset:0}._0ddba371e00f08e0__item:is(:focus,[data-focus]):not([aria-disabled=true]){background-color:var(--wpds-color-background-interactive-brand-strong-active,color-mix(in oklch,var(--wp-admin-theme-color,#3858e9) 93%,#000));box-shadow:none;color:var(--wpds-color-foreground-interactive-brand-strong-active,#fff);outline:none}@media (forced-colors:active){._0ddba371e00f08e0__item:is(:focus,[data-focus]):not([aria-disabled=true]){background-color:Highlight;color:HighlightText;forced-color-adjust:none}}._0ddba371e00f08e0__item[aria-expanded=true]:not(:focus,[data-focus],[aria-disabled=true]){background-color:var(--wpds-color-background-interactive-neutral-weak-active,#ededed)}@media (forced-colors:active){._0ddba371e00f08e0__item[aria-expanded=true]:not(:focus,[data-focus],[aria-disabled=true]){outline:var(--wpds-border-width-xs,1px) solid GrayText;outline-offset:0}}._0ddba371e00f08e0__item svg{fill:currentColor}._9dbb61f738fef838__item-prefix-wrapper{grid-column:1}._1c95618aa3f53546__checkbox-item>._9dbb61f738fef838__item-prefix-wrapper,._907b3b2c0bac288c__radio-item>._9dbb61f738fef838__item-prefix-wrapper{min-width:24px}._1c95618aa3f53546__checkbox-item>._9dbb61f738fef838__item-prefix-wrapper,._907b3b2c0bac288c__radio-item>._9dbb61f738fef838__item-prefix-wrapper,._9dbb61f738fef838__item-prefix-wrapper:not(:empty){margin-inline-end:8px}._9dbb61f738fef838__item-prefix-wrapper{align-items:center;color:var(--wpds-color-foreground-content-neutral-weak,#707070);display:flex;justify-content:center}[aria-disabled=true]>._9dbb61f738fef838__item-prefix-wrapper,[aria-expanded=true]>._9dbb61f738fef838__item-prefix-wrapper,[data-active-item]>._9dbb61f738fef838__item-prefix-wrapper{color:inherit}._660ec9c357c07150__item-content-wrapper{align-items:center;display:flex;gap:12px;grid-column:2;justify-content:space-between;pointer-events:none}._770a0b38cdfaedf6__item-children-wrapper{display:inline-flex;flex:1;flex-direction:column;gap:4px}._230de06499a16d6a__item-suffix-wrapper{align-items:center;color:var(--wpds-color-foreground-content-neutral-weak,#707070);display:flex;flex:0 1 fit-content;gap:12px;justify-content:center;min-width:0;width:fit-content}[aria-disabled=true] :not(.d1697d4eac194ccf__menu) ._230de06499a16d6a__item-suffix-wrapper,[aria-expanded=true] :not(.d1697d4eac194ccf__menu) ._230de06499a16d6a__item-suffix-wrapper,[data-active-item] :not(.d1697d4eac194ccf__menu) ._230de06499a16d6a__item-suffix-wrapper{color:inherit}._4f03d07255fb1141__group{display:contents}._3c03873a0437096f__group-label{grid-column:1/-1;padding-block-end:8px;padding-block-start:12px;padding-inline:12px}._8d5101c1e8ae9465__separator{background-color:var(--wp-components-color-gray-200,var(--wpds-color-stroke-surface-neutral,#dbdbdb));border:none;grid-column:1/-1;height:1px;margin-block:8px;margin-inline:12px;outline:2px solid transparent}._8d5101c1e8ae9465__separator:where(._270e0859ed2eacfc__is-toolbar){background-color:var(--wp-components-color-foreground,var(--wpds-color-foreground-content-neutral,#1e1e1e))}._8908a66c6dd78e61__submenu-chevron-icon{transform:scaleX(1);width:6px}._8908a66c6dd78e61__submenu-chevron-icon:where(._1fcdb1904c00bc4a__is-rtl){transform:scaleX(-1)}._65dd3e907a79f14e__item-label{color:inherit;font-size:13px;line-height:20px}._1d21fdc85865995e__item-help-text{color:var(--wpds-color-foreground-content-neutral-weak,#707070);font-size:12px;line-height:16px;overflow-wrap:anywhere}[aria-disabled=true] :not(.d1697d4eac194ccf__menu) ._1d21fdc85865995e__item-help-text,[aria-expanded=true] :not(.d1697d4eac194ccf__menu) ._1d21fdc85865995e__item-help-text,[data-active-item] :not(.d1697d4eac194ccf__menu) ._1d21fdc85865995e__item-help-text{color:inherit}");
   }
   var style_module_default95 = { "menu": "d1697d4eac194ccf__menu", "menu-surface": "a7db705f8b40de1a__menu-surface", "is-toolbar": "_270e0859ed2eacfc__is-toolbar", "menu-motion-root": "_4fa58cf9712c946c__menu-motion-root", "item": "_0ddba371e00f08e0__item", "item-prefix-wrapper": "_9dbb61f738fef838__item-prefix-wrapper", "checkbox-item": "_1c95618aa3f53546__checkbox-item", "radio-item": "_907b3b2c0bac288c__radio-item", "item-content-wrapper": "_660ec9c357c07150__item-content-wrapper", "item-children-wrapper": "_770a0b38cdfaedf6__item-children-wrapper", "item-suffix-wrapper": "_230de06499a16d6a__item-suffix-wrapper", "group": "_4f03d07255fb1141__group", "group-label": "_3c03873a0437096f__group-label", "separator": "_8d5101c1e8ae9465__separator", "submenu-chevron-icon": "_8908a66c6dd78e61__submenu-chevron-icon", "is-rtl": "_1fcdb1904c00bc4a__is-rtl", "item-label": "_65dd3e907a79f14e__item-label", "item-help-text": "_1d21fdc85865995e__item-help-text" };
-  var CheckboxItem2 = (0, import_element248.forwardRef)(function UnforwardedCheckboxItem({
+  var CheckboxItem2 = (0, import_element249.forwardRef)(function UnforwardedCheckboxItem({
     className,
     suffix,
     children,
@@ -76429,7 +76462,7 @@ The screen with id ${screen.id} will not be added.`
     hideOnClick = false,
     ...props
   }, ref) {
-    const menuContext = (0, import_element248.useContext)(Context2);
+    const menuContext = (0, import_element249.useContext)(Context2);
     const store = menuContext?.store;
     const computedHideOnClick = useMenuItemHideOnClick(store, hideOnClick);
     if (!store) {
@@ -76471,7 +76504,7 @@ The screen with id ${screen.id} will not be added.`
   });
 
   // packages/components/build-module/menu/radio-item.mjs
-  var import_element249 = __toESM(require_element(), 1);
+  var import_element250 = __toESM(require_element(), 1);
   var import_primitives35 = __toESM(require_primitives(), 1);
   var import_jsx_runtime375 = __toESM(require_jsx_runtime(), 1);
   var STYLE_HASH_ATTRIBUTE129 = "data-wp-hash";
@@ -76559,7 +76592,7 @@ The screen with id ${screen.id} will not be added.`
   }
   var style_module_default96 = { "menu": "d1697d4eac194ccf__menu", "menu-surface": "a7db705f8b40de1a__menu-surface", "is-toolbar": "_270e0859ed2eacfc__is-toolbar", "menu-motion-root": "_4fa58cf9712c946c__menu-motion-root", "item": "_0ddba371e00f08e0__item", "item-prefix-wrapper": "_9dbb61f738fef838__item-prefix-wrapper", "checkbox-item": "_1c95618aa3f53546__checkbox-item", "radio-item": "_907b3b2c0bac288c__radio-item", "item-content-wrapper": "_660ec9c357c07150__item-content-wrapper", "item-children-wrapper": "_770a0b38cdfaedf6__item-children-wrapper", "item-suffix-wrapper": "_230de06499a16d6a__item-suffix-wrapper", "group": "_4f03d07255fb1141__group", "group-label": "_3c03873a0437096f__group-label", "separator": "_8d5101c1e8ae9465__separator", "submenu-chevron-icon": "_8908a66c6dd78e61__submenu-chevron-icon", "is-rtl": "_1fcdb1904c00bc4a__is-rtl", "item-label": "_65dd3e907a79f14e__item-label", "item-help-text": "_1d21fdc85865995e__item-help-text" };
   var radioCheck2 = /* @__PURE__ */ (0, import_jsx_runtime375.jsx)(import_primitives35.SVG, { xmlns: "http://www.w3.org/2000/svg", viewBox: "0 0 24 24", children: /* @__PURE__ */ (0, import_jsx_runtime375.jsx)(import_primitives35.Circle, { cx: 12, cy: 12, r: 3 }) });
-  var RadioItem2 = (0, import_element249.forwardRef)(function UnforwardedRadioItem({
+  var RadioItem2 = (0, import_element250.forwardRef)(function UnforwardedRadioItem({
     className,
     suffix,
     children,
@@ -76567,7 +76600,7 @@ The screen with id ${screen.id} will not be added.`
     hideOnClick = false,
     ...props
   }, ref) {
-    const menuContext = (0, import_element249.useContext)(Context2);
+    const menuContext = (0, import_element250.useContext)(Context2);
     const store = menuContext?.store;
     const computedHideOnClick = useMenuItemHideOnClick(store, hideOnClick);
     if (!store) {
@@ -76605,7 +76638,7 @@ The screen with id ${screen.id} will not be added.`
   });
 
   // packages/components/build-module/menu/group.mjs
-  var import_element250 = __toESM(require_element(), 1);
+  var import_element251 = __toESM(require_element(), 1);
   var import_jsx_runtime376 = __toESM(require_jsx_runtime(), 1);
   var STYLE_HASH_ATTRIBUTE130 = "data-wp-hash";
   function getRuntime130() {
@@ -76691,8 +76724,8 @@ The screen with id ${screen.id} will not be added.`
     registerStyle129("cea6a9750f", ".d1697d4eac194ccf__menu{outline:2px solid transparent!important;position:relative;z-index:1000000}.a7db705f8b40de1a__menu-surface{background-color:var(--wp-components-color-background,var(--wpds-color-background-surface-neutral-strong,#fff));border-radius:4px;box-shadow:0 0 0 1px var(--wp-components-color-gray-300,var(--wpds-color-stroke-surface-neutral,#dbdbdb)),0 2px 3px rgba(0,0,0,.05),0 4px 5px rgba(0,0,0,.04),0 12px 12px rgba(0,0,0,.03),0 16px 16px rgba(0,0,0,.02);box-sizing:border-box;display:grid;grid-template-columns:minmax(0,max-content) 1fr;grid-template-rows:auto;max-height:var(--popover-available-height);max-width:320px;min-width:160px;overflow:auto;overscroll-behavior:contain;padding:4px}.a7db705f8b40de1a__menu-surface:where(._270e0859ed2eacfc__is-toolbar){box-shadow:0 0 0 1px var(--wp-components-color-foreground,var(--wpds-color-foreground-content-neutral,#1e1e1e))}@media not (prefers-reduced-motion){._4fa58cf9712c946c__menu-motion-root{transition-duration:var(--wpds-motion-duration-md,.2s),var(--wpds-motion-duration-sm,.1s);transition-property:transform,opacity;transition-timing-function:var(--wpds-motion-easing-expressive,cubic-bezier(.25,0,0,1)),linear;will-change:transform,opacity}._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])){opacity:0}._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-enter]){opacity:1}._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-side=bottom]){transform:translateY(-4px)}._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-side=top]){transform:translateY(4px)}._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-side=left]){transform:translateX(4px)}._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-side=right]){transform:translateX(-4px)}._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-enter][data-side=bottom]),._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-enter][data-side=top]){transform:translateY(0)}._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-enter][data-side=left]),._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-enter][data-side=right]){transform:translateX(0)}}._0ddba371e00f08e0__item{all:unset;align-items:center;box-sizing:border-box;cursor:var(--wpds-cursor-control,pointer);display:grid;grid-column:1/-1;grid-template-columns:minmax(0,max-content) 1fr;min-height:32px;position:relative}@supports (grid-template-columns:subgrid){._0ddba371e00f08e0__item{grid-template-columns:subgrid}}._0ddba371e00f08e0__item{border-radius:2px;color:var(--wpds-color-foreground-interactive-neutral,#1e1e1e);font-family:inherit;font-size:13px;font-weight:400;line-height:20px;outline:none;padding-block:4px;padding-inline:12px;scroll-margin:4px;user-select:none}._0ddba371e00f08e0__item[aria-disabled=true]{color:var(--wpds-color-foreground-interactive-neutral-disabled,#8d8d8d)}._0ddba371e00f08e0__item[aria-disabled=true]:focus-visible{outline:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)) solid var(--focus-color,var(--wpds-color-stroke-focus,var(--wp-admin-theme-color,#3858e9)));outline-offset:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px));outline-offset:0}._0ddba371e00f08e0__item:is(:focus,[data-focus]):not([aria-disabled=true]){background-color:var(--wpds-color-background-interactive-brand-strong-active,color-mix(in oklch,var(--wp-admin-theme-color,#3858e9) 93%,#000));box-shadow:none;color:var(--wpds-color-foreground-interactive-brand-strong-active,#fff);outline:none}@media (forced-colors:active){._0ddba371e00f08e0__item:is(:focus,[data-focus]):not([aria-disabled=true]){background-color:Highlight;color:HighlightText;forced-color-adjust:none}}._0ddba371e00f08e0__item[aria-expanded=true]:not(:focus,[data-focus],[aria-disabled=true]){background-color:var(--wpds-color-background-interactive-neutral-weak-active,#ededed)}@media (forced-colors:active){._0ddba371e00f08e0__item[aria-expanded=true]:not(:focus,[data-focus],[aria-disabled=true]){outline:var(--wpds-border-width-xs,1px) solid GrayText;outline-offset:0}}._0ddba371e00f08e0__item svg{fill:currentColor}._9dbb61f738fef838__item-prefix-wrapper{grid-column:1}._1c95618aa3f53546__checkbox-item>._9dbb61f738fef838__item-prefix-wrapper,._907b3b2c0bac288c__radio-item>._9dbb61f738fef838__item-prefix-wrapper{min-width:24px}._1c95618aa3f53546__checkbox-item>._9dbb61f738fef838__item-prefix-wrapper,._907b3b2c0bac288c__radio-item>._9dbb61f738fef838__item-prefix-wrapper,._9dbb61f738fef838__item-prefix-wrapper:not(:empty){margin-inline-end:8px}._9dbb61f738fef838__item-prefix-wrapper{align-items:center;color:var(--wpds-color-foreground-content-neutral-weak,#707070);display:flex;justify-content:center}[aria-disabled=true]>._9dbb61f738fef838__item-prefix-wrapper,[aria-expanded=true]>._9dbb61f738fef838__item-prefix-wrapper,[data-active-item]>._9dbb61f738fef838__item-prefix-wrapper{color:inherit}._660ec9c357c07150__item-content-wrapper{align-items:center;display:flex;gap:12px;grid-column:2;justify-content:space-between;pointer-events:none}._770a0b38cdfaedf6__item-children-wrapper{display:inline-flex;flex:1;flex-direction:column;gap:4px}._230de06499a16d6a__item-suffix-wrapper{align-items:center;color:var(--wpds-color-foreground-content-neutral-weak,#707070);display:flex;flex:0 1 fit-content;gap:12px;justify-content:center;min-width:0;width:fit-content}[aria-disabled=true] :not(.d1697d4eac194ccf__menu) ._230de06499a16d6a__item-suffix-wrapper,[aria-expanded=true] :not(.d1697d4eac194ccf__menu) ._230de06499a16d6a__item-suffix-wrapper,[data-active-item] :not(.d1697d4eac194ccf__menu) ._230de06499a16d6a__item-suffix-wrapper{color:inherit}._4f03d07255fb1141__group{display:contents}._3c03873a0437096f__group-label{grid-column:1/-1;padding-block-end:8px;padding-block-start:12px;padding-inline:12px}._8d5101c1e8ae9465__separator{background-color:var(--wp-components-color-gray-200,var(--wpds-color-stroke-surface-neutral,#dbdbdb));border:none;grid-column:1/-1;height:1px;margin-block:8px;margin-inline:12px;outline:2px solid transparent}._8d5101c1e8ae9465__separator:where(._270e0859ed2eacfc__is-toolbar){background-color:var(--wp-components-color-foreground,var(--wpds-color-foreground-content-neutral,#1e1e1e))}._8908a66c6dd78e61__submenu-chevron-icon{transform:scaleX(1);width:6px}._8908a66c6dd78e61__submenu-chevron-icon:where(._1fcdb1904c00bc4a__is-rtl){transform:scaleX(-1)}._65dd3e907a79f14e__item-label{color:inherit;font-size:13px;line-height:20px}._1d21fdc85865995e__item-help-text{color:var(--wpds-color-foreground-content-neutral-weak,#707070);font-size:12px;line-height:16px;overflow-wrap:anywhere}[aria-disabled=true] :not(.d1697d4eac194ccf__menu) ._1d21fdc85865995e__item-help-text,[aria-expanded=true] :not(.d1697d4eac194ccf__menu) ._1d21fdc85865995e__item-help-text,[data-active-item] :not(.d1697d4eac194ccf__menu) ._1d21fdc85865995e__item-help-text{color:inherit}");
   }
   var style_module_default97 = { "menu": "d1697d4eac194ccf__menu", "menu-surface": "a7db705f8b40de1a__menu-surface", "is-toolbar": "_270e0859ed2eacfc__is-toolbar", "menu-motion-root": "_4fa58cf9712c946c__menu-motion-root", "item": "_0ddba371e00f08e0__item", "item-prefix-wrapper": "_9dbb61f738fef838__item-prefix-wrapper", "checkbox-item": "_1c95618aa3f53546__checkbox-item", "radio-item": "_907b3b2c0bac288c__radio-item", "item-content-wrapper": "_660ec9c357c07150__item-content-wrapper", "item-children-wrapper": "_770a0b38cdfaedf6__item-children-wrapper", "item-suffix-wrapper": "_230de06499a16d6a__item-suffix-wrapper", "group": "_4f03d07255fb1141__group", "group-label": "_3c03873a0437096f__group-label", "separator": "_8d5101c1e8ae9465__separator", "submenu-chevron-icon": "_8908a66c6dd78e61__submenu-chevron-icon", "is-rtl": "_1fcdb1904c00bc4a__is-rtl", "item-label": "_65dd3e907a79f14e__item-label", "item-help-text": "_1d21fdc85865995e__item-help-text" };
-  var Group5 = (0, import_element250.forwardRef)(function UnforwardedGroup2({ className, ...props }, ref) {
-    const menuContext = (0, import_element250.useContext)(Context2);
+  var Group5 = (0, import_element251.forwardRef)(function UnforwardedGroup2({ className, ...props }, ref) {
+    const menuContext = (0, import_element251.useContext)(Context2);
     if (!menuContext?.store) {
       throw new Error(
         "Menu.Group can only be rendered inside a Menu component"
@@ -76710,7 +76743,7 @@ The screen with id ${screen.id} will not be added.`
   });
 
   // packages/components/build-module/menu/group-label.mjs
-  var import_element251 = __toESM(require_element(), 1);
+  var import_element252 = __toESM(require_element(), 1);
   var import_jsx_runtime377 = __toESM(require_jsx_runtime(), 1);
   var STYLE_HASH_ATTRIBUTE131 = "data-wp-hash";
   function getRuntime131() {
@@ -76796,8 +76829,8 @@ The screen with id ${screen.id} will not be added.`
     registerStyle130("cea6a9750f", ".d1697d4eac194ccf__menu{outline:2px solid transparent!important;position:relative;z-index:1000000}.a7db705f8b40de1a__menu-surface{background-color:var(--wp-components-color-background,var(--wpds-color-background-surface-neutral-strong,#fff));border-radius:4px;box-shadow:0 0 0 1px var(--wp-components-color-gray-300,var(--wpds-color-stroke-surface-neutral,#dbdbdb)),0 2px 3px rgba(0,0,0,.05),0 4px 5px rgba(0,0,0,.04),0 12px 12px rgba(0,0,0,.03),0 16px 16px rgba(0,0,0,.02);box-sizing:border-box;display:grid;grid-template-columns:minmax(0,max-content) 1fr;grid-template-rows:auto;max-height:var(--popover-available-height);max-width:320px;min-width:160px;overflow:auto;overscroll-behavior:contain;padding:4px}.a7db705f8b40de1a__menu-surface:where(._270e0859ed2eacfc__is-toolbar){box-shadow:0 0 0 1px var(--wp-components-color-foreground,var(--wpds-color-foreground-content-neutral,#1e1e1e))}@media not (prefers-reduced-motion){._4fa58cf9712c946c__menu-motion-root{transition-duration:var(--wpds-motion-duration-md,.2s),var(--wpds-motion-duration-sm,.1s);transition-property:transform,opacity;transition-timing-function:var(--wpds-motion-easing-expressive,cubic-bezier(.25,0,0,1)),linear;will-change:transform,opacity}._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])){opacity:0}._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-enter]){opacity:1}._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-side=bottom]){transform:translateY(-4px)}._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-side=top]){transform:translateY(4px)}._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-side=left]){transform:translateX(4px)}._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-side=right]){transform:translateX(-4px)}._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-enter][data-side=bottom]),._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-enter][data-side=top]){transform:translateY(0)}._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-enter][data-side=left]),._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-enter][data-side=right]){transform:translateX(0)}}._0ddba371e00f08e0__item{all:unset;align-items:center;box-sizing:border-box;cursor:var(--wpds-cursor-control,pointer);display:grid;grid-column:1/-1;grid-template-columns:minmax(0,max-content) 1fr;min-height:32px;position:relative}@supports (grid-template-columns:subgrid){._0ddba371e00f08e0__item{grid-template-columns:subgrid}}._0ddba371e00f08e0__item{border-radius:2px;color:var(--wpds-color-foreground-interactive-neutral,#1e1e1e);font-family:inherit;font-size:13px;font-weight:400;line-height:20px;outline:none;padding-block:4px;padding-inline:12px;scroll-margin:4px;user-select:none}._0ddba371e00f08e0__item[aria-disabled=true]{color:var(--wpds-color-foreground-interactive-neutral-disabled,#8d8d8d)}._0ddba371e00f08e0__item[aria-disabled=true]:focus-visible{outline:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)) solid var(--focus-color,var(--wpds-color-stroke-focus,var(--wp-admin-theme-color,#3858e9)));outline-offset:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px));outline-offset:0}._0ddba371e00f08e0__item:is(:focus,[data-focus]):not([aria-disabled=true]){background-color:var(--wpds-color-background-interactive-brand-strong-active,color-mix(in oklch,var(--wp-admin-theme-color,#3858e9) 93%,#000));box-shadow:none;color:var(--wpds-color-foreground-interactive-brand-strong-active,#fff);outline:none}@media (forced-colors:active){._0ddba371e00f08e0__item:is(:focus,[data-focus]):not([aria-disabled=true]){background-color:Highlight;color:HighlightText;forced-color-adjust:none}}._0ddba371e00f08e0__item[aria-expanded=true]:not(:focus,[data-focus],[aria-disabled=true]){background-color:var(--wpds-color-background-interactive-neutral-weak-active,#ededed)}@media (forced-colors:active){._0ddba371e00f08e0__item[aria-expanded=true]:not(:focus,[data-focus],[aria-disabled=true]){outline:var(--wpds-border-width-xs,1px) solid GrayText;outline-offset:0}}._0ddba371e00f08e0__item svg{fill:currentColor}._9dbb61f738fef838__item-prefix-wrapper{grid-column:1}._1c95618aa3f53546__checkbox-item>._9dbb61f738fef838__item-prefix-wrapper,._907b3b2c0bac288c__radio-item>._9dbb61f738fef838__item-prefix-wrapper{min-width:24px}._1c95618aa3f53546__checkbox-item>._9dbb61f738fef838__item-prefix-wrapper,._907b3b2c0bac288c__radio-item>._9dbb61f738fef838__item-prefix-wrapper,._9dbb61f738fef838__item-prefix-wrapper:not(:empty){margin-inline-end:8px}._9dbb61f738fef838__item-prefix-wrapper{align-items:center;color:var(--wpds-color-foreground-content-neutral-weak,#707070);display:flex;justify-content:center}[aria-disabled=true]>._9dbb61f738fef838__item-prefix-wrapper,[aria-expanded=true]>._9dbb61f738fef838__item-prefix-wrapper,[data-active-item]>._9dbb61f738fef838__item-prefix-wrapper{color:inherit}._660ec9c357c07150__item-content-wrapper{align-items:center;display:flex;gap:12px;grid-column:2;justify-content:space-between;pointer-events:none}._770a0b38cdfaedf6__item-children-wrapper{display:inline-flex;flex:1;flex-direction:column;gap:4px}._230de06499a16d6a__item-suffix-wrapper{align-items:center;color:var(--wpds-color-foreground-content-neutral-weak,#707070);display:flex;flex:0 1 fit-content;gap:12px;justify-content:center;min-width:0;width:fit-content}[aria-disabled=true] :not(.d1697d4eac194ccf__menu) ._230de06499a16d6a__item-suffix-wrapper,[aria-expanded=true] :not(.d1697d4eac194ccf__menu) ._230de06499a16d6a__item-suffix-wrapper,[data-active-item] :not(.d1697d4eac194ccf__menu) ._230de06499a16d6a__item-suffix-wrapper{color:inherit}._4f03d07255fb1141__group{display:contents}._3c03873a0437096f__group-label{grid-column:1/-1;padding-block-end:8px;padding-block-start:12px;padding-inline:12px}._8d5101c1e8ae9465__separator{background-color:var(--wp-components-color-gray-200,var(--wpds-color-stroke-surface-neutral,#dbdbdb));border:none;grid-column:1/-1;height:1px;margin-block:8px;margin-inline:12px;outline:2px solid transparent}._8d5101c1e8ae9465__separator:where(._270e0859ed2eacfc__is-toolbar){background-color:var(--wp-components-color-foreground,var(--wpds-color-foreground-content-neutral,#1e1e1e))}._8908a66c6dd78e61__submenu-chevron-icon{transform:scaleX(1);width:6px}._8908a66c6dd78e61__submenu-chevron-icon:where(._1fcdb1904c00bc4a__is-rtl){transform:scaleX(-1)}._65dd3e907a79f14e__item-label{color:inherit;font-size:13px;line-height:20px}._1d21fdc85865995e__item-help-text{color:var(--wpds-color-foreground-content-neutral-weak,#707070);font-size:12px;line-height:16px;overflow-wrap:anywhere}[aria-disabled=true] :not(.d1697d4eac194ccf__menu) ._1d21fdc85865995e__item-help-text,[aria-expanded=true] :not(.d1697d4eac194ccf__menu) ._1d21fdc85865995e__item-help-text,[data-active-item] :not(.d1697d4eac194ccf__menu) ._1d21fdc85865995e__item-help-text{color:inherit}");
   }
   var style_module_default98 = { "menu": "d1697d4eac194ccf__menu", "menu-surface": "a7db705f8b40de1a__menu-surface", "is-toolbar": "_270e0859ed2eacfc__is-toolbar", "menu-motion-root": "_4fa58cf9712c946c__menu-motion-root", "item": "_0ddba371e00f08e0__item", "item-prefix-wrapper": "_9dbb61f738fef838__item-prefix-wrapper", "checkbox-item": "_1c95618aa3f53546__checkbox-item", "radio-item": "_907b3b2c0bac288c__radio-item", "item-content-wrapper": "_660ec9c357c07150__item-content-wrapper", "item-children-wrapper": "_770a0b38cdfaedf6__item-children-wrapper", "item-suffix-wrapper": "_230de06499a16d6a__item-suffix-wrapper", "group": "_4f03d07255fb1141__group", "group-label": "_3c03873a0437096f__group-label", "separator": "_8d5101c1e8ae9465__separator", "submenu-chevron-icon": "_8908a66c6dd78e61__submenu-chevron-icon", "is-rtl": "_1fcdb1904c00bc4a__is-rtl", "item-label": "_65dd3e907a79f14e__item-label", "item-help-text": "_1d21fdc85865995e__item-help-text" };
-  var GroupLabel5 = (0, import_element251.forwardRef)(function Group6({ className, ...props }, ref) {
-    const menuContext = (0, import_element251.useContext)(Context2);
+  var GroupLabel5 = (0, import_element252.forwardRef)(function Group6({ className, ...props }, ref) {
+    const menuContext = (0, import_element252.useContext)(Context2);
     if (!menuContext?.store) {
       throw new Error(
         "Menu.GroupLabel can only be rendered inside a Menu component"
@@ -76828,7 +76861,7 @@ The screen with id ${screen.id} will not be added.`
   });
 
   // packages/components/build-module/menu/separator.mjs
-  var import_element252 = __toESM(require_element(), 1);
+  var import_element253 = __toESM(require_element(), 1);
   var import_jsx_runtime378 = __toESM(require_jsx_runtime(), 1);
   var STYLE_HASH_ATTRIBUTE132 = "data-wp-hash";
   function getRuntime132() {
@@ -76914,8 +76947,8 @@ The screen with id ${screen.id} will not be added.`
     registerStyle131("cea6a9750f", ".d1697d4eac194ccf__menu{outline:2px solid transparent!important;position:relative;z-index:1000000}.a7db705f8b40de1a__menu-surface{background-color:var(--wp-components-color-background,var(--wpds-color-background-surface-neutral-strong,#fff));border-radius:4px;box-shadow:0 0 0 1px var(--wp-components-color-gray-300,var(--wpds-color-stroke-surface-neutral,#dbdbdb)),0 2px 3px rgba(0,0,0,.05),0 4px 5px rgba(0,0,0,.04),0 12px 12px rgba(0,0,0,.03),0 16px 16px rgba(0,0,0,.02);box-sizing:border-box;display:grid;grid-template-columns:minmax(0,max-content) 1fr;grid-template-rows:auto;max-height:var(--popover-available-height);max-width:320px;min-width:160px;overflow:auto;overscroll-behavior:contain;padding:4px}.a7db705f8b40de1a__menu-surface:where(._270e0859ed2eacfc__is-toolbar){box-shadow:0 0 0 1px var(--wp-components-color-foreground,var(--wpds-color-foreground-content-neutral,#1e1e1e))}@media not (prefers-reduced-motion){._4fa58cf9712c946c__menu-motion-root{transition-duration:var(--wpds-motion-duration-md,.2s),var(--wpds-motion-duration-sm,.1s);transition-property:transform,opacity;transition-timing-function:var(--wpds-motion-easing-expressive,cubic-bezier(.25,0,0,1)),linear;will-change:transform,opacity}._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])){opacity:0}._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-enter]){opacity:1}._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-side=bottom]){transform:translateY(-4px)}._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-side=top]){transform:translateY(4px)}._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-side=left]){transform:translateX(4px)}._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-side=right]){transform:translateX(-4px)}._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-enter][data-side=bottom]),._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-enter][data-side=top]){transform:translateY(0)}._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-enter][data-side=left]),._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-enter][data-side=right]){transform:translateX(0)}}._0ddba371e00f08e0__item{all:unset;align-items:center;box-sizing:border-box;cursor:var(--wpds-cursor-control,pointer);display:grid;grid-column:1/-1;grid-template-columns:minmax(0,max-content) 1fr;min-height:32px;position:relative}@supports (grid-template-columns:subgrid){._0ddba371e00f08e0__item{grid-template-columns:subgrid}}._0ddba371e00f08e0__item{border-radius:2px;color:var(--wpds-color-foreground-interactive-neutral,#1e1e1e);font-family:inherit;font-size:13px;font-weight:400;line-height:20px;outline:none;padding-block:4px;padding-inline:12px;scroll-margin:4px;user-select:none}._0ddba371e00f08e0__item[aria-disabled=true]{color:var(--wpds-color-foreground-interactive-neutral-disabled,#8d8d8d)}._0ddba371e00f08e0__item[aria-disabled=true]:focus-visible{outline:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)) solid var(--focus-color,var(--wpds-color-stroke-focus,var(--wp-admin-theme-color,#3858e9)));outline-offset:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px));outline-offset:0}._0ddba371e00f08e0__item:is(:focus,[data-focus]):not([aria-disabled=true]){background-color:var(--wpds-color-background-interactive-brand-strong-active,color-mix(in oklch,var(--wp-admin-theme-color,#3858e9) 93%,#000));box-shadow:none;color:var(--wpds-color-foreground-interactive-brand-strong-active,#fff);outline:none}@media (forced-colors:active){._0ddba371e00f08e0__item:is(:focus,[data-focus]):not([aria-disabled=true]){background-color:Highlight;color:HighlightText;forced-color-adjust:none}}._0ddba371e00f08e0__item[aria-expanded=true]:not(:focus,[data-focus],[aria-disabled=true]){background-color:var(--wpds-color-background-interactive-neutral-weak-active,#ededed)}@media (forced-colors:active){._0ddba371e00f08e0__item[aria-expanded=true]:not(:focus,[data-focus],[aria-disabled=true]){outline:var(--wpds-border-width-xs,1px) solid GrayText;outline-offset:0}}._0ddba371e00f08e0__item svg{fill:currentColor}._9dbb61f738fef838__item-prefix-wrapper{grid-column:1}._1c95618aa3f53546__checkbox-item>._9dbb61f738fef838__item-prefix-wrapper,._907b3b2c0bac288c__radio-item>._9dbb61f738fef838__item-prefix-wrapper{min-width:24px}._1c95618aa3f53546__checkbox-item>._9dbb61f738fef838__item-prefix-wrapper,._907b3b2c0bac288c__radio-item>._9dbb61f738fef838__item-prefix-wrapper,._9dbb61f738fef838__item-prefix-wrapper:not(:empty){margin-inline-end:8px}._9dbb61f738fef838__item-prefix-wrapper{align-items:center;color:var(--wpds-color-foreground-content-neutral-weak,#707070);display:flex;justify-content:center}[aria-disabled=true]>._9dbb61f738fef838__item-prefix-wrapper,[aria-expanded=true]>._9dbb61f738fef838__item-prefix-wrapper,[data-active-item]>._9dbb61f738fef838__item-prefix-wrapper{color:inherit}._660ec9c357c07150__item-content-wrapper{align-items:center;display:flex;gap:12px;grid-column:2;justify-content:space-between;pointer-events:none}._770a0b38cdfaedf6__item-children-wrapper{display:inline-flex;flex:1;flex-direction:column;gap:4px}._230de06499a16d6a__item-suffix-wrapper{align-items:center;color:var(--wpds-color-foreground-content-neutral-weak,#707070);display:flex;flex:0 1 fit-content;gap:12px;justify-content:center;min-width:0;width:fit-content}[aria-disabled=true] :not(.d1697d4eac194ccf__menu) ._230de06499a16d6a__item-suffix-wrapper,[aria-expanded=true] :not(.d1697d4eac194ccf__menu) ._230de06499a16d6a__item-suffix-wrapper,[data-active-item] :not(.d1697d4eac194ccf__menu) ._230de06499a16d6a__item-suffix-wrapper{color:inherit}._4f03d07255fb1141__group{display:contents}._3c03873a0437096f__group-label{grid-column:1/-1;padding-block-end:8px;padding-block-start:12px;padding-inline:12px}._8d5101c1e8ae9465__separator{background-color:var(--wp-components-color-gray-200,var(--wpds-color-stroke-surface-neutral,#dbdbdb));border:none;grid-column:1/-1;height:1px;margin-block:8px;margin-inline:12px;outline:2px solid transparent}._8d5101c1e8ae9465__separator:where(._270e0859ed2eacfc__is-toolbar){background-color:var(--wp-components-color-foreground,var(--wpds-color-foreground-content-neutral,#1e1e1e))}._8908a66c6dd78e61__submenu-chevron-icon{transform:scaleX(1);width:6px}._8908a66c6dd78e61__submenu-chevron-icon:where(._1fcdb1904c00bc4a__is-rtl){transform:scaleX(-1)}._65dd3e907a79f14e__item-label{color:inherit;font-size:13px;line-height:20px}._1d21fdc85865995e__item-help-text{color:var(--wpds-color-foreground-content-neutral-weak,#707070);font-size:12px;line-height:16px;overflow-wrap:anywhere}[aria-disabled=true] :not(.d1697d4eac194ccf__menu) ._1d21fdc85865995e__item-help-text,[aria-expanded=true] :not(.d1697d4eac194ccf__menu) ._1d21fdc85865995e__item-help-text,[data-active-item] :not(.d1697d4eac194ccf__menu) ._1d21fdc85865995e__item-help-text{color:inherit}");
   }
   var style_module_default99 = { "menu": "d1697d4eac194ccf__menu", "menu-surface": "a7db705f8b40de1a__menu-surface", "is-toolbar": "_270e0859ed2eacfc__is-toolbar", "menu-motion-root": "_4fa58cf9712c946c__menu-motion-root", "item": "_0ddba371e00f08e0__item", "item-prefix-wrapper": "_9dbb61f738fef838__item-prefix-wrapper", "checkbox-item": "_1c95618aa3f53546__checkbox-item", "radio-item": "_907b3b2c0bac288c__radio-item", "item-content-wrapper": "_660ec9c357c07150__item-content-wrapper", "item-children-wrapper": "_770a0b38cdfaedf6__item-children-wrapper", "item-suffix-wrapper": "_230de06499a16d6a__item-suffix-wrapper", "group": "_4f03d07255fb1141__group", "group-label": "_3c03873a0437096f__group-label", "separator": "_8d5101c1e8ae9465__separator", "submenu-chevron-icon": "_8908a66c6dd78e61__submenu-chevron-icon", "is-rtl": "_1fcdb1904c00bc4a__is-rtl", "item-label": "_65dd3e907a79f14e__item-label", "item-help-text": "_1d21fdc85865995e__item-help-text" };
-  var Separator6 = (0, import_element252.forwardRef)(function UnforwardedSeparator({ className, ...props }, ref) {
-    const menuContext = (0, import_element252.useContext)(Context2);
+  var Separator6 = (0, import_element253.forwardRef)(function UnforwardedSeparator({ className, ...props }, ref) {
+    const menuContext = (0, import_element253.useContext)(Context2);
     if (!menuContext?.store) {
       throw new Error(
         "Menu.Separator can only be rendered inside a Menu component"
@@ -76935,7 +76968,7 @@ The screen with id ${screen.id} will not be added.`
   });
 
   // packages/components/build-module/menu/item-label.mjs
-  var import_element253 = __toESM(require_element(), 1);
+  var import_element254 = __toESM(require_element(), 1);
   var import_jsx_runtime379 = __toESM(require_jsx_runtime(), 1);
   var STYLE_HASH_ATTRIBUTE133 = "data-wp-hash";
   function getRuntime133() {
@@ -77021,8 +77054,8 @@ The screen with id ${screen.id} will not be added.`
     registerStyle132("cea6a9750f", ".d1697d4eac194ccf__menu{outline:2px solid transparent!important;position:relative;z-index:1000000}.a7db705f8b40de1a__menu-surface{background-color:var(--wp-components-color-background,var(--wpds-color-background-surface-neutral-strong,#fff));border-radius:4px;box-shadow:0 0 0 1px var(--wp-components-color-gray-300,var(--wpds-color-stroke-surface-neutral,#dbdbdb)),0 2px 3px rgba(0,0,0,.05),0 4px 5px rgba(0,0,0,.04),0 12px 12px rgba(0,0,0,.03),0 16px 16px rgba(0,0,0,.02);box-sizing:border-box;display:grid;grid-template-columns:minmax(0,max-content) 1fr;grid-template-rows:auto;max-height:var(--popover-available-height);max-width:320px;min-width:160px;overflow:auto;overscroll-behavior:contain;padding:4px}.a7db705f8b40de1a__menu-surface:where(._270e0859ed2eacfc__is-toolbar){box-shadow:0 0 0 1px var(--wp-components-color-foreground,var(--wpds-color-foreground-content-neutral,#1e1e1e))}@media not (prefers-reduced-motion){._4fa58cf9712c946c__menu-motion-root{transition-duration:var(--wpds-motion-duration-md,.2s),var(--wpds-motion-duration-sm,.1s);transition-property:transform,opacity;transition-timing-function:var(--wpds-motion-easing-expressive,cubic-bezier(.25,0,0,1)),linear;will-change:transform,opacity}._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])){opacity:0}._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-enter]){opacity:1}._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-side=bottom]){transform:translateY(-4px)}._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-side=top]){transform:translateY(4px)}._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-side=left]){transform:translateX(4px)}._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-side=right]){transform:translateX(-4px)}._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-enter][data-side=bottom]),._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-enter][data-side=top]){transform:translateY(0)}._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-enter][data-side=left]),._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-enter][data-side=right]){transform:translateX(0)}}._0ddba371e00f08e0__item{all:unset;align-items:center;box-sizing:border-box;cursor:var(--wpds-cursor-control,pointer);display:grid;grid-column:1/-1;grid-template-columns:minmax(0,max-content) 1fr;min-height:32px;position:relative}@supports (grid-template-columns:subgrid){._0ddba371e00f08e0__item{grid-template-columns:subgrid}}._0ddba371e00f08e0__item{border-radius:2px;color:var(--wpds-color-foreground-interactive-neutral,#1e1e1e);font-family:inherit;font-size:13px;font-weight:400;line-height:20px;outline:none;padding-block:4px;padding-inline:12px;scroll-margin:4px;user-select:none}._0ddba371e00f08e0__item[aria-disabled=true]{color:var(--wpds-color-foreground-interactive-neutral-disabled,#8d8d8d)}._0ddba371e00f08e0__item[aria-disabled=true]:focus-visible{outline:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)) solid var(--focus-color,var(--wpds-color-stroke-focus,var(--wp-admin-theme-color,#3858e9)));outline-offset:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px));outline-offset:0}._0ddba371e00f08e0__item:is(:focus,[data-focus]):not([aria-disabled=true]){background-color:var(--wpds-color-background-interactive-brand-strong-active,color-mix(in oklch,var(--wp-admin-theme-color,#3858e9) 93%,#000));box-shadow:none;color:var(--wpds-color-foreground-interactive-brand-strong-active,#fff);outline:none}@media (forced-colors:active){._0ddba371e00f08e0__item:is(:focus,[data-focus]):not([aria-disabled=true]){background-color:Highlight;color:HighlightText;forced-color-adjust:none}}._0ddba371e00f08e0__item[aria-expanded=true]:not(:focus,[data-focus],[aria-disabled=true]){background-color:var(--wpds-color-background-interactive-neutral-weak-active,#ededed)}@media (forced-colors:active){._0ddba371e00f08e0__item[aria-expanded=true]:not(:focus,[data-focus],[aria-disabled=true]){outline:var(--wpds-border-width-xs,1px) solid GrayText;outline-offset:0}}._0ddba371e00f08e0__item svg{fill:currentColor}._9dbb61f738fef838__item-prefix-wrapper{grid-column:1}._1c95618aa3f53546__checkbox-item>._9dbb61f738fef838__item-prefix-wrapper,._907b3b2c0bac288c__radio-item>._9dbb61f738fef838__item-prefix-wrapper{min-width:24px}._1c95618aa3f53546__checkbox-item>._9dbb61f738fef838__item-prefix-wrapper,._907b3b2c0bac288c__radio-item>._9dbb61f738fef838__item-prefix-wrapper,._9dbb61f738fef838__item-prefix-wrapper:not(:empty){margin-inline-end:8px}._9dbb61f738fef838__item-prefix-wrapper{align-items:center;color:var(--wpds-color-foreground-content-neutral-weak,#707070);display:flex;justify-content:center}[aria-disabled=true]>._9dbb61f738fef838__item-prefix-wrapper,[aria-expanded=true]>._9dbb61f738fef838__item-prefix-wrapper,[data-active-item]>._9dbb61f738fef838__item-prefix-wrapper{color:inherit}._660ec9c357c07150__item-content-wrapper{align-items:center;display:flex;gap:12px;grid-column:2;justify-content:space-between;pointer-events:none}._770a0b38cdfaedf6__item-children-wrapper{display:inline-flex;flex:1;flex-direction:column;gap:4px}._230de06499a16d6a__item-suffix-wrapper{align-items:center;color:var(--wpds-color-foreground-content-neutral-weak,#707070);display:flex;flex:0 1 fit-content;gap:12px;justify-content:center;min-width:0;width:fit-content}[aria-disabled=true] :not(.d1697d4eac194ccf__menu) ._230de06499a16d6a__item-suffix-wrapper,[aria-expanded=true] :not(.d1697d4eac194ccf__menu) ._230de06499a16d6a__item-suffix-wrapper,[data-active-item] :not(.d1697d4eac194ccf__menu) ._230de06499a16d6a__item-suffix-wrapper{color:inherit}._4f03d07255fb1141__group{display:contents}._3c03873a0437096f__group-label{grid-column:1/-1;padding-block-end:8px;padding-block-start:12px;padding-inline:12px}._8d5101c1e8ae9465__separator{background-color:var(--wp-components-color-gray-200,var(--wpds-color-stroke-surface-neutral,#dbdbdb));border:none;grid-column:1/-1;height:1px;margin-block:8px;margin-inline:12px;outline:2px solid transparent}._8d5101c1e8ae9465__separator:where(._270e0859ed2eacfc__is-toolbar){background-color:var(--wp-components-color-foreground,var(--wpds-color-foreground-content-neutral,#1e1e1e))}._8908a66c6dd78e61__submenu-chevron-icon{transform:scaleX(1);width:6px}._8908a66c6dd78e61__submenu-chevron-icon:where(._1fcdb1904c00bc4a__is-rtl){transform:scaleX(-1)}._65dd3e907a79f14e__item-label{color:inherit;font-size:13px;line-height:20px}._1d21fdc85865995e__item-help-text{color:var(--wpds-color-foreground-content-neutral-weak,#707070);font-size:12px;line-height:16px;overflow-wrap:anywhere}[aria-disabled=true] :not(.d1697d4eac194ccf__menu) ._1d21fdc85865995e__item-help-text,[aria-expanded=true] :not(.d1697d4eac194ccf__menu) ._1d21fdc85865995e__item-help-text,[data-active-item] :not(.d1697d4eac194ccf__menu) ._1d21fdc85865995e__item-help-text{color:inherit}");
   }
   var style_module_default100 = { "menu": "d1697d4eac194ccf__menu", "menu-surface": "a7db705f8b40de1a__menu-surface", "is-toolbar": "_270e0859ed2eacfc__is-toolbar", "menu-motion-root": "_4fa58cf9712c946c__menu-motion-root", "item": "_0ddba371e00f08e0__item", "item-prefix-wrapper": "_9dbb61f738fef838__item-prefix-wrapper", "checkbox-item": "_1c95618aa3f53546__checkbox-item", "radio-item": "_907b3b2c0bac288c__radio-item", "item-content-wrapper": "_660ec9c357c07150__item-content-wrapper", "item-children-wrapper": "_770a0b38cdfaedf6__item-children-wrapper", "item-suffix-wrapper": "_230de06499a16d6a__item-suffix-wrapper", "group": "_4f03d07255fb1141__group", "group-label": "_3c03873a0437096f__group-label", "separator": "_8d5101c1e8ae9465__separator", "submenu-chevron-icon": "_8908a66c6dd78e61__submenu-chevron-icon", "is-rtl": "_1fcdb1904c00bc4a__is-rtl", "item-label": "_65dd3e907a79f14e__item-label", "item-help-text": "_1d21fdc85865995e__item-help-text" };
-  var ItemLabel3 = (0, import_element253.forwardRef)(function UnforwardedItemLabel2({ className, ...props }, ref) {
-    const menuContext = (0, import_element253.useContext)(Context2);
+  var ItemLabel3 = (0, import_element254.forwardRef)(function UnforwardedItemLabel2({ className, ...props }, ref) {
+    const menuContext = (0, import_element254.useContext)(Context2);
     if (!menuContext?.store) {
       throw new Error(
         "Menu.ItemLabel can only be rendered inside a Menu component"
@@ -77040,7 +77073,7 @@ The screen with id ${screen.id} will not be added.`
   });
 
   // packages/components/build-module/menu/item-help-text.mjs
-  var import_element254 = __toESM(require_element(), 1);
+  var import_element255 = __toESM(require_element(), 1);
   var import_jsx_runtime380 = __toESM(require_jsx_runtime(), 1);
   var STYLE_HASH_ATTRIBUTE134 = "data-wp-hash";
   function getRuntime134() {
@@ -77126,8 +77159,8 @@ The screen with id ${screen.id} will not be added.`
     registerStyle133("cea6a9750f", ".d1697d4eac194ccf__menu{outline:2px solid transparent!important;position:relative;z-index:1000000}.a7db705f8b40de1a__menu-surface{background-color:var(--wp-components-color-background,var(--wpds-color-background-surface-neutral-strong,#fff));border-radius:4px;box-shadow:0 0 0 1px var(--wp-components-color-gray-300,var(--wpds-color-stroke-surface-neutral,#dbdbdb)),0 2px 3px rgba(0,0,0,.05),0 4px 5px rgba(0,0,0,.04),0 12px 12px rgba(0,0,0,.03),0 16px 16px rgba(0,0,0,.02);box-sizing:border-box;display:grid;grid-template-columns:minmax(0,max-content) 1fr;grid-template-rows:auto;max-height:var(--popover-available-height);max-width:320px;min-width:160px;overflow:auto;overscroll-behavior:contain;padding:4px}.a7db705f8b40de1a__menu-surface:where(._270e0859ed2eacfc__is-toolbar){box-shadow:0 0 0 1px var(--wp-components-color-foreground,var(--wpds-color-foreground-content-neutral,#1e1e1e))}@media not (prefers-reduced-motion){._4fa58cf9712c946c__menu-motion-root{transition-duration:var(--wpds-motion-duration-md,.2s),var(--wpds-motion-duration-sm,.1s);transition-property:transform,opacity;transition-timing-function:var(--wpds-motion-easing-expressive,cubic-bezier(.25,0,0,1)),linear;will-change:transform,opacity}._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])){opacity:0}._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-enter]){opacity:1}._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-side=bottom]){transform:translateY(-4px)}._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-side=top]){transform:translateY(4px)}._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-side=left]){transform:translateX(4px)}._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-side=right]){transform:translateX(-4px)}._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-enter][data-side=bottom]),._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-enter][data-side=top]){transform:translateY(0)}._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-enter][data-side=left]),._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-enter][data-side=right]){transform:translateX(0)}}._0ddba371e00f08e0__item{all:unset;align-items:center;box-sizing:border-box;cursor:var(--wpds-cursor-control,pointer);display:grid;grid-column:1/-1;grid-template-columns:minmax(0,max-content) 1fr;min-height:32px;position:relative}@supports (grid-template-columns:subgrid){._0ddba371e00f08e0__item{grid-template-columns:subgrid}}._0ddba371e00f08e0__item{border-radius:2px;color:var(--wpds-color-foreground-interactive-neutral,#1e1e1e);font-family:inherit;font-size:13px;font-weight:400;line-height:20px;outline:none;padding-block:4px;padding-inline:12px;scroll-margin:4px;user-select:none}._0ddba371e00f08e0__item[aria-disabled=true]{color:var(--wpds-color-foreground-interactive-neutral-disabled,#8d8d8d)}._0ddba371e00f08e0__item[aria-disabled=true]:focus-visible{outline:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)) solid var(--focus-color,var(--wpds-color-stroke-focus,var(--wp-admin-theme-color,#3858e9)));outline-offset:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px));outline-offset:0}._0ddba371e00f08e0__item:is(:focus,[data-focus]):not([aria-disabled=true]){background-color:var(--wpds-color-background-interactive-brand-strong-active,color-mix(in oklch,var(--wp-admin-theme-color,#3858e9) 93%,#000));box-shadow:none;color:var(--wpds-color-foreground-interactive-brand-strong-active,#fff);outline:none}@media (forced-colors:active){._0ddba371e00f08e0__item:is(:focus,[data-focus]):not([aria-disabled=true]){background-color:Highlight;color:HighlightText;forced-color-adjust:none}}._0ddba371e00f08e0__item[aria-expanded=true]:not(:focus,[data-focus],[aria-disabled=true]){background-color:var(--wpds-color-background-interactive-neutral-weak-active,#ededed)}@media (forced-colors:active){._0ddba371e00f08e0__item[aria-expanded=true]:not(:focus,[data-focus],[aria-disabled=true]){outline:var(--wpds-border-width-xs,1px) solid GrayText;outline-offset:0}}._0ddba371e00f08e0__item svg{fill:currentColor}._9dbb61f738fef838__item-prefix-wrapper{grid-column:1}._1c95618aa3f53546__checkbox-item>._9dbb61f738fef838__item-prefix-wrapper,._907b3b2c0bac288c__radio-item>._9dbb61f738fef838__item-prefix-wrapper{min-width:24px}._1c95618aa3f53546__checkbox-item>._9dbb61f738fef838__item-prefix-wrapper,._907b3b2c0bac288c__radio-item>._9dbb61f738fef838__item-prefix-wrapper,._9dbb61f738fef838__item-prefix-wrapper:not(:empty){margin-inline-end:8px}._9dbb61f738fef838__item-prefix-wrapper{align-items:center;color:var(--wpds-color-foreground-content-neutral-weak,#707070);display:flex;justify-content:center}[aria-disabled=true]>._9dbb61f738fef838__item-prefix-wrapper,[aria-expanded=true]>._9dbb61f738fef838__item-prefix-wrapper,[data-active-item]>._9dbb61f738fef838__item-prefix-wrapper{color:inherit}._660ec9c357c07150__item-content-wrapper{align-items:center;display:flex;gap:12px;grid-column:2;justify-content:space-between;pointer-events:none}._770a0b38cdfaedf6__item-children-wrapper{display:inline-flex;flex:1;flex-direction:column;gap:4px}._230de06499a16d6a__item-suffix-wrapper{align-items:center;color:var(--wpds-color-foreground-content-neutral-weak,#707070);display:flex;flex:0 1 fit-content;gap:12px;justify-content:center;min-width:0;width:fit-content}[aria-disabled=true] :not(.d1697d4eac194ccf__menu) ._230de06499a16d6a__item-suffix-wrapper,[aria-expanded=true] :not(.d1697d4eac194ccf__menu) ._230de06499a16d6a__item-suffix-wrapper,[data-active-item] :not(.d1697d4eac194ccf__menu) ._230de06499a16d6a__item-suffix-wrapper{color:inherit}._4f03d07255fb1141__group{display:contents}._3c03873a0437096f__group-label{grid-column:1/-1;padding-block-end:8px;padding-block-start:12px;padding-inline:12px}._8d5101c1e8ae9465__separator{background-color:var(--wp-components-color-gray-200,var(--wpds-color-stroke-surface-neutral,#dbdbdb));border:none;grid-column:1/-1;height:1px;margin-block:8px;margin-inline:12px;outline:2px solid transparent}._8d5101c1e8ae9465__separator:where(._270e0859ed2eacfc__is-toolbar){background-color:var(--wp-components-color-foreground,var(--wpds-color-foreground-content-neutral,#1e1e1e))}._8908a66c6dd78e61__submenu-chevron-icon{transform:scaleX(1);width:6px}._8908a66c6dd78e61__submenu-chevron-icon:where(._1fcdb1904c00bc4a__is-rtl){transform:scaleX(-1)}._65dd3e907a79f14e__item-label{color:inherit;font-size:13px;line-height:20px}._1d21fdc85865995e__item-help-text{color:var(--wpds-color-foreground-content-neutral-weak,#707070);font-size:12px;line-height:16px;overflow-wrap:anywhere}[aria-disabled=true] :not(.d1697d4eac194ccf__menu) ._1d21fdc85865995e__item-help-text,[aria-expanded=true] :not(.d1697d4eac194ccf__menu) ._1d21fdc85865995e__item-help-text,[data-active-item] :not(.d1697d4eac194ccf__menu) ._1d21fdc85865995e__item-help-text{color:inherit}");
   }
   var style_module_default101 = { "menu": "d1697d4eac194ccf__menu", "menu-surface": "a7db705f8b40de1a__menu-surface", "is-toolbar": "_270e0859ed2eacfc__is-toolbar", "menu-motion-root": "_4fa58cf9712c946c__menu-motion-root", "item": "_0ddba371e00f08e0__item", "item-prefix-wrapper": "_9dbb61f738fef838__item-prefix-wrapper", "checkbox-item": "_1c95618aa3f53546__checkbox-item", "radio-item": "_907b3b2c0bac288c__radio-item", "item-content-wrapper": "_660ec9c357c07150__item-content-wrapper", "item-children-wrapper": "_770a0b38cdfaedf6__item-children-wrapper", "item-suffix-wrapper": "_230de06499a16d6a__item-suffix-wrapper", "group": "_4f03d07255fb1141__group", "group-label": "_3c03873a0437096f__group-label", "separator": "_8d5101c1e8ae9465__separator", "submenu-chevron-icon": "_8908a66c6dd78e61__submenu-chevron-icon", "is-rtl": "_1fcdb1904c00bc4a__is-rtl", "item-label": "_65dd3e907a79f14e__item-label", "item-help-text": "_1d21fdc85865995e__item-help-text" };
-  var ItemHelpText = (0, import_element254.forwardRef)(function UnforwardedItemHelpText({ className, ...props }, ref) {
-    const menuContext = (0, import_element254.useContext)(Context2);
+  var ItemHelpText = (0, import_element255.forwardRef)(function UnforwardedItemHelpText({ className, ...props }, ref) {
+    const menuContext = (0, import_element255.useContext)(Context2);
     if (!menuContext?.store) {
       throw new Error(
         "Menu.ItemHelpText can only be rendered inside a Menu component"
@@ -77145,10 +77178,10 @@ The screen with id ${screen.id} will not be added.`
   });
 
   // packages/components/build-module/menu/trigger-button.mjs
-  var import_element255 = __toESM(require_element(), 1);
+  var import_element256 = __toESM(require_element(), 1);
   var import_jsx_runtime381 = __toESM(require_jsx_runtime(), 1);
-  var TriggerButton = (0, import_element255.forwardRef)(function UnforwardedTriggerButton({ children, disabled: disabled2 = false, ...props }, ref) {
-    const menuContext = (0, import_element255.useContext)(Context2);
+  var TriggerButton = (0, import_element256.forwardRef)(function UnforwardedTriggerButton({ children, disabled: disabled2 = false, ...props }, ref) {
+    const menuContext = (0, import_element256.useContext)(Context2);
     if (!menuContext?.store) {
       throw new Error(
         "Menu.TriggerButton can only be rendered inside a Menu component"
@@ -77172,7 +77205,7 @@ The screen with id ${screen.id} will not be added.`
   });
 
   // packages/components/build-module/menu/submenu-trigger-item.mjs
-  var import_element256 = __toESM(require_element(), 1);
+  var import_element257 = __toESM(require_element(), 1);
   var import_i18n81 = __toESM(require_i18n(), 1);
   var import_jsx_runtime382 = __toESM(require_jsx_runtime(), 1);
   var STYLE_HASH_ATTRIBUTE135 = "data-wp-hash";
@@ -77259,8 +77292,8 @@ The screen with id ${screen.id} will not be added.`
     registerStyle134("cea6a9750f", ".d1697d4eac194ccf__menu{outline:2px solid transparent!important;position:relative;z-index:1000000}.a7db705f8b40de1a__menu-surface{background-color:var(--wp-components-color-background,var(--wpds-color-background-surface-neutral-strong,#fff));border-radius:4px;box-shadow:0 0 0 1px var(--wp-components-color-gray-300,var(--wpds-color-stroke-surface-neutral,#dbdbdb)),0 2px 3px rgba(0,0,0,.05),0 4px 5px rgba(0,0,0,.04),0 12px 12px rgba(0,0,0,.03),0 16px 16px rgba(0,0,0,.02);box-sizing:border-box;display:grid;grid-template-columns:minmax(0,max-content) 1fr;grid-template-rows:auto;max-height:var(--popover-available-height);max-width:320px;min-width:160px;overflow:auto;overscroll-behavior:contain;padding:4px}.a7db705f8b40de1a__menu-surface:where(._270e0859ed2eacfc__is-toolbar){box-shadow:0 0 0 1px var(--wp-components-color-foreground,var(--wpds-color-foreground-content-neutral,#1e1e1e))}@media not (prefers-reduced-motion){._4fa58cf9712c946c__menu-motion-root{transition-duration:var(--wpds-motion-duration-md,.2s),var(--wpds-motion-duration-sm,.1s);transition-property:transform,opacity;transition-timing-function:var(--wpds-motion-easing-expressive,cubic-bezier(.25,0,0,1)),linear;will-change:transform,opacity}._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])){opacity:0}._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-enter]){opacity:1}._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-side=bottom]){transform:translateY(-4px)}._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-side=top]){transform:translateY(4px)}._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-side=left]){transform:translateX(4px)}._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-side=right]){transform:translateX(-4px)}._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-enter][data-side=bottom]),._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-enter][data-side=top]){transform:translateY(0)}._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-enter][data-side=left]),._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-enter][data-side=right]){transform:translateX(0)}}._0ddba371e00f08e0__item{all:unset;align-items:center;box-sizing:border-box;cursor:var(--wpds-cursor-control,pointer);display:grid;grid-column:1/-1;grid-template-columns:minmax(0,max-content) 1fr;min-height:32px;position:relative}@supports (grid-template-columns:subgrid){._0ddba371e00f08e0__item{grid-template-columns:subgrid}}._0ddba371e00f08e0__item{border-radius:2px;color:var(--wpds-color-foreground-interactive-neutral,#1e1e1e);font-family:inherit;font-size:13px;font-weight:400;line-height:20px;outline:none;padding-block:4px;padding-inline:12px;scroll-margin:4px;user-select:none}._0ddba371e00f08e0__item[aria-disabled=true]{color:var(--wpds-color-foreground-interactive-neutral-disabled,#8d8d8d)}._0ddba371e00f08e0__item[aria-disabled=true]:focus-visible{outline:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)) solid var(--focus-color,var(--wpds-color-stroke-focus,var(--wp-admin-theme-color,#3858e9)));outline-offset:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px));outline-offset:0}._0ddba371e00f08e0__item:is(:focus,[data-focus]):not([aria-disabled=true]){background-color:var(--wpds-color-background-interactive-brand-strong-active,color-mix(in oklch,var(--wp-admin-theme-color,#3858e9) 93%,#000));box-shadow:none;color:var(--wpds-color-foreground-interactive-brand-strong-active,#fff);outline:none}@media (forced-colors:active){._0ddba371e00f08e0__item:is(:focus,[data-focus]):not([aria-disabled=true]){background-color:Highlight;color:HighlightText;forced-color-adjust:none}}._0ddba371e00f08e0__item[aria-expanded=true]:not(:focus,[data-focus],[aria-disabled=true]){background-color:var(--wpds-color-background-interactive-neutral-weak-active,#ededed)}@media (forced-colors:active){._0ddba371e00f08e0__item[aria-expanded=true]:not(:focus,[data-focus],[aria-disabled=true]){outline:var(--wpds-border-width-xs,1px) solid GrayText;outline-offset:0}}._0ddba371e00f08e0__item svg{fill:currentColor}._9dbb61f738fef838__item-prefix-wrapper{grid-column:1}._1c95618aa3f53546__checkbox-item>._9dbb61f738fef838__item-prefix-wrapper,._907b3b2c0bac288c__radio-item>._9dbb61f738fef838__item-prefix-wrapper{min-width:24px}._1c95618aa3f53546__checkbox-item>._9dbb61f738fef838__item-prefix-wrapper,._907b3b2c0bac288c__radio-item>._9dbb61f738fef838__item-prefix-wrapper,._9dbb61f738fef838__item-prefix-wrapper:not(:empty){margin-inline-end:8px}._9dbb61f738fef838__item-prefix-wrapper{align-items:center;color:var(--wpds-color-foreground-content-neutral-weak,#707070);display:flex;justify-content:center}[aria-disabled=true]>._9dbb61f738fef838__item-prefix-wrapper,[aria-expanded=true]>._9dbb61f738fef838__item-prefix-wrapper,[data-active-item]>._9dbb61f738fef838__item-prefix-wrapper{color:inherit}._660ec9c357c07150__item-content-wrapper{align-items:center;display:flex;gap:12px;grid-column:2;justify-content:space-between;pointer-events:none}._770a0b38cdfaedf6__item-children-wrapper{display:inline-flex;flex:1;flex-direction:column;gap:4px}._230de06499a16d6a__item-suffix-wrapper{align-items:center;color:var(--wpds-color-foreground-content-neutral-weak,#707070);display:flex;flex:0 1 fit-content;gap:12px;justify-content:center;min-width:0;width:fit-content}[aria-disabled=true] :not(.d1697d4eac194ccf__menu) ._230de06499a16d6a__item-suffix-wrapper,[aria-expanded=true] :not(.d1697d4eac194ccf__menu) ._230de06499a16d6a__item-suffix-wrapper,[data-active-item] :not(.d1697d4eac194ccf__menu) ._230de06499a16d6a__item-suffix-wrapper{color:inherit}._4f03d07255fb1141__group{display:contents}._3c03873a0437096f__group-label{grid-column:1/-1;padding-block-end:8px;padding-block-start:12px;padding-inline:12px}._8d5101c1e8ae9465__separator{background-color:var(--wp-components-color-gray-200,var(--wpds-color-stroke-surface-neutral,#dbdbdb));border:none;grid-column:1/-1;height:1px;margin-block:8px;margin-inline:12px;outline:2px solid transparent}._8d5101c1e8ae9465__separator:where(._270e0859ed2eacfc__is-toolbar){background-color:var(--wp-components-color-foreground,var(--wpds-color-foreground-content-neutral,#1e1e1e))}._8908a66c6dd78e61__submenu-chevron-icon{transform:scaleX(1);width:6px}._8908a66c6dd78e61__submenu-chevron-icon:where(._1fcdb1904c00bc4a__is-rtl){transform:scaleX(-1)}._65dd3e907a79f14e__item-label{color:inherit;font-size:13px;line-height:20px}._1d21fdc85865995e__item-help-text{color:var(--wpds-color-foreground-content-neutral-weak,#707070);font-size:12px;line-height:16px;overflow-wrap:anywhere}[aria-disabled=true] :not(.d1697d4eac194ccf__menu) ._1d21fdc85865995e__item-help-text,[aria-expanded=true] :not(.d1697d4eac194ccf__menu) ._1d21fdc85865995e__item-help-text,[data-active-item] :not(.d1697d4eac194ccf__menu) ._1d21fdc85865995e__item-help-text{color:inherit}");
   }
   var style_module_default102 = { "menu": "d1697d4eac194ccf__menu", "menu-surface": "a7db705f8b40de1a__menu-surface", "is-toolbar": "_270e0859ed2eacfc__is-toolbar", "menu-motion-root": "_4fa58cf9712c946c__menu-motion-root", "item": "_0ddba371e00f08e0__item", "item-prefix-wrapper": "_9dbb61f738fef838__item-prefix-wrapper", "checkbox-item": "_1c95618aa3f53546__checkbox-item", "radio-item": "_907b3b2c0bac288c__radio-item", "item-content-wrapper": "_660ec9c357c07150__item-content-wrapper", "item-children-wrapper": "_770a0b38cdfaedf6__item-children-wrapper", "item-suffix-wrapper": "_230de06499a16d6a__item-suffix-wrapper", "group": "_4f03d07255fb1141__group", "group-label": "_3c03873a0437096f__group-label", "separator": "_8d5101c1e8ae9465__separator", "submenu-chevron-icon": "_8908a66c6dd78e61__submenu-chevron-icon", "is-rtl": "_1fcdb1904c00bc4a__is-rtl", "item-label": "_65dd3e907a79f14e__item-label", "item-help-text": "_1d21fdc85865995e__item-help-text" };
-  var SubmenuTriggerItem = (0, import_element256.forwardRef)(function UnforwardedSubmenuTriggerItem({ suffix, ...otherProps }, ref) {
-    const menuContext = (0, import_element256.useContext)(Context2);
+  var SubmenuTriggerItem = (0, import_element257.forwardRef)(function UnforwardedSubmenuTriggerItem({ suffix, ...otherProps }, ref) {
+    const menuContext = (0, import_element257.useContext)(Context2);
     if (!menuContext?.store.parent) {
       throw new Error(
         "Menu.SubmenuTriggerItem can only be rendered inside a nested Menu component"
@@ -77300,7 +77333,7 @@ The screen with id ${screen.id} will not be added.`
   });
 
   // packages/components/build-module/menu/popover.mjs
-  var import_element257 = __toESM(require_element(), 1);
+  var import_element258 = __toESM(require_element(), 1);
   var import_jsx_runtime383 = __toESM(require_jsx_runtime(), 1);
   var STYLE_HASH_ATTRIBUTE136 = "data-wp-hash";
   function getRuntime136() {
@@ -77386,13 +77419,13 @@ The screen with id ${screen.id} will not be added.`
     registerStyle135("cea6a9750f", ".d1697d4eac194ccf__menu{outline:2px solid transparent!important;position:relative;z-index:1000000}.a7db705f8b40de1a__menu-surface{background-color:var(--wp-components-color-background,var(--wpds-color-background-surface-neutral-strong,#fff));border-radius:4px;box-shadow:0 0 0 1px var(--wp-components-color-gray-300,var(--wpds-color-stroke-surface-neutral,#dbdbdb)),0 2px 3px rgba(0,0,0,.05),0 4px 5px rgba(0,0,0,.04),0 12px 12px rgba(0,0,0,.03),0 16px 16px rgba(0,0,0,.02);box-sizing:border-box;display:grid;grid-template-columns:minmax(0,max-content) 1fr;grid-template-rows:auto;max-height:var(--popover-available-height);max-width:320px;min-width:160px;overflow:auto;overscroll-behavior:contain;padding:4px}.a7db705f8b40de1a__menu-surface:where(._270e0859ed2eacfc__is-toolbar){box-shadow:0 0 0 1px var(--wp-components-color-foreground,var(--wpds-color-foreground-content-neutral,#1e1e1e))}@media not (prefers-reduced-motion){._4fa58cf9712c946c__menu-motion-root{transition-duration:var(--wpds-motion-duration-md,.2s),var(--wpds-motion-duration-sm,.1s);transition-property:transform,opacity;transition-timing-function:var(--wpds-motion-easing-expressive,cubic-bezier(.25,0,0,1)),linear;will-change:transform,opacity}._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])){opacity:0}._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-enter]){opacity:1}._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-side=bottom]){transform:translateY(-4px)}._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-side=top]){transform:translateY(4px)}._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-side=left]){transform:translateX(4px)}._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-side=right]){transform:translateX(-4px)}._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-enter][data-side=bottom]),._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-enter][data-side=top]){transform:translateY(0)}._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-enter][data-side=left]),._4fa58cf9712c946c__menu-motion-root:not(:has(>.a7db705f8b40de1a__menu-surface[data-submenu])):has(>.a7db705f8b40de1a__menu-surface[data-enter][data-side=right]){transform:translateX(0)}}._0ddba371e00f08e0__item{all:unset;align-items:center;box-sizing:border-box;cursor:var(--wpds-cursor-control,pointer);display:grid;grid-column:1/-1;grid-template-columns:minmax(0,max-content) 1fr;min-height:32px;position:relative}@supports (grid-template-columns:subgrid){._0ddba371e00f08e0__item{grid-template-columns:subgrid}}._0ddba371e00f08e0__item{border-radius:2px;color:var(--wpds-color-foreground-interactive-neutral,#1e1e1e);font-family:inherit;font-size:13px;font-weight:400;line-height:20px;outline:none;padding-block:4px;padding-inline:12px;scroll-margin:4px;user-select:none}._0ddba371e00f08e0__item[aria-disabled=true]{color:var(--wpds-color-foreground-interactive-neutral-disabled,#8d8d8d)}._0ddba371e00f08e0__item[aria-disabled=true]:focus-visible{outline:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)) solid var(--focus-color,var(--wpds-color-stroke-focus,var(--wp-admin-theme-color,#3858e9)));outline-offset:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px));outline-offset:0}._0ddba371e00f08e0__item:is(:focus,[data-focus]):not([aria-disabled=true]){background-color:var(--wpds-color-background-interactive-brand-strong-active,color-mix(in oklch,var(--wp-admin-theme-color,#3858e9) 93%,#000));box-shadow:none;color:var(--wpds-color-foreground-interactive-brand-strong-active,#fff);outline:none}@media (forced-colors:active){._0ddba371e00f08e0__item:is(:focus,[data-focus]):not([aria-disabled=true]){background-color:Highlight;color:HighlightText;forced-color-adjust:none}}._0ddba371e00f08e0__item[aria-expanded=true]:not(:focus,[data-focus],[aria-disabled=true]){background-color:var(--wpds-color-background-interactive-neutral-weak-active,#ededed)}@media (forced-colors:active){._0ddba371e00f08e0__item[aria-expanded=true]:not(:focus,[data-focus],[aria-disabled=true]){outline:var(--wpds-border-width-xs,1px) solid GrayText;outline-offset:0}}._0ddba371e00f08e0__item svg{fill:currentColor}._9dbb61f738fef838__item-prefix-wrapper{grid-column:1}._1c95618aa3f53546__checkbox-item>._9dbb61f738fef838__item-prefix-wrapper,._907b3b2c0bac288c__radio-item>._9dbb61f738fef838__item-prefix-wrapper{min-width:24px}._1c95618aa3f53546__checkbox-item>._9dbb61f738fef838__item-prefix-wrapper,._907b3b2c0bac288c__radio-item>._9dbb61f738fef838__item-prefix-wrapper,._9dbb61f738fef838__item-prefix-wrapper:not(:empty){margin-inline-end:8px}._9dbb61f738fef838__item-prefix-wrapper{align-items:center;color:var(--wpds-color-foreground-content-neutral-weak,#707070);display:flex;justify-content:center}[aria-disabled=true]>._9dbb61f738fef838__item-prefix-wrapper,[aria-expanded=true]>._9dbb61f738fef838__item-prefix-wrapper,[data-active-item]>._9dbb61f738fef838__item-prefix-wrapper{color:inherit}._660ec9c357c07150__item-content-wrapper{align-items:center;display:flex;gap:12px;grid-column:2;justify-content:space-between;pointer-events:none}._770a0b38cdfaedf6__item-children-wrapper{display:inline-flex;flex:1;flex-direction:column;gap:4px}._230de06499a16d6a__item-suffix-wrapper{align-items:center;color:var(--wpds-color-foreground-content-neutral-weak,#707070);display:flex;flex:0 1 fit-content;gap:12px;justify-content:center;min-width:0;width:fit-content}[aria-disabled=true] :not(.d1697d4eac194ccf__menu) ._230de06499a16d6a__item-suffix-wrapper,[aria-expanded=true] :not(.d1697d4eac194ccf__menu) ._230de06499a16d6a__item-suffix-wrapper,[data-active-item] :not(.d1697d4eac194ccf__menu) ._230de06499a16d6a__item-suffix-wrapper{color:inherit}._4f03d07255fb1141__group{display:contents}._3c03873a0437096f__group-label{grid-column:1/-1;padding-block-end:8px;padding-block-start:12px;padding-inline:12px}._8d5101c1e8ae9465__separator{background-color:var(--wp-components-color-gray-200,var(--wpds-color-stroke-surface-neutral,#dbdbdb));border:none;grid-column:1/-1;height:1px;margin-block:8px;margin-inline:12px;outline:2px solid transparent}._8d5101c1e8ae9465__separator:where(._270e0859ed2eacfc__is-toolbar){background-color:var(--wp-components-color-foreground,var(--wpds-color-foreground-content-neutral,#1e1e1e))}._8908a66c6dd78e61__submenu-chevron-icon{transform:scaleX(1);width:6px}._8908a66c6dd78e61__submenu-chevron-icon:where(._1fcdb1904c00bc4a__is-rtl){transform:scaleX(-1)}._65dd3e907a79f14e__item-label{color:inherit;font-size:13px;line-height:20px}._1d21fdc85865995e__item-help-text{color:var(--wpds-color-foreground-content-neutral-weak,#707070);font-size:12px;line-height:16px;overflow-wrap:anywhere}[aria-disabled=true] :not(.d1697d4eac194ccf__menu) ._1d21fdc85865995e__item-help-text,[aria-expanded=true] :not(.d1697d4eac194ccf__menu) ._1d21fdc85865995e__item-help-text,[data-active-item] :not(.d1697d4eac194ccf__menu) ._1d21fdc85865995e__item-help-text{color:inherit}");
   }
   var style_module_default103 = { "menu": "d1697d4eac194ccf__menu", "menu-surface": "a7db705f8b40de1a__menu-surface", "is-toolbar": "_270e0859ed2eacfc__is-toolbar", "menu-motion-root": "_4fa58cf9712c946c__menu-motion-root", "item": "_0ddba371e00f08e0__item", "item-prefix-wrapper": "_9dbb61f738fef838__item-prefix-wrapper", "checkbox-item": "_1c95618aa3f53546__checkbox-item", "radio-item": "_907b3b2c0bac288c__radio-item", "item-content-wrapper": "_660ec9c357c07150__item-content-wrapper", "item-children-wrapper": "_770a0b38cdfaedf6__item-children-wrapper", "item-suffix-wrapper": "_230de06499a16d6a__item-suffix-wrapper", "group": "_4f03d07255fb1141__group", "group-label": "_3c03873a0437096f__group-label", "separator": "_8d5101c1e8ae9465__separator", "submenu-chevron-icon": "_8908a66c6dd78e61__submenu-chevron-icon", "is-rtl": "_1fcdb1904c00bc4a__is-rtl", "item-label": "_65dd3e907a79f14e__item-label", "item-help-text": "_1d21fdc85865995e__item-help-text" };
-  var Popover4 = (0, import_element257.forwardRef)(function UnforwardedPopover2({ gutter, shift: shift4, modal = true, ...otherProps }, ref) {
-    const menuContext = (0, import_element257.useContext)(Context2);
+  var Popover4 = (0, import_element258.forwardRef)(function UnforwardedPopover2({ gutter, shift: shift4, modal = true, ...otherProps }, ref) {
+    const menuContext = (0, import_element258.useContext)(Context2);
     const appliedPlacementSide = useStoreState(
       menuContext?.store,
       "currentPlacement"
     )?.split("-")[0];
-    const hideOnEscape = (0, import_element257.useCallback)(
+    const hideOnEscape = (0, import_element258.useCallback)(
       (event) => {
         event.preventDefault();
         return true;
@@ -77400,7 +77433,7 @@ The screen with id ${screen.id} will not be added.`
       []
     );
     const computedDirection = useStoreState(menuContext?.store, "rtl") ? "rtl" : "ltr";
-    const wrapperProps = (0, import_element257.useMemo)(
+    const wrapperProps = (0, import_element258.useMemo)(
       () => ({
         dir: computedDirection,
         style: {
@@ -77414,7 +77447,7 @@ The screen with id ${screen.id} will not be added.`
         "Menu.Popover can only be rendered inside a Menu component"
       );
     }
-    const renderMenu = (0, import_element257.useCallback)(
+    const renderMenu = (0, import_element258.useCallback)(
       (htmlProps) => /* @__PURE__ */ (0, import_jsx_runtime383.jsx)("div", { className: style_module_default103["menu-motion-root"], children: /* @__PURE__ */ (0, import_jsx_runtime383.jsx)(
         "div",
         {
@@ -77463,7 +77496,7 @@ The screen with id ${screen.id} will not be added.`
       // From internal components context
       variant
     } = useContextSystem(props, "Menu");
-    const parentContext = (0, import_element258.useContext)(Context2);
+    const parentContext = (0, import_element259.useContext)(Context2);
     const rtl = (0, import_i18n82.isRTL)();
     let computedPlacement = placement ?? (parentContext?.store ? "right-start" : "bottom-start");
     if (rtl) {
@@ -77490,7 +77523,7 @@ The screen with id ${screen.id} will not be added.`
       },
       rtl
     });
-    const contextValue = (0, import_element258.useMemo)(
+    const contextValue = (0, import_element259.useMemo)(
       () => ({ store: menuStore, variant }),
       [menuStore, variant]
     );
@@ -77602,17 +77635,17 @@ The screen with id ${screen.id} will not be added.`
 
   // packages/components/build-module/tabs/index.mjs
   var import_compose89 = __toESM(require_compose(), 1);
-  var import_element264 = __toESM(require_element(), 1);
+  var import_element265 = __toESM(require_element(), 1);
   var import_i18n83 = __toESM(require_i18n(), 1);
 
   // packages/components/build-module/tabs/context.mjs
-  var import_element259 = __toESM(require_element(), 1);
-  var TabsContext = (0, import_element259.createContext)(void 0);
+  var import_element260 = __toESM(require_element(), 1);
+  var TabsContext = (0, import_element260.createContext)(void 0);
   TabsContext.displayName = "TabsContext";
-  var useTabsContext = () => (0, import_element259.useContext)(TabsContext);
+  var useTabsContext = () => (0, import_element260.useContext)(TabsContext);
 
   // packages/components/build-module/tabs/tab.mjs
-  var import_element260 = __toESM(require_element(), 1);
+  var import_element261 = __toESM(require_element(), 1);
   var import_warning12 = __toESM(require_warning(), 1);
   var import_jsx_runtime385 = __toESM(require_jsx_runtime(), 1);
   var STYLE_HASH_ATTRIBUTE137 = "data-wp-hash";
@@ -77699,7 +77732,7 @@ The screen with id ${screen.id} will not be added.`
     registerStyle136("ff76339757", '._7ca0238bc26f462c__tab-list{align-items:stretch;display:flex;overflow-x:auto}._7ca0238bc26f462c__tab-list[aria-orientation=vertical]{flex-direction:column}._7ca0238bc26f462c__tab-list:where([aria-orientation=horizontal]){width:fit-content}._7ca0238bc26f462c__tab-list{--direction-factor:1;--direction-start:left;--direction-end:right;--selected-start:var(--selected-left,0)}._7ca0238bc26f462c__tab-list:dir(rtl){--direction-factor:-1;--direction-start:right;--direction-end:left;--selected-start:var(--selected-right,0)}@media not (prefers-reduced-motion){._7ca0238bc26f462c__tab-list[data-indicator-animated]:before{transition-duration:.2s;transition-property:transform;transition-timing-function:ease-out}}._7ca0238bc26f462c__tab-list{position:relative}._7ca0238bc26f462c__tab-list:before{color:var(--wpds-color-foreground-interactive-neutral,#1e1e1e);content:"";outline:2px solid transparent;outline-offset:-1px;pointer-events:none;position:absolute;transform-origin:var(--direction-start) top}._7ca0238bc26f462c__tab-list{--antialiasing-factor:100}._7ca0238bc26f462c__tab-list[aria-orientation=horizontal]{--fade-width:64px;--fade-gradient-base:transparent 0%,#000 var(--fade-width);--fade-gradient-composed:var(--fade-gradient-base),#000 60%,transparent 50%}._7ca0238bc26f462c__tab-list[aria-orientation=horizontal].is-overflowing-first{mask-image:linear-gradient(to var(--direction-end),var(--fade-gradient-base))}._7ca0238bc26f462c__tab-list[aria-orientation=horizontal].is-overflowing-last{mask-image:linear-gradient(to var(--direction-start),var(--fade-gradient-base))}._7ca0238bc26f462c__tab-list[aria-orientation=horizontal].is-overflowing-first.is-overflowing-last{mask-image:linear-gradient(to right,var(--fade-gradient-composed)),linear-gradient(to left,var(--fade-gradient-composed))}._7ca0238bc26f462c__tab-list[aria-orientation=horizontal]:before{border-bottom:var(--wp-admin-border-width-focus) solid;bottom:0;height:0;transform:translateX(calc(var(--selected-start)*var(--direction-factor)*1px)) scaleX(calc(var(--selected-width, 0)/var(--antialiasing-factor)));width:calc(var(--antialiasing-factor)*1px)}._7ca0238bc26f462c__tab-list:has([aria-selected=true]:not([aria-disabled=true])[data-focus-visible]):before{color:var(--wpds-color-foreground-interactive-neutral-active,#1e1e1e)}@media not (prefers-reduced-motion){._7ca0238bc26f462c__tab-list[aria-orientation=vertical][data-indicator-animated]:before{transition-property:transform,height}}._7ca0238bc26f462c__tab-list[aria-orientation=vertical]:before{background-color:currentColor;height:max(0px,var(--selected-height,0) * 1px - 2 * var(--wpds-dimension-padding-md,12px));inset-inline-start:0;top:var(--wpds-dimension-padding-md,12px);transform:translateY(calc(var(--selected-top, 0)*1px));width:var(--wp-admin-border-width-focus);z-index:1}._45ed534ff3224219__tab{align-items:center;background:transparent;border:none;border-radius:0;box-shadow:none;color:var(--wpds-color-foreground-interactive-neutral,#1e1e1e);cursor:pointer;display:flex;flex:1 0 auto;font-family:-apple-system,system-ui,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif;font-size:13px;font-weight:400;line-height:1.2;white-space:nowrap}._45ed534ff3224219__tab:is([aria-selected=true],[aria-disabled=true]){cursor:default}._45ed534ff3224219__tab[aria-disabled=true]{color:var(--wpds-color-foreground-interactive-neutral-disabled,#8d8d8d)}._45ed534ff3224219__tab:not([aria-disabled=true]):is(:not([aria-selected=true]):hover,:not([aria-selected=true]):active,[data-focus-visible]){color:var(--wpds-color-foreground-interactive-neutral-active,#1e1e1e)}._45ed534ff3224219__tab:not([aria-disabled=true]):is(:not([aria-selected=true]):hover,:not([aria-selected=true]):active,[data-focus-visible]):after{background-color:var(--wpds-color-background-interactive-neutral-weak-active,#ededed);opacity:1}._45ed534ff3224219__tab:focus:not(:disabled){box-shadow:none;outline:none}._45ed534ff3224219__tab{isolation:isolate;position:relative}._45ed534ff3224219__tab:after{border-radius:2px;opacity:0;outline:var(--wp-admin-border-width-focus) solid transparent;pointer-events:none;position:absolute;z-index:-1}@media not (prefers-reduced-motion){._45ed534ff3224219__tab:after{transition:opacity .1s linear}}._45ed534ff3224219__tab[data-focus-visible]:after{opacity:1;outline-color:var(--wp-components-color-accent,var(--wp-admin-theme-color,#3858e9))}[aria-orientation=horizontal] ._45ed534ff3224219__tab{height:48px;padding-inline:16px;scroll-margin:24px}[aria-orientation=horizontal] ._45ed534ff3224219__tab:after{content:"";inset:var(--wpds-dimension-padding-md,12px)}[aria-orientation=vertical] ._45ed534ff3224219__tab{min-height:var(--wpds-dimension-size-lg,40px);padding:var(--wpds-dimension-padding-md,12px)}[aria-orientation=vertical] ._45ed534ff3224219__tab:after{content:"";inset:0;outline-offset:calc(var(--wp-admin-border-width-focus)*-1)}._18875234fd643c22__tab-children{align-items:center;display:flex;flex-grow:1}[aria-orientation=horizontal] ._18875234fd643c22__tab-children{justify-content:center}[aria-orientation=vertical] ._18875234fd643c22__tab-children{justify-content:start}._2e01db243d64a779__tab-panel:focus{outline:none}._2e01db243d64a779__tab-panel[data-focus-visible]{outline:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)) solid var(--focus-color,var(--wpds-color-stroke-focus,var(--wp-admin-theme-color,#3858e9)));outline-offset:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px));outline-offset:0}');
   }
   var style_module_default104 = { "tab-list": "_7ca0238bc26f462c__tab-list", "tab": "_45ed534ff3224219__tab", "tab-children": "_18875234fd643c22__tab-children", "tab-panel": "_2e01db243d64a779__tab-panel" };
-  var Tab3 = (0, import_element260.forwardRef)(function UnforwardedTab({ children, tabId, disabled: disabled2, render, className, ...otherProps }, ref) {
+  var Tab3 = (0, import_element261.forwardRef)(function UnforwardedTab({ children, tabId, disabled: disabled2, render, className, ...otherProps }, ref) {
     const { store, instanceId } = useTabsContext() ?? {};
     if (!store) {
       (0, import_warning12.default)("`Tabs.Tab` must be wrapped in a `Tabs` component.");
@@ -77723,16 +77756,16 @@ The screen with id ${screen.id} will not be added.`
 
   // packages/components/build-module/tabs/tablist.mjs
   var import_warning13 = __toESM(require_warning(), 1);
-  var import_element262 = __toESM(require_element(), 1);
+  var import_element263 = __toESM(require_element(), 1);
   var import_compose88 = __toESM(require_compose(), 1);
 
   // packages/components/build-module/tabs/use-track-overflow.mjs
-  var import_element261 = __toESM(require_element(), 1);
+  var import_element262 = __toESM(require_element(), 1);
   var import_compose87 = __toESM(require_compose(), 1);
   function useTrackOverflow(parent, children) {
-    const [first, setFirst] = (0, import_element261.useState)(false);
-    const [last, setLast] = (0, import_element261.useState)(false);
-    const [observer, setObserver] = (0, import_element261.useState)();
+    const [first, setFirst] = (0, import_element262.useState)(false);
+    const [last, setLast] = (0, import_element262.useState)(false);
+    const [observer, setObserver] = (0, import_element262.useState)();
     const callback = (0, import_compose87.useEvent)((entries) => {
       for (const entry of entries) {
         if (entry.target === children.first) {
@@ -77743,7 +77776,7 @@ The screen with id ${screen.id} will not be added.`
         }
       }
     });
-    (0, import_element261.useEffect)(() => {
+    (0, import_element262.useEffect)(() => {
       if (!parent || !window.IntersectionObserver) {
         return;
       }
@@ -77754,7 +77787,7 @@ The screen with id ${screen.id} will not be added.`
       setObserver(newObserver);
       return () => newObserver.disconnect();
     }, [callback, parent]);
-    (0, import_element261.useEffect)(() => {
+    (0, import_element262.useEffect)(() => {
       if (!observer) {
         return;
       }
@@ -77864,7 +77897,7 @@ The screen with id ${screen.id} will not be added.`
   var style_module_default105 = { "tab-list": "_7ca0238bc26f462c__tab-list", "tab": "_45ed534ff3224219__tab", "tab-children": "_18875234fd643c22__tab-children", "tab-panel": "_2e01db243d64a779__tab-panel" };
   var DEFAULT_SCROLL_MARGIN = 24;
   function useScrollRectIntoView(parent, rect, { margin = DEFAULT_SCROLL_MARGIN } = {}) {
-    (0, import_element262.useLayoutEffect)(() => {
+    (0, import_element263.useLayoutEffect)(() => {
       if (!parent || !rect) {
         return;
       }
@@ -77886,12 +77919,12 @@ The screen with id ${screen.id} will not be added.`
       }
     }, [margin, parent, rect]);
   }
-  var TabList3 = (0, import_element262.forwardRef)(function UnforwardedTabList({ children, ...otherProps }, ref) {
+  var TabList3 = (0, import_element263.forwardRef)(function UnforwardedTabList({ children, ...otherProps }, ref) {
     const { store } = useTabsContext() ?? {};
     const selectedId = useStoreState(store, "selectedId");
     const selectOnMove = useStoreState(store, "selectOnMove");
     const items = useStoreState(store, "items");
-    const [parent, setParent] = (0, import_element262.useState)();
+    const [parent, setParent] = (0, import_element263.useState)();
     const refs = (0, import_compose88.useMergeRefs)([ref, setParent]);
     const selectedItem = store?.item(selectedId);
     const renderedItems = useStoreState(store, "renderedItems");
@@ -77940,7 +77973,7 @@ The screen with id ${screen.id} will not be added.`
   });
 
   // packages/components/build-module/tabs/tabpanel.mjs
-  var import_element263 = __toESM(require_element(), 1);
+  var import_element264 = __toESM(require_element(), 1);
   var import_warning14 = __toESM(require_warning(), 1);
   var import_jsx_runtime387 = __toESM(require_jsx_runtime(), 1);
   var STYLE_HASH_ATTRIBUTE139 = "data-wp-hash";
@@ -78027,7 +78060,7 @@ The screen with id ${screen.id} will not be added.`
     registerStyle138("ff76339757", '._7ca0238bc26f462c__tab-list{align-items:stretch;display:flex;overflow-x:auto}._7ca0238bc26f462c__tab-list[aria-orientation=vertical]{flex-direction:column}._7ca0238bc26f462c__tab-list:where([aria-orientation=horizontal]){width:fit-content}._7ca0238bc26f462c__tab-list{--direction-factor:1;--direction-start:left;--direction-end:right;--selected-start:var(--selected-left,0)}._7ca0238bc26f462c__tab-list:dir(rtl){--direction-factor:-1;--direction-start:right;--direction-end:left;--selected-start:var(--selected-right,0)}@media not (prefers-reduced-motion){._7ca0238bc26f462c__tab-list[data-indicator-animated]:before{transition-duration:.2s;transition-property:transform;transition-timing-function:ease-out}}._7ca0238bc26f462c__tab-list{position:relative}._7ca0238bc26f462c__tab-list:before{color:var(--wpds-color-foreground-interactive-neutral,#1e1e1e);content:"";outline:2px solid transparent;outline-offset:-1px;pointer-events:none;position:absolute;transform-origin:var(--direction-start) top}._7ca0238bc26f462c__tab-list{--antialiasing-factor:100}._7ca0238bc26f462c__tab-list[aria-orientation=horizontal]{--fade-width:64px;--fade-gradient-base:transparent 0%,#000 var(--fade-width);--fade-gradient-composed:var(--fade-gradient-base),#000 60%,transparent 50%}._7ca0238bc26f462c__tab-list[aria-orientation=horizontal].is-overflowing-first{mask-image:linear-gradient(to var(--direction-end),var(--fade-gradient-base))}._7ca0238bc26f462c__tab-list[aria-orientation=horizontal].is-overflowing-last{mask-image:linear-gradient(to var(--direction-start),var(--fade-gradient-base))}._7ca0238bc26f462c__tab-list[aria-orientation=horizontal].is-overflowing-first.is-overflowing-last{mask-image:linear-gradient(to right,var(--fade-gradient-composed)),linear-gradient(to left,var(--fade-gradient-composed))}._7ca0238bc26f462c__tab-list[aria-orientation=horizontal]:before{border-bottom:var(--wp-admin-border-width-focus) solid;bottom:0;height:0;transform:translateX(calc(var(--selected-start)*var(--direction-factor)*1px)) scaleX(calc(var(--selected-width, 0)/var(--antialiasing-factor)));width:calc(var(--antialiasing-factor)*1px)}._7ca0238bc26f462c__tab-list:has([aria-selected=true]:not([aria-disabled=true])[data-focus-visible]):before{color:var(--wpds-color-foreground-interactive-neutral-active,#1e1e1e)}@media not (prefers-reduced-motion){._7ca0238bc26f462c__tab-list[aria-orientation=vertical][data-indicator-animated]:before{transition-property:transform,height}}._7ca0238bc26f462c__tab-list[aria-orientation=vertical]:before{background-color:currentColor;height:max(0px,var(--selected-height,0) * 1px - 2 * var(--wpds-dimension-padding-md,12px));inset-inline-start:0;top:var(--wpds-dimension-padding-md,12px);transform:translateY(calc(var(--selected-top, 0)*1px));width:var(--wp-admin-border-width-focus);z-index:1}._45ed534ff3224219__tab{align-items:center;background:transparent;border:none;border-radius:0;box-shadow:none;color:var(--wpds-color-foreground-interactive-neutral,#1e1e1e);cursor:pointer;display:flex;flex:1 0 auto;font-family:-apple-system,system-ui,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif;font-size:13px;font-weight:400;line-height:1.2;white-space:nowrap}._45ed534ff3224219__tab:is([aria-selected=true],[aria-disabled=true]){cursor:default}._45ed534ff3224219__tab[aria-disabled=true]{color:var(--wpds-color-foreground-interactive-neutral-disabled,#8d8d8d)}._45ed534ff3224219__tab:not([aria-disabled=true]):is(:not([aria-selected=true]):hover,:not([aria-selected=true]):active,[data-focus-visible]){color:var(--wpds-color-foreground-interactive-neutral-active,#1e1e1e)}._45ed534ff3224219__tab:not([aria-disabled=true]):is(:not([aria-selected=true]):hover,:not([aria-selected=true]):active,[data-focus-visible]):after{background-color:var(--wpds-color-background-interactive-neutral-weak-active,#ededed);opacity:1}._45ed534ff3224219__tab:focus:not(:disabled){box-shadow:none;outline:none}._45ed534ff3224219__tab{isolation:isolate;position:relative}._45ed534ff3224219__tab:after{border-radius:2px;opacity:0;outline:var(--wp-admin-border-width-focus) solid transparent;pointer-events:none;position:absolute;z-index:-1}@media not (prefers-reduced-motion){._45ed534ff3224219__tab:after{transition:opacity .1s linear}}._45ed534ff3224219__tab[data-focus-visible]:after{opacity:1;outline-color:var(--wp-components-color-accent,var(--wp-admin-theme-color,#3858e9))}[aria-orientation=horizontal] ._45ed534ff3224219__tab{height:48px;padding-inline:16px;scroll-margin:24px}[aria-orientation=horizontal] ._45ed534ff3224219__tab:after{content:"";inset:var(--wpds-dimension-padding-md,12px)}[aria-orientation=vertical] ._45ed534ff3224219__tab{min-height:var(--wpds-dimension-size-lg,40px);padding:var(--wpds-dimension-padding-md,12px)}[aria-orientation=vertical] ._45ed534ff3224219__tab:after{content:"";inset:0;outline-offset:calc(var(--wp-admin-border-width-focus)*-1)}._18875234fd643c22__tab-children{align-items:center;display:flex;flex-grow:1}[aria-orientation=horizontal] ._18875234fd643c22__tab-children{justify-content:center}[aria-orientation=vertical] ._18875234fd643c22__tab-children{justify-content:start}._2e01db243d64a779__tab-panel:focus{outline:none}._2e01db243d64a779__tab-panel[data-focus-visible]{outline:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)) solid var(--focus-color,var(--wpds-color-stroke-focus,var(--wp-admin-theme-color,#3858e9)));outline-offset:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px));outline-offset:0}');
   }
   var style_module_default106 = { "tab-list": "_7ca0238bc26f462c__tab-list", "tab": "_45ed534ff3224219__tab", "tab-children": "_18875234fd643c22__tab-children", "tab-panel": "_2e01db243d64a779__tab-panel" };
-  var TabPanel3 = (0, import_element263.forwardRef)(function UnforwardedTabPanel2({ children, tabId, focusable: focusable2 = true, className, ...otherProps }, ref) {
+  var TabPanel3 = (0, import_element264.forwardRef)(function UnforwardedTabPanel2({ children, tabId, focusable: focusable2 = true, className, ...otherProps }, ref) {
     const context = useTabsContext();
     const selectedId = useStoreState(context?.store, "selectedId");
     if (!context) {
@@ -78097,7 +78130,7 @@ The screen with id ${screen.id} will not be added.`
         activeId: externalToInternalTabId(activeTabId, instanceId),
         rtl: (0, import_i18n83.isRTL)()
       });
-      const contextValue = (0, import_element264.useMemo)(
+      const contextValue = (0, import_element265.useMemo)(
         () => ({
           store,
           instanceId
@@ -78192,7 +78225,7 @@ The screen with id ${screen.id} will not be added.`
   var badge_default = Badge;
 
   // packages/components/build-module/validated-form-controls/components/input-control.mjs
-  var import_element265 = __toESM(require_element(), 1);
+  var import_element266 = __toESM(require_element(), 1);
   var import_compose90 = __toESM(require_compose(), 1);
   var import_deprecated36 = __toESM(require_deprecated(), 1);
   var import_jsx_runtime390 = __toESM(require_jsx_runtime(), 1);
@@ -78207,7 +78240,7 @@ The screen with id ${screen.id} will not be added.`
       alternative: "ValidatedInputControl from @wordpress/ui",
       hint: "This private API will be completely removed within a few Gutenberg plugin releases."
     });
-    const validityTargetRef = (0, import_element265.useRef)(null);
+    const validityTargetRef = (0, import_element266.useRef)(null);
     const mergedRefs = (0, import_compose90.useMergeRefs)([forwardedRef, validityTargetRef]);
     return /* @__PURE__ */ (0, import_jsx_runtime390.jsx)(
       ControlWithError,
@@ -78221,17 +78254,17 @@ The screen with id ${screen.id} will not be added.`
       }
     );
   };
-  var ValidatedInputControl = (0, import_element265.forwardRef)(
+  var ValidatedInputControl = (0, import_element266.forwardRef)(
     UnforwardedValidatedInputControl
   );
   ValidatedInputControl.displayName = "ValidatedInputControl";
 
   // packages/components/build-module/validated-form-controls/components/content-editable-control.mjs
-  var import_element267 = __toESM(require_element(), 1);
+  var import_element268 = __toESM(require_element(), 1);
 
   // packages/components/build-module/content-editable-control/index.mjs
   var import_compose91 = __toESM(require_compose(), 1);
-  var import_element266 = __toESM(require_element(), 1);
+  var import_element267 = __toESM(require_element(), 1);
   var import_jsx_runtime391 = __toESM(require_jsx_runtime(), 1);
   var STYLE_HASH_ATTRIBUTE140 = "data-wp-hash";
   function getRuntime140() {
@@ -78335,7 +78368,7 @@ The screen with id ${screen.id} will not be added.`
       help
     });
     const labelId = `${controlProps.id}__label`;
-    const editableRef = (0, import_element266.useRef)(null);
+    const editableRef = (0, import_element267.useRef)(null);
     const mergedRefs = (0, import_compose91.useMergeRefs)([editableRef, forwardedRef]);
     return /* @__PURE__ */ (0, import_jsx_runtime391.jsxs)(base_control_default, { ...baseControlProps, children: [
       hideLabelFromVision ? /* @__PURE__ */ (0, import_jsx_runtime391.jsx)(component_default2, { id: labelId, children: label }) : /* @__PURE__ */ (0, import_jsx_runtime391.jsx)(
@@ -78376,7 +78409,7 @@ The screen with id ${screen.id} will not be added.`
       )
     ] });
   }
-  var ContentEditableControl = (0, import_element266.forwardRef)(
+  var ContentEditableControl = (0, import_element267.forwardRef)(
     UnforwardedContentEditableControl
   );
   var content_editable_control_default = ContentEditableControl;
@@ -78391,7 +78424,7 @@ The screen with id ${screen.id} will not be added.`
     className,
     ...restProps
   }, forwardedRef) => {
-    const validityTargetRef = (0, import_element267.useRef)(null);
+    const validityTargetRef = (0, import_element268.useRef)(null);
     return /* @__PURE__ */ (0, import_jsx_runtime392.jsxs)("div", { className: "components-validated-control__wrapper-with-error-delegate", children: [
       /* @__PURE__ */ (0, import_jsx_runtime392.jsx)(
         ControlWithError,
@@ -78433,13 +78466,13 @@ The screen with id ${screen.id} will not be added.`
       )
     ] });
   };
-  var ValidatedContentEditableControl = (0, import_element267.forwardRef)(
+  var ValidatedContentEditableControl = (0, import_element268.forwardRef)(
     UnforwardedValidatedContentEditableControl
   );
   ValidatedContentEditableControl.displayName = "ValidatedContentEditableControl";
 
   // packages/components/build-module/validated-form-controls/components/textarea-control.mjs
-  var import_element268 = __toESM(require_element(), 1);
+  var import_element269 = __toESM(require_element(), 1);
   var import_compose92 = __toESM(require_compose(), 1);
   var import_deprecated37 = __toESM(require_deprecated(), 1);
   var import_jsx_runtime393 = __toESM(require_jsx_runtime(), 1);
@@ -78454,7 +78487,7 @@ The screen with id ${screen.id} will not be added.`
       alternative: "ValidatedTextareaControl from @wordpress/ui",
       hint: "This private API will be completely removed within a few Gutenberg plugin releases."
     });
-    const validityTargetRef = (0, import_element268.useRef)(null);
+    const validityTargetRef = (0, import_element269.useRef)(null);
     const mergedRefs = (0, import_compose92.useMergeRefs)([forwardedRef, validityTargetRef]);
     return /* @__PURE__ */ (0, import_jsx_runtime393.jsx)(
       ControlWithError,
@@ -78468,7 +78501,7 @@ The screen with id ${screen.id} will not be added.`
       }
     );
   };
-  var ValidatedTextareaControl = (0, import_element268.forwardRef)(
+  var ValidatedTextareaControl = (0, import_element269.forwardRef)(
     UnforwardedValidatedTextareaControl
   );
   ValidatedTextareaControl.displayName = "ValidatedTextareaControl";
