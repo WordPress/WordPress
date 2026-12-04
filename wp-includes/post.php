@@ -2783,6 +2783,14 @@ function delete_post_meta( $post_id, $meta_key, $meta_value = '' ) {
 /**
  * Retrieves a post meta field for the given post ID.
  *
+ * When given a revision ID, this reads the meta stored on the revision itself,
+ * unlike add_post_meta(), update_post_meta() and delete_post_meta(), which act
+ * on the revision's parent post. Revisions only store meta for the keys returned
+ * by wp_post_revision_meta_keys(), such as those registered with `revisions_enabled`.
+ *
+ * To read the parent post's meta, pass the ID returned by wp_is_post_revision().
+ * To write meta to a revision, use add_metadata() or update_metadata() directly.
+ *
  * @since 1.5.0
  *
  * @param int    $post_id Post ID.
