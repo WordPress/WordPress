@@ -172,6 +172,19 @@ footer.wp-block-template-part {
 }
 
 /*
+ * Dotted rule: Format Link sets its link off with a rule at the start of the
+ * line, left in LTR and right in RTL. The border controls only set physical
+ * sides, so the rule is a logical property here. The class is named like a
+ * block style so the markup can stay as it is if it becomes one; a registered
+ * style would add a translatable title, which waits until after the WordPress
+ * 7.2 string freeze.
+ * https://github.com/WordPress/ipsum/pull/260
+ */
+.wp-block-group.is-style-dotted-rule {
+	border-inline-start: 1px dotted currentcolor;
+}
+
+/*
  * Author cards: core hides the Author Name block for post types that do not
  * support authors, but the hand-written "Written by" byline would remain.
  * Hide the card when the Author Name block renders nothing, so the avatar and
