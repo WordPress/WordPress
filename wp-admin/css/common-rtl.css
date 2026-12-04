@@ -4288,7 +4288,7 @@ img {
 
 	.wrap #templateside span.notice {
 		margin-right: -5px;
-		width: 100%;
+		margin-left: -5px;
 	}
 
 	.fileedit-sub .alignright {
