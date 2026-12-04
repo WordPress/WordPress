@@ -2525,7 +2525,7 @@ var wp;
               "The result of getSnapshot should be cached to avoid an infinite loop"
             ), didWarnUncachedGetSnapshot = true);
           }
-          cachedValue = useState109({
+          cachedValue = useState110({
             inst: { value, getSnapshot }
           });
           var inst = cachedValue[0].inst, forceUpdate = cachedValue[1];
@@ -2537,7 +2537,7 @@ var wp;
             },
             [subscribe, value, getSnapshot]
           );
-          useEffect81(
+          useEffect82(
             function() {
               checkIfSnapshotChanged(inst) && forceUpdate({ inst });
               return subscribe(function() {
@@ -2563,7 +2563,7 @@ var wp;
           return getSnapshot();
         }
         "undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(Error());
-        var React138 = require_react(), objectIs = "function" === typeof Object.is ? Object.is : is, useState109 = React138.useState, useEffect81 = React138.useEffect, useLayoutEffect6 = React138.useLayoutEffect, useDebugValue2 = React138.useDebugValue, didWarnOld18Alpha = false, didWarnUncachedGetSnapshot = false, shim = "undefined" === typeof window || "undefined" === typeof window.document || "undefined" === typeof window.document.createElement ? useSyncExternalStore$1 : useSyncExternalStore$2;
+        var React138 = require_react(), objectIs = "function" === typeof Object.is ? Object.is : is, useState110 = React138.useState, useEffect82 = React138.useEffect, useLayoutEffect6 = React138.useLayoutEffect, useDebugValue2 = React138.useDebugValue, didWarnOld18Alpha = false, didWarnUncachedGetSnapshot = false, shim = "undefined" === typeof window || "undefined" === typeof window.document || "undefined" === typeof window.document.createElement ? useSyncExternalStore$1 : useSyncExternalStore$2;
         exports.useSyncExternalStore = void 0 !== React138.useSyncExternalStore ? React138.useSyncExternalStore : shim;
         "undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStop && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStop(Error());
       })();
@@ -2591,9 +2591,9 @@ var wp;
           return x3 === y2 && (0 !== x3 || 1 / x3 === 1 / y2) || x3 !== x3 && y2 !== y2;
         }
         "undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(Error());
-        var React138 = require_react(), shim = require_shim(), objectIs = "function" === typeof Object.is ? Object.is : is, useSyncExternalStore4 = shim.useSyncExternalStore, useRef88 = React138.useRef, useEffect81 = React138.useEffect, useMemo85 = React138.useMemo, useDebugValue2 = React138.useDebugValue;
+        var React138 = require_react(), shim = require_shim(), objectIs = "function" === typeof Object.is ? Object.is : is, useSyncExternalStore4 = shim.useSyncExternalStore, useRef89 = React138.useRef, useEffect82 = React138.useEffect, useMemo85 = React138.useMemo, useDebugValue2 = React138.useDebugValue;
         exports.useSyncExternalStoreWithSelector = function(subscribe, getSnapshot, getServerSnapshot, selector, isEqual) {
-          var instRef = useRef88(null);
+          var instRef = useRef89(null);
           if (null === instRef.current) {
             var inst = { hasValue: false, value: null };
             instRef.current = inst;
@@ -2634,7 +2634,7 @@ var wp;
             [getSnapshot, getServerSnapshot, selector, isEqual]
           );
           var value = useSyncExternalStore4(subscribe, instRef[0], instRef[1]);
-          useEffect81(
+          useEffect82(
             function() {
               inst.hasValue = true;
               inst.value = value;
@@ -6145,7 +6145,7 @@ var wp;
   var import_components5 = __toESM(require_components(), 1);
   var import_core_data4 = __toESM(require_core_data(), 1);
   var import_data8 = __toESM(require_data(), 1);
-  var import_element81 = __toESM(require_element(), 1);
+  var import_element82 = __toESM(require_element(), 1);
   var import_i18n18 = __toESM(require_i18n(), 1);
 
   // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/internals/useRenderElement.mjs
@@ -24666,13 +24666,50 @@ var wp;
     return /* @__PURE__ */ (0, import_jsx_runtime225.jsx)(DirectionProvider, { direction: (0, import_i18n8.isRTL)() ? "rtl" : "ltr", children });
   }
 
+  // packages/ui/build-module/utils/use-close-on-frame-focus.mjs
+  var import_element30 = __toESM(require_element(), 1);
+  function useCloseOnFrameFocus({
+    actionsRef,
+    defaultOpen,
+    onOpenChange,
+    open: open2
+  }) {
+    const ownActionsRef = (0, import_element30.useRef)(null);
+    const resolvedActionsRef = actionsRef ?? ownActionsRef;
+    const [uncontrolledOpen, setUncontrolledOpen] = (0, import_element30.useState)(
+      defaultOpen ?? false
+    );
+    const isOpen = open2 ?? uncontrolledOpen;
+    (0, import_element30.useEffect)(() => {
+      if (!isOpen) {
+        return;
+      }
+      function closeOnFrameFocus() {
+        if (document.hasFocus()) {
+          resolvedActionsRef.current?.close();
+        }
+      }
+      window.addEventListener("blur", closeOnFrameFocus);
+      return () => window.removeEventListener("blur", closeOnFrameFocus);
+    }, [isOpen, resolvedActionsRef]);
+    return {
+      actionsRef: resolvedActionsRef,
+      onOpenChange(nextOpen, eventDetails) {
+        onOpenChange?.(nextOpen, eventDetails);
+        if (!eventDetails.isCanceled) {
+          setUncontrolledOpen(nextOpen);
+        }
+      }
+    };
+  }
+
   // packages/ui/build-module/tooltip/popup.mjs
-  var import_element32 = __toESM(require_element(), 1);
+  var import_element33 = __toESM(require_element(), 1);
 
   // packages/ui/build-module/tooltip/portal.mjs
-  var import_element30 = __toESM(require_element(), 1);
+  var import_element31 = __toESM(require_element(), 1);
   var import_jsx_runtime226 = __toESM(require_jsx_runtime(), 1);
-  var Portal = (0, import_element30.forwardRef)(
+  var Portal = (0, import_element31.forwardRef)(
     function TooltipPortal3({ container, ...restProps }, ref) {
       return /* @__PURE__ */ (0, import_jsx_runtime226.jsx)(
         index_parts_exports4.Portal,
@@ -24686,7 +24723,7 @@ var wp;
   );
 
   // packages/ui/build-module/tooltip/positioner.mjs
-  var import_element31 = __toESM(require_element(), 1);
+  var import_element32 = __toESM(require_element(), 1);
   var import_jsx_runtime227 = __toESM(require_jsx_runtime(), 1);
   var STYLE_HASH_ATTRIBUTE8 = "data-wp-hash";
   function getRuntime8() {
@@ -24776,7 +24813,7 @@ var wp;
     registerStyle8("aaf79ac691", '@layer wp-ui{@layer utilities, components, compositions, overrides;@layer components{.b9266862d9435660__positioner{z-index:var(--wp-ui-tooltip-z-index,initial)}._7bb3fd8a0810be6d__popup{--_wp-ui-elevation-sm:0 1px 2px rgba(0,0,0,.05),0 2px 3px rgba(0,0,0,.04),0 6px 6px rgba(0,0,0,.03),0 8px 8px rgba(0,0,0,.02);background-color:var(--wpds-color-background-surface-neutral-strong,#fff);border-radius:var(--wpds-border-radius-md,4px);box-shadow:var(--_wp-ui-elevation-sm);color:var(--wpds-color-foreground-content-neutral,#1e1e1e);font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,"Segoe UI","Roboto","Oxygen-Sans","Ubuntu","Cantarell","Helvetica Neue",sans-serif);font-size:var(--wpds-typography-font-size-sm,12px);line-height:1.4;padding:var(--wpds-dimension-padding-xs,4px) var(--wpds-dimension-padding-sm,8px);@media (forced-colors:active){border-bottom-color:CanvasText;border-bottom-style:solid;border-bottom-width:1px;border-left-color:CanvasText;border-left-style:solid;border-left-width:1px;border-right-color:CanvasText;border-right-style:solid;border-right-width:1px;border-top-color:CanvasText;border-top-style:solid;border-top-width:1px}}}}');
   }
   var style_default7 = { "positioner": "b9266862d9435660__positioner", "popup": "_7bb3fd8a0810be6d__popup" };
-  var Positioner = (0, import_element31.forwardRef)(
+  var Positioner = (0, import_element32.forwardRef)(
     function TooltipPositioner3({ align = "center", className, side = "top", sideOffset = 4, ...props }, ref) {
       return /* @__PURE__ */ (0, import_jsx_runtime227.jsx)(
         index_parts_exports4.Positioner,
@@ -24910,7 +24947,7 @@ var wp;
   }
   var style_default8 = { "positioner": "b9266862d9435660__positioner", "popup": "_7bb3fd8a0810be6d__popup" };
   var POPUP_COLOR = { background: "#1e1e1e" };
-  var Popup = (0, import_element32.forwardRef)(function TooltipPopup3({ portal, positioner, children, className, ...props }, ref) {
+  var Popup = (0, import_element33.forwardRef)(function TooltipPopup3({ portal, positioner, children, className, ...props }, ref) {
     const popupContent = /* @__PURE__ */ (0, import_jsx_runtime228.jsx)(ThemeProvider, { color: POPUP_COLOR, children: /* @__PURE__ */ (0, import_jsx_runtime228.jsx)(
       index_parts_exports4.Popup,
       {
@@ -24929,9 +24966,9 @@ var wp;
   });
 
   // packages/ui/build-module/tooltip/trigger.mjs
-  var import_element33 = __toESM(require_element(), 1);
+  var import_element34 = __toESM(require_element(), 1);
   var import_jsx_runtime229 = __toESM(require_jsx_runtime(), 1);
-  var Trigger = (0, import_element33.forwardRef)(
+  var Trigger = (0, import_element34.forwardRef)(
     function TooltipTrigger3(props, ref) {
       return /* @__PURE__ */ (0, import_jsx_runtime229.jsx)(index_parts_exports4.Trigger, { ref, ...props });
     }
@@ -24944,7 +24981,7 @@ var wp;
   }
 
   // packages/ui/build-module/link/link.mjs
-  var import_element34 = __toESM(require_element(), 1);
+  var import_element35 = __toESM(require_element(), 1);
   var import_i18n9 = __toESM(require_i18n(), 1);
   var import_jsx_runtime231 = __toESM(require_jsx_runtime(), 1);
   var STYLE_HASH_ATTRIBUTE10 = "data-wp-hash";
@@ -25043,7 +25080,7 @@ var wp;
     registerStyle10("726f348f3f", "._78c10a0773e51a91__button{box-sizing:var(--_gcd-button-box-sizing,border-box);font-family:var(--_gcd-button-font-family,inherit);font-size:var(--_gcd-button-font-size,inherit);font-weight:var(--_gcd-button-font-weight,inherit)}._5b33aa2d48624b4f__input{box-sizing:var(--_gcd-input-box-sizing,border-box);font-family:var(--_gcd-input-font-family,inherit);font-size:var(--_gcd-input-font-size,inherit);font-weight:var(--_gcd-input-font-weight,inherit);margin:var(--_gcd-input-margin,0);&::placeholder{color:var(--_gcd-input-placeholder-color,var(--wpds-color-foreground-interactive-neutral-weak,#707070))}&:is(textarea,[type=text],[type=password],[type=color],[type=date],[type=datetime],[type=datetime-local],[type=email],[type=month],[type=number],[type=search],[type=tel],[type=time],[type=url],[type=week]){background-color:var(--_gcd-input-background-color,transparent);border:var(--_gcd-input-border,none);border-radius:var(--_gcd-input-border-radius,0);box-shadow:var(--_gcd-input-box-shadow,0 0 0 transparent);color:var(--_gcd-input-color,var(--wpds-color-foreground-interactive-neutral,#1e1e1e));&:focus{border-color:var(--_gcd-input-border-color-focus,var(--wp-admin-theme-color));box-shadow:var(--_gcd-input-box-shadow-focus,none);outline:var(--_gcd-input-outline-focus,none)}&:disabled{background:var(--_gcd-input-background-disabled,transparent);border-color:var(--_gcd-input-border-color-disabled,transparent);box-shadow:var(--_gcd-input-box-shadow-disabled,none);color:var(--_gcd-input-color-disabled,var(--wpds-color-foreground-interactive-neutral-disabled,#8d8d8d))}}&:is(textarea,[type=text],[type=password],[type=date],[type=datetime],[type=datetime-local],[type=email],[type=month],[type=number],[type=search],[type=tel],[type=time],[type=url],[type=week]){line-height:var(--_gcd-input-line-height,inherit);min-height:var(--_gcd-input-min-height,auto);padding:var(--_gcd-input-padding,0)}}._980b3b4776ac8f81__textarea{box-sizing:var(--_gcd-textarea-box-sizing,border-box);overflow:var(--_gcd-textarea-overflow,auto);resize:var(--_gcd-textarea-resize,block)}._43e478b4279a076c__div{outline:var(--_gcd-div-outline,0 solid transparent)}p._698099e25b0fb1a6__p{font-size:var(--_gcd-p-font-size,13px);line-height:var(--_gcd-p-line-height,1.5);margin:var(--_gcd-p-margin,0)}:is(h1,h2,h3,h4,h5,h6)._326aee4184d261fd__heading{color:var(--_gcd-heading-color,var(--wpds-color-foreground-content-neutral,#1e1e1e));font-size:var(--_gcd-heading-font-size,inherit);font-weight:var(--_gcd-heading-font-weight,var(--wpds-typography-font-weight-emphasis,600));margin:var(--_gcd-heading-margin,0)}.e9576240835601ba__a,.e9576240835601ba__a:is(:hover,:focus,:active){border-radius:var(--_gcd-a-border-radius,0);box-shadow:var(--_gcd-a-box-shadow,none);color:var(--_gcd-a-color,inherit);outline:var(--_gcd-a-outline,0 solid transparent);transition:var(--_gcd-a-transition,none)}._3f05789653864a73__ol{list-style:var(--_gcd-ol-list-style,none);margin:var(--_gcd-ol-margin,0);padding-block:var(--_gcd-ol-padding-block,0);padding-inline:var(--_gcd-ol-padding-inline,0)}._3c72ff72abe57859__li{margin:var(--_gcd-li-margin,0)}[role=treeitem] span._79d16267c15d9eb2__span[aria-hidden]{display:var(--_gcd-span-display,inline);font-family:var(--_gcd-span-font-family,inherit);font-size:var(--_gcd-span-font-size,inherit);line-height:var(--_gcd-span-line-height,1);pointer-events:var(--_gcd-span-pointer-events,auto);position:var(--_gcd-span-position,static)}");
   }
   var global_css_defense_default3 = { "button": "_78c10a0773e51a91__button", "input": "_5b33aa2d48624b4f__input", "textarea": "_980b3b4776ac8f81__textarea", "div": "_43e478b4279a076c__div", "p": "_698099e25b0fb1a6__p", "heading": "_326aee4184d261fd__heading", "a": "e9576240835601ba__a", "ol": "_3f05789653864a73__ol", "li": "_3c72ff72abe57859__li", "span": "_79d16267c15d9eb2__span" };
-  var Link = (0, import_element34.forwardRef)(
+  var Link = (0, import_element35.forwardRef)(
     function UnforwardedLink({
       children,
       variant = "default",
@@ -25102,7 +25139,7 @@ var wp;
   }
 
   // packages/ui/build-module/icon-button/icon-button.mjs
-  var import_element35 = __toESM(require_element(), 1);
+  var import_element36 = __toESM(require_element(), 1);
   var import_jsx_runtime232 = __toESM(require_jsx_runtime(), 1);
   var STYLE_HASH_ATTRIBUTE11 = "data-wp-hash";
   function getRuntime11() {
@@ -25188,7 +25225,7 @@ var wp;
     registerStyle11("2a111665b3", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer compositions{._7f5dbf30e44a43dd__icon-button{--wp-ui-button-aspect-ratio:1;--wp-ui-button-padding-inline:0px;--wp-ui-button-min-width:unset}._1b3c0d159ecbf3d5__icon{margin:-1px}}}");
   }
   var style_default10 = { "icon-button": "_7f5dbf30e44a43dd__icon-button", "icon": "_1b3c0d159ecbf3d5__icon" };
-  var IconButton = (0, import_element35.forwardRef)(
+  var IconButton = (0, import_element36.forwardRef)(
     function UnforwardedIconButton({
       label,
       className,
@@ -25252,7 +25289,7 @@ var wp;
   );
 
   // packages/ui/build-module/stack/stack.mjs
-  var import_element36 = __toESM(require_element(), 1);
+  var import_element37 = __toESM(require_element(), 1);
   var STYLE_HASH_ATTRIBUTE12 = "data-wp-hash";
   function getRuntime12() {
     const globalScope = globalThis;
@@ -25346,7 +25383,7 @@ var wp;
     "2xl": "var(--wpds-dimension-gap-2xl, 32px)",
     "3xl": "var(--wpds-dimension-gap-3xl, 40px)"
   };
-  var Stack = (0, import_element36.forwardRef)(
+  var Stack = (0, import_element37.forwardRef)(
     function UnforwardedStack({ direction, gap, align, justify, wrap, render, ...props }, ref) {
       const style2 = {
         gap: gap && gapTokens[gap],
@@ -25369,12 +25406,12 @@ var wp;
 
   // packages/ui/build-module/utils/use-schedule-validation.mjs
   var import_compose3 = __toESM(require_compose(), 1);
-  var import_element37 = __toESM(require_element(), 1);
+  var import_element38 = __toESM(require_element(), 1);
   function useScheduleValidation(validate) {
     const validateEvent = (0, import_compose3.useEvent)(validate);
-    const timerRef = (0, import_element37.useRef)(null);
-    const unmountedRef = (0, import_element37.useRef)(false);
-    const scheduleValidation = (0, import_element37.useCallback)(() => {
+    const timerRef = (0, import_element38.useRef)(null);
+    const unmountedRef = (0, import_element38.useRef)(false);
+    const scheduleValidation = (0, import_element38.useCallback)(() => {
       if (unmountedRef.current) {
         return;
       }
@@ -25386,7 +25423,7 @@ var wp;
         timerRef.current = null;
       }, 0);
     }, [validateEvent]);
-    (0, import_element37.useEffect)(() => {
+    (0, import_element38.useEffect)(() => {
       unmountedRef.current = false;
       return () => {
         unmountedRef.current = true;
@@ -25399,10 +25436,10 @@ var wp;
   }
 
   // packages/ui/build-module/form/primitives/input/input.mjs
-  var import_element40 = __toESM(require_element(), 1);
+  var import_element41 = __toESM(require_element(), 1);
 
   // packages/ui/build-module/form/primitives/input-layout/input-layout.mjs
-  var import_element38 = __toESM(require_element(), 1);
+  var import_element39 = __toESM(require_element(), 1);
   var import_jsx_runtime233 = __toESM(require_jsx_runtime(), 1);
   var STYLE_HASH_ATTRIBUTE13 = "data-wp-hash";
   function getRuntime13() {
@@ -25496,7 +25533,7 @@ var wp;
     registerStyle13("a933c8f665", '@layer wp-ui{@layer utilities, components, compositions, overrides;@layer components{.b58f09bec1a5dbde__input-layout{--wp-ui-input-layout-padding-inline:var(--wpds-dimension-padding-md,12px);background-color:var(--wpds-color-background-interactive-neutral,var(--wpds-color-background-surface-neutral-strong,#fff));border-color:var(--wpds-color-stroke-interactive-neutral,#8d8d8d);border-radius:var(--wpds-border-radius-sm,2px);border-style:solid;border-width:var(--wpds-border-width-xs,1px);color:var(--wpds-color-foreground-interactive-neutral,#1e1e1e);display:flex;font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,"Segoe UI","Roboto","Oxygen-Sans","Ubuntu","Cantarell","Helvetica Neue",sans-serif);font-size:var(--wpds-typography-font-size-md,13px);height:var(--wpds-dimension-size-lg,40px);line-height:1;&.c6959524c70627d6__is-size-compact{height:var(--wpds-dimension-size-md,32px)}&.aa52ad890a16cc91__is-size-small,&.c6959524c70627d6__is-size-compact{--wp-ui-input-layout-padding-inline:var(--wpds-dimension-padding-sm,8px)}&.aa52ad890a16cc91__is-size-small{height:var(--wpds-dimension-size-sm,24px)}&._50a72abb47530e8a__is-disabled,&:has([data-can-disable-input-layout][data-disabled]){color:var(--wpds-color-foreground-interactive-neutral-disabled,#8d8d8d);@media (forced-colors:active){color:GrayText}&:not(._33a5f404fc55a9f2__is-borderless){background-color:var(--wpds-color-background-interactive-neutral-disabled,var(--wpds-color-background-surface-neutral-strong,#fff));border-color:var(--wpds-color-stroke-interactive-neutral-disabled,#dbdbdb);@media (forced-colors:active){border-bottom-color:GrayText;border-left-color:GrayText;border-right-color:GrayText;border-top-color:GrayText}}}&._33a5f404fc55a9f2__is-borderless{background-color:var(--wpds-color-background-interactive-neutral-weak,#0000);border-color:transparent}&:has(._7ef4bcd6bfde61ae__input-layout-slot:focus-within){--_gcd-div-outline:none;outline:none}&:hover:not(._50a72abb47530e8a__is-disabled,:has([data-can-disable-input-layout][data-disabled]),._33a5f404fc55a9f2__is-borderless){background-color:var(--wpds-color-background-interactive-neutral-active,var(--wpds-color-background-surface-neutral-strong,#fff));border-color:var(--wpds-color-stroke-interactive-neutral-active,#6e6e6e)}&:has(:invalid[data-validity-visible]){--focus-color:var(--wpds-color-stroke-interactive-error,#cc1818);border-color:var(--wpds-color-stroke-interactive-error,#cc1818);&:hover{border-color:var(--wpds-color-stroke-interactive-error-active,#9d0000)}}}._7c0c0ce7b5c57b8f__slot-wrapper{display:contents}._7ef4bcd6bfde61ae__input-layout-slot{align-items:center;display:flex;&._50d0eced305893d5__is-padding-minimal{--wp-ui-input-layout-prefix-padding-start:calc(var(--wp-ui-input-layout-padding-inline) - var(--wpds-dimension-padding-xs, 4px));--wp-ui-input-layout-suffix-padding-end:calc(var(--wp-ui-input-layout-padding-inline) - var(--wpds-dimension-padding-xs, 4px))}[data-slot-type=prefix] &{padding-inline-start:var(--wp-ui-input-layout-prefix-padding-start,var(--wp-ui-input-layout-padding-inline))}[data-slot-type=suffix] &{padding-inline-end:var(--wp-ui-input-layout-suffix-padding-end,var(--wp-ui-input-layout-padding-inline))}}}}');
   }
   var style_default12 = { "input-layout": "b58f09bec1a5dbde__input-layout", "is-size-compact": "c6959524c70627d6__is-size-compact", "is-size-small": "aa52ad890a16cc91__is-size-small", "is-disabled": "_50a72abb47530e8a__is-disabled", "is-borderless": "_33a5f404fc55a9f2__is-borderless", "input-layout-slot": "_7ef4bcd6bfde61ae__input-layout-slot", "slot-wrapper": "_7c0c0ce7b5c57b8f__slot-wrapper", "is-padding-minimal": "_50d0eced305893d5__is-padding-minimal" };
-  var InputLayout = (0, import_element38.forwardRef)(
+  var InputLayout = (0, import_element39.forwardRef)(
     function UnforwardedInputLayout({
       className,
       children,
@@ -25522,7 +25559,7 @@ var wp;
           ),
           ...restProps,
           children: [
-            import_element38.Children.count(prefix) > 0 && /* @__PURE__ */ (0, import_jsx_runtime233.jsx)(
+            import_element39.Children.count(prefix) > 0 && /* @__PURE__ */ (0, import_jsx_runtime233.jsx)(
               "div",
               {
                 className: style_default12["slot-wrapper"],
@@ -25531,7 +25568,7 @@ var wp;
               }
             ),
             children,
-            import_element38.Children.count(suffix) > 0 && /* @__PURE__ */ (0, import_jsx_runtime233.jsx)(
+            import_element39.Children.count(suffix) > 0 && /* @__PURE__ */ (0, import_jsx_runtime233.jsx)(
               "div",
               {
                 className: style_default12["slot-wrapper"],
@@ -25546,7 +25583,7 @@ var wp;
   );
 
   // packages/ui/build-module/form/primitives/input-layout/slot.mjs
-  var import_element39 = __toESM(require_element(), 1);
+  var import_element40 = __toESM(require_element(), 1);
   var import_jsx_runtime234 = __toESM(require_jsx_runtime(), 1);
   var STYLE_HASH_ATTRIBUTE14 = "data-wp-hash";
   function getRuntime14() {
@@ -25632,7 +25669,7 @@ var wp;
     registerStyle14("a933c8f665", '@layer wp-ui{@layer utilities, components, compositions, overrides;@layer components{.b58f09bec1a5dbde__input-layout{--wp-ui-input-layout-padding-inline:var(--wpds-dimension-padding-md,12px);background-color:var(--wpds-color-background-interactive-neutral,var(--wpds-color-background-surface-neutral-strong,#fff));border-color:var(--wpds-color-stroke-interactive-neutral,#8d8d8d);border-radius:var(--wpds-border-radius-sm,2px);border-style:solid;border-width:var(--wpds-border-width-xs,1px);color:var(--wpds-color-foreground-interactive-neutral,#1e1e1e);display:flex;font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,"Segoe UI","Roboto","Oxygen-Sans","Ubuntu","Cantarell","Helvetica Neue",sans-serif);font-size:var(--wpds-typography-font-size-md,13px);height:var(--wpds-dimension-size-lg,40px);line-height:1;&.c6959524c70627d6__is-size-compact{height:var(--wpds-dimension-size-md,32px)}&.aa52ad890a16cc91__is-size-small,&.c6959524c70627d6__is-size-compact{--wp-ui-input-layout-padding-inline:var(--wpds-dimension-padding-sm,8px)}&.aa52ad890a16cc91__is-size-small{height:var(--wpds-dimension-size-sm,24px)}&._50a72abb47530e8a__is-disabled,&:has([data-can-disable-input-layout][data-disabled]){color:var(--wpds-color-foreground-interactive-neutral-disabled,#8d8d8d);@media (forced-colors:active){color:GrayText}&:not(._33a5f404fc55a9f2__is-borderless){background-color:var(--wpds-color-background-interactive-neutral-disabled,var(--wpds-color-background-surface-neutral-strong,#fff));border-color:var(--wpds-color-stroke-interactive-neutral-disabled,#dbdbdb);@media (forced-colors:active){border-bottom-color:GrayText;border-left-color:GrayText;border-right-color:GrayText;border-top-color:GrayText}}}&._33a5f404fc55a9f2__is-borderless{background-color:var(--wpds-color-background-interactive-neutral-weak,#0000);border-color:transparent}&:has(._7ef4bcd6bfde61ae__input-layout-slot:focus-within){--_gcd-div-outline:none;outline:none}&:hover:not(._50a72abb47530e8a__is-disabled,:has([data-can-disable-input-layout][data-disabled]),._33a5f404fc55a9f2__is-borderless){background-color:var(--wpds-color-background-interactive-neutral-active,var(--wpds-color-background-surface-neutral-strong,#fff));border-color:var(--wpds-color-stroke-interactive-neutral-active,#6e6e6e)}&:has(:invalid[data-validity-visible]){--focus-color:var(--wpds-color-stroke-interactive-error,#cc1818);border-color:var(--wpds-color-stroke-interactive-error,#cc1818);&:hover{border-color:var(--wpds-color-stroke-interactive-error-active,#9d0000)}}}._7c0c0ce7b5c57b8f__slot-wrapper{display:contents}._7ef4bcd6bfde61ae__input-layout-slot{align-items:center;display:flex;&._50d0eced305893d5__is-padding-minimal{--wp-ui-input-layout-prefix-padding-start:calc(var(--wp-ui-input-layout-padding-inline) - var(--wpds-dimension-padding-xs, 4px));--wp-ui-input-layout-suffix-padding-end:calc(var(--wp-ui-input-layout-padding-inline) - var(--wpds-dimension-padding-xs, 4px))}[data-slot-type=prefix] &{padding-inline-start:var(--wp-ui-input-layout-prefix-padding-start,var(--wp-ui-input-layout-padding-inline))}[data-slot-type=suffix] &{padding-inline-end:var(--wp-ui-input-layout-suffix-padding-end,var(--wp-ui-input-layout-padding-inline))}}}}');
   }
   var style_default13 = { "input-layout": "b58f09bec1a5dbde__input-layout", "is-size-compact": "c6959524c70627d6__is-size-compact", "is-size-small": "aa52ad890a16cc91__is-size-small", "is-disabled": "_50a72abb47530e8a__is-disabled", "is-borderless": "_33a5f404fc55a9f2__is-borderless", "input-layout-slot": "_7ef4bcd6bfde61ae__input-layout-slot", "slot-wrapper": "_7c0c0ce7b5c57b8f__slot-wrapper", "is-padding-minimal": "_50d0eced305893d5__is-padding-minimal" };
-  var InputLayoutSlot = (0, import_element39.forwardRef)(function UnforwardedInputLayoutSlot({ padding = "default", className, ...restProps }, ref) {
+  var InputLayoutSlot = (0, import_element40.forwardRef)(function UnforwardedInputLayoutSlot({ padding = "default", className, ...restProps }, ref) {
     return /* @__PURE__ */ (0, import_jsx_runtime234.jsx)(
       "div",
       {
@@ -25747,7 +25784,7 @@ var wp;
     registerStyle15("a53cd10a80", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer components{._9edfcd97eeaee9dc__input{--_gcd-input-padding:var(--wp-ui-input-padding-block,0px) var(--wp-ui-input-layout-padding-inline,0px);--_gcd-input-font-size:max(var(--wpds-typography-font-size-md,13px),16px);background:transparent;border:none;color:var(--wpds-color-foreground-interactive-neutral,#1e1e1e);font-family:inherit;font-size:inherit;line-height:inherit;outline:none;padding-block:var(--wp-ui-input-padding-block,0);padding-inline:var(--wp-ui-input-layout-padding-inline,0);width:100%;@media (min-width:600px){--_gcd-input-font-size:inherit}&::placeholder{color:var(--wpds-color-foreground-interactive-neutral-weak,#707070)}&:disabled,&[aria-disabled=true]{--_gcd-input-placeholder-color:var(--wpds-color-foreground-interactive-neutral-disabled,#8d8d8d);color:var(--wpds-color-foreground-interactive-neutral-disabled,#8d8d8d);&::placeholder{color:var(--wpds-color-foreground-interactive-neutral-disabled,#8d8d8d)}@media (forced-colors:active){color:GrayText}}&[type=email],&[type=url]{direction:ltr}&[type=number]{appearance:textfield;&::-webkit-inner-spin-button,&::-webkit-outer-spin-button{appearance:none;margin:0}}}}@layer compositions{.edc52bf0fe80b57f__layout{font-size:max(var(--wpds-typography-font-size-md,13px),16px);@media (min-width:600px){font-size:var(--wpds-typography-font-size-md,13px)}}}}");
   }
   var style_default14 = { "input": "_9edfcd97eeaee9dc__input", "layout": "edc52bf0fe80b57f__layout" };
-  var Input3 = (0, import_element40.forwardRef)(
+  var Input3 = (0, import_element41.forwardRef)(
     function UnforwardedInput({ className, size: size4 = "default", prefix, suffix, style: style2, ...restProps }, ref) {
       return /* @__PURE__ */ (0, import_jsx_runtime235.jsx)(
         InputLayout2,
@@ -25776,7 +25813,7 @@ var wp;
   );
 
   // packages/ui/build-module/utils/item-popup/loading-indicator.mjs
-  var import_element41 = __toESM(require_element(), 1);
+  var import_element42 = __toESM(require_element(), 1);
   var import_i18n10 = __toESM(require_i18n(), 1);
   var import_jsx_runtime236 = __toESM(require_jsx_runtime(), 1);
   var STYLE_HASH_ATTRIBUTE16 = "data-wp-hash";
@@ -25867,7 +25904,7 @@ var wp;
     registerStyle16("37477070fb", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer utilities{.ccc29f9575c4c758__box-sizing{box-sizing:border-box;*,:after,:before{box-sizing:inherit}}}}");
   }
   var resets_default5 = { "box-sizing": "ccc29f9575c4c758__box-sizing" };
-  var LoadingIndicator = (0, import_element41.forwardRef)(function ItemPopupLoadingIndicator({ children = (0, import_i18n10.__)("Loading\u2026"), render, ...props }, ref) {
+  var LoadingIndicator = (0, import_element42.forwardRef)(function ItemPopupLoadingIndicator({ children = (0, import_i18n10.__)("Loading\u2026"), render, ...props }, ref) {
     return useRender({
       defaultTagName: "div",
       render,
@@ -25997,7 +26034,7 @@ var wp;
 
   // packages/ui/build-module/form/primitives/control-with-error/control-with-error.mjs
   var import_i18n11 = __toESM(require_i18n(), 1);
-  var import_element42 = __toESM(require_element(), 1);
+  var import_element43 = __toESM(require_element(), 1);
 
   // packages/ui/build-module/form/primitives/validity-indicator/validity-indicator.mjs
   var import_jsx_runtime237 = __toESM(require_jsx_runtime(), 1);
@@ -26146,7 +26183,7 @@ var wp;
     ] });
   }
   var VALIDITY_VISIBLE_ATTRIBUTE = "data-validity-visible";
-  var ControlWithError = (0, import_element42.forwardRef)(function UnforwardedControlWithError({
+  var ControlWithError = (0, import_element43.forwardRef)(function UnforwardedControlWithError({
     required,
     markWhenOptional,
     customValidity,
@@ -26155,12 +26192,12 @@ var wp;
     render = DEFAULT_RENDER,
     ...restProps
   }, forwardedRef) {
-    const [errorMessage, setErrorMessage] = (0, import_element42.useState)();
-    const [statusMessage, setStatusMessage] = (0, import_element42.useState)();
-    const [showMessage, setShowMessage] = (0, import_element42.useState)(false);
-    const [isTouched, setIsTouched] = (0, import_element42.useState)(false);
-    const wrapperRef = (0, import_element42.useRef)(null);
-    (0, import_element42.useEffect)(() => {
+    const [errorMessage, setErrorMessage] = (0, import_element43.useState)();
+    const [statusMessage, setStatusMessage] = (0, import_element43.useState)();
+    const [showMessage, setShowMessage] = (0, import_element43.useState)(false);
+    const [isTouched, setIsTouched] = (0, import_element43.useState)(false);
+    const wrapperRef = (0, import_element43.useRef)(null);
+    (0, import_element43.useEffect)(() => {
       const validityTarget = getValidityTarget();
       const handler = () => {
         if (customValidity?.type !== "validating") {
@@ -26172,7 +26209,7 @@ var wp;
       validityTarget?.addEventListener("invalid", handler);
       return () => validityTarget?.removeEventListener("invalid", handler);
     }, [customValidity?.type, getValidityTarget]);
-    (0, import_element42.useEffect)(() => {
+    (0, import_element43.useEffect)(() => {
       const validityTarget = getValidityTarget();
       const suppressNativePopover = (event) => {
         event.preventDefault();
@@ -26206,7 +26243,7 @@ var wp;
         );
       };
     }, [getValidityTarget]);
-    (0, import_element42.useEffect)(() => {
+    (0, import_element43.useEffect)(() => {
       const validityTarget = getValidityTarget();
       if (!customValidity?.type) {
         validityTarget?.setCustomValidity("");
@@ -26243,7 +26280,7 @@ var wp;
         }
       }
     }, [customValidity, getValidityTarget]);
-    (0, import_element42.useEffect)(() => {
+    (0, import_element43.useEffect)(() => {
       if (!isTouched || showMessage) {
         return;
       }
@@ -26271,7 +26308,7 @@ var wp;
         }
       });
     };
-    const messageId = (0, import_element42.useId)();
+    const messageId = (0, import_element43.useId)();
     const message = (() => {
       if (errorMessage) {
         return /* @__PURE__ */ (0, import_jsx_runtime238.jsx)(
@@ -26296,7 +26333,7 @@ var wp;
       return null;
     })();
     const visibleMessage = showMessage ? message : null;
-    (0, import_element42.useEffect)(() => {
+    (0, import_element43.useEffect)(() => {
       const target = getValidityTarget();
       if (!target) {
         return;
@@ -26321,7 +26358,7 @@ var wp;
       props: mergeProps(restProps, {
         onBlur,
         children: /* @__PURE__ */ (0, import_jsx_runtime238.jsxs)(import_jsx_runtime238.Fragment, { children: [
-          (0, import_element42.cloneElement)(children, {
+          (0, import_element43.cloneElement)(children, {
             label: appendRequiredIndicator(
               children.props.label,
               required,
@@ -26336,16 +26373,16 @@ var wp;
   });
 
   // packages/ui/build-module/form/primitives/combobox/chips.mjs
-  var import_element43 = __toESM(require_element(), 1);
+  var import_element44 = __toESM(require_element(), 1);
   var import_jsx_runtime239 = __toESM(require_jsx_runtime(), 1);
-  var Chips = (0, import_element43.forwardRef)(
+  var Chips = (0, import_element44.forwardRef)(
     function UnforwardedChips(props, ref) {
       return /* @__PURE__ */ (0, import_jsx_runtime239.jsx)(index_parts_exports.Chips, { ref, ...props });
     }
   );
 
   // packages/ui/build-module/form/primitives/combobox/chip-with-remove.mjs
-  var import_element44 = __toESM(require_element(), 1);
+  var import_element45 = __toESM(require_element(), 1);
   var import_i18n12 = __toESM(require_i18n(), 1);
   var import_jsx_runtime240 = __toESM(require_jsx_runtime(), 1);
   var STYLE_HASH_ATTRIBUTE19 = "data-wp-hash";
@@ -26432,7 +26469,7 @@ var wp;
     registerStyle19("9a3f4d8d08", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer components{.d954948df795818a__search-icon:dir(ltr){transform:scaleX(-1)}._3ef2bd7ee63a6243__positioner{z-index:var(--wp-ui-combobox-z-index,initial)}._29a93a83a9324a43__chip{--wp-ui-combobox-chip-content-padding-inline-start:var(--wpds-dimension-padding-sm,8px);align-items:center;background-color:var(--wpds-color-background-interactive-neutral-weak,#0000);border:1px solid var(--wpds-color-stroke-interactive-neutral,#8d8d8d);border-radius:12px;color:var(--wpds-color-foreground-interactive-neutral,#1e1e1e);cursor:default;display:flex;font-size:var(--wpds-typography-font-size-md,13px);line-height:var(--wpds-typography-line-height-xs,16px);max-width:100%;min-height:var(--wpds-dimension-size-sm,24px);overflow:hidden;&:not([data-disabled]):focus,&:not([data-disabled]):has(button:not(:disabled,[aria-disabled=true]):hover){background-color:var(--wpds-color-background-interactive-neutral-weak-active,#ededed);border-color:var(--wpds-color-stroke-interactive-neutral-active,#6e6e6e);color:var(--wpds-color-foreground-interactive-neutral-active,#1e1e1e);outline:none;@media (forced-colors:active){background-color:SelectedItem}}&[data-disabled]{background-color:var(--wpds-color-background-interactive-neutral-weak-disabled,#0000);border-color:var(--wpds-color-stroke-interactive-neutral-disabled,#dbdbdb);color:var(--wpds-color-foreground-interactive-neutral-disabled,#8d8d8d);@media (forced-colors:active){border-bottom-color:GrayText;border-left-color:GrayText;border-right-color:GrayText;border-top-color:GrayText;color:GrayText}}&:has(.a1eeee87af17fee1__chip-prefix){--wp-ui-combobox-chip-content-padding-inline-start:var(--wpds-dimension-padding-xs,4px)}}.a1eeee87af17fee1__chip-prefix{align-items:center;border-radius:50%;display:flex;flex-shrink:0;height:var(--wpds-dimension-size-xs,20px);justify-content:center;margin-inline-start:1px;overflow:hidden;width:var(--wpds-dimension-size-xs,20px)}.c9681fe97c3a9909__chip-content{min-width:0;overflow-wrap:anywhere;padding-block:var(--wpds-dimension-padding-xs,4px);padding-inline-start:var(--wp-ui-combobox-chip-content-padding-inline-start)}.cb005d96197b8b53__chip-remove{border:none}}}");
   }
   var style_default16 = { "search-icon": "d954948df795818a__search-icon", "positioner": "_3ef2bd7ee63a6243__positioner", "chip": "_29a93a83a9324a43__chip", "chip-prefix": "a1eeee87af17fee1__chip-prefix", "chip-content": "c9681fe97c3a9909__chip-content", "chip-remove": "cb005d96197b8b53__chip-remove" };
-  var ChipWithRemove = (0, import_element44.forwardRef)(function UnforwardedChipWithRemove({
+  var ChipWithRemove = (0, import_element45.forwardRef)(function UnforwardedChipWithRemove({
     className,
     children,
     prefix,
@@ -26442,8 +26479,8 @@ var wp;
     "aria-describedby": ariaDescribedby,
     ...restProps
   }, ref) {
-    const labelId = (0, import_element44.useId)();
-    const hintId = (0, import_element44.useId)();
+    const labelId = (0, import_element45.useId)();
+    const hintId = (0, import_element45.useId)();
     const chipNameFrom = ariaLabelledby || labelId;
     const nameFromAriaLabel = Boolean(ariaLabel && !ariaLabelledby);
     return /* @__PURE__ */ (0, import_jsx_runtime240.jsxs)(
@@ -26500,7 +26537,7 @@ var wp;
   });
 
   // packages/ui/build-module/form/primitives/combobox/clear.mjs
-  var import_element45 = __toESM(require_element(), 1);
+  var import_element46 = __toESM(require_element(), 1);
   var import_i18n13 = __toESM(require_i18n(), 1);
   var import_jsx_runtime241 = __toESM(require_jsx_runtime(), 1);
   var DEFAULT_RENDER2 = ({ "aria-label": ariaLabel = (0, import_i18n13.__)("Clear"), ...props }, { disabled: disabled2 }) => /* @__PURE__ */ (0, import_jsx_runtime241.jsx)(
@@ -26517,7 +26554,7 @@ var wp;
       ...props
     }
   );
-  var Clear = (0, import_element45.forwardRef)(
+  var Clear = (0, import_element46.forwardRef)(
     function UnforwardedClear({ render = DEFAULT_RENDER2, ...restProps }, ref) {
       return /* @__PURE__ */ (0, import_jsx_runtime241.jsx)(index_parts_exports.Clear, { ref, render, ...restProps });
     }
@@ -26533,7 +26570,7 @@ var wp;
   }
 
   // packages/ui/build-module/form/primitives/combobox/empty.mjs
-  var import_element46 = __toESM(require_element(), 1);
+  var import_element47 = __toESM(require_element(), 1);
   var import_jsx_runtime243 = __toESM(require_jsx_runtime(), 1);
   var STYLE_HASH_ATTRIBUTE20 = "data-wp-hash";
   function getRuntime20() {
@@ -26619,7 +26656,7 @@ var wp;
     registerStyle20("7ad1c0f17c", '@layer wp-ui{@layer utilities, components, compositions, overrides;@layer utilities{._069972d5e326bada__dropdown-motion,._66136bf671f00b1f__dropdown-motion--fade-only{--wp-ui-dropdown-slide-distance:4px;--wp-ui-dropdown-slide-duration:var(--wpds-motion-duration-md,200ms);--wp-ui-dropdown-slide-easing:var(--wpds-motion-easing-expressive,cubic-bezier(0.25,0,0,1));--wp-ui-dropdown-fade-duration:var(--wpds-motion-duration-sm,100ms);--wp-ui-dropdown-fade-easing:linear;@media not (prefers-reduced-motion){transition-duration:var(--wp-ui-dropdown-slide-duration),var(--wp-ui-dropdown-fade-duration);transition-property:transform,opacity;transition-timing-function:var(--wp-ui-dropdown-slide-easing),var(--wp-ui-dropdown-fade-easing);will-change:transform,opacity}opacity:1;&[data-instant]{transition:none}&[data-ending-style],&[data-starting-style]{opacity:0}}._069972d5e326bada__dropdown-motion{transform:translate(0);&[data-side=bottom][data-ending-style],&[data-side=bottom][data-starting-style]{transform:translateY(calc(var(--wp-ui-dropdown-slide-distance)*-1))}&[data-side=top][data-ending-style],&[data-side=top][data-starting-style]{transform:translateY(var(--wp-ui-dropdown-slide-distance))}&[data-side=left][data-ending-style],&[data-side=left][data-starting-style]{transform:translateX(var(--wp-ui-dropdown-slide-distance))}&[data-side=right][data-ending-style],&[data-side=right][data-starting-style]{transform:translateX(calc(var(--wp-ui-dropdown-slide-distance)*-1))}&[data-side=inline-start][data-ending-style],&[data-side=inline-start][data-starting-style]{transform:translateX(var(--wp-ui-dropdown-slide-distance))}&[data-side=inline-end][data-ending-style],&[data-side=inline-end][data-starting-style]{transform:translateX(calc(var(--wp-ui-dropdown-slide-distance)*-1))}&:dir(rtl)[data-side=inline-start][data-ending-style],&:dir(rtl)[data-side=inline-start][data-starting-style]{transform:translateX(calc(var(--wp-ui-dropdown-slide-distance)*-1))}&:dir(rtl)[data-side=inline-end][data-ending-style],&:dir(rtl)[data-side=inline-end][data-starting-style]{transform:translateX(var(--wp-ui-dropdown-slide-distance))}}}}@layer wp-ui{@layer utilities, components, compositions, overrides;@layer utilities{.db3b5361087077bf__popup{--wp-ui-popup-padding:var(--wpds-dimension-padding-xs,4px);--_wp-ui-elevation-md:0 2px 3px rgba(0,0,0,.05),0 4px 5px rgba(0,0,0,.04),0 12px 12px rgba(0,0,0,.03),0 16px 16px rgba(0,0,0,.02);background-color:var(--wpds-color-background-surface-neutral-strong,#fff);border:var(--wpds-border-width-xs,1px) solid var(--wpds-color-stroke-surface-neutral,#dbdbdb);border-radius:var(--wpds-border-radius-md,4px);box-shadow:var(--_wp-ui-elevation-md);display:grid;grid-template-areas:"header" "status" "main";grid-template-rows:auto auto minmax(0,1fr);max-height:min(var(--available-height),480px,60dvh);max-width:var(--available-width);min-width:var(--anchor-width);&._55f74d412c3e00e8__is-width-anchor{width:var(--anchor-width)}&._90e0b62205351f85__is-width-content{width:auto}&._30ba87899c0b11ce__is-width-sm{width:min(var(--available-width),var(--wpds-dimension-surface-width-sm,320px))}&._402d4db0488da324__is-width-md{width:min(var(--available-width),var(--wpds-dimension-surface-width-md,400px))}&._34ead52b2d60b21d__is-width-lg{width:min(var(--available-width),var(--wpds-dimension-surface-width-lg,560px))}&._3fec17b6dc9029c3__is-width-available{width:var(--available-width)}}._89cf8b0bb3319c7e__is-align-item-with-trigger[data-side=none] .db3b5361087077bf__popup{max-height:none}._66636b371582ead4__list-chrome{--_wp-ui-popup-selection-offset:0px;color:var(--wpds-color-foreground-interactive-neutral,#1e1e1e);font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,"Segoe UI","Roboto","Oxygen-Sans","Ubuntu","Cantarell","Helvetica Neue",sans-serif);font-size:var(--wpds-typography-font-size-md,13px);grid-area:main;line-height:var(--wpds-typography-line-height-sm,20px);&:has(.b6aeb640498fae5d__item-icon){--_wp-ui-popup-selection-offset:calc(var(--wpds-dimension-size-2xs, 16px) + var(--wpds-dimension-gap-xs, 4px) - var(--wpds-dimension-padding-xs, 4px))}}._325f1b7764907c29__list{display:grid;grid-template-areas:"scrollable" "footer";grid-template-rows:minmax(0,1fr) auto}._597ea43c6bec63d8__list-scrollable-container{grid-area:scrollable;overflow-block:auto;overscroll-behavior:contain;scroll-padding-block:var(--wp-ui-popup-padding);&:not(:empty){padding-block:var(--wp-ui-popup-padding)}}._5865110cf5678449__list-footer{grid-area:footer;padding-block:var(--wp-ui-popup-padding);._597ea43c6bec63d8__list-scrollable-container:not(:empty)+&{border-block-start:var(--wpds-border-width-xs,1px) solid var(--wpds-color-stroke-surface-neutral,#dbdbdb)}}._09c9c50e605390ff__group:not(:first-child){margin-block-start:var(--wpds-dimension-gap-sm,8px)}._6361da5eb54e618d__group-label{align-items:center;color:var(--wpds-color-foreground-content-neutral-weak,#707070);display:flex;min-height:var(--wpds-dimension-size-sm,24px);padding-inline-end:calc(var(--wp-ui-popup-padding) + var(--wpds-dimension-padding-sm, 8px));padding-inline-start:calc(var(--wp-ui-popup-padding) + var(--wpds-dimension-padding-sm, 8px) + var(--_wp-ui-popup-selection-offset))}._88cf016d20b4f2ef__separator{background-color:var(--wpds-color-stroke-surface-neutral-weak,#f0f0f0);height:var(--wpds-border-width-xs,1px);margin-block:var(--wpds-dimension-gap-xs,4px);margin-inline-end:calc(var(--wp-ui-popup-padding) + var(--wpds-dimension-padding-sm, 8px));margin-inline-start:calc(var(--wp-ui-popup-padding) + var(--wpds-dimension-padding-sm, 8px) + var(--_wp-ui-popup-selection-offset));@media (forced-colors:active){background-color:CanvasText}}.c466e5465a76d4f6__item-layout{--wp-ui-popup-item-height:var(--wpds-dimension-size-md,32px);--wp-ui-popup-item-padding-inline:var(--wpds-dimension-padding-sm,8px);--wp-ui-popup-item-padding-block:var(--wpds-dimension-padding-xs,4px);align-items:center;border-radius:var(--wpds-border-radius-sm,2px);display:flex;gap:var(--wpds-dimension-gap-xs,4px);justify-content:flex-start;margin-inline:var(--wp-ui-popup-padding);min-height:var(--wp-ui-popup-item-height);min-width:0;overflow-wrap:anywhere;padding-block:var(--wp-ui-popup-item-padding-block);padding-inline:var(--wp-ui-popup-item-padding-inline);&:has(>.b6aeb640498fae5d__item-icon){align-content:center;align-items:start;display:grid;grid-template-columns:auto minmax(0,1fr);padding-inline-start:calc(var(--wp-ui-popup-item-padding-inline) - var(--wpds-dimension-padding-xs, 4px))}}.b9c803da5aae76d5__item{user-select:none;&:not([data-disabled]){cursor:var(--wpds-cursor-control,pointer)}&._8931f3eb02e2e0ad__is-size-small{--wp-ui-popup-item-height:var(--wpds-dimension-size-sm,24px);--wp-ui-popup-item-padding-inline:var(--wpds-dimension-padding-sm,8px);--wp-ui-popup-item-padding-block:2px}&:not([data-selected]){._494b2a9f2e72b67f__item-indicator-icon{opacity:0}}&[data-highlighted]:not([data-disabled]){background-color:var(--wpds-color-background-interactive-brand-strong-active,color-mix(in oklch,var(--wp-admin-theme-color,#3858e9) 93%,#000));color:var(--wpds-color-foreground-interactive-brand-strong-active,#fff);outline:none;@media (forced-colors:active){background-color:Highlight;color:HighlightText;forced-color-adjust:none}}&[data-disabled]{background-color:var(--wpds-color-background-interactive-neutral-weak-disabled,#0000);color:var(--wpds-color-foreground-interactive-neutral-disabled,#8d8d8d);&:focus-visible{--_gcd-div-outline:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)) solid var(--focus-color,var(--wpds-color-stroke-focus,var(--wp-admin-theme-color,#3858e9)));outline:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)) solid var(--focus-color,var(--wpds-color-stroke-focus,var(--wp-admin-theme-color,#3858e9)));outline-offset:0}@media (forced-colors:active){color:GrayText}}}.b6aeb640498fae5d__item-icon{align-items:center;display:flex;height:var(--wpds-typography-line-height-sm,20px);justify-content:center;pointer-events:none;width:var(--wpds-dimension-size-2xs,16px)}._494b2a9f2e72b67f__item-indicator-icon{translate:0 1px}.b40c7d58965ce4a5__item-content{align-items:center;display:flex;gap:var(--wpds-dimension-gap-xs,4px);min-width:0}._3c629930ceb193c7__item-text{display:flex;flex-direction:column;min-width:0}._5c4aad98ed7a8382__item-label{--_gcd-heading-color:currentColor;min-width:0}.deb952050541c0e4__item-description{color:var(--wpds-color-foreground-content-neutral-weak,#707070)}.b9c803da5aae76d5__item[data-disabled] .deb952050541c0e4__item-description,.b9c803da5aae76d5__item[data-highlighted]:not([data-disabled]) .deb952050541c0e4__item-description{--_gcd-heading-color:currentColor;color:inherit}._5f8e4a2a04ecdade__loading-indicator{color:var(--wpds-color-foreground-content-neutral-weak,#707070);font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,"Segoe UI","Roboto","Oxygen-Sans","Ubuntu","Cantarell","Helvetica Neue",sans-serif);font-size:var(--wpds-typography-font-size-md,13px);line-height:var(--wpds-typography-line-height-sm,20px)}.c1bf7c14e9600f0a__status{grid-area:status;&:has(._5f8e4a2a04ecdade__loading-indicator){padding-block:var(--wp-ui-popup-padding)}}._0850de87108c9441__empty:not(:empty){grid-area:main}._0850de87108c9441__empty:not(:empty),.c1bf7c14e9600f0a__status:not(:empty):not(:has([data-visually-hidden],._5f8e4a2a04ecdade__loading-indicator)){--wp-ui-popup-empty-min-height:var(--wpds-dimension-size-md,32px);--wp-ui-popup-empty-padding-inline:var(--wpds-dimension-padding-md,12px);align-items:center;color:var(--wpds-color-foreground-content-neutral-weak,#707070);display:flex;font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,"Segoe UI","Roboto","Oxygen-Sans","Ubuntu","Cantarell","Helvetica Neue",sans-serif);font-size:var(--wpds-typography-font-size-md,13px);line-height:var(--wpds-typography-line-height-sm,20px);min-height:var(--wp-ui-popup-empty-min-height);padding-inline:var(--wp-ui-popup-empty-padding-inline)}}@layer compositions{.eaec70f7db4a63ef__loading-spinner{height:var(--wpds-dimension-size-3xs,12px);width:var(--wpds-dimension-size-3xs,12px)}}}');
   }
   var item_popup_default3 = { "popup": "db3b5361087077bf__popup _069972d5e326bada__dropdown-motion", "is-width-anchor": "_55f74d412c3e00e8__is-width-anchor", "is-width-content": "_90e0b62205351f85__is-width-content", "is-width-sm": "_30ba87899c0b11ce__is-width-sm", "is-width-md": "_402d4db0488da324__is-width-md", "is-width-lg": "_34ead52b2d60b21d__is-width-lg", "is-width-available": "_3fec17b6dc9029c3__is-width-available", "is-align-item-with-trigger": "_89cf8b0bb3319c7e__is-align-item-with-trigger", "list-chrome": "_66636b371582ead4__list-chrome", "item-icon": "b6aeb640498fae5d__item-icon", "list": "_325f1b7764907c29__list _66636b371582ead4__list-chrome", "list-scrollable-container": "_597ea43c6bec63d8__list-scrollable-container", "list-footer": "_5865110cf5678449__list-footer", "group": "_09c9c50e605390ff__group", "group-label": "_6361da5eb54e618d__group-label", "separator": "_88cf016d20b4f2ef__separator", "item-layout": "c466e5465a76d4f6__item-layout", "item": "b9c803da5aae76d5__item c466e5465a76d4f6__item-layout", "is-size-small": "_8931f3eb02e2e0ad__is-size-small", "item-indicator-icon": "_494b2a9f2e72b67f__item-indicator-icon", "item-content": "b40c7d58965ce4a5__item-content", "item-text": "_3c629930ceb193c7__item-text", "item-label": "_5c4aad98ed7a8382__item-label", "item-description": "deb952050541c0e4__item-description", "loading-indicator": "_5f8e4a2a04ecdade__loading-indicator c466e5465a76d4f6__item-layout", "status": "c1bf7c14e9600f0a__status", "empty": "_0850de87108c9441__empty", "loading-spinner": "eaec70f7db4a63ef__loading-spinner" };
-  var Empty = (0, import_element46.forwardRef)(
+  var Empty = (0, import_element47.forwardRef)(
     function UnforwardedEmpty({ className, ...restProps }, ref) {
       return /* @__PURE__ */ (0, import_jsx_runtime243.jsx)(
         index_parts_exports.Empty,
@@ -26633,7 +26670,7 @@ var wp;
   );
 
   // packages/ui/build-module/form/primitives/combobox/group.mjs
-  var import_element47 = __toESM(require_element(), 1);
+  var import_element48 = __toESM(require_element(), 1);
   var import_jsx_runtime244 = __toESM(require_jsx_runtime(), 1);
   var STYLE_HASH_ATTRIBUTE21 = "data-wp-hash";
   function getRuntime21() {
@@ -26719,7 +26756,7 @@ var wp;
     registerStyle21("7ad1c0f17c", '@layer wp-ui{@layer utilities, components, compositions, overrides;@layer utilities{._069972d5e326bada__dropdown-motion,._66136bf671f00b1f__dropdown-motion--fade-only{--wp-ui-dropdown-slide-distance:4px;--wp-ui-dropdown-slide-duration:var(--wpds-motion-duration-md,200ms);--wp-ui-dropdown-slide-easing:var(--wpds-motion-easing-expressive,cubic-bezier(0.25,0,0,1));--wp-ui-dropdown-fade-duration:var(--wpds-motion-duration-sm,100ms);--wp-ui-dropdown-fade-easing:linear;@media not (prefers-reduced-motion){transition-duration:var(--wp-ui-dropdown-slide-duration),var(--wp-ui-dropdown-fade-duration);transition-property:transform,opacity;transition-timing-function:var(--wp-ui-dropdown-slide-easing),var(--wp-ui-dropdown-fade-easing);will-change:transform,opacity}opacity:1;&[data-instant]{transition:none}&[data-ending-style],&[data-starting-style]{opacity:0}}._069972d5e326bada__dropdown-motion{transform:translate(0);&[data-side=bottom][data-ending-style],&[data-side=bottom][data-starting-style]{transform:translateY(calc(var(--wp-ui-dropdown-slide-distance)*-1))}&[data-side=top][data-ending-style],&[data-side=top][data-starting-style]{transform:translateY(var(--wp-ui-dropdown-slide-distance))}&[data-side=left][data-ending-style],&[data-side=left][data-starting-style]{transform:translateX(var(--wp-ui-dropdown-slide-distance))}&[data-side=right][data-ending-style],&[data-side=right][data-starting-style]{transform:translateX(calc(var(--wp-ui-dropdown-slide-distance)*-1))}&[data-side=inline-start][data-ending-style],&[data-side=inline-start][data-starting-style]{transform:translateX(var(--wp-ui-dropdown-slide-distance))}&[data-side=inline-end][data-ending-style],&[data-side=inline-end][data-starting-style]{transform:translateX(calc(var(--wp-ui-dropdown-slide-distance)*-1))}&:dir(rtl)[data-side=inline-start][data-ending-style],&:dir(rtl)[data-side=inline-start][data-starting-style]{transform:translateX(calc(var(--wp-ui-dropdown-slide-distance)*-1))}&:dir(rtl)[data-side=inline-end][data-ending-style],&:dir(rtl)[data-side=inline-end][data-starting-style]{transform:translateX(var(--wp-ui-dropdown-slide-distance))}}}}@layer wp-ui{@layer utilities, components, compositions, overrides;@layer utilities{.db3b5361087077bf__popup{--wp-ui-popup-padding:var(--wpds-dimension-padding-xs,4px);--_wp-ui-elevation-md:0 2px 3px rgba(0,0,0,.05),0 4px 5px rgba(0,0,0,.04),0 12px 12px rgba(0,0,0,.03),0 16px 16px rgba(0,0,0,.02);background-color:var(--wpds-color-background-surface-neutral-strong,#fff);border:var(--wpds-border-width-xs,1px) solid var(--wpds-color-stroke-surface-neutral,#dbdbdb);border-radius:var(--wpds-border-radius-md,4px);box-shadow:var(--_wp-ui-elevation-md);display:grid;grid-template-areas:"header" "status" "main";grid-template-rows:auto auto minmax(0,1fr);max-height:min(var(--available-height),480px,60dvh);max-width:var(--available-width);min-width:var(--anchor-width);&._55f74d412c3e00e8__is-width-anchor{width:var(--anchor-width)}&._90e0b62205351f85__is-width-content{width:auto}&._30ba87899c0b11ce__is-width-sm{width:min(var(--available-width),var(--wpds-dimension-surface-width-sm,320px))}&._402d4db0488da324__is-width-md{width:min(var(--available-width),var(--wpds-dimension-surface-width-md,400px))}&._34ead52b2d60b21d__is-width-lg{width:min(var(--available-width),var(--wpds-dimension-surface-width-lg,560px))}&._3fec17b6dc9029c3__is-width-available{width:var(--available-width)}}._89cf8b0bb3319c7e__is-align-item-with-trigger[data-side=none] .db3b5361087077bf__popup{max-height:none}._66636b371582ead4__list-chrome{--_wp-ui-popup-selection-offset:0px;color:var(--wpds-color-foreground-interactive-neutral,#1e1e1e);font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,"Segoe UI","Roboto","Oxygen-Sans","Ubuntu","Cantarell","Helvetica Neue",sans-serif);font-size:var(--wpds-typography-font-size-md,13px);grid-area:main;line-height:var(--wpds-typography-line-height-sm,20px);&:has(.b6aeb640498fae5d__item-icon){--_wp-ui-popup-selection-offset:calc(var(--wpds-dimension-size-2xs, 16px) + var(--wpds-dimension-gap-xs, 4px) - var(--wpds-dimension-padding-xs, 4px))}}._325f1b7764907c29__list{display:grid;grid-template-areas:"scrollable" "footer";grid-template-rows:minmax(0,1fr) auto}._597ea43c6bec63d8__list-scrollable-container{grid-area:scrollable;overflow-block:auto;overscroll-behavior:contain;scroll-padding-block:var(--wp-ui-popup-padding);&:not(:empty){padding-block:var(--wp-ui-popup-padding)}}._5865110cf5678449__list-footer{grid-area:footer;padding-block:var(--wp-ui-popup-padding);._597ea43c6bec63d8__list-scrollable-container:not(:empty)+&{border-block-start:var(--wpds-border-width-xs,1px) solid var(--wpds-color-stroke-surface-neutral,#dbdbdb)}}._09c9c50e605390ff__group:not(:first-child){margin-block-start:var(--wpds-dimension-gap-sm,8px)}._6361da5eb54e618d__group-label{align-items:center;color:var(--wpds-color-foreground-content-neutral-weak,#707070);display:flex;min-height:var(--wpds-dimension-size-sm,24px);padding-inline-end:calc(var(--wp-ui-popup-padding) + var(--wpds-dimension-padding-sm, 8px));padding-inline-start:calc(var(--wp-ui-popup-padding) + var(--wpds-dimension-padding-sm, 8px) + var(--_wp-ui-popup-selection-offset))}._88cf016d20b4f2ef__separator{background-color:var(--wpds-color-stroke-surface-neutral-weak,#f0f0f0);height:var(--wpds-border-width-xs,1px);margin-block:var(--wpds-dimension-gap-xs,4px);margin-inline-end:calc(var(--wp-ui-popup-padding) + var(--wpds-dimension-padding-sm, 8px));margin-inline-start:calc(var(--wp-ui-popup-padding) + var(--wpds-dimension-padding-sm, 8px) + var(--_wp-ui-popup-selection-offset));@media (forced-colors:active){background-color:CanvasText}}.c466e5465a76d4f6__item-layout{--wp-ui-popup-item-height:var(--wpds-dimension-size-md,32px);--wp-ui-popup-item-padding-inline:var(--wpds-dimension-padding-sm,8px);--wp-ui-popup-item-padding-block:var(--wpds-dimension-padding-xs,4px);align-items:center;border-radius:var(--wpds-border-radius-sm,2px);display:flex;gap:var(--wpds-dimension-gap-xs,4px);justify-content:flex-start;margin-inline:var(--wp-ui-popup-padding);min-height:var(--wp-ui-popup-item-height);min-width:0;overflow-wrap:anywhere;padding-block:var(--wp-ui-popup-item-padding-block);padding-inline:var(--wp-ui-popup-item-padding-inline);&:has(>.b6aeb640498fae5d__item-icon){align-content:center;align-items:start;display:grid;grid-template-columns:auto minmax(0,1fr);padding-inline-start:calc(var(--wp-ui-popup-item-padding-inline) - var(--wpds-dimension-padding-xs, 4px))}}.b9c803da5aae76d5__item{user-select:none;&:not([data-disabled]){cursor:var(--wpds-cursor-control,pointer)}&._8931f3eb02e2e0ad__is-size-small{--wp-ui-popup-item-height:var(--wpds-dimension-size-sm,24px);--wp-ui-popup-item-padding-inline:var(--wpds-dimension-padding-sm,8px);--wp-ui-popup-item-padding-block:2px}&:not([data-selected]){._494b2a9f2e72b67f__item-indicator-icon{opacity:0}}&[data-highlighted]:not([data-disabled]){background-color:var(--wpds-color-background-interactive-brand-strong-active,color-mix(in oklch,var(--wp-admin-theme-color,#3858e9) 93%,#000));color:var(--wpds-color-foreground-interactive-brand-strong-active,#fff);outline:none;@media (forced-colors:active){background-color:Highlight;color:HighlightText;forced-color-adjust:none}}&[data-disabled]{background-color:var(--wpds-color-background-interactive-neutral-weak-disabled,#0000);color:var(--wpds-color-foreground-interactive-neutral-disabled,#8d8d8d);&:focus-visible{--_gcd-div-outline:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)) solid var(--focus-color,var(--wpds-color-stroke-focus,var(--wp-admin-theme-color,#3858e9)));outline:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)) solid var(--focus-color,var(--wpds-color-stroke-focus,var(--wp-admin-theme-color,#3858e9)));outline-offset:0}@media (forced-colors:active){color:GrayText}}}.b6aeb640498fae5d__item-icon{align-items:center;display:flex;height:var(--wpds-typography-line-height-sm,20px);justify-content:center;pointer-events:none;width:var(--wpds-dimension-size-2xs,16px)}._494b2a9f2e72b67f__item-indicator-icon{translate:0 1px}.b40c7d58965ce4a5__item-content{align-items:center;display:flex;gap:var(--wpds-dimension-gap-xs,4px);min-width:0}._3c629930ceb193c7__item-text{display:flex;flex-direction:column;min-width:0}._5c4aad98ed7a8382__item-label{--_gcd-heading-color:currentColor;min-width:0}.deb952050541c0e4__item-description{color:var(--wpds-color-foreground-content-neutral-weak,#707070)}.b9c803da5aae76d5__item[data-disabled] .deb952050541c0e4__item-description,.b9c803da5aae76d5__item[data-highlighted]:not([data-disabled]) .deb952050541c0e4__item-description{--_gcd-heading-color:currentColor;color:inherit}._5f8e4a2a04ecdade__loading-indicator{color:var(--wpds-color-foreground-content-neutral-weak,#707070);font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,"Segoe UI","Roboto","Oxygen-Sans","Ubuntu","Cantarell","Helvetica Neue",sans-serif);font-size:var(--wpds-typography-font-size-md,13px);line-height:var(--wpds-typography-line-height-sm,20px)}.c1bf7c14e9600f0a__status{grid-area:status;&:has(._5f8e4a2a04ecdade__loading-indicator){padding-block:var(--wp-ui-popup-padding)}}._0850de87108c9441__empty:not(:empty){grid-area:main}._0850de87108c9441__empty:not(:empty),.c1bf7c14e9600f0a__status:not(:empty):not(:has([data-visually-hidden],._5f8e4a2a04ecdade__loading-indicator)){--wp-ui-popup-empty-min-height:var(--wpds-dimension-size-md,32px);--wp-ui-popup-empty-padding-inline:var(--wpds-dimension-padding-md,12px);align-items:center;color:var(--wpds-color-foreground-content-neutral-weak,#707070);display:flex;font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,"Segoe UI","Roboto","Oxygen-Sans","Ubuntu","Cantarell","Helvetica Neue",sans-serif);font-size:var(--wpds-typography-font-size-md,13px);line-height:var(--wpds-typography-line-height-sm,20px);min-height:var(--wp-ui-popup-empty-min-height);padding-inline:var(--wp-ui-popup-empty-padding-inline)}}@layer compositions{.eaec70f7db4a63ef__loading-spinner{height:var(--wpds-dimension-size-3xs,12px);width:var(--wpds-dimension-size-3xs,12px)}}}');
   }
   var item_popup_default4 = { "popup": "db3b5361087077bf__popup _069972d5e326bada__dropdown-motion", "is-width-anchor": "_55f74d412c3e00e8__is-width-anchor", "is-width-content": "_90e0b62205351f85__is-width-content", "is-width-sm": "_30ba87899c0b11ce__is-width-sm", "is-width-md": "_402d4db0488da324__is-width-md", "is-width-lg": "_34ead52b2d60b21d__is-width-lg", "is-width-available": "_3fec17b6dc9029c3__is-width-available", "is-align-item-with-trigger": "_89cf8b0bb3319c7e__is-align-item-with-trigger", "list-chrome": "_66636b371582ead4__list-chrome", "item-icon": "b6aeb640498fae5d__item-icon", "list": "_325f1b7764907c29__list _66636b371582ead4__list-chrome", "list-scrollable-container": "_597ea43c6bec63d8__list-scrollable-container", "list-footer": "_5865110cf5678449__list-footer", "group": "_09c9c50e605390ff__group", "group-label": "_6361da5eb54e618d__group-label", "separator": "_88cf016d20b4f2ef__separator", "item-layout": "c466e5465a76d4f6__item-layout", "item": "b9c803da5aae76d5__item c466e5465a76d4f6__item-layout", "is-size-small": "_8931f3eb02e2e0ad__is-size-small", "item-indicator-icon": "_494b2a9f2e72b67f__item-indicator-icon", "item-content": "b40c7d58965ce4a5__item-content", "item-text": "_3c629930ceb193c7__item-text", "item-label": "_5c4aad98ed7a8382__item-label", "item-description": "deb952050541c0e4__item-description", "loading-indicator": "_5f8e4a2a04ecdade__loading-indicator c466e5465a76d4f6__item-layout", "status": "c1bf7c14e9600f0a__status", "empty": "_0850de87108c9441__empty", "loading-spinner": "eaec70f7db4a63ef__loading-spinner" };
-  var Group = (0, import_element47.forwardRef)(
+  var Group = (0, import_element48.forwardRef)(
     function UnforwardedGroup({ className, children, ...restProps }, ref) {
       return /* @__PURE__ */ (0, import_jsx_runtime244.jsx)(
         index_parts_exports.Group,
@@ -26734,7 +26771,7 @@ var wp;
   );
 
   // packages/ui/build-module/form/primitives/combobox/group-label.mjs
-  var import_element48 = __toESM(require_element(), 1);
+  var import_element49 = __toESM(require_element(), 1);
   var import_jsx_runtime245 = __toESM(require_jsx_runtime(), 1);
   var STYLE_HASH_ATTRIBUTE22 = "data-wp-hash";
   function getRuntime22() {
@@ -26820,7 +26857,7 @@ var wp;
     registerStyle22("7ad1c0f17c", '@layer wp-ui{@layer utilities, components, compositions, overrides;@layer utilities{._069972d5e326bada__dropdown-motion,._66136bf671f00b1f__dropdown-motion--fade-only{--wp-ui-dropdown-slide-distance:4px;--wp-ui-dropdown-slide-duration:var(--wpds-motion-duration-md,200ms);--wp-ui-dropdown-slide-easing:var(--wpds-motion-easing-expressive,cubic-bezier(0.25,0,0,1));--wp-ui-dropdown-fade-duration:var(--wpds-motion-duration-sm,100ms);--wp-ui-dropdown-fade-easing:linear;@media not (prefers-reduced-motion){transition-duration:var(--wp-ui-dropdown-slide-duration),var(--wp-ui-dropdown-fade-duration);transition-property:transform,opacity;transition-timing-function:var(--wp-ui-dropdown-slide-easing),var(--wp-ui-dropdown-fade-easing);will-change:transform,opacity}opacity:1;&[data-instant]{transition:none}&[data-ending-style],&[data-starting-style]{opacity:0}}._069972d5e326bada__dropdown-motion{transform:translate(0);&[data-side=bottom][data-ending-style],&[data-side=bottom][data-starting-style]{transform:translateY(calc(var(--wp-ui-dropdown-slide-distance)*-1))}&[data-side=top][data-ending-style],&[data-side=top][data-starting-style]{transform:translateY(var(--wp-ui-dropdown-slide-distance))}&[data-side=left][data-ending-style],&[data-side=left][data-starting-style]{transform:translateX(var(--wp-ui-dropdown-slide-distance))}&[data-side=right][data-ending-style],&[data-side=right][data-starting-style]{transform:translateX(calc(var(--wp-ui-dropdown-slide-distance)*-1))}&[data-side=inline-start][data-ending-style],&[data-side=inline-start][data-starting-style]{transform:translateX(var(--wp-ui-dropdown-slide-distance))}&[data-side=inline-end][data-ending-style],&[data-side=inline-end][data-starting-style]{transform:translateX(calc(var(--wp-ui-dropdown-slide-distance)*-1))}&:dir(rtl)[data-side=inline-start][data-ending-style],&:dir(rtl)[data-side=inline-start][data-starting-style]{transform:translateX(calc(var(--wp-ui-dropdown-slide-distance)*-1))}&:dir(rtl)[data-side=inline-end][data-ending-style],&:dir(rtl)[data-side=inline-end][data-starting-style]{transform:translateX(var(--wp-ui-dropdown-slide-distance))}}}}@layer wp-ui{@layer utilities, components, compositions, overrides;@layer utilities{.db3b5361087077bf__popup{--wp-ui-popup-padding:var(--wpds-dimension-padding-xs,4px);--_wp-ui-elevation-md:0 2px 3px rgba(0,0,0,.05),0 4px 5px rgba(0,0,0,.04),0 12px 12px rgba(0,0,0,.03),0 16px 16px rgba(0,0,0,.02);background-color:var(--wpds-color-background-surface-neutral-strong,#fff);border:var(--wpds-border-width-xs,1px) solid var(--wpds-color-stroke-surface-neutral,#dbdbdb);border-radius:var(--wpds-border-radius-md,4px);box-shadow:var(--_wp-ui-elevation-md);display:grid;grid-template-areas:"header" "status" "main";grid-template-rows:auto auto minmax(0,1fr);max-height:min(var(--available-height),480px,60dvh);max-width:var(--available-width);min-width:var(--anchor-width);&._55f74d412c3e00e8__is-width-anchor{width:var(--anchor-width)}&._90e0b62205351f85__is-width-content{width:auto}&._30ba87899c0b11ce__is-width-sm{width:min(var(--available-width),var(--wpds-dimension-surface-width-sm,320px))}&._402d4db0488da324__is-width-md{width:min(var(--available-width),var(--wpds-dimension-surface-width-md,400px))}&._34ead52b2d60b21d__is-width-lg{width:min(var(--available-width),var(--wpds-dimension-surface-width-lg,560px))}&._3fec17b6dc9029c3__is-width-available{width:var(--available-width)}}._89cf8b0bb3319c7e__is-align-item-with-trigger[data-side=none] .db3b5361087077bf__popup{max-height:none}._66636b371582ead4__list-chrome{--_wp-ui-popup-selection-offset:0px;color:var(--wpds-color-foreground-interactive-neutral,#1e1e1e);font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,"Segoe UI","Roboto","Oxygen-Sans","Ubuntu","Cantarell","Helvetica Neue",sans-serif);font-size:var(--wpds-typography-font-size-md,13px);grid-area:main;line-height:var(--wpds-typography-line-height-sm,20px);&:has(.b6aeb640498fae5d__item-icon){--_wp-ui-popup-selection-offset:calc(var(--wpds-dimension-size-2xs, 16px) + var(--wpds-dimension-gap-xs, 4px) - var(--wpds-dimension-padding-xs, 4px))}}._325f1b7764907c29__list{display:grid;grid-template-areas:"scrollable" "footer";grid-template-rows:minmax(0,1fr) auto}._597ea43c6bec63d8__list-scrollable-container{grid-area:scrollable;overflow-block:auto;overscroll-behavior:contain;scroll-padding-block:var(--wp-ui-popup-padding);&:not(:empty){padding-block:var(--wp-ui-popup-padding)}}._5865110cf5678449__list-footer{grid-area:footer;padding-block:var(--wp-ui-popup-padding);._597ea43c6bec63d8__list-scrollable-container:not(:empty)+&{border-block-start:var(--wpds-border-width-xs,1px) solid var(--wpds-color-stroke-surface-neutral,#dbdbdb)}}._09c9c50e605390ff__group:not(:first-child){margin-block-start:var(--wpds-dimension-gap-sm,8px)}._6361da5eb54e618d__group-label{align-items:center;color:var(--wpds-color-foreground-content-neutral-weak,#707070);display:flex;min-height:var(--wpds-dimension-size-sm,24px);padding-inline-end:calc(var(--wp-ui-popup-padding) + var(--wpds-dimension-padding-sm, 8px));padding-inline-start:calc(var(--wp-ui-popup-padding) + var(--wpds-dimension-padding-sm, 8px) + var(--_wp-ui-popup-selection-offset))}._88cf016d20b4f2ef__separator{background-color:var(--wpds-color-stroke-surface-neutral-weak,#f0f0f0);height:var(--wpds-border-width-xs,1px);margin-block:var(--wpds-dimension-gap-xs,4px);margin-inline-end:calc(var(--wp-ui-popup-padding) + var(--wpds-dimension-padding-sm, 8px));margin-inline-start:calc(var(--wp-ui-popup-padding) + var(--wpds-dimension-padding-sm, 8px) + var(--_wp-ui-popup-selection-offset));@media (forced-colors:active){background-color:CanvasText}}.c466e5465a76d4f6__item-layout{--wp-ui-popup-item-height:var(--wpds-dimension-size-md,32px);--wp-ui-popup-item-padding-inline:var(--wpds-dimension-padding-sm,8px);--wp-ui-popup-item-padding-block:var(--wpds-dimension-padding-xs,4px);align-items:center;border-radius:var(--wpds-border-radius-sm,2px);display:flex;gap:var(--wpds-dimension-gap-xs,4px);justify-content:flex-start;margin-inline:var(--wp-ui-popup-padding);min-height:var(--wp-ui-popup-item-height);min-width:0;overflow-wrap:anywhere;padding-block:var(--wp-ui-popup-item-padding-block);padding-inline:var(--wp-ui-popup-item-padding-inline);&:has(>.b6aeb640498fae5d__item-icon){align-content:center;align-items:start;display:grid;grid-template-columns:auto minmax(0,1fr);padding-inline-start:calc(var(--wp-ui-popup-item-padding-inline) - var(--wpds-dimension-padding-xs, 4px))}}.b9c803da5aae76d5__item{user-select:none;&:not([data-disabled]){cursor:var(--wpds-cursor-control,pointer)}&._8931f3eb02e2e0ad__is-size-small{--wp-ui-popup-item-height:var(--wpds-dimension-size-sm,24px);--wp-ui-popup-item-padding-inline:var(--wpds-dimension-padding-sm,8px);--wp-ui-popup-item-padding-block:2px}&:not([data-selected]){._494b2a9f2e72b67f__item-indicator-icon{opacity:0}}&[data-highlighted]:not([data-disabled]){background-color:var(--wpds-color-background-interactive-brand-strong-active,color-mix(in oklch,var(--wp-admin-theme-color,#3858e9) 93%,#000));color:var(--wpds-color-foreground-interactive-brand-strong-active,#fff);outline:none;@media (forced-colors:active){background-color:Highlight;color:HighlightText;forced-color-adjust:none}}&[data-disabled]{background-color:var(--wpds-color-background-interactive-neutral-weak-disabled,#0000);color:var(--wpds-color-foreground-interactive-neutral-disabled,#8d8d8d);&:focus-visible{--_gcd-div-outline:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)) solid var(--focus-color,var(--wpds-color-stroke-focus,var(--wp-admin-theme-color,#3858e9)));outline:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)) solid var(--focus-color,var(--wpds-color-stroke-focus,var(--wp-admin-theme-color,#3858e9)));outline-offset:0}@media (forced-colors:active){color:GrayText}}}.b6aeb640498fae5d__item-icon{align-items:center;display:flex;height:var(--wpds-typography-line-height-sm,20px);justify-content:center;pointer-events:none;width:var(--wpds-dimension-size-2xs,16px)}._494b2a9f2e72b67f__item-indicator-icon{translate:0 1px}.b40c7d58965ce4a5__item-content{align-items:center;display:flex;gap:var(--wpds-dimension-gap-xs,4px);min-width:0}._3c629930ceb193c7__item-text{display:flex;flex-direction:column;min-width:0}._5c4aad98ed7a8382__item-label{--_gcd-heading-color:currentColor;min-width:0}.deb952050541c0e4__item-description{color:var(--wpds-color-foreground-content-neutral-weak,#707070)}.b9c803da5aae76d5__item[data-disabled] .deb952050541c0e4__item-description,.b9c803da5aae76d5__item[data-highlighted]:not([data-disabled]) .deb952050541c0e4__item-description{--_gcd-heading-color:currentColor;color:inherit}._5f8e4a2a04ecdade__loading-indicator{color:var(--wpds-color-foreground-content-neutral-weak,#707070);font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,"Segoe UI","Roboto","Oxygen-Sans","Ubuntu","Cantarell","Helvetica Neue",sans-serif);font-size:var(--wpds-typography-font-size-md,13px);line-height:var(--wpds-typography-line-height-sm,20px)}.c1bf7c14e9600f0a__status{grid-area:status;&:has(._5f8e4a2a04ecdade__loading-indicator){padding-block:var(--wp-ui-popup-padding)}}._0850de87108c9441__empty:not(:empty){grid-area:main}._0850de87108c9441__empty:not(:empty),.c1bf7c14e9600f0a__status:not(:empty):not(:has([data-visually-hidden],._5f8e4a2a04ecdade__loading-indicator)){--wp-ui-popup-empty-min-height:var(--wpds-dimension-size-md,32px);--wp-ui-popup-empty-padding-inline:var(--wpds-dimension-padding-md,12px);align-items:center;color:var(--wpds-color-foreground-content-neutral-weak,#707070);display:flex;font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,"Segoe UI","Roboto","Oxygen-Sans","Ubuntu","Cantarell","Helvetica Neue",sans-serif);font-size:var(--wpds-typography-font-size-md,13px);line-height:var(--wpds-typography-line-height-sm,20px);min-height:var(--wp-ui-popup-empty-min-height);padding-inline:var(--wp-ui-popup-empty-padding-inline)}}@layer compositions{.eaec70f7db4a63ef__loading-spinner{height:var(--wpds-dimension-size-3xs,12px);width:var(--wpds-dimension-size-3xs,12px)}}}');
   }
   var item_popup_default5 = { "popup": "db3b5361087077bf__popup _069972d5e326bada__dropdown-motion", "is-width-anchor": "_55f74d412c3e00e8__is-width-anchor", "is-width-content": "_90e0b62205351f85__is-width-content", "is-width-sm": "_30ba87899c0b11ce__is-width-sm", "is-width-md": "_402d4db0488da324__is-width-md", "is-width-lg": "_34ead52b2d60b21d__is-width-lg", "is-width-available": "_3fec17b6dc9029c3__is-width-available", "is-align-item-with-trigger": "_89cf8b0bb3319c7e__is-align-item-with-trigger", "list-chrome": "_66636b371582ead4__list-chrome", "item-icon": "b6aeb640498fae5d__item-icon", "list": "_325f1b7764907c29__list _66636b371582ead4__list-chrome", "list-scrollable-container": "_597ea43c6bec63d8__list-scrollable-container", "list-footer": "_5865110cf5678449__list-footer", "group": "_09c9c50e605390ff__group", "group-label": "_6361da5eb54e618d__group-label", "separator": "_88cf016d20b4f2ef__separator", "item-layout": "c466e5465a76d4f6__item-layout", "item": "b9c803da5aae76d5__item c466e5465a76d4f6__item-layout", "is-size-small": "_8931f3eb02e2e0ad__is-size-small", "item-indicator-icon": "_494b2a9f2e72b67f__item-indicator-icon", "item-content": "b40c7d58965ce4a5__item-content", "item-text": "_3c629930ceb193c7__item-text", "item-label": "_5c4aad98ed7a8382__item-label", "item-description": "deb952050541c0e4__item-description", "loading-indicator": "_5f8e4a2a04ecdade__loading-indicator c466e5465a76d4f6__item-layout", "status": "c1bf7c14e9600f0a__status", "empty": "_0850de87108c9441__empty", "loading-spinner": "eaec70f7db4a63ef__loading-spinner" };
-  var GroupLabel = (0, import_element48.forwardRef)(
+  var GroupLabel = (0, import_element49.forwardRef)(
     function UnforwardedGroupLabel({ className, children, ...restProps }, ref) {
       return /* @__PURE__ */ (0, import_jsx_runtime245.jsx)(
         Text2,
@@ -26838,16 +26875,16 @@ var wp;
   );
 
   // packages/ui/build-module/form/primitives/combobox/input-group.mjs
-  var import_element49 = __toESM(require_element(), 1);
+  var import_element50 = __toESM(require_element(), 1);
   var import_jsx_runtime246 = __toESM(require_jsx_runtime(), 1);
-  var InputGroup = (0, import_element49.forwardRef)(
+  var InputGroup = (0, import_element50.forwardRef)(
     function UnforwardedInputGroup(props, ref) {
       return /* @__PURE__ */ (0, import_jsx_runtime246.jsx)(index_parts_exports.InputGroup, { ref, ...props });
     }
   );
 
   // packages/ui/build-module/form/primitives/combobox/input.mjs
-  var import_element50 = __toESM(require_element(), 1);
+  var import_element51 = __toESM(require_element(), 1);
   var import_jsx_runtime247 = __toESM(require_jsx_runtime(), 1);
   var STYLE_HASH_ATTRIBUTE23 = "data-wp-hash";
   function getRuntime23() {
@@ -26940,17 +26977,17 @@ var wp;
       ...props
     }
   );
-  var Input4 = (0, import_element50.forwardRef)(
+  var Input4 = (0, import_element51.forwardRef)(
     function UnforwardedInput2({ render = DEFAULT_RENDER3, ...restProps }, ref) {
       return /* @__PURE__ */ (0, import_jsx_runtime247.jsx)(index_parts_exports.Input, { ref, render, ...restProps });
     }
   );
 
   // packages/ui/build-module/form/primitives/combobox/item.mjs
-  var import_element53 = __toESM(require_element(), 1);
+  var import_element54 = __toESM(require_element(), 1);
 
   // packages/ui/build-module/form/primitives/combobox/item-description.mjs
-  var import_element51 = __toESM(require_element(), 1);
+  var import_element52 = __toESM(require_element(), 1);
   var import_jsx_runtime248 = __toESM(require_jsx_runtime(), 1);
   var STYLE_HASH_ATTRIBUTE24 = "data-wp-hash";
   function getRuntime24() {
@@ -27037,7 +27074,7 @@ var wp;
   }
   var item_popup_default6 = { "popup": "db3b5361087077bf__popup _069972d5e326bada__dropdown-motion", "is-width-anchor": "_55f74d412c3e00e8__is-width-anchor", "is-width-content": "_90e0b62205351f85__is-width-content", "is-width-sm": "_30ba87899c0b11ce__is-width-sm", "is-width-md": "_402d4db0488da324__is-width-md", "is-width-lg": "_34ead52b2d60b21d__is-width-lg", "is-width-available": "_3fec17b6dc9029c3__is-width-available", "is-align-item-with-trigger": "_89cf8b0bb3319c7e__is-align-item-with-trigger", "list-chrome": "_66636b371582ead4__list-chrome", "item-icon": "b6aeb640498fae5d__item-icon", "list": "_325f1b7764907c29__list _66636b371582ead4__list-chrome", "list-scrollable-container": "_597ea43c6bec63d8__list-scrollable-container", "list-footer": "_5865110cf5678449__list-footer", "group": "_09c9c50e605390ff__group", "group-label": "_6361da5eb54e618d__group-label", "separator": "_88cf016d20b4f2ef__separator", "item-layout": "c466e5465a76d4f6__item-layout", "item": "b9c803da5aae76d5__item c466e5465a76d4f6__item-layout", "is-size-small": "_8931f3eb02e2e0ad__is-size-small", "item-indicator-icon": "_494b2a9f2e72b67f__item-indicator-icon", "item-content": "b40c7d58965ce4a5__item-content", "item-text": "_3c629930ceb193c7__item-text", "item-label": "_5c4aad98ed7a8382__item-label", "item-description": "deb952050541c0e4__item-description", "loading-indicator": "_5f8e4a2a04ecdade__loading-indicator c466e5465a76d4f6__item-layout", "status": "c1bf7c14e9600f0a__status", "empty": "_0850de87108c9441__empty", "loading-spinner": "eaec70f7db4a63ef__loading-spinner" };
   var ITEM_DESCRIPTION_DIRECT_CHILD = /* @__PURE__ */ Symbol();
-  var ForwardedItemDescription = (0, import_element51.forwardRef)(function ItemDescription(props, ref) {
+  var ForwardedItemDescription = (0, import_element52.forwardRef)(function ItemDescription(props, ref) {
     const { className, validationToken, ...restProps } = props;
     if (validationToken !== ITEM_DESCRIPTION_DIRECT_CHILD) {
       throw new Error(
@@ -27059,7 +27096,7 @@ var wp;
   });
 
   // packages/ui/build-module/form/primitives/combobox/item-label.mjs
-  var import_element52 = __toESM(require_element(), 1);
+  var import_element53 = __toESM(require_element(), 1);
   var import_jsx_runtime249 = __toESM(require_jsx_runtime(), 1);
   var STYLE_HASH_ATTRIBUTE25 = "data-wp-hash";
   function getRuntime25() {
@@ -27145,7 +27182,7 @@ var wp;
     registerStyle25("7ad1c0f17c", '@layer wp-ui{@layer utilities, components, compositions, overrides;@layer utilities{._069972d5e326bada__dropdown-motion,._66136bf671f00b1f__dropdown-motion--fade-only{--wp-ui-dropdown-slide-distance:4px;--wp-ui-dropdown-slide-duration:var(--wpds-motion-duration-md,200ms);--wp-ui-dropdown-slide-easing:var(--wpds-motion-easing-expressive,cubic-bezier(0.25,0,0,1));--wp-ui-dropdown-fade-duration:var(--wpds-motion-duration-sm,100ms);--wp-ui-dropdown-fade-easing:linear;@media not (prefers-reduced-motion){transition-duration:var(--wp-ui-dropdown-slide-duration),var(--wp-ui-dropdown-fade-duration);transition-property:transform,opacity;transition-timing-function:var(--wp-ui-dropdown-slide-easing),var(--wp-ui-dropdown-fade-easing);will-change:transform,opacity}opacity:1;&[data-instant]{transition:none}&[data-ending-style],&[data-starting-style]{opacity:0}}._069972d5e326bada__dropdown-motion{transform:translate(0);&[data-side=bottom][data-ending-style],&[data-side=bottom][data-starting-style]{transform:translateY(calc(var(--wp-ui-dropdown-slide-distance)*-1))}&[data-side=top][data-ending-style],&[data-side=top][data-starting-style]{transform:translateY(var(--wp-ui-dropdown-slide-distance))}&[data-side=left][data-ending-style],&[data-side=left][data-starting-style]{transform:translateX(var(--wp-ui-dropdown-slide-distance))}&[data-side=right][data-ending-style],&[data-side=right][data-starting-style]{transform:translateX(calc(var(--wp-ui-dropdown-slide-distance)*-1))}&[data-side=inline-start][data-ending-style],&[data-side=inline-start][data-starting-style]{transform:translateX(var(--wp-ui-dropdown-slide-distance))}&[data-side=inline-end][data-ending-style],&[data-side=inline-end][data-starting-style]{transform:translateX(calc(var(--wp-ui-dropdown-slide-distance)*-1))}&:dir(rtl)[data-side=inline-start][data-ending-style],&:dir(rtl)[data-side=inline-start][data-starting-style]{transform:translateX(calc(var(--wp-ui-dropdown-slide-distance)*-1))}&:dir(rtl)[data-side=inline-end][data-ending-style],&:dir(rtl)[data-side=inline-end][data-starting-style]{transform:translateX(var(--wp-ui-dropdown-slide-distance))}}}}@layer wp-ui{@layer utilities, components, compositions, overrides;@layer utilities{.db3b5361087077bf__popup{--wp-ui-popup-padding:var(--wpds-dimension-padding-xs,4px);--_wp-ui-elevation-md:0 2px 3px rgba(0,0,0,.05),0 4px 5px rgba(0,0,0,.04),0 12px 12px rgba(0,0,0,.03),0 16px 16px rgba(0,0,0,.02);background-color:var(--wpds-color-background-surface-neutral-strong,#fff);border:var(--wpds-border-width-xs,1px) solid var(--wpds-color-stroke-surface-neutral,#dbdbdb);border-radius:var(--wpds-border-radius-md,4px);box-shadow:var(--_wp-ui-elevation-md);display:grid;grid-template-areas:"header" "status" "main";grid-template-rows:auto auto minmax(0,1fr);max-height:min(var(--available-height),480px,60dvh);max-width:var(--available-width);min-width:var(--anchor-width);&._55f74d412c3e00e8__is-width-anchor{width:var(--anchor-width)}&._90e0b62205351f85__is-width-content{width:auto}&._30ba87899c0b11ce__is-width-sm{width:min(var(--available-width),var(--wpds-dimension-surface-width-sm,320px))}&._402d4db0488da324__is-width-md{width:min(var(--available-width),var(--wpds-dimension-surface-width-md,400px))}&._34ead52b2d60b21d__is-width-lg{width:min(var(--available-width),var(--wpds-dimension-surface-width-lg,560px))}&._3fec17b6dc9029c3__is-width-available{width:var(--available-width)}}._89cf8b0bb3319c7e__is-align-item-with-trigger[data-side=none] .db3b5361087077bf__popup{max-height:none}._66636b371582ead4__list-chrome{--_wp-ui-popup-selection-offset:0px;color:var(--wpds-color-foreground-interactive-neutral,#1e1e1e);font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,"Segoe UI","Roboto","Oxygen-Sans","Ubuntu","Cantarell","Helvetica Neue",sans-serif);font-size:var(--wpds-typography-font-size-md,13px);grid-area:main;line-height:var(--wpds-typography-line-height-sm,20px);&:has(.b6aeb640498fae5d__item-icon){--_wp-ui-popup-selection-offset:calc(var(--wpds-dimension-size-2xs, 16px) + var(--wpds-dimension-gap-xs, 4px) - var(--wpds-dimension-padding-xs, 4px))}}._325f1b7764907c29__list{display:grid;grid-template-areas:"scrollable" "footer";grid-template-rows:minmax(0,1fr) auto}._597ea43c6bec63d8__list-scrollable-container{grid-area:scrollable;overflow-block:auto;overscroll-behavior:contain;scroll-padding-block:var(--wp-ui-popup-padding);&:not(:empty){padding-block:var(--wp-ui-popup-padding)}}._5865110cf5678449__list-footer{grid-area:footer;padding-block:var(--wp-ui-popup-padding);._597ea43c6bec63d8__list-scrollable-container:not(:empty)+&{border-block-start:var(--wpds-border-width-xs,1px) solid var(--wpds-color-stroke-surface-neutral,#dbdbdb)}}._09c9c50e605390ff__group:not(:first-child){margin-block-start:var(--wpds-dimension-gap-sm,8px)}._6361da5eb54e618d__group-label{align-items:center;color:var(--wpds-color-foreground-content-neutral-weak,#707070);display:flex;min-height:var(--wpds-dimension-size-sm,24px);padding-inline-end:calc(var(--wp-ui-popup-padding) + var(--wpds-dimension-padding-sm, 8px));padding-inline-start:calc(var(--wp-ui-popup-padding) + var(--wpds-dimension-padding-sm, 8px) + var(--_wp-ui-popup-selection-offset))}._88cf016d20b4f2ef__separator{background-color:var(--wpds-color-stroke-surface-neutral-weak,#f0f0f0);height:var(--wpds-border-width-xs,1px);margin-block:var(--wpds-dimension-gap-xs,4px);margin-inline-end:calc(var(--wp-ui-popup-padding) + var(--wpds-dimension-padding-sm, 8px));margin-inline-start:calc(var(--wp-ui-popup-padding) + var(--wpds-dimension-padding-sm, 8px) + var(--_wp-ui-popup-selection-offset));@media (forced-colors:active){background-color:CanvasText}}.c466e5465a76d4f6__item-layout{--wp-ui-popup-item-height:var(--wpds-dimension-size-md,32px);--wp-ui-popup-item-padding-inline:var(--wpds-dimension-padding-sm,8px);--wp-ui-popup-item-padding-block:var(--wpds-dimension-padding-xs,4px);align-items:center;border-radius:var(--wpds-border-radius-sm,2px);display:flex;gap:var(--wpds-dimension-gap-xs,4px);justify-content:flex-start;margin-inline:var(--wp-ui-popup-padding);min-height:var(--wp-ui-popup-item-height);min-width:0;overflow-wrap:anywhere;padding-block:var(--wp-ui-popup-item-padding-block);padding-inline:var(--wp-ui-popup-item-padding-inline);&:has(>.b6aeb640498fae5d__item-icon){align-content:center;align-items:start;display:grid;grid-template-columns:auto minmax(0,1fr);padding-inline-start:calc(var(--wp-ui-popup-item-padding-inline) - var(--wpds-dimension-padding-xs, 4px))}}.b9c803da5aae76d5__item{user-select:none;&:not([data-disabled]){cursor:var(--wpds-cursor-control,pointer)}&._8931f3eb02e2e0ad__is-size-small{--wp-ui-popup-item-height:var(--wpds-dimension-size-sm,24px);--wp-ui-popup-item-padding-inline:var(--wpds-dimension-padding-sm,8px);--wp-ui-popup-item-padding-block:2px}&:not([data-selected]){._494b2a9f2e72b67f__item-indicator-icon{opacity:0}}&[data-highlighted]:not([data-disabled]){background-color:var(--wpds-color-background-interactive-brand-strong-active,color-mix(in oklch,var(--wp-admin-theme-color,#3858e9) 93%,#000));color:var(--wpds-color-foreground-interactive-brand-strong-active,#fff);outline:none;@media (forced-colors:active){background-color:Highlight;color:HighlightText;forced-color-adjust:none}}&[data-disabled]{background-color:var(--wpds-color-background-interactive-neutral-weak-disabled,#0000);color:var(--wpds-color-foreground-interactive-neutral-disabled,#8d8d8d);&:focus-visible{--_gcd-div-outline:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)) solid var(--focus-color,var(--wpds-color-stroke-focus,var(--wp-admin-theme-color,#3858e9)));outline:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)) solid var(--focus-color,var(--wpds-color-stroke-focus,var(--wp-admin-theme-color,#3858e9)));outline-offset:0}@media (forced-colors:active){color:GrayText}}}.b6aeb640498fae5d__item-icon{align-items:center;display:flex;height:var(--wpds-typography-line-height-sm,20px);justify-content:center;pointer-events:none;width:var(--wpds-dimension-size-2xs,16px)}._494b2a9f2e72b67f__item-indicator-icon{translate:0 1px}.b40c7d58965ce4a5__item-content{align-items:center;display:flex;gap:var(--wpds-dimension-gap-xs,4px);min-width:0}._3c629930ceb193c7__item-text{display:flex;flex-direction:column;min-width:0}._5c4aad98ed7a8382__item-label{--_gcd-heading-color:currentColor;min-width:0}.deb952050541c0e4__item-description{color:var(--wpds-color-foreground-content-neutral-weak,#707070)}.b9c803da5aae76d5__item[data-disabled] .deb952050541c0e4__item-description,.b9c803da5aae76d5__item[data-highlighted]:not([data-disabled]) .deb952050541c0e4__item-description{--_gcd-heading-color:currentColor;color:inherit}._5f8e4a2a04ecdade__loading-indicator{color:var(--wpds-color-foreground-content-neutral-weak,#707070);font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,"Segoe UI","Roboto","Oxygen-Sans","Ubuntu","Cantarell","Helvetica Neue",sans-serif);font-size:var(--wpds-typography-font-size-md,13px);line-height:var(--wpds-typography-line-height-sm,20px)}.c1bf7c14e9600f0a__status{grid-area:status;&:has(._5f8e4a2a04ecdade__loading-indicator){padding-block:var(--wp-ui-popup-padding)}}._0850de87108c9441__empty:not(:empty){grid-area:main}._0850de87108c9441__empty:not(:empty),.c1bf7c14e9600f0a__status:not(:empty):not(:has([data-visually-hidden],._5f8e4a2a04ecdade__loading-indicator)){--wp-ui-popup-empty-min-height:var(--wpds-dimension-size-md,32px);--wp-ui-popup-empty-padding-inline:var(--wpds-dimension-padding-md,12px);align-items:center;color:var(--wpds-color-foreground-content-neutral-weak,#707070);display:flex;font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,"Segoe UI","Roboto","Oxygen-Sans","Ubuntu","Cantarell","Helvetica Neue",sans-serif);font-size:var(--wpds-typography-font-size-md,13px);line-height:var(--wpds-typography-line-height-sm,20px);min-height:var(--wp-ui-popup-empty-min-height);padding-inline:var(--wp-ui-popup-empty-padding-inline)}}@layer compositions{.eaec70f7db4a63ef__loading-spinner{height:var(--wpds-dimension-size-3xs,12px);width:var(--wpds-dimension-size-3xs,12px)}}}');
   }
   var item_popup_default7 = { "popup": "db3b5361087077bf__popup _069972d5e326bada__dropdown-motion", "is-width-anchor": "_55f74d412c3e00e8__is-width-anchor", "is-width-content": "_90e0b62205351f85__is-width-content", "is-width-sm": "_30ba87899c0b11ce__is-width-sm", "is-width-md": "_402d4db0488da324__is-width-md", "is-width-lg": "_34ead52b2d60b21d__is-width-lg", "is-width-available": "_3fec17b6dc9029c3__is-width-available", "is-align-item-with-trigger": "_89cf8b0bb3319c7e__is-align-item-with-trigger", "list-chrome": "_66636b371582ead4__list-chrome", "item-icon": "b6aeb640498fae5d__item-icon", "list": "_325f1b7764907c29__list _66636b371582ead4__list-chrome", "list-scrollable-container": "_597ea43c6bec63d8__list-scrollable-container", "list-footer": "_5865110cf5678449__list-footer", "group": "_09c9c50e605390ff__group", "group-label": "_6361da5eb54e618d__group-label", "separator": "_88cf016d20b4f2ef__separator", "item-layout": "c466e5465a76d4f6__item-layout", "item": "b9c803da5aae76d5__item c466e5465a76d4f6__item-layout", "is-size-small": "_8931f3eb02e2e0ad__is-size-small", "item-indicator-icon": "_494b2a9f2e72b67f__item-indicator-icon", "item-content": "b40c7d58965ce4a5__item-content", "item-text": "_3c629930ceb193c7__item-text", "item-label": "_5c4aad98ed7a8382__item-label", "item-description": "deb952050541c0e4__item-description", "loading-indicator": "_5f8e4a2a04ecdade__loading-indicator c466e5465a76d4f6__item-layout", "status": "c1bf7c14e9600f0a__status", "empty": "_0850de87108c9441__empty", "loading-spinner": "eaec70f7db4a63ef__loading-spinner" };
-  var ForwardedItemLabel = (0, import_element52.forwardRef)(function ItemLabel({ className, ...restProps }, ref) {
+  var ForwardedItemLabel = (0, import_element53.forwardRef)(function ItemLabel({ className, ...restProps }, ref) {
     return /* @__PURE__ */ (0, import_jsx_runtime249.jsx)(
       Text2,
       {
@@ -27257,7 +27294,7 @@ var wp;
     descriptionValidationToken: ITEM_DESCRIPTION_DIRECT_CHILD,
     validationMessage: "Combobox.ItemLabel must be the first direct child of every combobox item, followed only by Combobox.ItemDescription components."
   };
-  var Item = (0, import_element53.forwardRef)(
+  var Item = (0, import_element54.forwardRef)(
     function UnforwardedItem({
       className,
       children,
@@ -27307,7 +27344,7 @@ var wp;
   );
 
   // packages/ui/build-module/form/primitives/combobox/list.mjs
-  var import_element54 = __toESM(require_element(), 1);
+  var import_element55 = __toESM(require_element(), 1);
   var import_jsx_runtime251 = __toESM(require_jsx_runtime(), 1);
   var STYLE_HASH_ATTRIBUTE27 = "data-wp-hash";
   function getRuntime27() {
@@ -27393,7 +27430,7 @@ var wp;
     registerStyle27("7ad1c0f17c", '@layer wp-ui{@layer utilities, components, compositions, overrides;@layer utilities{._069972d5e326bada__dropdown-motion,._66136bf671f00b1f__dropdown-motion--fade-only{--wp-ui-dropdown-slide-distance:4px;--wp-ui-dropdown-slide-duration:var(--wpds-motion-duration-md,200ms);--wp-ui-dropdown-slide-easing:var(--wpds-motion-easing-expressive,cubic-bezier(0.25,0,0,1));--wp-ui-dropdown-fade-duration:var(--wpds-motion-duration-sm,100ms);--wp-ui-dropdown-fade-easing:linear;@media not (prefers-reduced-motion){transition-duration:var(--wp-ui-dropdown-slide-duration),var(--wp-ui-dropdown-fade-duration);transition-property:transform,opacity;transition-timing-function:var(--wp-ui-dropdown-slide-easing),var(--wp-ui-dropdown-fade-easing);will-change:transform,opacity}opacity:1;&[data-instant]{transition:none}&[data-ending-style],&[data-starting-style]{opacity:0}}._069972d5e326bada__dropdown-motion{transform:translate(0);&[data-side=bottom][data-ending-style],&[data-side=bottom][data-starting-style]{transform:translateY(calc(var(--wp-ui-dropdown-slide-distance)*-1))}&[data-side=top][data-ending-style],&[data-side=top][data-starting-style]{transform:translateY(var(--wp-ui-dropdown-slide-distance))}&[data-side=left][data-ending-style],&[data-side=left][data-starting-style]{transform:translateX(var(--wp-ui-dropdown-slide-distance))}&[data-side=right][data-ending-style],&[data-side=right][data-starting-style]{transform:translateX(calc(var(--wp-ui-dropdown-slide-distance)*-1))}&[data-side=inline-start][data-ending-style],&[data-side=inline-start][data-starting-style]{transform:translateX(var(--wp-ui-dropdown-slide-distance))}&[data-side=inline-end][data-ending-style],&[data-side=inline-end][data-starting-style]{transform:translateX(calc(var(--wp-ui-dropdown-slide-distance)*-1))}&:dir(rtl)[data-side=inline-start][data-ending-style],&:dir(rtl)[data-side=inline-start][data-starting-style]{transform:translateX(calc(var(--wp-ui-dropdown-slide-distance)*-1))}&:dir(rtl)[data-side=inline-end][data-ending-style],&:dir(rtl)[data-side=inline-end][data-starting-style]{transform:translateX(var(--wp-ui-dropdown-slide-distance))}}}}@layer wp-ui{@layer utilities, components, compositions, overrides;@layer utilities{.db3b5361087077bf__popup{--wp-ui-popup-padding:var(--wpds-dimension-padding-xs,4px);--_wp-ui-elevation-md:0 2px 3px rgba(0,0,0,.05),0 4px 5px rgba(0,0,0,.04),0 12px 12px rgba(0,0,0,.03),0 16px 16px rgba(0,0,0,.02);background-color:var(--wpds-color-background-surface-neutral-strong,#fff);border:var(--wpds-border-width-xs,1px) solid var(--wpds-color-stroke-surface-neutral,#dbdbdb);border-radius:var(--wpds-border-radius-md,4px);box-shadow:var(--_wp-ui-elevation-md);display:grid;grid-template-areas:"header" "status" "main";grid-template-rows:auto auto minmax(0,1fr);max-height:min(var(--available-height),480px,60dvh);max-width:var(--available-width);min-width:var(--anchor-width);&._55f74d412c3e00e8__is-width-anchor{width:var(--anchor-width)}&._90e0b62205351f85__is-width-content{width:auto}&._30ba87899c0b11ce__is-width-sm{width:min(var(--available-width),var(--wpds-dimension-surface-width-sm,320px))}&._402d4db0488da324__is-width-md{width:min(var(--available-width),var(--wpds-dimension-surface-width-md,400px))}&._34ead52b2d60b21d__is-width-lg{width:min(var(--available-width),var(--wpds-dimension-surface-width-lg,560px))}&._3fec17b6dc9029c3__is-width-available{width:var(--available-width)}}._89cf8b0bb3319c7e__is-align-item-with-trigger[data-side=none] .db3b5361087077bf__popup{max-height:none}._66636b371582ead4__list-chrome{--_wp-ui-popup-selection-offset:0px;color:var(--wpds-color-foreground-interactive-neutral,#1e1e1e);font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,"Segoe UI","Roboto","Oxygen-Sans","Ubuntu","Cantarell","Helvetica Neue",sans-serif);font-size:var(--wpds-typography-font-size-md,13px);grid-area:main;line-height:var(--wpds-typography-line-height-sm,20px);&:has(.b6aeb640498fae5d__item-icon){--_wp-ui-popup-selection-offset:calc(var(--wpds-dimension-size-2xs, 16px) + var(--wpds-dimension-gap-xs, 4px) - var(--wpds-dimension-padding-xs, 4px))}}._325f1b7764907c29__list{display:grid;grid-template-areas:"scrollable" "footer";grid-template-rows:minmax(0,1fr) auto}._597ea43c6bec63d8__list-scrollable-container{grid-area:scrollable;overflow-block:auto;overscroll-behavior:contain;scroll-padding-block:var(--wp-ui-popup-padding);&:not(:empty){padding-block:var(--wp-ui-popup-padding)}}._5865110cf5678449__list-footer{grid-area:footer;padding-block:var(--wp-ui-popup-padding);._597ea43c6bec63d8__list-scrollable-container:not(:empty)+&{border-block-start:var(--wpds-border-width-xs,1px) solid var(--wpds-color-stroke-surface-neutral,#dbdbdb)}}._09c9c50e605390ff__group:not(:first-child){margin-block-start:var(--wpds-dimension-gap-sm,8px)}._6361da5eb54e618d__group-label{align-items:center;color:var(--wpds-color-foreground-content-neutral-weak,#707070);display:flex;min-height:var(--wpds-dimension-size-sm,24px);padding-inline-end:calc(var(--wp-ui-popup-padding) + var(--wpds-dimension-padding-sm, 8px));padding-inline-start:calc(var(--wp-ui-popup-padding) + var(--wpds-dimension-padding-sm, 8px) + var(--_wp-ui-popup-selection-offset))}._88cf016d20b4f2ef__separator{background-color:var(--wpds-color-stroke-surface-neutral-weak,#f0f0f0);height:var(--wpds-border-width-xs,1px);margin-block:var(--wpds-dimension-gap-xs,4px);margin-inline-end:calc(var(--wp-ui-popup-padding) + var(--wpds-dimension-padding-sm, 8px));margin-inline-start:calc(var(--wp-ui-popup-padding) + var(--wpds-dimension-padding-sm, 8px) + var(--_wp-ui-popup-selection-offset));@media (forced-colors:active){background-color:CanvasText}}.c466e5465a76d4f6__item-layout{--wp-ui-popup-item-height:var(--wpds-dimension-size-md,32px);--wp-ui-popup-item-padding-inline:var(--wpds-dimension-padding-sm,8px);--wp-ui-popup-item-padding-block:var(--wpds-dimension-padding-xs,4px);align-items:center;border-radius:var(--wpds-border-radius-sm,2px);display:flex;gap:var(--wpds-dimension-gap-xs,4px);justify-content:flex-start;margin-inline:var(--wp-ui-popup-padding);min-height:var(--wp-ui-popup-item-height);min-width:0;overflow-wrap:anywhere;padding-block:var(--wp-ui-popup-item-padding-block);padding-inline:var(--wp-ui-popup-item-padding-inline);&:has(>.b6aeb640498fae5d__item-icon){align-content:center;align-items:start;display:grid;grid-template-columns:auto minmax(0,1fr);padding-inline-start:calc(var(--wp-ui-popup-item-padding-inline) - var(--wpds-dimension-padding-xs, 4px))}}.b9c803da5aae76d5__item{user-select:none;&:not([data-disabled]){cursor:var(--wpds-cursor-control,pointer)}&._8931f3eb02e2e0ad__is-size-small{--wp-ui-popup-item-height:var(--wpds-dimension-size-sm,24px);--wp-ui-popup-item-padding-inline:var(--wpds-dimension-padding-sm,8px);--wp-ui-popup-item-padding-block:2px}&:not([data-selected]){._494b2a9f2e72b67f__item-indicator-icon{opacity:0}}&[data-highlighted]:not([data-disabled]){background-color:var(--wpds-color-background-interactive-brand-strong-active,color-mix(in oklch,var(--wp-admin-theme-color,#3858e9) 93%,#000));color:var(--wpds-color-foreground-interactive-brand-strong-active,#fff);outline:none;@media (forced-colors:active){background-color:Highlight;color:HighlightText;forced-color-adjust:none}}&[data-disabled]{background-color:var(--wpds-color-background-interactive-neutral-weak-disabled,#0000);color:var(--wpds-color-foreground-interactive-neutral-disabled,#8d8d8d);&:focus-visible{--_gcd-div-outline:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)) solid var(--focus-color,var(--wpds-color-stroke-focus,var(--wp-admin-theme-color,#3858e9)));outline:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)) solid var(--focus-color,var(--wpds-color-stroke-focus,var(--wp-admin-theme-color,#3858e9)));outline-offset:0}@media (forced-colors:active){color:GrayText}}}.b6aeb640498fae5d__item-icon{align-items:center;display:flex;height:var(--wpds-typography-line-height-sm,20px);justify-content:center;pointer-events:none;width:var(--wpds-dimension-size-2xs,16px)}._494b2a9f2e72b67f__item-indicator-icon{translate:0 1px}.b40c7d58965ce4a5__item-content{align-items:center;display:flex;gap:var(--wpds-dimension-gap-xs,4px);min-width:0}._3c629930ceb193c7__item-text{display:flex;flex-direction:column;min-width:0}._5c4aad98ed7a8382__item-label{--_gcd-heading-color:currentColor;min-width:0}.deb952050541c0e4__item-description{color:var(--wpds-color-foreground-content-neutral-weak,#707070)}.b9c803da5aae76d5__item[data-disabled] .deb952050541c0e4__item-description,.b9c803da5aae76d5__item[data-highlighted]:not([data-disabled]) .deb952050541c0e4__item-description{--_gcd-heading-color:currentColor;color:inherit}._5f8e4a2a04ecdade__loading-indicator{color:var(--wpds-color-foreground-content-neutral-weak,#707070);font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,"Segoe UI","Roboto","Oxygen-Sans","Ubuntu","Cantarell","Helvetica Neue",sans-serif);font-size:var(--wpds-typography-font-size-md,13px);line-height:var(--wpds-typography-line-height-sm,20px)}.c1bf7c14e9600f0a__status{grid-area:status;&:has(._5f8e4a2a04ecdade__loading-indicator){padding-block:var(--wp-ui-popup-padding)}}._0850de87108c9441__empty:not(:empty){grid-area:main}._0850de87108c9441__empty:not(:empty),.c1bf7c14e9600f0a__status:not(:empty):not(:has([data-visually-hidden],._5f8e4a2a04ecdade__loading-indicator)){--wp-ui-popup-empty-min-height:var(--wpds-dimension-size-md,32px);--wp-ui-popup-empty-padding-inline:var(--wpds-dimension-padding-md,12px);align-items:center;color:var(--wpds-color-foreground-content-neutral-weak,#707070);display:flex;font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,"Segoe UI","Roboto","Oxygen-Sans","Ubuntu","Cantarell","Helvetica Neue",sans-serif);font-size:var(--wpds-typography-font-size-md,13px);line-height:var(--wpds-typography-line-height-sm,20px);min-height:var(--wp-ui-popup-empty-min-height);padding-inline:var(--wp-ui-popup-empty-padding-inline)}}@layer compositions{.eaec70f7db4a63ef__loading-spinner{height:var(--wpds-dimension-size-3xs,12px);width:var(--wpds-dimension-size-3xs,12px)}}}');
   }
   var item_popup_default9 = { "popup": "db3b5361087077bf__popup _069972d5e326bada__dropdown-motion", "is-width-anchor": "_55f74d412c3e00e8__is-width-anchor", "is-width-content": "_90e0b62205351f85__is-width-content", "is-width-sm": "_30ba87899c0b11ce__is-width-sm", "is-width-md": "_402d4db0488da324__is-width-md", "is-width-lg": "_34ead52b2d60b21d__is-width-lg", "is-width-available": "_3fec17b6dc9029c3__is-width-available", "is-align-item-with-trigger": "_89cf8b0bb3319c7e__is-align-item-with-trigger", "list-chrome": "_66636b371582ead4__list-chrome", "item-icon": "b6aeb640498fae5d__item-icon", "list": "_325f1b7764907c29__list _66636b371582ead4__list-chrome", "list-scrollable-container": "_597ea43c6bec63d8__list-scrollable-container", "list-footer": "_5865110cf5678449__list-footer", "group": "_09c9c50e605390ff__group", "group-label": "_6361da5eb54e618d__group-label", "separator": "_88cf016d20b4f2ef__separator", "item-layout": "c466e5465a76d4f6__item-layout", "item": "b9c803da5aae76d5__item c466e5465a76d4f6__item-layout", "is-size-small": "_8931f3eb02e2e0ad__is-size-small", "item-indicator-icon": "_494b2a9f2e72b67f__item-indicator-icon", "item-content": "b40c7d58965ce4a5__item-content", "item-text": "_3c629930ceb193c7__item-text", "item-label": "_5c4aad98ed7a8382__item-label", "item-description": "deb952050541c0e4__item-description", "loading-indicator": "_5f8e4a2a04ecdade__loading-indicator c466e5465a76d4f6__item-layout", "status": "c1bf7c14e9600f0a__status", "empty": "_0850de87108c9441__empty", "loading-spinner": "eaec70f7db4a63ef__loading-spinner" };
-  var List = (0, import_element54.forwardRef)(
+  var List = (0, import_element55.forwardRef)(
     function UnforwardedList({ className, ...restProps }, ref) {
       return /* @__PURE__ */ (0, import_jsx_runtime251.jsx)(
         index_parts_exports.List,
@@ -27407,7 +27444,7 @@ var wp;
   );
 
   // packages/ui/build-module/form/primitives/combobox/list-body.mjs
-  var import_element55 = __toESM(require_element(), 1);
+  var import_element56 = __toESM(require_element(), 1);
   var STYLE_HASH_ATTRIBUTE28 = "data-wp-hash";
   function getRuntime28() {
     const globalScope = globalThis;
@@ -27492,7 +27529,7 @@ var wp;
     registerStyle28("7ad1c0f17c", '@layer wp-ui{@layer utilities, components, compositions, overrides;@layer utilities{._069972d5e326bada__dropdown-motion,._66136bf671f00b1f__dropdown-motion--fade-only{--wp-ui-dropdown-slide-distance:4px;--wp-ui-dropdown-slide-duration:var(--wpds-motion-duration-md,200ms);--wp-ui-dropdown-slide-easing:var(--wpds-motion-easing-expressive,cubic-bezier(0.25,0,0,1));--wp-ui-dropdown-fade-duration:var(--wpds-motion-duration-sm,100ms);--wp-ui-dropdown-fade-easing:linear;@media not (prefers-reduced-motion){transition-duration:var(--wp-ui-dropdown-slide-duration),var(--wp-ui-dropdown-fade-duration);transition-property:transform,opacity;transition-timing-function:var(--wp-ui-dropdown-slide-easing),var(--wp-ui-dropdown-fade-easing);will-change:transform,opacity}opacity:1;&[data-instant]{transition:none}&[data-ending-style],&[data-starting-style]{opacity:0}}._069972d5e326bada__dropdown-motion{transform:translate(0);&[data-side=bottom][data-ending-style],&[data-side=bottom][data-starting-style]{transform:translateY(calc(var(--wp-ui-dropdown-slide-distance)*-1))}&[data-side=top][data-ending-style],&[data-side=top][data-starting-style]{transform:translateY(var(--wp-ui-dropdown-slide-distance))}&[data-side=left][data-ending-style],&[data-side=left][data-starting-style]{transform:translateX(var(--wp-ui-dropdown-slide-distance))}&[data-side=right][data-ending-style],&[data-side=right][data-starting-style]{transform:translateX(calc(var(--wp-ui-dropdown-slide-distance)*-1))}&[data-side=inline-start][data-ending-style],&[data-side=inline-start][data-starting-style]{transform:translateX(var(--wp-ui-dropdown-slide-distance))}&[data-side=inline-end][data-ending-style],&[data-side=inline-end][data-starting-style]{transform:translateX(calc(var(--wp-ui-dropdown-slide-distance)*-1))}&:dir(rtl)[data-side=inline-start][data-ending-style],&:dir(rtl)[data-side=inline-start][data-starting-style]{transform:translateX(calc(var(--wp-ui-dropdown-slide-distance)*-1))}&:dir(rtl)[data-side=inline-end][data-ending-style],&:dir(rtl)[data-side=inline-end][data-starting-style]{transform:translateX(var(--wp-ui-dropdown-slide-distance))}}}}@layer wp-ui{@layer utilities, components, compositions, overrides;@layer utilities{.db3b5361087077bf__popup{--wp-ui-popup-padding:var(--wpds-dimension-padding-xs,4px);--_wp-ui-elevation-md:0 2px 3px rgba(0,0,0,.05),0 4px 5px rgba(0,0,0,.04),0 12px 12px rgba(0,0,0,.03),0 16px 16px rgba(0,0,0,.02);background-color:var(--wpds-color-background-surface-neutral-strong,#fff);border:var(--wpds-border-width-xs,1px) solid var(--wpds-color-stroke-surface-neutral,#dbdbdb);border-radius:var(--wpds-border-radius-md,4px);box-shadow:var(--_wp-ui-elevation-md);display:grid;grid-template-areas:"header" "status" "main";grid-template-rows:auto auto minmax(0,1fr);max-height:min(var(--available-height),480px,60dvh);max-width:var(--available-width);min-width:var(--anchor-width);&._55f74d412c3e00e8__is-width-anchor{width:var(--anchor-width)}&._90e0b62205351f85__is-width-content{width:auto}&._30ba87899c0b11ce__is-width-sm{width:min(var(--available-width),var(--wpds-dimension-surface-width-sm,320px))}&._402d4db0488da324__is-width-md{width:min(var(--available-width),var(--wpds-dimension-surface-width-md,400px))}&._34ead52b2d60b21d__is-width-lg{width:min(var(--available-width),var(--wpds-dimension-surface-width-lg,560px))}&._3fec17b6dc9029c3__is-width-available{width:var(--available-width)}}._89cf8b0bb3319c7e__is-align-item-with-trigger[data-side=none] .db3b5361087077bf__popup{max-height:none}._66636b371582ead4__list-chrome{--_wp-ui-popup-selection-offset:0px;color:var(--wpds-color-foreground-interactive-neutral,#1e1e1e);font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,"Segoe UI","Roboto","Oxygen-Sans","Ubuntu","Cantarell","Helvetica Neue",sans-serif);font-size:var(--wpds-typography-font-size-md,13px);grid-area:main;line-height:var(--wpds-typography-line-height-sm,20px);&:has(.b6aeb640498fae5d__item-icon){--_wp-ui-popup-selection-offset:calc(var(--wpds-dimension-size-2xs, 16px) + var(--wpds-dimension-gap-xs, 4px) - var(--wpds-dimension-padding-xs, 4px))}}._325f1b7764907c29__list{display:grid;grid-template-areas:"scrollable" "footer";grid-template-rows:minmax(0,1fr) auto}._597ea43c6bec63d8__list-scrollable-container{grid-area:scrollable;overflow-block:auto;overscroll-behavior:contain;scroll-padding-block:var(--wp-ui-popup-padding);&:not(:empty){padding-block:var(--wp-ui-popup-padding)}}._5865110cf5678449__list-footer{grid-area:footer;padding-block:var(--wp-ui-popup-padding);._597ea43c6bec63d8__list-scrollable-container:not(:empty)+&{border-block-start:var(--wpds-border-width-xs,1px) solid var(--wpds-color-stroke-surface-neutral,#dbdbdb)}}._09c9c50e605390ff__group:not(:first-child){margin-block-start:var(--wpds-dimension-gap-sm,8px)}._6361da5eb54e618d__group-label{align-items:center;color:var(--wpds-color-foreground-content-neutral-weak,#707070);display:flex;min-height:var(--wpds-dimension-size-sm,24px);padding-inline-end:calc(var(--wp-ui-popup-padding) + var(--wpds-dimension-padding-sm, 8px));padding-inline-start:calc(var(--wp-ui-popup-padding) + var(--wpds-dimension-padding-sm, 8px) + var(--_wp-ui-popup-selection-offset))}._88cf016d20b4f2ef__separator{background-color:var(--wpds-color-stroke-surface-neutral-weak,#f0f0f0);height:var(--wpds-border-width-xs,1px);margin-block:var(--wpds-dimension-gap-xs,4px);margin-inline-end:calc(var(--wp-ui-popup-padding) + var(--wpds-dimension-padding-sm, 8px));margin-inline-start:calc(var(--wp-ui-popup-padding) + var(--wpds-dimension-padding-sm, 8px) + var(--_wp-ui-popup-selection-offset));@media (forced-colors:active){background-color:CanvasText}}.c466e5465a76d4f6__item-layout{--wp-ui-popup-item-height:var(--wpds-dimension-size-md,32px);--wp-ui-popup-item-padding-inline:var(--wpds-dimension-padding-sm,8px);--wp-ui-popup-item-padding-block:var(--wpds-dimension-padding-xs,4px);align-items:center;border-radius:var(--wpds-border-radius-sm,2px);display:flex;gap:var(--wpds-dimension-gap-xs,4px);justify-content:flex-start;margin-inline:var(--wp-ui-popup-padding);min-height:var(--wp-ui-popup-item-height);min-width:0;overflow-wrap:anywhere;padding-block:var(--wp-ui-popup-item-padding-block);padding-inline:var(--wp-ui-popup-item-padding-inline);&:has(>.b6aeb640498fae5d__item-icon){align-content:center;align-items:start;display:grid;grid-template-columns:auto minmax(0,1fr);padding-inline-start:calc(var(--wp-ui-popup-item-padding-inline) - var(--wpds-dimension-padding-xs, 4px))}}.b9c803da5aae76d5__item{user-select:none;&:not([data-disabled]){cursor:var(--wpds-cursor-control,pointer)}&._8931f3eb02e2e0ad__is-size-small{--wp-ui-popup-item-height:var(--wpds-dimension-size-sm,24px);--wp-ui-popup-item-padding-inline:var(--wpds-dimension-padding-sm,8px);--wp-ui-popup-item-padding-block:2px}&:not([data-selected]){._494b2a9f2e72b67f__item-indicator-icon{opacity:0}}&[data-highlighted]:not([data-disabled]){background-color:var(--wpds-color-background-interactive-brand-strong-active,color-mix(in oklch,var(--wp-admin-theme-color,#3858e9) 93%,#000));color:var(--wpds-color-foreground-interactive-brand-strong-active,#fff);outline:none;@media (forced-colors:active){background-color:Highlight;color:HighlightText;forced-color-adjust:none}}&[data-disabled]{background-color:var(--wpds-color-background-interactive-neutral-weak-disabled,#0000);color:var(--wpds-color-foreground-interactive-neutral-disabled,#8d8d8d);&:focus-visible{--_gcd-div-outline:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)) solid var(--focus-color,var(--wpds-color-stroke-focus,var(--wp-admin-theme-color,#3858e9)));outline:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)) solid var(--focus-color,var(--wpds-color-stroke-focus,var(--wp-admin-theme-color,#3858e9)));outline-offset:0}@media (forced-colors:active){color:GrayText}}}.b6aeb640498fae5d__item-icon{align-items:center;display:flex;height:var(--wpds-typography-line-height-sm,20px);justify-content:center;pointer-events:none;width:var(--wpds-dimension-size-2xs,16px)}._494b2a9f2e72b67f__item-indicator-icon{translate:0 1px}.b40c7d58965ce4a5__item-content{align-items:center;display:flex;gap:var(--wpds-dimension-gap-xs,4px);min-width:0}._3c629930ceb193c7__item-text{display:flex;flex-direction:column;min-width:0}._5c4aad98ed7a8382__item-label{--_gcd-heading-color:currentColor;min-width:0}.deb952050541c0e4__item-description{color:var(--wpds-color-foreground-content-neutral-weak,#707070)}.b9c803da5aae76d5__item[data-disabled] .deb952050541c0e4__item-description,.b9c803da5aae76d5__item[data-highlighted]:not([data-disabled]) .deb952050541c0e4__item-description{--_gcd-heading-color:currentColor;color:inherit}._5f8e4a2a04ecdade__loading-indicator{color:var(--wpds-color-foreground-content-neutral-weak,#707070);font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,"Segoe UI","Roboto","Oxygen-Sans","Ubuntu","Cantarell","Helvetica Neue",sans-serif);font-size:var(--wpds-typography-font-size-md,13px);line-height:var(--wpds-typography-line-height-sm,20px)}.c1bf7c14e9600f0a__status{grid-area:status;&:has(._5f8e4a2a04ecdade__loading-indicator){padding-block:var(--wp-ui-popup-padding)}}._0850de87108c9441__empty:not(:empty){grid-area:main}._0850de87108c9441__empty:not(:empty),.c1bf7c14e9600f0a__status:not(:empty):not(:has([data-visually-hidden],._5f8e4a2a04ecdade__loading-indicator)){--wp-ui-popup-empty-min-height:var(--wpds-dimension-size-md,32px);--wp-ui-popup-empty-padding-inline:var(--wpds-dimension-padding-md,12px);align-items:center;color:var(--wpds-color-foreground-content-neutral-weak,#707070);display:flex;font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,"Segoe UI","Roboto","Oxygen-Sans","Ubuntu","Cantarell","Helvetica Neue",sans-serif);font-size:var(--wpds-typography-font-size-md,13px);line-height:var(--wpds-typography-line-height-sm,20px);min-height:var(--wp-ui-popup-empty-min-height);padding-inline:var(--wp-ui-popup-empty-padding-inline)}}@layer compositions{.eaec70f7db4a63ef__loading-spinner{height:var(--wpds-dimension-size-3xs,12px);width:var(--wpds-dimension-size-3xs,12px)}}}');
   }
   var item_popup_default10 = { "popup": "db3b5361087077bf__popup _069972d5e326bada__dropdown-motion", "is-width-anchor": "_55f74d412c3e00e8__is-width-anchor", "is-width-content": "_90e0b62205351f85__is-width-content", "is-width-sm": "_30ba87899c0b11ce__is-width-sm", "is-width-md": "_402d4db0488da324__is-width-md", "is-width-lg": "_34ead52b2d60b21d__is-width-lg", "is-width-available": "_3fec17b6dc9029c3__is-width-available", "is-align-item-with-trigger": "_89cf8b0bb3319c7e__is-align-item-with-trigger", "list-chrome": "_66636b371582ead4__list-chrome", "item-icon": "b6aeb640498fae5d__item-icon", "list": "_325f1b7764907c29__list _66636b371582ead4__list-chrome", "list-scrollable-container": "_597ea43c6bec63d8__list-scrollable-container", "list-footer": "_5865110cf5678449__list-footer", "group": "_09c9c50e605390ff__group", "group-label": "_6361da5eb54e618d__group-label", "separator": "_88cf016d20b4f2ef__separator", "item-layout": "c466e5465a76d4f6__item-layout", "item": "b9c803da5aae76d5__item c466e5465a76d4f6__item-layout", "is-size-small": "_8931f3eb02e2e0ad__is-size-small", "item-indicator-icon": "_494b2a9f2e72b67f__item-indicator-icon", "item-content": "b40c7d58965ce4a5__item-content", "item-text": "_3c629930ceb193c7__item-text", "item-label": "_5c4aad98ed7a8382__item-label", "item-description": "deb952050541c0e4__item-description", "loading-indicator": "_5f8e4a2a04ecdade__loading-indicator c466e5465a76d4f6__item-layout", "status": "c1bf7c14e9600f0a__status", "empty": "_0850de87108c9441__empty", "loading-spinner": "eaec70f7db4a63ef__loading-spinner" };
-  var ListBody = (0, import_element55.forwardRef)(
+  var ListBody = (0, import_element56.forwardRef)(
     function UnforwardedListBody({ render, ...props }, ref) {
       const element = useRender({
         defaultTagName: "div",
@@ -27508,7 +27545,7 @@ var wp;
   );
 
   // packages/ui/build-module/form/primitives/combobox/list-footer.mjs
-  var import_element56 = __toESM(require_element(), 1);
+  var import_element57 = __toESM(require_element(), 1);
   var STYLE_HASH_ATTRIBUTE29 = "data-wp-hash";
   function getRuntime29() {
     const globalScope = globalThis;
@@ -27593,7 +27630,7 @@ var wp;
     registerStyle29("7ad1c0f17c", '@layer wp-ui{@layer utilities, components, compositions, overrides;@layer utilities{._069972d5e326bada__dropdown-motion,._66136bf671f00b1f__dropdown-motion--fade-only{--wp-ui-dropdown-slide-distance:4px;--wp-ui-dropdown-slide-duration:var(--wpds-motion-duration-md,200ms);--wp-ui-dropdown-slide-easing:var(--wpds-motion-easing-expressive,cubic-bezier(0.25,0,0,1));--wp-ui-dropdown-fade-duration:var(--wpds-motion-duration-sm,100ms);--wp-ui-dropdown-fade-easing:linear;@media not (prefers-reduced-motion){transition-duration:var(--wp-ui-dropdown-slide-duration),var(--wp-ui-dropdown-fade-duration);transition-property:transform,opacity;transition-timing-function:var(--wp-ui-dropdown-slide-easing),var(--wp-ui-dropdown-fade-easing);will-change:transform,opacity}opacity:1;&[data-instant]{transition:none}&[data-ending-style],&[data-starting-style]{opacity:0}}._069972d5e326bada__dropdown-motion{transform:translate(0);&[data-side=bottom][data-ending-style],&[data-side=bottom][data-starting-style]{transform:translateY(calc(var(--wp-ui-dropdown-slide-distance)*-1))}&[data-side=top][data-ending-style],&[data-side=top][data-starting-style]{transform:translateY(var(--wp-ui-dropdown-slide-distance))}&[data-side=left][data-ending-style],&[data-side=left][data-starting-style]{transform:translateX(var(--wp-ui-dropdown-slide-distance))}&[data-side=right][data-ending-style],&[data-side=right][data-starting-style]{transform:translateX(calc(var(--wp-ui-dropdown-slide-distance)*-1))}&[data-side=inline-start][data-ending-style],&[data-side=inline-start][data-starting-style]{transform:translateX(var(--wp-ui-dropdown-slide-distance))}&[data-side=inline-end][data-ending-style],&[data-side=inline-end][data-starting-style]{transform:translateX(calc(var(--wp-ui-dropdown-slide-distance)*-1))}&:dir(rtl)[data-side=inline-start][data-ending-style],&:dir(rtl)[data-side=inline-start][data-starting-style]{transform:translateX(calc(var(--wp-ui-dropdown-slide-distance)*-1))}&:dir(rtl)[data-side=inline-end][data-ending-style],&:dir(rtl)[data-side=inline-end][data-starting-style]{transform:translateX(var(--wp-ui-dropdown-slide-distance))}}}}@layer wp-ui{@layer utilities, components, compositions, overrides;@layer utilities{.db3b5361087077bf__popup{--wp-ui-popup-padding:var(--wpds-dimension-padding-xs,4px);--_wp-ui-elevation-md:0 2px 3px rgba(0,0,0,.05),0 4px 5px rgba(0,0,0,.04),0 12px 12px rgba(0,0,0,.03),0 16px 16px rgba(0,0,0,.02);background-color:var(--wpds-color-background-surface-neutral-strong,#fff);border:var(--wpds-border-width-xs,1px) solid var(--wpds-color-stroke-surface-neutral,#dbdbdb);border-radius:var(--wpds-border-radius-md,4px);box-shadow:var(--_wp-ui-elevation-md);display:grid;grid-template-areas:"header" "status" "main";grid-template-rows:auto auto minmax(0,1fr);max-height:min(var(--available-height),480px,60dvh);max-width:var(--available-width);min-width:var(--anchor-width);&._55f74d412c3e00e8__is-width-anchor{width:var(--anchor-width)}&._90e0b62205351f85__is-width-content{width:auto}&._30ba87899c0b11ce__is-width-sm{width:min(var(--available-width),var(--wpds-dimension-surface-width-sm,320px))}&._402d4db0488da324__is-width-md{width:min(var(--available-width),var(--wpds-dimension-surface-width-md,400px))}&._34ead52b2d60b21d__is-width-lg{width:min(var(--available-width),var(--wpds-dimension-surface-width-lg,560px))}&._3fec17b6dc9029c3__is-width-available{width:var(--available-width)}}._89cf8b0bb3319c7e__is-align-item-with-trigger[data-side=none] .db3b5361087077bf__popup{max-height:none}._66636b371582ead4__list-chrome{--_wp-ui-popup-selection-offset:0px;color:var(--wpds-color-foreground-interactive-neutral,#1e1e1e);font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,"Segoe UI","Roboto","Oxygen-Sans","Ubuntu","Cantarell","Helvetica Neue",sans-serif);font-size:var(--wpds-typography-font-size-md,13px);grid-area:main;line-height:var(--wpds-typography-line-height-sm,20px);&:has(.b6aeb640498fae5d__item-icon){--_wp-ui-popup-selection-offset:calc(var(--wpds-dimension-size-2xs, 16px) + var(--wpds-dimension-gap-xs, 4px) - var(--wpds-dimension-padding-xs, 4px))}}._325f1b7764907c29__list{display:grid;grid-template-areas:"scrollable" "footer";grid-template-rows:minmax(0,1fr) auto}._597ea43c6bec63d8__list-scrollable-container{grid-area:scrollable;overflow-block:auto;overscroll-behavior:contain;scroll-padding-block:var(--wp-ui-popup-padding);&:not(:empty){padding-block:var(--wp-ui-popup-padding)}}._5865110cf5678449__list-footer{grid-area:footer;padding-block:var(--wp-ui-popup-padding);._597ea43c6bec63d8__list-scrollable-container:not(:empty)+&{border-block-start:var(--wpds-border-width-xs,1px) solid var(--wpds-color-stroke-surface-neutral,#dbdbdb)}}._09c9c50e605390ff__group:not(:first-child){margin-block-start:var(--wpds-dimension-gap-sm,8px)}._6361da5eb54e618d__group-label{align-items:center;color:var(--wpds-color-foreground-content-neutral-weak,#707070);display:flex;min-height:var(--wpds-dimension-size-sm,24px);padding-inline-end:calc(var(--wp-ui-popup-padding) + var(--wpds-dimension-padding-sm, 8px));padding-inline-start:calc(var(--wp-ui-popup-padding) + var(--wpds-dimension-padding-sm, 8px) + var(--_wp-ui-popup-selection-offset))}._88cf016d20b4f2ef__separator{background-color:var(--wpds-color-stroke-surface-neutral-weak,#f0f0f0);height:var(--wpds-border-width-xs,1px);margin-block:var(--wpds-dimension-gap-xs,4px);margin-inline-end:calc(var(--wp-ui-popup-padding) + var(--wpds-dimension-padding-sm, 8px));margin-inline-start:calc(var(--wp-ui-popup-padding) + var(--wpds-dimension-padding-sm, 8px) + var(--_wp-ui-popup-selection-offset));@media (forced-colors:active){background-color:CanvasText}}.c466e5465a76d4f6__item-layout{--wp-ui-popup-item-height:var(--wpds-dimension-size-md,32px);--wp-ui-popup-item-padding-inline:var(--wpds-dimension-padding-sm,8px);--wp-ui-popup-item-padding-block:var(--wpds-dimension-padding-xs,4px);align-items:center;border-radius:var(--wpds-border-radius-sm,2px);display:flex;gap:var(--wpds-dimension-gap-xs,4px);justify-content:flex-start;margin-inline:var(--wp-ui-popup-padding);min-height:var(--wp-ui-popup-item-height);min-width:0;overflow-wrap:anywhere;padding-block:var(--wp-ui-popup-item-padding-block);padding-inline:var(--wp-ui-popup-item-padding-inline);&:has(>.b6aeb640498fae5d__item-icon){align-content:center;align-items:start;display:grid;grid-template-columns:auto minmax(0,1fr);padding-inline-start:calc(var(--wp-ui-popup-item-padding-inline) - var(--wpds-dimension-padding-xs, 4px))}}.b9c803da5aae76d5__item{user-select:none;&:not([data-disabled]){cursor:var(--wpds-cursor-control,pointer)}&._8931f3eb02e2e0ad__is-size-small{--wp-ui-popup-item-height:var(--wpds-dimension-size-sm,24px);--wp-ui-popup-item-padding-inline:var(--wpds-dimension-padding-sm,8px);--wp-ui-popup-item-padding-block:2px}&:not([data-selected]){._494b2a9f2e72b67f__item-indicator-icon{opacity:0}}&[data-highlighted]:not([data-disabled]){background-color:var(--wpds-color-background-interactive-brand-strong-active,color-mix(in oklch,var(--wp-admin-theme-color,#3858e9) 93%,#000));color:var(--wpds-color-foreground-interactive-brand-strong-active,#fff);outline:none;@media (forced-colors:active){background-color:Highlight;color:HighlightText;forced-color-adjust:none}}&[data-disabled]{background-color:var(--wpds-color-background-interactive-neutral-weak-disabled,#0000);color:var(--wpds-color-foreground-interactive-neutral-disabled,#8d8d8d);&:focus-visible{--_gcd-div-outline:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)) solid var(--focus-color,var(--wpds-color-stroke-focus,var(--wp-admin-theme-color,#3858e9)));outline:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)) solid var(--focus-color,var(--wpds-color-stroke-focus,var(--wp-admin-theme-color,#3858e9)));outline-offset:0}@media (forced-colors:active){color:GrayText}}}.b6aeb640498fae5d__item-icon{align-items:center;display:flex;height:var(--wpds-typography-line-height-sm,20px);justify-content:center;pointer-events:none;width:var(--wpds-dimension-size-2xs,16px)}._494b2a9f2e72b67f__item-indicator-icon{translate:0 1px}.b40c7d58965ce4a5__item-content{align-items:center;display:flex;gap:var(--wpds-dimension-gap-xs,4px);min-width:0}._3c629930ceb193c7__item-text{display:flex;flex-direction:column;min-width:0}._5c4aad98ed7a8382__item-label{--_gcd-heading-color:currentColor;min-width:0}.deb952050541c0e4__item-description{color:var(--wpds-color-foreground-content-neutral-weak,#707070)}.b9c803da5aae76d5__item[data-disabled] .deb952050541c0e4__item-description,.b9c803da5aae76d5__item[data-highlighted]:not([data-disabled]) .deb952050541c0e4__item-description{--_gcd-heading-color:currentColor;color:inherit}._5f8e4a2a04ecdade__loading-indicator{color:var(--wpds-color-foreground-content-neutral-weak,#707070);font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,"Segoe UI","Roboto","Oxygen-Sans","Ubuntu","Cantarell","Helvetica Neue",sans-serif);font-size:var(--wpds-typography-font-size-md,13px);line-height:var(--wpds-typography-line-height-sm,20px)}.c1bf7c14e9600f0a__status{grid-area:status;&:has(._5f8e4a2a04ecdade__loading-indicator){padding-block:var(--wp-ui-popup-padding)}}._0850de87108c9441__empty:not(:empty){grid-area:main}._0850de87108c9441__empty:not(:empty),.c1bf7c14e9600f0a__status:not(:empty):not(:has([data-visually-hidden],._5f8e4a2a04ecdade__loading-indicator)){--wp-ui-popup-empty-min-height:var(--wpds-dimension-size-md,32px);--wp-ui-popup-empty-padding-inline:var(--wpds-dimension-padding-md,12px);align-items:center;color:var(--wpds-color-foreground-content-neutral-weak,#707070);display:flex;font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,"Segoe UI","Roboto","Oxygen-Sans","Ubuntu","Cantarell","Helvetica Neue",sans-serif);font-size:var(--wpds-typography-font-size-md,13px);line-height:var(--wpds-typography-line-height-sm,20px);min-height:var(--wp-ui-popup-empty-min-height);padding-inline:var(--wp-ui-popup-empty-padding-inline)}}@layer compositions{.eaec70f7db4a63ef__loading-spinner{height:var(--wpds-dimension-size-3xs,12px);width:var(--wpds-dimension-size-3xs,12px)}}}');
   }
   var item_popup_default11 = { "popup": "db3b5361087077bf__popup _069972d5e326bada__dropdown-motion", "is-width-anchor": "_55f74d412c3e00e8__is-width-anchor", "is-width-content": "_90e0b62205351f85__is-width-content", "is-width-sm": "_30ba87899c0b11ce__is-width-sm", "is-width-md": "_402d4db0488da324__is-width-md", "is-width-lg": "_34ead52b2d60b21d__is-width-lg", "is-width-available": "_3fec17b6dc9029c3__is-width-available", "is-align-item-with-trigger": "_89cf8b0bb3319c7e__is-align-item-with-trigger", "list-chrome": "_66636b371582ead4__list-chrome", "item-icon": "b6aeb640498fae5d__item-icon", "list": "_325f1b7764907c29__list _66636b371582ead4__list-chrome", "list-scrollable-container": "_597ea43c6bec63d8__list-scrollable-container", "list-footer": "_5865110cf5678449__list-footer", "group": "_09c9c50e605390ff__group", "group-label": "_6361da5eb54e618d__group-label", "separator": "_88cf016d20b4f2ef__separator", "item-layout": "c466e5465a76d4f6__item-layout", "item": "b9c803da5aae76d5__item c466e5465a76d4f6__item-layout", "is-size-small": "_8931f3eb02e2e0ad__is-size-small", "item-indicator-icon": "_494b2a9f2e72b67f__item-indicator-icon", "item-content": "b40c7d58965ce4a5__item-content", "item-text": "_3c629930ceb193c7__item-text", "item-label": "_5c4aad98ed7a8382__item-label", "item-description": "deb952050541c0e4__item-description", "loading-indicator": "_5f8e4a2a04ecdade__loading-indicator c466e5465a76d4f6__item-layout", "status": "c1bf7c14e9600f0a__status", "empty": "_0850de87108c9441__empty", "loading-spinner": "eaec70f7db4a63ef__loading-spinner" };
-  var ListFooter = (0, import_element56.forwardRef)(
+  var ListFooter = (0, import_element57.forwardRef)(
     function UnforwardedListFooter({ render, ...props }, ref) {
       const element = useRender({
         defaultTagName: "div",
@@ -27609,17 +27646,17 @@ var wp;
   );
 
   // packages/ui/build-module/form/primitives/combobox/loading-indicator.mjs
-  var import_element57 = __toESM(require_element(), 1);
+  var import_element58 = __toESM(require_element(), 1);
   var import_jsx_runtime252 = __toESM(require_jsx_runtime(), 1);
-  var LoadingIndicator2 = (0, import_element57.forwardRef)(function ComboboxLoadingIndicator(props, ref) {
+  var LoadingIndicator2 = (0, import_element58.forwardRef)(function ComboboxLoadingIndicator(props, ref) {
     return /* @__PURE__ */ (0, import_jsx_runtime252.jsx)(LoadingIndicator, { ref, ...props });
   });
   LoadingIndicator2.displayName = "Combobox.LoadingIndicator";
 
   // packages/ui/build-module/form/primitives/combobox/portal.mjs
-  var import_element58 = __toESM(require_element(), 1);
+  var import_element59 = __toESM(require_element(), 1);
   var import_jsx_runtime253 = __toESM(require_jsx_runtime(), 1);
-  var Portal2 = (0, import_element58.forwardRef)(
+  var Portal2 = (0, import_element59.forwardRef)(
     function ComboboxPortal3({ container, ...restProps }, ref) {
       return /* @__PURE__ */ (0, import_jsx_runtime253.jsx)(
         index_parts_exports.Portal,
@@ -27633,7 +27670,7 @@ var wp;
   );
 
   // packages/ui/build-module/form/primitives/combobox/positioner.mjs
-  var import_element59 = __toESM(require_element(), 1);
+  var import_element60 = __toESM(require_element(), 1);
   var import_jsx_runtime254 = __toESM(require_jsx_runtime(), 1);
   var STYLE_HASH_ATTRIBUTE30 = "data-wp-hash";
   function getRuntime30() {
@@ -27723,7 +27760,7 @@ var wp;
     registerStyle30("9a3f4d8d08", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer components{.d954948df795818a__search-icon:dir(ltr){transform:scaleX(-1)}._3ef2bd7ee63a6243__positioner{z-index:var(--wp-ui-combobox-z-index,initial)}._29a93a83a9324a43__chip{--wp-ui-combobox-chip-content-padding-inline-start:var(--wpds-dimension-padding-sm,8px);align-items:center;background-color:var(--wpds-color-background-interactive-neutral-weak,#0000);border:1px solid var(--wpds-color-stroke-interactive-neutral,#8d8d8d);border-radius:12px;color:var(--wpds-color-foreground-interactive-neutral,#1e1e1e);cursor:default;display:flex;font-size:var(--wpds-typography-font-size-md,13px);line-height:var(--wpds-typography-line-height-xs,16px);max-width:100%;min-height:var(--wpds-dimension-size-sm,24px);overflow:hidden;&:not([data-disabled]):focus,&:not([data-disabled]):has(button:not(:disabled,[aria-disabled=true]):hover){background-color:var(--wpds-color-background-interactive-neutral-weak-active,#ededed);border-color:var(--wpds-color-stroke-interactive-neutral-active,#6e6e6e);color:var(--wpds-color-foreground-interactive-neutral-active,#1e1e1e);outline:none;@media (forced-colors:active){background-color:SelectedItem}}&[data-disabled]{background-color:var(--wpds-color-background-interactive-neutral-weak-disabled,#0000);border-color:var(--wpds-color-stroke-interactive-neutral-disabled,#dbdbdb);color:var(--wpds-color-foreground-interactive-neutral-disabled,#8d8d8d);@media (forced-colors:active){border-bottom-color:GrayText;border-left-color:GrayText;border-right-color:GrayText;border-top-color:GrayText;color:GrayText}}&:has(.a1eeee87af17fee1__chip-prefix){--wp-ui-combobox-chip-content-padding-inline-start:var(--wpds-dimension-padding-xs,4px)}}.a1eeee87af17fee1__chip-prefix{align-items:center;border-radius:50%;display:flex;flex-shrink:0;height:var(--wpds-dimension-size-xs,20px);justify-content:center;margin-inline-start:1px;overflow:hidden;width:var(--wpds-dimension-size-xs,20px)}.c9681fe97c3a9909__chip-content{min-width:0;overflow-wrap:anywhere;padding-block:var(--wpds-dimension-padding-xs,4px);padding-inline-start:var(--wp-ui-combobox-chip-content-padding-inline-start)}.cb005d96197b8b53__chip-remove{border:none}}}");
   }
   var style_default18 = { "search-icon": "d954948df795818a__search-icon", "positioner": "_3ef2bd7ee63a6243__positioner", "chip": "_29a93a83a9324a43__chip", "chip-prefix": "a1eeee87af17fee1__chip-prefix", "chip-content": "c9681fe97c3a9909__chip-content", "chip-remove": "cb005d96197b8b53__chip-remove" };
-  var Positioner2 = (0, import_element59.forwardRef)(
+  var Positioner2 = (0, import_element60.forwardRef)(
     function ComboboxPositioner3({ className, ...props }, ref) {
       return /* @__PURE__ */ (0, import_jsx_runtime254.jsx)(
         index_parts_exports.Positioner,
@@ -27742,7 +27779,7 @@ var wp;
   );
 
   // packages/ui/build-module/form/primitives/combobox/popup.mjs
-  var import_element60 = __toESM(require_element(), 1);
+  var import_element61 = __toESM(require_element(), 1);
   var import_jsx_runtime255 = __toESM(require_jsx_runtime(), 1);
   var STYLE_HASH_ATTRIBUTE31 = "data-wp-hash";
   function getRuntime31() {
@@ -27828,7 +27865,7 @@ var wp;
     registerStyle31("7ad1c0f17c", '@layer wp-ui{@layer utilities, components, compositions, overrides;@layer utilities{._069972d5e326bada__dropdown-motion,._66136bf671f00b1f__dropdown-motion--fade-only{--wp-ui-dropdown-slide-distance:4px;--wp-ui-dropdown-slide-duration:var(--wpds-motion-duration-md,200ms);--wp-ui-dropdown-slide-easing:var(--wpds-motion-easing-expressive,cubic-bezier(0.25,0,0,1));--wp-ui-dropdown-fade-duration:var(--wpds-motion-duration-sm,100ms);--wp-ui-dropdown-fade-easing:linear;@media not (prefers-reduced-motion){transition-duration:var(--wp-ui-dropdown-slide-duration),var(--wp-ui-dropdown-fade-duration);transition-property:transform,opacity;transition-timing-function:var(--wp-ui-dropdown-slide-easing),var(--wp-ui-dropdown-fade-easing);will-change:transform,opacity}opacity:1;&[data-instant]{transition:none}&[data-ending-style],&[data-starting-style]{opacity:0}}._069972d5e326bada__dropdown-motion{transform:translate(0);&[data-side=bottom][data-ending-style],&[data-side=bottom][data-starting-style]{transform:translateY(calc(var(--wp-ui-dropdown-slide-distance)*-1))}&[data-side=top][data-ending-style],&[data-side=top][data-starting-style]{transform:translateY(var(--wp-ui-dropdown-slide-distance))}&[data-side=left][data-ending-style],&[data-side=left][data-starting-style]{transform:translateX(var(--wp-ui-dropdown-slide-distance))}&[data-side=right][data-ending-style],&[data-side=right][data-starting-style]{transform:translateX(calc(var(--wp-ui-dropdown-slide-distance)*-1))}&[data-side=inline-start][data-ending-style],&[data-side=inline-start][data-starting-style]{transform:translateX(var(--wp-ui-dropdown-slide-distance))}&[data-side=inline-end][data-ending-style],&[data-side=inline-end][data-starting-style]{transform:translateX(calc(var(--wp-ui-dropdown-slide-distance)*-1))}&:dir(rtl)[data-side=inline-start][data-ending-style],&:dir(rtl)[data-side=inline-start][data-starting-style]{transform:translateX(calc(var(--wp-ui-dropdown-slide-distance)*-1))}&:dir(rtl)[data-side=inline-end][data-ending-style],&:dir(rtl)[data-side=inline-end][data-starting-style]{transform:translateX(var(--wp-ui-dropdown-slide-distance))}}}}@layer wp-ui{@layer utilities, components, compositions, overrides;@layer utilities{.db3b5361087077bf__popup{--wp-ui-popup-padding:var(--wpds-dimension-padding-xs,4px);--_wp-ui-elevation-md:0 2px 3px rgba(0,0,0,.05),0 4px 5px rgba(0,0,0,.04),0 12px 12px rgba(0,0,0,.03),0 16px 16px rgba(0,0,0,.02);background-color:var(--wpds-color-background-surface-neutral-strong,#fff);border:var(--wpds-border-width-xs,1px) solid var(--wpds-color-stroke-surface-neutral,#dbdbdb);border-radius:var(--wpds-border-radius-md,4px);box-shadow:var(--_wp-ui-elevation-md);display:grid;grid-template-areas:"header" "status" "main";grid-template-rows:auto auto minmax(0,1fr);max-height:min(var(--available-height),480px,60dvh);max-width:var(--available-width);min-width:var(--anchor-width);&._55f74d412c3e00e8__is-width-anchor{width:var(--anchor-width)}&._90e0b62205351f85__is-width-content{width:auto}&._30ba87899c0b11ce__is-width-sm{width:min(var(--available-width),var(--wpds-dimension-surface-width-sm,320px))}&._402d4db0488da324__is-width-md{width:min(var(--available-width),var(--wpds-dimension-surface-width-md,400px))}&._34ead52b2d60b21d__is-width-lg{width:min(var(--available-width),var(--wpds-dimension-surface-width-lg,560px))}&._3fec17b6dc9029c3__is-width-available{width:var(--available-width)}}._89cf8b0bb3319c7e__is-align-item-with-trigger[data-side=none] .db3b5361087077bf__popup{max-height:none}._66636b371582ead4__list-chrome{--_wp-ui-popup-selection-offset:0px;color:var(--wpds-color-foreground-interactive-neutral,#1e1e1e);font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,"Segoe UI","Roboto","Oxygen-Sans","Ubuntu","Cantarell","Helvetica Neue",sans-serif);font-size:var(--wpds-typography-font-size-md,13px);grid-area:main;line-height:var(--wpds-typography-line-height-sm,20px);&:has(.b6aeb640498fae5d__item-icon){--_wp-ui-popup-selection-offset:calc(var(--wpds-dimension-size-2xs, 16px) + var(--wpds-dimension-gap-xs, 4px) - var(--wpds-dimension-padding-xs, 4px))}}._325f1b7764907c29__list{display:grid;grid-template-areas:"scrollable" "footer";grid-template-rows:minmax(0,1fr) auto}._597ea43c6bec63d8__list-scrollable-container{grid-area:scrollable;overflow-block:auto;overscroll-behavior:contain;scroll-padding-block:var(--wp-ui-popup-padding);&:not(:empty){padding-block:var(--wp-ui-popup-padding)}}._5865110cf5678449__list-footer{grid-area:footer;padding-block:var(--wp-ui-popup-padding);._597ea43c6bec63d8__list-scrollable-container:not(:empty)+&{border-block-start:var(--wpds-border-width-xs,1px) solid var(--wpds-color-stroke-surface-neutral,#dbdbdb)}}._09c9c50e605390ff__group:not(:first-child){margin-block-start:var(--wpds-dimension-gap-sm,8px)}._6361da5eb54e618d__group-label{align-items:center;color:var(--wpds-color-foreground-content-neutral-weak,#707070);display:flex;min-height:var(--wpds-dimension-size-sm,24px);padding-inline-end:calc(var(--wp-ui-popup-padding) + var(--wpds-dimension-padding-sm, 8px));padding-inline-start:calc(var(--wp-ui-popup-padding) + var(--wpds-dimension-padding-sm, 8px) + var(--_wp-ui-popup-selection-offset))}._88cf016d20b4f2ef__separator{background-color:var(--wpds-color-stroke-surface-neutral-weak,#f0f0f0);height:var(--wpds-border-width-xs,1px);margin-block:var(--wpds-dimension-gap-xs,4px);margin-inline-end:calc(var(--wp-ui-popup-padding) + var(--wpds-dimension-padding-sm, 8px));margin-inline-start:calc(var(--wp-ui-popup-padding) + var(--wpds-dimension-padding-sm, 8px) + var(--_wp-ui-popup-selection-offset));@media (forced-colors:active){background-color:CanvasText}}.c466e5465a76d4f6__item-layout{--wp-ui-popup-item-height:var(--wpds-dimension-size-md,32px);--wp-ui-popup-item-padding-inline:var(--wpds-dimension-padding-sm,8px);--wp-ui-popup-item-padding-block:var(--wpds-dimension-padding-xs,4px);align-items:center;border-radius:var(--wpds-border-radius-sm,2px);display:flex;gap:var(--wpds-dimension-gap-xs,4px);justify-content:flex-start;margin-inline:var(--wp-ui-popup-padding);min-height:var(--wp-ui-popup-item-height);min-width:0;overflow-wrap:anywhere;padding-block:var(--wp-ui-popup-item-padding-block);padding-inline:var(--wp-ui-popup-item-padding-inline);&:has(>.b6aeb640498fae5d__item-icon){align-content:center;align-items:start;display:grid;grid-template-columns:auto minmax(0,1fr);padding-inline-start:calc(var(--wp-ui-popup-item-padding-inline) - var(--wpds-dimension-padding-xs, 4px))}}.b9c803da5aae76d5__item{user-select:none;&:not([data-disabled]){cursor:var(--wpds-cursor-control,pointer)}&._8931f3eb02e2e0ad__is-size-small{--wp-ui-popup-item-height:var(--wpds-dimension-size-sm,24px);--wp-ui-popup-item-padding-inline:var(--wpds-dimension-padding-sm,8px);--wp-ui-popup-item-padding-block:2px}&:not([data-selected]){._494b2a9f2e72b67f__item-indicator-icon{opacity:0}}&[data-highlighted]:not([data-disabled]){background-color:var(--wpds-color-background-interactive-brand-strong-active,color-mix(in oklch,var(--wp-admin-theme-color,#3858e9) 93%,#000));color:var(--wpds-color-foreground-interactive-brand-strong-active,#fff);outline:none;@media (forced-colors:active){background-color:Highlight;color:HighlightText;forced-color-adjust:none}}&[data-disabled]{background-color:var(--wpds-color-background-interactive-neutral-weak-disabled,#0000);color:var(--wpds-color-foreground-interactive-neutral-disabled,#8d8d8d);&:focus-visible{--_gcd-div-outline:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)) solid var(--focus-color,var(--wpds-color-stroke-focus,var(--wp-admin-theme-color,#3858e9)));outline:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)) solid var(--focus-color,var(--wpds-color-stroke-focus,var(--wp-admin-theme-color,#3858e9)));outline-offset:0}@media (forced-colors:active){color:GrayText}}}.b6aeb640498fae5d__item-icon{align-items:center;display:flex;height:var(--wpds-typography-line-height-sm,20px);justify-content:center;pointer-events:none;width:var(--wpds-dimension-size-2xs,16px)}._494b2a9f2e72b67f__item-indicator-icon{translate:0 1px}.b40c7d58965ce4a5__item-content{align-items:center;display:flex;gap:var(--wpds-dimension-gap-xs,4px);min-width:0}._3c629930ceb193c7__item-text{display:flex;flex-direction:column;min-width:0}._5c4aad98ed7a8382__item-label{--_gcd-heading-color:currentColor;min-width:0}.deb952050541c0e4__item-description{color:var(--wpds-color-foreground-content-neutral-weak,#707070)}.b9c803da5aae76d5__item[data-disabled] .deb952050541c0e4__item-description,.b9c803da5aae76d5__item[data-highlighted]:not([data-disabled]) .deb952050541c0e4__item-description{--_gcd-heading-color:currentColor;color:inherit}._5f8e4a2a04ecdade__loading-indicator{color:var(--wpds-color-foreground-content-neutral-weak,#707070);font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,"Segoe UI","Roboto","Oxygen-Sans","Ubuntu","Cantarell","Helvetica Neue",sans-serif);font-size:var(--wpds-typography-font-size-md,13px);line-height:var(--wpds-typography-line-height-sm,20px)}.c1bf7c14e9600f0a__status{grid-area:status;&:has(._5f8e4a2a04ecdade__loading-indicator){padding-block:var(--wp-ui-popup-padding)}}._0850de87108c9441__empty:not(:empty){grid-area:main}._0850de87108c9441__empty:not(:empty),.c1bf7c14e9600f0a__status:not(:empty):not(:has([data-visually-hidden],._5f8e4a2a04ecdade__loading-indicator)){--wp-ui-popup-empty-min-height:var(--wpds-dimension-size-md,32px);--wp-ui-popup-empty-padding-inline:var(--wpds-dimension-padding-md,12px);align-items:center;color:var(--wpds-color-foreground-content-neutral-weak,#707070);display:flex;font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,"Segoe UI","Roboto","Oxygen-Sans","Ubuntu","Cantarell","Helvetica Neue",sans-serif);font-size:var(--wpds-typography-font-size-md,13px);line-height:var(--wpds-typography-line-height-sm,20px);min-height:var(--wp-ui-popup-empty-min-height);padding-inline:var(--wp-ui-popup-empty-padding-inline)}}@layer compositions{.eaec70f7db4a63ef__loading-spinner{height:var(--wpds-dimension-size-3xs,12px);width:var(--wpds-dimension-size-3xs,12px)}}}');
   }
   var item_popup_default12 = { "popup": "db3b5361087077bf__popup _069972d5e326bada__dropdown-motion", "is-width-anchor": "_55f74d412c3e00e8__is-width-anchor", "is-width-content": "_90e0b62205351f85__is-width-content", "is-width-sm": "_30ba87899c0b11ce__is-width-sm", "is-width-md": "_402d4db0488da324__is-width-md", "is-width-lg": "_34ead52b2d60b21d__is-width-lg", "is-width-available": "_3fec17b6dc9029c3__is-width-available", "is-align-item-with-trigger": "_89cf8b0bb3319c7e__is-align-item-with-trigger", "list-chrome": "_66636b371582ead4__list-chrome", "item-icon": "b6aeb640498fae5d__item-icon", "list": "_325f1b7764907c29__list _66636b371582ead4__list-chrome", "list-scrollable-container": "_597ea43c6bec63d8__list-scrollable-container", "list-footer": "_5865110cf5678449__list-footer", "group": "_09c9c50e605390ff__group", "group-label": "_6361da5eb54e618d__group-label", "separator": "_88cf016d20b4f2ef__separator", "item-layout": "c466e5465a76d4f6__item-layout", "item": "b9c803da5aae76d5__item c466e5465a76d4f6__item-layout", "is-size-small": "_8931f3eb02e2e0ad__is-size-small", "item-indicator-icon": "_494b2a9f2e72b67f__item-indicator-icon", "item-content": "b40c7d58965ce4a5__item-content", "item-text": "_3c629930ceb193c7__item-text", "item-label": "_5c4aad98ed7a8382__item-label", "item-description": "deb952050541c0e4__item-description", "loading-indicator": "_5f8e4a2a04ecdade__loading-indicator c466e5465a76d4f6__item-layout", "status": "c1bf7c14e9600f0a__status", "empty": "_0850de87108c9441__empty", "loading-spinner": "eaec70f7db4a63ef__loading-spinner" };
-  var Popup2 = (0, import_element60.forwardRef)(
+  var Popup2 = (0, import_element61.forwardRef)(
     function UnforwardedPopup({ className, portal, positioner, width, ...restProps }, ref) {
       const popupContent = /* @__PURE__ */ (0, import_jsx_runtime255.jsx)(
         index_parts_exports.Popup,
@@ -27854,11 +27891,12 @@ var wp;
   // packages/ui/build-module/form/primitives/combobox/root.mjs
   var import_jsx_runtime256 = __toESM(require_jsx_runtime(), 1);
   function Root2(props) {
-    return /* @__PURE__ */ (0, import_jsx_runtime256.jsx)(DirectionProvider3, { children: /* @__PURE__ */ (0, import_jsx_runtime256.jsx)(index_parts_exports.Root, { ...props }) });
+    const frameFocusProps = useCloseOnFrameFocus(props);
+    return /* @__PURE__ */ (0, import_jsx_runtime256.jsx)(DirectionProvider3, { children: /* @__PURE__ */ (0, import_jsx_runtime256.jsx)(index_parts_exports.Root, { ...props, ...frameFocusProps }) });
   }
 
   // packages/ui/build-module/form/primitives/combobox/separator.mjs
-  var import_element61 = __toESM(require_element(), 1);
+  var import_element62 = __toESM(require_element(), 1);
   var import_jsx_runtime257 = __toESM(require_jsx_runtime(), 1);
   var STYLE_HASH_ATTRIBUTE32 = "data-wp-hash";
   function getRuntime32() {
@@ -27944,7 +27982,7 @@ var wp;
     registerStyle32("7ad1c0f17c", '@layer wp-ui{@layer utilities, components, compositions, overrides;@layer utilities{._069972d5e326bada__dropdown-motion,._66136bf671f00b1f__dropdown-motion--fade-only{--wp-ui-dropdown-slide-distance:4px;--wp-ui-dropdown-slide-duration:var(--wpds-motion-duration-md,200ms);--wp-ui-dropdown-slide-easing:var(--wpds-motion-easing-expressive,cubic-bezier(0.25,0,0,1));--wp-ui-dropdown-fade-duration:var(--wpds-motion-duration-sm,100ms);--wp-ui-dropdown-fade-easing:linear;@media not (prefers-reduced-motion){transition-duration:var(--wp-ui-dropdown-slide-duration),var(--wp-ui-dropdown-fade-duration);transition-property:transform,opacity;transition-timing-function:var(--wp-ui-dropdown-slide-easing),var(--wp-ui-dropdown-fade-easing);will-change:transform,opacity}opacity:1;&[data-instant]{transition:none}&[data-ending-style],&[data-starting-style]{opacity:0}}._069972d5e326bada__dropdown-motion{transform:translate(0);&[data-side=bottom][data-ending-style],&[data-side=bottom][data-starting-style]{transform:translateY(calc(var(--wp-ui-dropdown-slide-distance)*-1))}&[data-side=top][data-ending-style],&[data-side=top][data-starting-style]{transform:translateY(var(--wp-ui-dropdown-slide-distance))}&[data-side=left][data-ending-style],&[data-side=left][data-starting-style]{transform:translateX(var(--wp-ui-dropdown-slide-distance))}&[data-side=right][data-ending-style],&[data-side=right][data-starting-style]{transform:translateX(calc(var(--wp-ui-dropdown-slide-distance)*-1))}&[data-side=inline-start][data-ending-style],&[data-side=inline-start][data-starting-style]{transform:translateX(var(--wp-ui-dropdown-slide-distance))}&[data-side=inline-end][data-ending-style],&[data-side=inline-end][data-starting-style]{transform:translateX(calc(var(--wp-ui-dropdown-slide-distance)*-1))}&:dir(rtl)[data-side=inline-start][data-ending-style],&:dir(rtl)[data-side=inline-start][data-starting-style]{transform:translateX(calc(var(--wp-ui-dropdown-slide-distance)*-1))}&:dir(rtl)[data-side=inline-end][data-ending-style],&:dir(rtl)[data-side=inline-end][data-starting-style]{transform:translateX(var(--wp-ui-dropdown-slide-distance))}}}}@layer wp-ui{@layer utilities, components, compositions, overrides;@layer utilities{.db3b5361087077bf__popup{--wp-ui-popup-padding:var(--wpds-dimension-padding-xs,4px);--_wp-ui-elevation-md:0 2px 3px rgba(0,0,0,.05),0 4px 5px rgba(0,0,0,.04),0 12px 12px rgba(0,0,0,.03),0 16px 16px rgba(0,0,0,.02);background-color:var(--wpds-color-background-surface-neutral-strong,#fff);border:var(--wpds-border-width-xs,1px) solid var(--wpds-color-stroke-surface-neutral,#dbdbdb);border-radius:var(--wpds-border-radius-md,4px);box-shadow:var(--_wp-ui-elevation-md);display:grid;grid-template-areas:"header" "status" "main";grid-template-rows:auto auto minmax(0,1fr);max-height:min(var(--available-height),480px,60dvh);max-width:var(--available-width);min-width:var(--anchor-width);&._55f74d412c3e00e8__is-width-anchor{width:var(--anchor-width)}&._90e0b62205351f85__is-width-content{width:auto}&._30ba87899c0b11ce__is-width-sm{width:min(var(--available-width),var(--wpds-dimension-surface-width-sm,320px))}&._402d4db0488da324__is-width-md{width:min(var(--available-width),var(--wpds-dimension-surface-width-md,400px))}&._34ead52b2d60b21d__is-width-lg{width:min(var(--available-width),var(--wpds-dimension-surface-width-lg,560px))}&._3fec17b6dc9029c3__is-width-available{width:var(--available-width)}}._89cf8b0bb3319c7e__is-align-item-with-trigger[data-side=none] .db3b5361087077bf__popup{max-height:none}._66636b371582ead4__list-chrome{--_wp-ui-popup-selection-offset:0px;color:var(--wpds-color-foreground-interactive-neutral,#1e1e1e);font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,"Segoe UI","Roboto","Oxygen-Sans","Ubuntu","Cantarell","Helvetica Neue",sans-serif);font-size:var(--wpds-typography-font-size-md,13px);grid-area:main;line-height:var(--wpds-typography-line-height-sm,20px);&:has(.b6aeb640498fae5d__item-icon){--_wp-ui-popup-selection-offset:calc(var(--wpds-dimension-size-2xs, 16px) + var(--wpds-dimension-gap-xs, 4px) - var(--wpds-dimension-padding-xs, 4px))}}._325f1b7764907c29__list{display:grid;grid-template-areas:"scrollable" "footer";grid-template-rows:minmax(0,1fr) auto}._597ea43c6bec63d8__list-scrollable-container{grid-area:scrollable;overflow-block:auto;overscroll-behavior:contain;scroll-padding-block:var(--wp-ui-popup-padding);&:not(:empty){padding-block:var(--wp-ui-popup-padding)}}._5865110cf5678449__list-footer{grid-area:footer;padding-block:var(--wp-ui-popup-padding);._597ea43c6bec63d8__list-scrollable-container:not(:empty)+&{border-block-start:var(--wpds-border-width-xs,1px) solid var(--wpds-color-stroke-surface-neutral,#dbdbdb)}}._09c9c50e605390ff__group:not(:first-child){margin-block-start:var(--wpds-dimension-gap-sm,8px)}._6361da5eb54e618d__group-label{align-items:center;color:var(--wpds-color-foreground-content-neutral-weak,#707070);display:flex;min-height:var(--wpds-dimension-size-sm,24px);padding-inline-end:calc(var(--wp-ui-popup-padding) + var(--wpds-dimension-padding-sm, 8px));padding-inline-start:calc(var(--wp-ui-popup-padding) + var(--wpds-dimension-padding-sm, 8px) + var(--_wp-ui-popup-selection-offset))}._88cf016d20b4f2ef__separator{background-color:var(--wpds-color-stroke-surface-neutral-weak,#f0f0f0);height:var(--wpds-border-width-xs,1px);margin-block:var(--wpds-dimension-gap-xs,4px);margin-inline-end:calc(var(--wp-ui-popup-padding) + var(--wpds-dimension-padding-sm, 8px));margin-inline-start:calc(var(--wp-ui-popup-padding) + var(--wpds-dimension-padding-sm, 8px) + var(--_wp-ui-popup-selection-offset));@media (forced-colors:active){background-color:CanvasText}}.c466e5465a76d4f6__item-layout{--wp-ui-popup-item-height:var(--wpds-dimension-size-md,32px);--wp-ui-popup-item-padding-inline:var(--wpds-dimension-padding-sm,8px);--wp-ui-popup-item-padding-block:var(--wpds-dimension-padding-xs,4px);align-items:center;border-radius:var(--wpds-border-radius-sm,2px);display:flex;gap:var(--wpds-dimension-gap-xs,4px);justify-content:flex-start;margin-inline:var(--wp-ui-popup-padding);min-height:var(--wp-ui-popup-item-height);min-width:0;overflow-wrap:anywhere;padding-block:var(--wp-ui-popup-item-padding-block);padding-inline:var(--wp-ui-popup-item-padding-inline);&:has(>.b6aeb640498fae5d__item-icon){align-content:center;align-items:start;display:grid;grid-template-columns:auto minmax(0,1fr);padding-inline-start:calc(var(--wp-ui-popup-item-padding-inline) - var(--wpds-dimension-padding-xs, 4px))}}.b9c803da5aae76d5__item{user-select:none;&:not([data-disabled]){cursor:var(--wpds-cursor-control,pointer)}&._8931f3eb02e2e0ad__is-size-small{--wp-ui-popup-item-height:var(--wpds-dimension-size-sm,24px);--wp-ui-popup-item-padding-inline:var(--wpds-dimension-padding-sm,8px);--wp-ui-popup-item-padding-block:2px}&:not([data-selected]){._494b2a9f2e72b67f__item-indicator-icon{opacity:0}}&[data-highlighted]:not([data-disabled]){background-color:var(--wpds-color-background-interactive-brand-strong-active,color-mix(in oklch,var(--wp-admin-theme-color,#3858e9) 93%,#000));color:var(--wpds-color-foreground-interactive-brand-strong-active,#fff);outline:none;@media (forced-colors:active){background-color:Highlight;color:HighlightText;forced-color-adjust:none}}&[data-disabled]{background-color:var(--wpds-color-background-interactive-neutral-weak-disabled,#0000);color:var(--wpds-color-foreground-interactive-neutral-disabled,#8d8d8d);&:focus-visible{--_gcd-div-outline:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)) solid var(--focus-color,var(--wpds-color-stroke-focus,var(--wp-admin-theme-color,#3858e9)));outline:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)) solid var(--focus-color,var(--wpds-color-stroke-focus,var(--wp-admin-theme-color,#3858e9)));outline-offset:0}@media (forced-colors:active){color:GrayText}}}.b6aeb640498fae5d__item-icon{align-items:center;display:flex;height:var(--wpds-typography-line-height-sm,20px);justify-content:center;pointer-events:none;width:var(--wpds-dimension-size-2xs,16px)}._494b2a9f2e72b67f__item-indicator-icon{translate:0 1px}.b40c7d58965ce4a5__item-content{align-items:center;display:flex;gap:var(--wpds-dimension-gap-xs,4px);min-width:0}._3c629930ceb193c7__item-text{display:flex;flex-direction:column;min-width:0}._5c4aad98ed7a8382__item-label{--_gcd-heading-color:currentColor;min-width:0}.deb952050541c0e4__item-description{color:var(--wpds-color-foreground-content-neutral-weak,#707070)}.b9c803da5aae76d5__item[data-disabled] .deb952050541c0e4__item-description,.b9c803da5aae76d5__item[data-highlighted]:not([data-disabled]) .deb952050541c0e4__item-description{--_gcd-heading-color:currentColor;color:inherit}._5f8e4a2a04ecdade__loading-indicator{color:var(--wpds-color-foreground-content-neutral-weak,#707070);font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,"Segoe UI","Roboto","Oxygen-Sans","Ubuntu","Cantarell","Helvetica Neue",sans-serif);font-size:var(--wpds-typography-font-size-md,13px);line-height:var(--wpds-typography-line-height-sm,20px)}.c1bf7c14e9600f0a__status{grid-area:status;&:has(._5f8e4a2a04ecdade__loading-indicator){padding-block:var(--wp-ui-popup-padding)}}._0850de87108c9441__empty:not(:empty){grid-area:main}._0850de87108c9441__empty:not(:empty),.c1bf7c14e9600f0a__status:not(:empty):not(:has([data-visually-hidden],._5f8e4a2a04ecdade__loading-indicator)){--wp-ui-popup-empty-min-height:var(--wpds-dimension-size-md,32px);--wp-ui-popup-empty-padding-inline:var(--wpds-dimension-padding-md,12px);align-items:center;color:var(--wpds-color-foreground-content-neutral-weak,#707070);display:flex;font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,"Segoe UI","Roboto","Oxygen-Sans","Ubuntu","Cantarell","Helvetica Neue",sans-serif);font-size:var(--wpds-typography-font-size-md,13px);line-height:var(--wpds-typography-line-height-sm,20px);min-height:var(--wp-ui-popup-empty-min-height);padding-inline:var(--wp-ui-popup-empty-padding-inline)}}@layer compositions{.eaec70f7db4a63ef__loading-spinner{height:var(--wpds-dimension-size-3xs,12px);width:var(--wpds-dimension-size-3xs,12px)}}}');
   }
   var item_popup_default13 = { "popup": "db3b5361087077bf__popup _069972d5e326bada__dropdown-motion", "is-width-anchor": "_55f74d412c3e00e8__is-width-anchor", "is-width-content": "_90e0b62205351f85__is-width-content", "is-width-sm": "_30ba87899c0b11ce__is-width-sm", "is-width-md": "_402d4db0488da324__is-width-md", "is-width-lg": "_34ead52b2d60b21d__is-width-lg", "is-width-available": "_3fec17b6dc9029c3__is-width-available", "is-align-item-with-trigger": "_89cf8b0bb3319c7e__is-align-item-with-trigger", "list-chrome": "_66636b371582ead4__list-chrome", "item-icon": "b6aeb640498fae5d__item-icon", "list": "_325f1b7764907c29__list _66636b371582ead4__list-chrome", "list-scrollable-container": "_597ea43c6bec63d8__list-scrollable-container", "list-footer": "_5865110cf5678449__list-footer", "group": "_09c9c50e605390ff__group", "group-label": "_6361da5eb54e618d__group-label", "separator": "_88cf016d20b4f2ef__separator", "item-layout": "c466e5465a76d4f6__item-layout", "item": "b9c803da5aae76d5__item c466e5465a76d4f6__item-layout", "is-size-small": "_8931f3eb02e2e0ad__is-size-small", "item-indicator-icon": "_494b2a9f2e72b67f__item-indicator-icon", "item-content": "b40c7d58965ce4a5__item-content", "item-text": "_3c629930ceb193c7__item-text", "item-label": "_5c4aad98ed7a8382__item-label", "item-description": "deb952050541c0e4__item-description", "loading-indicator": "_5f8e4a2a04ecdade__loading-indicator c466e5465a76d4f6__item-layout", "status": "c1bf7c14e9600f0a__status", "empty": "_0850de87108c9441__empty", "loading-spinner": "eaec70f7db4a63ef__loading-spinner" };
-  var Separator = (0, import_element61.forwardRef)(
+  var Separator = (0, import_element62.forwardRef)(
     function ComboboxSeparator2({
       className,
       orientation: _orientation,
@@ -27962,7 +28000,7 @@ var wp;
   );
 
   // packages/ui/build-module/form/primitives/combobox/status.mjs
-  var import_element62 = __toESM(require_element(), 1);
+  var import_element63 = __toESM(require_element(), 1);
   var import_jsx_runtime258 = __toESM(require_jsx_runtime(), 1);
   var STYLE_HASH_ATTRIBUTE33 = "data-wp-hash";
   function getRuntime33() {
@@ -28048,7 +28086,7 @@ var wp;
     registerStyle33("7ad1c0f17c", '@layer wp-ui{@layer utilities, components, compositions, overrides;@layer utilities{._069972d5e326bada__dropdown-motion,._66136bf671f00b1f__dropdown-motion--fade-only{--wp-ui-dropdown-slide-distance:4px;--wp-ui-dropdown-slide-duration:var(--wpds-motion-duration-md,200ms);--wp-ui-dropdown-slide-easing:var(--wpds-motion-easing-expressive,cubic-bezier(0.25,0,0,1));--wp-ui-dropdown-fade-duration:var(--wpds-motion-duration-sm,100ms);--wp-ui-dropdown-fade-easing:linear;@media not (prefers-reduced-motion){transition-duration:var(--wp-ui-dropdown-slide-duration),var(--wp-ui-dropdown-fade-duration);transition-property:transform,opacity;transition-timing-function:var(--wp-ui-dropdown-slide-easing),var(--wp-ui-dropdown-fade-easing);will-change:transform,opacity}opacity:1;&[data-instant]{transition:none}&[data-ending-style],&[data-starting-style]{opacity:0}}._069972d5e326bada__dropdown-motion{transform:translate(0);&[data-side=bottom][data-ending-style],&[data-side=bottom][data-starting-style]{transform:translateY(calc(var(--wp-ui-dropdown-slide-distance)*-1))}&[data-side=top][data-ending-style],&[data-side=top][data-starting-style]{transform:translateY(var(--wp-ui-dropdown-slide-distance))}&[data-side=left][data-ending-style],&[data-side=left][data-starting-style]{transform:translateX(var(--wp-ui-dropdown-slide-distance))}&[data-side=right][data-ending-style],&[data-side=right][data-starting-style]{transform:translateX(calc(var(--wp-ui-dropdown-slide-distance)*-1))}&[data-side=inline-start][data-ending-style],&[data-side=inline-start][data-starting-style]{transform:translateX(var(--wp-ui-dropdown-slide-distance))}&[data-side=inline-end][data-ending-style],&[data-side=inline-end][data-starting-style]{transform:translateX(calc(var(--wp-ui-dropdown-slide-distance)*-1))}&:dir(rtl)[data-side=inline-start][data-ending-style],&:dir(rtl)[data-side=inline-start][data-starting-style]{transform:translateX(calc(var(--wp-ui-dropdown-slide-distance)*-1))}&:dir(rtl)[data-side=inline-end][data-ending-style],&:dir(rtl)[data-side=inline-end][data-starting-style]{transform:translateX(var(--wp-ui-dropdown-slide-distance))}}}}@layer wp-ui{@layer utilities, components, compositions, overrides;@layer utilities{.db3b5361087077bf__popup{--wp-ui-popup-padding:var(--wpds-dimension-padding-xs,4px);--_wp-ui-elevation-md:0 2px 3px rgba(0,0,0,.05),0 4px 5px rgba(0,0,0,.04),0 12px 12px rgba(0,0,0,.03),0 16px 16px rgba(0,0,0,.02);background-color:var(--wpds-color-background-surface-neutral-strong,#fff);border:var(--wpds-border-width-xs,1px) solid var(--wpds-color-stroke-surface-neutral,#dbdbdb);border-radius:var(--wpds-border-radius-md,4px);box-shadow:var(--_wp-ui-elevation-md);display:grid;grid-template-areas:"header" "status" "main";grid-template-rows:auto auto minmax(0,1fr);max-height:min(var(--available-height),480px,60dvh);max-width:var(--available-width);min-width:var(--anchor-width);&._55f74d412c3e00e8__is-width-anchor{width:var(--anchor-width)}&._90e0b62205351f85__is-width-content{width:auto}&._30ba87899c0b11ce__is-width-sm{width:min(var(--available-width),var(--wpds-dimension-surface-width-sm,320px))}&._402d4db0488da324__is-width-md{width:min(var(--available-width),var(--wpds-dimension-surface-width-md,400px))}&._34ead52b2d60b21d__is-width-lg{width:min(var(--available-width),var(--wpds-dimension-surface-width-lg,560px))}&._3fec17b6dc9029c3__is-width-available{width:var(--available-width)}}._89cf8b0bb3319c7e__is-align-item-with-trigger[data-side=none] .db3b5361087077bf__popup{max-height:none}._66636b371582ead4__list-chrome{--_wp-ui-popup-selection-offset:0px;color:var(--wpds-color-foreground-interactive-neutral,#1e1e1e);font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,"Segoe UI","Roboto","Oxygen-Sans","Ubuntu","Cantarell","Helvetica Neue",sans-serif);font-size:var(--wpds-typography-font-size-md,13px);grid-area:main;line-height:var(--wpds-typography-line-height-sm,20px);&:has(.b6aeb640498fae5d__item-icon){--_wp-ui-popup-selection-offset:calc(var(--wpds-dimension-size-2xs, 16px) + var(--wpds-dimension-gap-xs, 4px) - var(--wpds-dimension-padding-xs, 4px))}}._325f1b7764907c29__list{display:grid;grid-template-areas:"scrollable" "footer";grid-template-rows:minmax(0,1fr) auto}._597ea43c6bec63d8__list-scrollable-container{grid-area:scrollable;overflow-block:auto;overscroll-behavior:contain;scroll-padding-block:var(--wp-ui-popup-padding);&:not(:empty){padding-block:var(--wp-ui-popup-padding)}}._5865110cf5678449__list-footer{grid-area:footer;padding-block:var(--wp-ui-popup-padding);._597ea43c6bec63d8__list-scrollable-container:not(:empty)+&{border-block-start:var(--wpds-border-width-xs,1px) solid var(--wpds-color-stroke-surface-neutral,#dbdbdb)}}._09c9c50e605390ff__group:not(:first-child){margin-block-start:var(--wpds-dimension-gap-sm,8px)}._6361da5eb54e618d__group-label{align-items:center;color:var(--wpds-color-foreground-content-neutral-weak,#707070);display:flex;min-height:var(--wpds-dimension-size-sm,24px);padding-inline-end:calc(var(--wp-ui-popup-padding) + var(--wpds-dimension-padding-sm, 8px));padding-inline-start:calc(var(--wp-ui-popup-padding) + var(--wpds-dimension-padding-sm, 8px) + var(--_wp-ui-popup-selection-offset))}._88cf016d20b4f2ef__separator{background-color:var(--wpds-color-stroke-surface-neutral-weak,#f0f0f0);height:var(--wpds-border-width-xs,1px);margin-block:var(--wpds-dimension-gap-xs,4px);margin-inline-end:calc(var(--wp-ui-popup-padding) + var(--wpds-dimension-padding-sm, 8px));margin-inline-start:calc(var(--wp-ui-popup-padding) + var(--wpds-dimension-padding-sm, 8px) + var(--_wp-ui-popup-selection-offset));@media (forced-colors:active){background-color:CanvasText}}.c466e5465a76d4f6__item-layout{--wp-ui-popup-item-height:var(--wpds-dimension-size-md,32px);--wp-ui-popup-item-padding-inline:var(--wpds-dimension-padding-sm,8px);--wp-ui-popup-item-padding-block:var(--wpds-dimension-padding-xs,4px);align-items:center;border-radius:var(--wpds-border-radius-sm,2px);display:flex;gap:var(--wpds-dimension-gap-xs,4px);justify-content:flex-start;margin-inline:var(--wp-ui-popup-padding);min-height:var(--wp-ui-popup-item-height);min-width:0;overflow-wrap:anywhere;padding-block:var(--wp-ui-popup-item-padding-block);padding-inline:var(--wp-ui-popup-item-padding-inline);&:has(>.b6aeb640498fae5d__item-icon){align-content:center;align-items:start;display:grid;grid-template-columns:auto minmax(0,1fr);padding-inline-start:calc(var(--wp-ui-popup-item-padding-inline) - var(--wpds-dimension-padding-xs, 4px))}}.b9c803da5aae76d5__item{user-select:none;&:not([data-disabled]){cursor:var(--wpds-cursor-control,pointer)}&._8931f3eb02e2e0ad__is-size-small{--wp-ui-popup-item-height:var(--wpds-dimension-size-sm,24px);--wp-ui-popup-item-padding-inline:var(--wpds-dimension-padding-sm,8px);--wp-ui-popup-item-padding-block:2px}&:not([data-selected]){._494b2a9f2e72b67f__item-indicator-icon{opacity:0}}&[data-highlighted]:not([data-disabled]){background-color:var(--wpds-color-background-interactive-brand-strong-active,color-mix(in oklch,var(--wp-admin-theme-color,#3858e9) 93%,#000));color:var(--wpds-color-foreground-interactive-brand-strong-active,#fff);outline:none;@media (forced-colors:active){background-color:Highlight;color:HighlightText;forced-color-adjust:none}}&[data-disabled]{background-color:var(--wpds-color-background-interactive-neutral-weak-disabled,#0000);color:var(--wpds-color-foreground-interactive-neutral-disabled,#8d8d8d);&:focus-visible{--_gcd-div-outline:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)) solid var(--focus-color,var(--wpds-color-stroke-focus,var(--wp-admin-theme-color,#3858e9)));outline:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)) solid var(--focus-color,var(--wpds-color-stroke-focus,var(--wp-admin-theme-color,#3858e9)));outline-offset:0}@media (forced-colors:active){color:GrayText}}}.b6aeb640498fae5d__item-icon{align-items:center;display:flex;height:var(--wpds-typography-line-height-sm,20px);justify-content:center;pointer-events:none;width:var(--wpds-dimension-size-2xs,16px)}._494b2a9f2e72b67f__item-indicator-icon{translate:0 1px}.b40c7d58965ce4a5__item-content{align-items:center;display:flex;gap:var(--wpds-dimension-gap-xs,4px);min-width:0}._3c629930ceb193c7__item-text{display:flex;flex-direction:column;min-width:0}._5c4aad98ed7a8382__item-label{--_gcd-heading-color:currentColor;min-width:0}.deb952050541c0e4__item-description{color:var(--wpds-color-foreground-content-neutral-weak,#707070)}.b9c803da5aae76d5__item[data-disabled] .deb952050541c0e4__item-description,.b9c803da5aae76d5__item[data-highlighted]:not([data-disabled]) .deb952050541c0e4__item-description{--_gcd-heading-color:currentColor;color:inherit}._5f8e4a2a04ecdade__loading-indicator{color:var(--wpds-color-foreground-content-neutral-weak,#707070);font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,"Segoe UI","Roboto","Oxygen-Sans","Ubuntu","Cantarell","Helvetica Neue",sans-serif);font-size:var(--wpds-typography-font-size-md,13px);line-height:var(--wpds-typography-line-height-sm,20px)}.c1bf7c14e9600f0a__status{grid-area:status;&:has(._5f8e4a2a04ecdade__loading-indicator){padding-block:var(--wp-ui-popup-padding)}}._0850de87108c9441__empty:not(:empty){grid-area:main}._0850de87108c9441__empty:not(:empty),.c1bf7c14e9600f0a__status:not(:empty):not(:has([data-visually-hidden],._5f8e4a2a04ecdade__loading-indicator)){--wp-ui-popup-empty-min-height:var(--wpds-dimension-size-md,32px);--wp-ui-popup-empty-padding-inline:var(--wpds-dimension-padding-md,12px);align-items:center;color:var(--wpds-color-foreground-content-neutral-weak,#707070);display:flex;font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,"Segoe UI","Roboto","Oxygen-Sans","Ubuntu","Cantarell","Helvetica Neue",sans-serif);font-size:var(--wpds-typography-font-size-md,13px);line-height:var(--wpds-typography-line-height-sm,20px);min-height:var(--wp-ui-popup-empty-min-height);padding-inline:var(--wp-ui-popup-empty-padding-inline)}}@layer compositions{.eaec70f7db4a63ef__loading-spinner{height:var(--wpds-dimension-size-3xs,12px);width:var(--wpds-dimension-size-3xs,12px)}}}');
   }
   var item_popup_default14 = { "popup": "db3b5361087077bf__popup _069972d5e326bada__dropdown-motion", "is-width-anchor": "_55f74d412c3e00e8__is-width-anchor", "is-width-content": "_90e0b62205351f85__is-width-content", "is-width-sm": "_30ba87899c0b11ce__is-width-sm", "is-width-md": "_402d4db0488da324__is-width-md", "is-width-lg": "_34ead52b2d60b21d__is-width-lg", "is-width-available": "_3fec17b6dc9029c3__is-width-available", "is-align-item-with-trigger": "_89cf8b0bb3319c7e__is-align-item-with-trigger", "list-chrome": "_66636b371582ead4__list-chrome", "item-icon": "b6aeb640498fae5d__item-icon", "list": "_325f1b7764907c29__list _66636b371582ead4__list-chrome", "list-scrollable-container": "_597ea43c6bec63d8__list-scrollable-container", "list-footer": "_5865110cf5678449__list-footer", "group": "_09c9c50e605390ff__group", "group-label": "_6361da5eb54e618d__group-label", "separator": "_88cf016d20b4f2ef__separator", "item-layout": "c466e5465a76d4f6__item-layout", "item": "b9c803da5aae76d5__item c466e5465a76d4f6__item-layout", "is-size-small": "_8931f3eb02e2e0ad__is-size-small", "item-indicator-icon": "_494b2a9f2e72b67f__item-indicator-icon", "item-content": "b40c7d58965ce4a5__item-content", "item-text": "_3c629930ceb193c7__item-text", "item-label": "_5c4aad98ed7a8382__item-label", "item-description": "deb952050541c0e4__item-description", "loading-indicator": "_5f8e4a2a04ecdade__loading-indicator c466e5465a76d4f6__item-layout", "status": "c1bf7c14e9600f0a__status", "empty": "_0850de87108c9441__empty", "loading-spinner": "eaec70f7db4a63ef__loading-spinner" };
-  var Status = (0, import_element62.forwardRef)(
+  var Status = (0, import_element63.forwardRef)(
     function UnforwardedStatus({ className, ...restProps }, ref) {
       return /* @__PURE__ */ (0, import_jsx_runtime258.jsx)(
         index_parts_exports.Status,
@@ -28085,7 +28123,7 @@ var wp;
   });
 
   // packages/ui/build-module/form/primitives/field/root.mjs
-  var import_element63 = __toESM(require_element(), 1);
+  var import_element64 = __toESM(require_element(), 1);
   var import_jsx_runtime260 = __toESM(require_jsx_runtime(), 1);
   var STYLE_HASH_ATTRIBUTE34 = "data-wp-hash";
   function getRuntime34() {
@@ -28172,7 +28210,7 @@ var wp;
   }
   var resets_default8 = { "box-sizing": "ccc29f9575c4c758__box-sizing" };
   var DEFAULT_RENDER4 = (props) => /* @__PURE__ */ (0, import_jsx_runtime260.jsx)(Stack, { ...props, direction: "column", gap: "sm" });
-  var Root3 = (0, import_element63.forwardRef)(
+  var Root3 = (0, import_element64.forwardRef)(
     function UnforwardedRoot({ className, render = DEFAULT_RENDER4, ...restProps }, ref) {
       return /* @__PURE__ */ (0, import_jsx_runtime260.jsx)(
         index_parts_exports2.Root,
@@ -28187,14 +28225,14 @@ var wp;
   );
 
   // packages/ui/build-module/form/primitives/field/item.mjs
-  var import_element64 = __toESM(require_element(), 1);
+  var import_element65 = __toESM(require_element(), 1);
   var import_jsx_runtime261 = __toESM(require_jsx_runtime(), 1);
-  var Item2 = (0, import_element64.forwardRef)(function UnforwardedItem2(props, ref) {
+  var Item2 = (0, import_element65.forwardRef)(function UnforwardedItem2(props, ref) {
     return /* @__PURE__ */ (0, import_jsx_runtime261.jsx)(index_parts_exports2.Item, { ref, ...props });
   });
 
   // packages/ui/build-module/form/primitives/field/label.mjs
-  var import_element65 = __toESM(require_element(), 1);
+  var import_element66 = __toESM(require_element(), 1);
   var import_jsx_runtime262 = __toESM(require_jsx_runtime(), 1);
   var STYLE_HASH_ATTRIBUTE35 = "data-wp-hash";
   function getRuntime35() {
@@ -28280,7 +28318,7 @@ var wp;
     registerStyle35("71ecfbcef4", '@layer wp-ui{@layer utilities, components, compositions, overrides;@layer utilities{.b83e088455118c35__label{--wp-ui-field-label-line-height:var(--wpds-typography-line-height-xs,16px);color:var(--wpds-color-foreground-content-neutral,#1e1e1e);font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,"Segoe UI","Roboto","Oxygen-Sans","Ubuntu","Cantarell","Helvetica Neue",sans-serif);font-size:var(--wpds-typography-font-size-xs,11px);font-weight:var(--wpds-typography-font-weight-emphasis,600);line-height:var(--wp-ui-field-label-line-height);text-transform:uppercase;&._7cbfa5d2e598834a__is-plain{font-size:var(--wpds-typography-font-size-md,13px);font-weight:var(--wpds-typography-font-weight-default,400);text-transform:none}}._507b5c7970fe2ffd__description{--_gcd-p-font-size:var(--wpds-typography-font-size-sm,12px);--_gcd-p-line-height:var(--wpds-typography-line-height-xs,16px);--_gcd-p-margin:0;text-wrap:pretty;color:var(--wpds-color-foreground-content-neutral-weak,#707070);font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,"Segoe UI","Roboto","Oxygen-Sans","Ubuntu","Cantarell","Helvetica Neue",sans-serif);font-size:var(--wpds-typography-font-size-sm,12px);line-height:var(--wpds-typography-line-height-xs,16px)}}}');
   }
   var field_default = { "label": "b83e088455118c35__label", "is-plain": "_7cbfa5d2e598834a__is-plain", "description": "_507b5c7970fe2ffd__description" };
-  var Label = (0, import_element65.forwardRef)(
+  var Label = (0, import_element66.forwardRef)(
     function UnforwardedLabel({ className, hideFromVision, variant, ...restProps }, ref) {
       const label = /* @__PURE__ */ (0, import_jsx_runtime262.jsx)(
         index_parts_exports2.Label,
@@ -28302,7 +28340,7 @@ var wp;
   );
 
   // packages/ui/build-module/form/primitives/field/description.mjs
-  var import_element66 = __toESM(require_element(), 1);
+  var import_element67 = __toESM(require_element(), 1);
   var import_jsx_runtime263 = __toESM(require_jsx_runtime(), 1);
   var STYLE_HASH_ATTRIBUTE36 = "data-wp-hash";
   function getRuntime36() {
@@ -28392,7 +28430,7 @@ var wp;
     registerStyle36("71ecfbcef4", '@layer wp-ui{@layer utilities, components, compositions, overrides;@layer utilities{.b83e088455118c35__label{--wp-ui-field-label-line-height:var(--wpds-typography-line-height-xs,16px);color:var(--wpds-color-foreground-content-neutral,#1e1e1e);font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,"Segoe UI","Roboto","Oxygen-Sans","Ubuntu","Cantarell","Helvetica Neue",sans-serif);font-size:var(--wpds-typography-font-size-xs,11px);font-weight:var(--wpds-typography-font-weight-emphasis,600);line-height:var(--wp-ui-field-label-line-height);text-transform:uppercase;&._7cbfa5d2e598834a__is-plain{font-size:var(--wpds-typography-font-size-md,13px);font-weight:var(--wpds-typography-font-weight-default,400);text-transform:none}}._507b5c7970fe2ffd__description{--_gcd-p-font-size:var(--wpds-typography-font-size-sm,12px);--_gcd-p-line-height:var(--wpds-typography-line-height-xs,16px);--_gcd-p-margin:0;text-wrap:pretty;color:var(--wpds-color-foreground-content-neutral-weak,#707070);font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,"Segoe UI","Roboto","Oxygen-Sans","Ubuntu","Cantarell","Helvetica Neue",sans-serif);font-size:var(--wpds-typography-font-size-sm,12px);line-height:var(--wpds-typography-line-height-xs,16px)}}}');
   }
   var field_default2 = { "label": "b83e088455118c35__label", "is-plain": "_7cbfa5d2e598834a__is-plain", "description": "_507b5c7970fe2ffd__description" };
-  var Description = (0, import_element66.forwardRef)(function UnforwardedDescription({ className, ...restProps }, ref) {
+  var Description = (0, import_element67.forwardRef)(function UnforwardedDescription({ className, ...restProps }, ref) {
     return /* @__PURE__ */ (0, import_jsx_runtime263.jsx)(
       index_parts_exports2.Description,
       {
@@ -28408,7 +28446,7 @@ var wp;
   });
 
   // packages/ui/build-module/form/primitives/field/details.mjs
-  var import_element67 = __toESM(require_element(), 1);
+  var import_element68 = __toESM(require_element(), 1);
   var import_i18n14 = __toESM(require_i18n(), 1);
   var import_jsx_runtime264 = __toESM(require_jsx_runtime(), 1);
   var STYLE_HASH_ATTRIBUTE37 = "data-wp-hash";
@@ -28495,7 +28533,7 @@ var wp;
     registerStyle37("71ecfbcef4", '@layer wp-ui{@layer utilities, components, compositions, overrides;@layer utilities{.b83e088455118c35__label{--wp-ui-field-label-line-height:var(--wpds-typography-line-height-xs,16px);color:var(--wpds-color-foreground-content-neutral,#1e1e1e);font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,"Segoe UI","Roboto","Oxygen-Sans","Ubuntu","Cantarell","Helvetica Neue",sans-serif);font-size:var(--wpds-typography-font-size-xs,11px);font-weight:var(--wpds-typography-font-weight-emphasis,600);line-height:var(--wp-ui-field-label-line-height);text-transform:uppercase;&._7cbfa5d2e598834a__is-plain{font-size:var(--wpds-typography-font-size-md,13px);font-weight:var(--wpds-typography-font-weight-default,400);text-transform:none}}._507b5c7970fe2ffd__description{--_gcd-p-font-size:var(--wpds-typography-font-size-sm,12px);--_gcd-p-line-height:var(--wpds-typography-line-height-xs,16px);--_gcd-p-margin:0;text-wrap:pretty;color:var(--wpds-color-foreground-content-neutral-weak,#707070);font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,"Segoe UI","Roboto","Oxygen-Sans","Ubuntu","Cantarell","Helvetica Neue",sans-serif);font-size:var(--wpds-typography-font-size-sm,12px);line-height:var(--wpds-typography-line-height-xs,16px)}}}');
   }
   var field_default3 = { "label": "b83e088455118c35__label", "is-plain": "_7cbfa5d2e598834a__is-plain", "description": "_507b5c7970fe2ffd__description" };
-  var Details = (0, import_element67.forwardRef)(
+  var Details = (0, import_element68.forwardRef)(
     function UnforwardedDetails({ className, ...restProps }, ref) {
       return /* @__PURE__ */ (0, import_jsx_runtime264.jsxs)(import_jsx_runtime264.Fragment, { children: [
         /* @__PURE__ */ (0, import_jsx_runtime264.jsx)(VisuallyHidden, { render: /* @__PURE__ */ (0, import_jsx_runtime264.jsx)(index_parts_exports2.Description, {}), children: (0, import_i18n14.__)("More details follow the field.") }),
@@ -28512,16 +28550,16 @@ var wp;
   );
 
   // packages/ui/build-module/form/primitives/field/control.mjs
-  var import_element68 = __toESM(require_element(), 1);
+  var import_element69 = __toESM(require_element(), 1);
   var import_jsx_runtime265 = __toESM(require_jsx_runtime(), 1);
-  var Control = (0, import_element68.forwardRef)(
+  var Control = (0, import_element69.forwardRef)(
     function UnforwardedControl(props, ref) {
       return /* @__PURE__ */ (0, import_jsx_runtime265.jsx)(index_parts_exports2.Control, { ref, ...props });
     }
   );
 
   // packages/ui/build-module/form/primitives/field/visual-label.mjs
-  var import_element69 = __toESM(require_element(), 1);
+  var import_element70 = __toESM(require_element(), 1);
   var STYLE_HASH_ATTRIBUTE38 = "data-wp-hash";
   function getRuntime38() {
     const globalScope = globalThis;
@@ -28606,7 +28644,7 @@ var wp;
     registerStyle38("71ecfbcef4", '@layer wp-ui{@layer utilities, components, compositions, overrides;@layer utilities{.b83e088455118c35__label{--wp-ui-field-label-line-height:var(--wpds-typography-line-height-xs,16px);color:var(--wpds-color-foreground-content-neutral,#1e1e1e);font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,"Segoe UI","Roboto","Oxygen-Sans","Ubuntu","Cantarell","Helvetica Neue",sans-serif);font-size:var(--wpds-typography-font-size-xs,11px);font-weight:var(--wpds-typography-font-weight-emphasis,600);line-height:var(--wp-ui-field-label-line-height);text-transform:uppercase;&._7cbfa5d2e598834a__is-plain{font-size:var(--wpds-typography-font-size-md,13px);font-weight:var(--wpds-typography-font-weight-default,400);text-transform:none}}._507b5c7970fe2ffd__description{--_gcd-p-font-size:var(--wpds-typography-font-size-sm,12px);--_gcd-p-line-height:var(--wpds-typography-line-height-xs,16px);--_gcd-p-margin:0;text-wrap:pretty;color:var(--wpds-color-foreground-content-neutral-weak,#707070);font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,"Segoe UI","Roboto","Oxygen-Sans","Ubuntu","Cantarell","Helvetica Neue",sans-serif);font-size:var(--wpds-typography-font-size-sm,12px);line-height:var(--wpds-typography-line-height-xs,16px)}}}');
   }
   var field_default4 = { "label": "b83e088455118c35__label", "is-plain": "_7cbfa5d2e598834a__is-plain", "description": "_507b5c7970fe2ffd__description" };
-  var VisualLabel = (0, import_element69.forwardRef)(
+  var VisualLabel = (0, import_element70.forwardRef)(
     function UnforwardedVisualLabel({ className, render, variant, ...restProps }, ref) {
       return useRender({
         defaultTagName: "span",
@@ -28625,7 +28663,7 @@ var wp;
   VisualLabel.displayName = "Field.VisualLabel";
 
   // packages/ui/build-module/form/primitives/searchable-chip-select/searchable-chip-select.mjs
-  var import_element70 = __toESM(require_element(), 1);
+  var import_element71 = __toESM(require_element(), 1);
   var import_i18n15 = __toESM(require_i18n(), 1);
 
   // packages/ui/build-module/form/primitives/searchable-results.mjs
@@ -28885,7 +28923,7 @@ var wp;
       (0, import_i18n15.isRTL)() ? (0, import_i18n15.__)("Right Arrow") : (0, import_i18n15.__)("Left Arrow")
     );
   }
-  var SearchableChipSelect = (0, import_element70.forwardRef)(function UnforwardedSearchableChipSelect({
+  var SearchableChipSelect = (0, import_element71.forwardRef)(function UnforwardedSearchableChipSelect({
     children,
     disabled: disabled2,
     emptyContent = (0, import_i18n15.__)("No results found."),
@@ -28902,7 +28940,7 @@ var wp;
     "aria-describedby": ariaDescribedby,
     ...restProps
   }, ref) {
-    const inputHintId = (0, import_element70.useId)();
+    const inputHintId = (0, import_element71.useId)();
     warnSearchableChipSelectProps(items, children);
     return /* @__PURE__ */ (0, import_jsx_runtime267.jsxs)(
       Root2,
@@ -29042,7 +29080,7 @@ var wp;
   });
 
   // packages/ui/build-module/form/primitives/textarea/textarea.mjs
-  var import_element71 = __toESM(require_element(), 1);
+  var import_element72 = __toESM(require_element(), 1);
   var import_jsx_runtime268 = __toESM(require_jsx_runtime(), 1);
   var STYLE_HASH_ATTRIBUTE40 = "data-wp-hash";
   function getRuntime40() {
@@ -29134,10 +29172,10 @@ var wp;
   var global_css_defense_default10 = { "button": "_78c10a0773e51a91__button", "input": "_5b33aa2d48624b4f__input", "textarea": "_980b3b4776ac8f81__textarea", "div": "_43e478b4279a076c__div", "p": "_698099e25b0fb1a6__p", "heading": "_326aee4184d261fd__heading", "a": "e9576240835601ba__a", "ol": "_3f05789653864a73__ol", "li": "_3c72ff72abe57859__li", "span": "_79d16267c15d9eb2__span" };
   var wrappedRender = (render, restProps) => {
     return function textareaRender(props) {
-      return typeof render === "function" ? render(mergeProps(props, restProps)) : (0, import_element71.cloneElement)(render, mergeProps(props, restProps));
+      return typeof render === "function" ? render(mergeProps(props, restProps)) : (0, import_element72.cloneElement)(render, mergeProps(props, restProps));
     };
   };
-  var Textarea = (0, import_element71.forwardRef)(
+  var Textarea = (0, import_element72.forwardRef)(
     function UnforwardedTextarea({
       className,
       defaultValue,
@@ -29176,9 +29214,9 @@ var wp;
   );
 
   // packages/ui/build-module/form/searchable-chip-select-control/searchable-chip-select-control.mjs
-  var import_element72 = __toESM(require_element(), 1);
+  var import_element73 = __toESM(require_element(), 1);
   var import_jsx_runtime269 = __toESM(require_jsx_runtime(), 1);
-  var SearchableChipSelectControl = (0, import_element72.forwardRef)(function UnforwardedSearchableChipSelectControl({
+  var SearchableChipSelectControl = (0, import_element73.forwardRef)(function UnforwardedSearchableChipSelectControl({
     className,
     label,
     description,
@@ -29212,9 +29250,9 @@ var wp;
   );
 
   // packages/ui/build-module/form/textarea-control/textarea-control.mjs
-  var import_element73 = __toESM(require_element(), 1);
+  var import_element74 = __toESM(require_element(), 1);
   var import_jsx_runtime270 = __toESM(require_jsx_runtime(), 1);
-  var TextareaControl = (0, import_element73.forwardRef)(function UnforwardedTextareaControl({
+  var TextareaControl = (0, import_element74.forwardRef)(function UnforwardedTextareaControl({
     className,
     label,
     description,
@@ -29231,11 +29269,11 @@ var wp;
   });
 
   // packages/ui/build-module/form/with-validation/validated-textarea-control/validated-textarea-control.mjs
-  var import_element74 = __toESM(require_element(), 1);
+  var import_element75 = __toESM(require_element(), 1);
   var import_compose4 = __toESM(require_compose(), 1);
   var import_jsx_runtime271 = __toESM(require_jsx_runtime(), 1);
-  var ValidatedTextareaControl = (0, import_element74.forwardRef)(function UnforwardedValidatedTextareaControl({ required, markWhenOptional, customValidity, ...restProps }, forwardedRef) {
-    const validityTargetRef = (0, import_element74.useRef)(null);
+  var ValidatedTextareaControl = (0, import_element75.forwardRef)(function UnforwardedValidatedTextareaControl({ required, markWhenOptional, customValidity, ...restProps }, forwardedRef) {
+    const validityTargetRef = (0, import_element75.useRef)(null);
     const mergedRefs = (0, import_compose4.useMergeRefs)([forwardedRef, validityTargetRef]);
     return /* @__PURE__ */ (0, import_jsx_runtime271.jsx)(
       ControlWithError,
@@ -29259,7 +29297,7 @@ var wp;
   });
 
   // packages/ui/build-module/tabs/list.mjs
-  var import_element75 = __toESM(require_element(), 1);
+  var import_element76 = __toESM(require_element(), 1);
   var import_compose5 = __toESM(require_compose(), 1);
   var import_jsx_runtime272 = __toESM(require_jsx_runtime(), 1);
   var STYLE_HASH_ATTRIBUTE41 = "data-wp-hash";
@@ -29347,7 +29385,7 @@ var wp;
   }
   var style_default21 = { "tablist": "a0e75f120439a0aa__tablist", "is-scrolling": "d0a55a85eda75e42__is-scrolling", "is-overflowing-first": "_3458825d62377029__is-overflowing-first", "is-overflowing-last": "_485eb1577637fe68__is-overflowing-last", "is-minimal-variant": "_75bc52ead60e02b3__is-minimal-variant", "indicator": "_8db3ebc0bb0b18de__indicator", "tab": "cbf34d4b11b8d6d4__tab", "tab-children": "_48bd1f7fa091c988__tab-children" };
   var SCROLL_EPSILON = 1;
-  var List2 = (0, import_element75.forwardRef)(
+  var List2 = (0, import_element76.forwardRef)(
     function TabList({
       children,
       variant = "default",
@@ -29355,13 +29393,13 @@ var wp;
       activateOnFocus,
       ...otherProps
     }, forwardedRef) {
-      const [listEl, setListEl] = (0, import_element75.useState)(null);
-      const [overflow, setOverflow] = (0, import_element75.useState)({
+      const [listEl, setListEl] = (0, import_element76.useState)(null);
+      const [overflow, setOverflow] = (0, import_element76.useState)({
         first: false,
         last: false,
         isScrolling: false
       });
-      (0, import_element75.useEffect)(() => {
+      (0, import_element76.useEffect)(() => {
         if (!listEl) {
           return;
         }
@@ -29451,16 +29489,16 @@ var wp;
   );
 
   // packages/ui/build-module/tabs/panel.mjs
-  var import_element77 = __toESM(require_element(), 1);
+  var import_element78 = __toESM(require_element(), 1);
 
   // packages/ui/build-module/tabs/context.mjs
-  var import_element76 = __toESM(require_element(), 1);
+  var import_element77 = __toESM(require_element(), 1);
   var import_jsx_runtime273 = __toESM(require_jsx_runtime(), 1);
   var VALIDATION_ENABLED2 = true;
-  var TabsValidationContext = VALIDATION_ENABLED2 ? (0, import_element76.createContext)(null) : null;
+  var TabsValidationContext = VALIDATION_ENABLED2 ? (0, import_element77.createContext)(null) : null;
   function useRegisterTabDev() {
-    const context = (0, import_element76.useContext)(TabsValidationContext);
-    (0, import_element76.useEffect)(() => {
+    const context = (0, import_element77.useContext)(TabsValidationContext);
+    (0, import_element77.useEffect)(() => {
       if (context) {
         return context.registerTab();
       }
@@ -29471,8 +29509,8 @@ var wp;
   }
   var useRegisterTab = VALIDATION_ENABLED2 ? useRegisterTabDev : useRegisterTabProd;
   function useRegisterPanelDev() {
-    const context = (0, import_element76.useContext)(TabsValidationContext);
-    (0, import_element76.useEffect)(() => {
+    const context = (0, import_element77.useContext)(TabsValidationContext);
+    (0, import_element77.useEffect)(() => {
       if (context) {
         return context.registerPanel();
       }
@@ -29485,8 +29523,8 @@ var wp;
   function TabsValidationProviderDev({
     children
   }) {
-    const tabCountRef = (0, import_element76.useRef)(0);
-    const panelCountRef = (0, import_element76.useRef)(0);
+    const tabCountRef = (0, import_element77.useRef)(0);
+    const panelCountRef = (0, import_element77.useRef)(0);
     const scheduleValidation = useScheduleValidation(() => {
       const tabCount = tabCountRef.current;
       const panelCount = panelCountRef.current;
@@ -29496,7 +29534,7 @@ var wp;
         );
       }
     });
-    const registerTab = (0, import_element76.useCallback)(() => {
+    const registerTab = (0, import_element77.useCallback)(() => {
       tabCountRef.current += 1;
       scheduleValidation();
       return () => {
@@ -29504,7 +29542,7 @@ var wp;
         scheduleValidation();
       };
     }, [scheduleValidation]);
-    const registerPanel = (0, import_element76.useCallback)(() => {
+    const registerPanel = (0, import_element77.useCallback)(() => {
       panelCountRef.current += 1;
       scheduleValidation();
       return () => {
@@ -29512,7 +29550,7 @@ var wp;
         scheduleValidation();
       };
     }, [scheduleValidation]);
-    const contextValue = (0, import_element76.useMemo)(
+    const contextValue = (0, import_element77.useMemo)(
       () => ({
         registerTab,
         registerPanel
@@ -29618,7 +29656,7 @@ var wp;
     registerStyle42("c13e206e92", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer utilities{._0f52be5f1d4ce686__outset-ring--focus-within:focus-within,._8f922cee854f2408__outset-ring--focus-visible:focus-visible,.accedd6ae8fd878e__outset-ring--focus:focus{--_gcd-a-outline:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)) solid var(--focus-color,var(--wpds-color-stroke-focus,var(--wp-admin-theme-color,#3858e9)));--_gcd-div-outline:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)) solid var(--focus-color,var(--wpds-color-stroke-focus,var(--wp-admin-theme-color,#3858e9)));outline:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)) solid var(--focus-color,var(--wpds-color-stroke-focus,var(--wp-admin-theme-color,#3858e9)));outline-offset:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px))}._3ad2c88c126f2bdd__outset-ring--focus-within-except-active:focus-within,.c20f61b115485a7f__outset-ring--focus-except-active:focus{outline:none}._3ad2c88c126f2bdd__outset-ring--focus-within-except-active:focus-within:not(:has(:active)),.c20f61b115485a7f__outset-ring--focus-except-active:focus:not(:active){--_gcd-a-outline:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)) solid var(--focus-color,var(--wpds-color-stroke-focus,var(--wp-admin-theme-color,#3858e9)));--_gcd-div-outline:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)) solid var(--focus-color,var(--wpds-color-stroke-focus,var(--wp-admin-theme-color,#3858e9)));outline:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)) solid var(--focus-color,var(--wpds-color-stroke-focus,var(--wp-admin-theme-color,#3858e9)));outline-offset:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px))}}}");
   }
   var focus_module_default5 = { "outset-ring--focus": "accedd6ae8fd878e__outset-ring--focus", "outset-ring--focus-visible": "_8f922cee854f2408__outset-ring--focus-visible", "outset-ring--focus-within": "_0f52be5f1d4ce686__outset-ring--focus-within", "outset-ring--focus-except-active": "c20f61b115485a7f__outset-ring--focus-except-active", "outset-ring--focus-within-except-active": "_3ad2c88c126f2bdd__outset-ring--focus-within-except-active" };
-  var Panel = (0, import_element77.forwardRef)(
+  var Panel = (0, import_element78.forwardRef)(
     function TabPanel({ className, ...otherProps }, forwardedRef) {
       useRegisterPanel();
       return /* @__PURE__ */ (0, import_jsx_runtime274.jsx)(
@@ -29637,16 +29675,16 @@ var wp;
   );
 
   // packages/ui/build-module/tabs/root.mjs
-  var import_element78 = __toESM(require_element(), 1);
+  var import_element79 = __toESM(require_element(), 1);
   var import_jsx_runtime275 = __toESM(require_jsx_runtime(), 1);
-  var Root4 = (0, import_element78.forwardRef)(
+  var Root4 = (0, import_element79.forwardRef)(
     function TabsRoot3({ ...otherProps }, forwardedRef) {
       return /* @__PURE__ */ (0, import_jsx_runtime275.jsx)(DirectionProvider3, { children: /* @__PURE__ */ (0, import_jsx_runtime275.jsx)(TabsValidationProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime275.jsx)(index_parts_exports3.Root, { ref: forwardedRef, ...otherProps }) }) });
     }
   );
 
   // packages/ui/build-module/tabs/tab.mjs
-  var import_element79 = __toESM(require_element(), 1);
+  var import_element80 = __toESM(require_element(), 1);
   var import_jsx_runtime276 = __toESM(require_jsx_runtime(), 1);
   var STYLE_HASH_ATTRIBUTE43 = "data-wp-hash";
   function getRuntime43() {
@@ -29732,7 +29770,7 @@ var wp;
     registerStyle43("3d953ec7ac", '@layer wp-ui{@layer utilities, components, compositions, overrides;@layer components{.a0e75f120439a0aa__tablist{--direction-start:left;--direction-end:right;align-items:stretch;display:flex;overflow-inline:auto;overscroll-behavior-inline:none;position:relative;&:dir(rtl){--direction-start:right;--direction-end:left}&[data-orientation=horizontal]{--fade-width:4rem;--fade-gradient-base:transparent 0%,#000 var(--fade-width);--fade-gradient-composed:var(--fade-gradient-base),#000 60%,transparent 50%;width:fit-content;&:not(.d0a55a85eda75e42__is-scrolling){overflow:visible}&._3458825d62377029__is-overflowing-first{mask-image:linear-gradient(to var(--direction-end),var(--fade-gradient-base))}&._485eb1577637fe68__is-overflowing-last{mask-image:linear-gradient(to var(--direction-start),var(--fade-gradient-base))}&._3458825d62377029__is-overflowing-first._485eb1577637fe68__is-overflowing-last{mask-image:linear-gradient(to right,var(--fade-gradient-composed)),linear-gradient(to left,var(--fade-gradient-composed))}&._75bc52ead60e02b3__is-minimal-variant{gap:1rem}}&[data-orientation=vertical]{flex-direction:column}}._8db3ebc0bb0b18de__indicator{@media not (prefers-reduced-motion){transition-duration:.2s;transition-property:translate,width,height;transition-timing-function:ease-out}background-color:var(--wpds-color-foreground-interactive-neutral,#1e1e1e);outline:2px solid transparent;outline-offset:-1px;pointer-events:none;position:absolute;z-index:1;.a0e75f120439a0aa__tablist:has(>.cbf34d4b11b8d6d4__tab[aria-selected=true]:not([data-disabled]):focus-visible)\n				&{background-color:var(--wpds-color-foreground-interactive-neutral-active,#1e1e1e)}&[data-orientation=horizontal]{bottom:0;height:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px));left:0;translate:var(--active-tab-left) 0;width:var(--active-tab-width)}&[data-orientation=vertical]{height:max(0px,calc(var(--active-tab-height) - var(--wpds-dimension-padding-md, 12px)*2));inset-inline-start:0;top:var(--wpds-dimension-padding-md,12px);translate:0 var(--active-tab-top);width:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px))}}.cbf34d4b11b8d6d4__tab{align-items:center;background:transparent;border:none;border-radius:0;box-shadow:none;color:var(--wpds-color-foreground-interactive-neutral,#1e1e1e);cursor:var(--wpds-cursor-control,pointer);display:flex;flex:1 0 auto;font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,"Segoe UI","Roboto","Oxygen-Sans","Ubuntu","Cantarell","Helvetica Neue",sans-serif);font-size:var(--wpds-typography-font-size-md,13px);font-weight:400;line-height:1.2;outline:none;padding:0;position:relative;white-space:nowrap;z-index:1;&:is([aria-selected=true],[data-disabled]){cursor:default}&[data-disabled]{color:var(--wpds-color-foreground-interactive-neutral-disabled,#8d8d8d);@media (forced-colors:active){color:GrayText}}&:not([data-disabled]):is(:not([aria-selected=true]):hover,:not([aria-selected=true]):active,:focus-visible){color:var(--wpds-color-foreground-interactive-neutral-active,#1e1e1e);&:after{background-color:var(--wpds-color-background-interactive-neutral-weak-active,#ededed);opacity:1}}&:after,&:before{border-radius:var(--wpds-border-radius-sm,2px);opacity:0;outline:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)) solid transparent;pointer-events:none;position:absolute;z-index:-1;@media not (prefers-reduced-motion){transition:opacity .1s linear}}&:focus-visible:after{opacity:1;outline-color:var(--wpds-color-stroke-focus,var(--wp-admin-theme-color,#3858e9))}[data-orientation=horizontal] &{height:48px;padding-inline:var(--wpds-dimension-padding-lg,16px);scroll-margin:24px;&:after{content:"";inset-block:calc(var(--wpds-dimension-padding-md, 12px) + var(--wpds-dimension-padding-xs, 4px));inset-inline:var(--wpds-dimension-padding-lg,16px);outline-offset:var(--wpds-dimension-padding-xs,4px)}&:not([data-disabled]):is(:not([aria-selected=true]):hover,:not([aria-selected=true]):active,:focus-visible):after{box-shadow:0 0 0 var(--wpds-dimension-padding-xs,4px) var(--wpds-color-background-interactive-neutral-weak-active,#ededed)}}._75bc52ead60e02b3__is-minimal-variant[data-orientation=horizontal] &{padding-inline:0;&:after{inset-inline:0}}._75bc52ead60e02b3__is-minimal-variant.d0a55a85eda75e42__is-scrolling[data-orientation=horizontal] &{&:before{content:"";inset-block:var(--wpds-dimension-padding-md,12px);inset-inline:round(up,var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)),1px);z-index:0}&:focus-visible{&:before{opacity:1;outline-color:var(--wpds-color-stroke-focus,var(--wp-admin-theme-color,#3858e9))}&:after{outline:none}}}[data-orientation=vertical] &{min-height:var(--wpds-dimension-size-lg,40px);padding:var(--wpds-dimension-padding-md,12px);&:after{content:"";inset:0;outline-offset:calc(var(--wpds-border-width-focus, var(--wp-admin-border-width-focus, 2px))*-1)}}}._48bd1f7fa091c988__tab-children{align-items:center;display:flex;flex-grow:1;[data-orientation=horizontal] &{justify-content:center}[data-orientation=vertical] &{justify-content:start}}}}');
   }
   var style_default22 = { "tablist": "a0e75f120439a0aa__tablist", "is-scrolling": "d0a55a85eda75e42__is-scrolling", "is-overflowing-first": "_3458825d62377029__is-overflowing-first", "is-overflowing-last": "_485eb1577637fe68__is-overflowing-last", "is-minimal-variant": "_75bc52ead60e02b3__is-minimal-variant", "indicator": "_8db3ebc0bb0b18de__indicator", "tab": "cbf34d4b11b8d6d4__tab", "tab-children": "_48bd1f7fa091c988__tab-children" };
-  var Tab = (0, import_element79.forwardRef)(
+  var Tab = (0, import_element80.forwardRef)(
     function UnforwardedTab({ className, children, ...otherProps }, forwardedRef) {
       useRegisterTab();
       return /* @__PURE__ */ (0, import_jsx_runtime276.jsx)(
@@ -29830,7 +29868,7 @@ var wp;
   var import_components4 = __toESM(require_components(), 1);
   var import_data7 = __toESM(require_data(), 1);
   var import_core_data3 = __toESM(require_core_data(), 1);
-  var import_element80 = __toESM(require_element(), 1);
+  var import_element81 = __toESM(require_element(), 1);
   var import_compose6 = __toESM(require_compose(), 1);
   var import_html_entities = __toESM(require_html_entities(), 1);
   var import_jsx_runtime277 = __toESM(require_jsx_runtime(), 1);
@@ -29841,7 +29879,7 @@ var wp;
     context: "view"
   };
   function UserControl({ value, onChange }) {
-    const [filterValue, setFilterValue] = (0, import_element80.useState)("");
+    const [filterValue, setFilterValue] = (0, import_element81.useState)("");
     const { authors, isLoading } = (0, import_data7.useSelect)(
       (select10) => {
         const { getUsers, isResolving } = select10(import_core_data3.store);
@@ -29857,7 +29895,7 @@ var wp;
       },
       [filterValue]
     );
-    const options2 = (0, import_element80.useMemo)(() => {
+    const options2 = (0, import_element81.useMemo)(() => {
       return (authors ?? []).map((author) => {
         return {
           value: author.id,
@@ -29894,7 +29932,7 @@ var wp;
     if (!canManageSettings) {
       return null;
     }
-    return (0, import_element81.createInterpolateElement)(
+    return (0, import_element82.createInterpolateElement)(
       (0, import_i18n18.__)(
         "Avatars use the Gravatar service. Go to <a>Discussion settings</a> to change the default avatar."
       ),
@@ -30233,7 +30271,7 @@ var wp;
   var import_i18n20 = __toESM(require_i18n(), 1);
   var import_data9 = __toESM(require_data(), 1);
   var import_notices = __toESM(require_notices(), 1);
-  var import_element84 = __toESM(require_element(), 1);
+  var import_element85 = __toESM(require_element(), 1);
 
   // node_modules/.store/memize@2.1.1-roXbtpG2bis3Lggp7SQpAA/node_modules/memize/dist/index.js
   function memize(fn, options2) {
@@ -30304,7 +30342,7 @@ var wp;
   }
 
   // packages/block-library/build-module/embed/util.mjs
-  var import_element82 = __toESM(require_element(), 1);
+  var import_element83 = __toESM(require_element(), 1);
   var import_blocks3 = __toESM(require_blocks(), 1);
   var import_url2 = __toESM(require_url(), 1);
 
@@ -30498,7 +30536,7 @@ var wp;
   var getPhotoHtml = (photo) => {
     const imageUrl = photo.url || photo.thumbnail_url;
     const photoPreview = /* @__PURE__ */ (0, import_jsx_runtime280.jsx)("p", { children: /* @__PURE__ */ (0, import_jsx_runtime280.jsx)("img", { src: imageUrl, alt: photo.title, width: "100%" }) });
-    return (0, import_element82.renderToString)(photoPreview);
+    return (0, import_element83.renderToString)(photoPreview);
   };
   var createUpgradedEmbedBlock = (props, attributesFromPreview = {}) => {
     const { preview, attributes: attributes2 = {} } = props;
@@ -30596,7 +30634,7 @@ var wp;
   function fallback(url, onReplace) {
     const link = /* @__PURE__ */ (0, import_jsx_runtime280.jsx)("a", { href: url, children: url });
     onReplace(
-      (0, import_blocks3.createBlock)("core/paragraph", { content: (0, import_element82.renderToString)(link) })
+      (0, import_blocks3.createBlock)("core/paragraph", { content: (0, import_element83.renderToString)(link) })
     );
   }
   var getAttributesFromPreview = memize(
@@ -30643,7 +30681,7 @@ var wp;
   };
 
   // packages/block-library/build-module/utils/caption.mjs
-  var import_element83 = __toESM(require_element(), 1);
+  var import_element84 = __toESM(require_element(), 1);
   var import_compose7 = __toESM(require_compose(), 1);
   var import_i18n19 = __toESM(require_i18n(), 1);
   var import_block_editor14 = __toESM(require_block_editor(), 1);
@@ -30672,18 +30710,18 @@ var wp;
     const prevCaption = (0, import_compose7.usePrevious)(caption);
     const isCaptionEmpty = import_block_editor14.RichText.isEmpty(caption);
     const isPrevCaptionEmpty = import_block_editor14.RichText.isEmpty(prevCaption);
-    const [showCaption, setShowCaption] = (0, import_element83.useState)(!isCaptionEmpty);
-    (0, import_element83.useEffect)(() => {
+    const [showCaption, setShowCaption] = (0, import_element84.useState)(!isCaptionEmpty);
+    (0, import_element84.useEffect)(() => {
       if (!isCaptionEmpty && isPrevCaptionEmpty) {
         setShowCaption(true);
       }
     }, [isCaptionEmpty, isPrevCaptionEmpty]);
-    (0, import_element83.useEffect)(() => {
+    (0, import_element84.useEffect)(() => {
       if (!isSelected && isCaptionEmpty) {
         setShowCaption(false);
       }
     }, [isSelected, isCaptionEmpty]);
-    const ref = (0, import_element83.useCallback)(
+    const ref = (0, import_element84.useCallback)(
       (node) => {
         if (node && isCaptionEmpty) {
           node.focus();
@@ -30745,7 +30783,7 @@ var wp;
     insertBlocksAfter
   }) {
     const { id, autoplay, loop, preload, src } = attributes2;
-    const [temporaryURL, setTemporaryURL] = (0, import_element84.useState)(attributes2.blob);
+    const [temporaryURL, setTemporaryURL] = (0, import_element85.useState)(attributes2.blob);
     const blockEditingMode = (0, import_block_editor15.useBlockEditingMode)();
     const hasNonContentControls = blockEditingMode === "default";
     useUploadMediaFromBlobURL({
@@ -31227,7 +31265,7 @@ var wp;
   var import_components8 = __toESM(require_components(), 1);
   var import_data10 = __toESM(require_data(), 1);
   var import_core_data5 = __toESM(require_core_data(), 1);
-  var import_element85 = __toESM(require_element(), 1);
+  var import_element86 = __toESM(require_element(), 1);
   var import_server_side_render2 = __toESM(require_server_side_render(), 1);
   var import_compose8 = __toESM(require_compose(), 1);
   var import_jsx_runtime284 = __toESM(require_jsx_runtime(), 1);
@@ -31284,8 +31322,8 @@ var wp;
       },
       [postType, postId]
     );
-    const [invalidationKey, setInvalidationKey] = (0, import_element85.useState)(0);
-    (0, import_element85.useEffect)(() => {
+    const [invalidationKey, setInvalidationKey] = (0, import_element86.useState)(0);
+    (0, import_element86.useEffect)(() => {
       setInvalidationKey((c2) => c2 + 1);
     }, [post]);
     const dropdownMenuProps = useToolsPanelDropdownMenuProps();
@@ -31295,14 +31333,14 @@ var wp;
       block: name118,
       urlQueryArgs: { post_id: postId, invalidationKey }
     });
-    const prevContentRef = (0, import_element85.useRef)("");
-    (0, import_element85.useEffect)(() => {
+    const prevContentRef = (0, import_element86.useRef)("");
+    (0, import_element86.useEffect)(() => {
       if (status === "success") {
         prevContentRef.current = content;
       }
     }, [content, status]);
-    const [showLoader, setShowLoader] = (0, import_element85.useState)(false);
-    (0, import_element85.useEffect)(() => {
+    const [showLoader, setShowLoader] = (0, import_element86.useState)(false);
+    (0, import_element86.useEffect)(() => {
       if (status !== "loading") {
         return;
       }
@@ -33149,7 +33187,7 @@ var wp;
 
   // packages/block-library/build-module/button/edit.mjs
   var import_i18n22 = __toESM(require_i18n(), 1);
-  var import_element87 = __toESM(require_element(), 1);
+  var import_element88 = __toESM(require_element(), 1);
   var import_components9 = __toESM(require_components(), 1);
   var import_block_editor21 = __toESM(require_block_editor(), 1);
   var import_keycodes = __toESM(require_keycodes(), 1);
@@ -33199,7 +33237,7 @@ var wp;
 
   // packages/block-library/build-module/utils/deprecated-text-align-attributes.mjs
   var import_compose10 = __toESM(require_compose(), 1);
-  var import_element86 = __toESM(require_element(), 1);
+  var import_element87 = __toESM(require_element(), 1);
   var import_deprecated3 = __toESM(require_deprecated(), 1);
   var import_data11 = __toESM(require_data(), 1);
   var import_block_editor20 = __toESM(require_block_editor(), 1);
@@ -33223,8 +33261,8 @@ var wp;
         }
       }));
     });
-    const lastUpdatedAlignRef = (0, import_element86.useRef)();
-    (0, import_element86.useEffect)(() => {
+    const lastUpdatedAlignRef = (0, import_element87.useRef)();
+    (0, import_element87.useEffect)(() => {
       if (textAlign === lastUpdatedAlignRef.current) {
         return;
       }
@@ -33359,21 +33397,21 @@ var wp;
         richTextRef.current?.focus();
       }
     }
-    const [popoverAnchor, setPopoverAnchor] = (0, import_element87.useState)(null);
+    const [popoverAnchor, setPopoverAnchor] = (0, import_element88.useState)(null);
     const borderProps = (0, import_block_editor21.__experimentalUseBorderProps)(attributes2);
     const colorProps = (0, import_block_editor21.__experimentalUseColorProps)(attributes2);
     const spacingProps = (0, import_block_editor21.__experimentalGetSpacingClassesAndStyles)(attributes2);
     const shadowProps = (0, import_block_editor21.__experimentalGetShadowClassesAndStyles)(attributes2);
     const backgroundProps = (0, import_block_editor21.useBackgroundProps)(attributes2);
     const dimensionsProps = (0, import_block_editor21.__experimentalGetDimensionsClassesAndStyles)(attributes2);
-    const ref = (0, import_element87.useRef)();
-    const richTextRef = (0, import_element87.useRef)();
+    const ref = (0, import_element88.useRef)();
+    const richTextRef = (0, import_element88.useRef)();
     const blockProps = (0, import_block_editor21.useBlockProps)({
       ref: (0, import_compose11.useMergeRefs)([setPopoverAnchor, ref]),
       onKeyDown
     });
     const blockEditingMode = (0, import_block_editor21.useBlockEditingMode)();
-    const [isEditingURL, setIsEditingURL] = (0, import_element87.useState)(false);
+    const [isEditingURL, setIsEditingURL] = (0, import_element88.useState)(false);
     const isURLSet = !!url;
     const opensInNewTab = linkTarget === NEW_TAB_TARGET;
     const nofollow = !!rel?.includes(NOFOLLOW_REL);
@@ -33417,7 +33455,7 @@ var wp;
       };
     }
     function createButtonText(searchTerm) {
-      return (0, import_element87.createInterpolateElement)(
+      return (0, import_element88.createInterpolateElement)(
         (0, import_i18n22.sprintf)(
           /* translators: %s: search term. */
           (0, import_i18n22.__)("Create page: <mark>%s</mark>"),
@@ -33438,12 +33476,12 @@ var wp;
       });
       setIsEditingURL(false);
     }
-    (0, import_element87.useEffect)(() => {
+    (0, import_element88.useEffect)(() => {
       if (!isSelected) {
         setIsEditingURL(false);
       }
     }, [isSelected]);
-    const linkValue = (0, import_element87.useMemo)(
+    const linkValue = (0, import_element88.useMemo)(
       () => ({ url, opensInNewTab, nofollow }),
       [url, opensInNewTab, nofollow]
     );
@@ -33454,7 +33492,7 @@ var wp;
       "layout",
       "dimensions.dimensionSizes"
     );
-    const dimensionPresets = (0, import_element87.useMemo)(() => {
+    const dimensionPresets = (0, import_element88.useMemo)(() => {
       if (!dimensionSizes) {
         return [];
       }
@@ -33472,7 +33510,7 @@ var wp;
         wideSize: layout?.wideSize
       }
     });
-    const resolvedWidth = (0, import_element87.useMemo)(() => {
+    const resolvedWidth = (0, import_element88.useMemo)(() => {
       if (!width) {
         return void 0;
       }
@@ -33490,7 +33528,7 @@ var wp;
       blockProps.className,
       getWidthClasses(resolvedWidth)
     );
-    const widthStyle = (0, import_element87.useMemo)(() => {
+    const widthStyle = (0, import_element88.useMemo)(() => {
       if (!width) {
         return {};
       }
@@ -33569,6 +33607,7 @@ var wp;
             setIsEditingURL(false);
             richTextRef.current?.focus();
           },
+          onFocusOutside: () => setIsEditingURL(false),
           anchor: popoverAnchor,
           focusOnMount: isEditingURL ? "firstElement" : false,
           __unstableSlotName: "__unstable-block-tools-after",
@@ -33618,7 +33657,7 @@ var wp;
           import_components9.TextControl,
           {
             label: (0, import_i18n22.__)("Link relation"),
-            help: (0, import_element87.createInterpolateElement)(
+            help: (0, import_element88.createInterpolateElement)(
               (0, import_i18n22.__)(
                 "The <a>Link Relation</a> attribute defines the relationship between a linked resource and the current document."
               ),
@@ -34905,7 +34944,7 @@ var wp;
   var import_block_editor30 = __toESM(require_block_editor(), 1);
   var import_data17 = __toESM(require_data(), 1);
   var import_components14 = __toESM(require_components(), 1);
-  var import_element89 = __toESM(require_element(), 1);
+  var import_element90 = __toESM(require_element(), 1);
   var import_i18n30 = __toESM(require_i18n(), 1);
 
   // packages/block-library/build-module/freeform/convert-to-blocks-button.mjs
@@ -34939,7 +34978,7 @@ var wp;
   // packages/block-library/build-module/freeform/modal.mjs
   var import_block_editor29 = __toESM(require_block_editor(), 1);
   var import_components13 = __toESM(require_components(), 1);
-  var import_element88 = __toESM(require_element(), 1);
+  var import_element89 = __toESM(require_element(), 1);
   var import_i18n29 = __toESM(require_i18n(), 1);
   var import_data16 = __toESM(require_data(), 1);
   var import_compose14 = __toESM(require_compose(), 1);
@@ -34964,7 +35003,7 @@ var wp;
     const styles = (0, import_data16.useSelect)(
       (select10) => select10(import_block_editor29.store).getSettings().styles
     );
-    (0, import_element88.useEffect)(() => {
+    (0, import_element89.useEffect)(() => {
       const { baseURL, suffix, settings: settings117 } = window.wpEditorL10n.tinymce;
       window.tinymce.EditorManager.overrideDefaults({
         base_url: baseURL,
@@ -34992,7 +35031,7 @@ var wp;
     return /* @__PURE__ */ (0, import_jsx_runtime294.jsx)("textarea", { ...props });
   }
   function ModalEdit({ clientId, content, onClose, onChange }) {
-    const [isModalFullScreen, setIsModalFullScreen] = (0, import_element88.useState)(false);
+    const [isModalFullScreen, setIsModalFullScreen] = (0, import_element89.useState)(false);
     const id = `editor-${clientId}`;
     return /* @__PURE__ */ (0, import_jsx_runtime294.jsxs)(
       import_components13.Modal,
@@ -35056,8 +35095,8 @@ var wp;
     clientId
   }) {
     const { content } = attributes2;
-    const [isOpen, setOpen] = (0, import_element89.useState)(false);
-    const editButtonRef = (0, import_element89.useRef)(null);
+    const [isOpen, setOpen] = (0, import_element90.useState)(false);
+    const editButtonRef = (0, import_element90.useRef)(null);
     const canRemove = (0, import_data17.useSelect)(
       (select10) => select10(import_block_editor30.store).canRemoveBlock(clientId),
       [clientId]
@@ -35073,7 +35112,7 @@ var wp;
         }
       ) }) }),
       /* @__PURE__ */ (0, import_jsx_runtime295.jsxs)("div", { ...(0, import_block_editor30.useBlockProps)(), children: [
-        content ? /* @__PURE__ */ (0, import_jsx_runtime295.jsx)(import_element89.RawHTML, { children: content }) : /* @__PURE__ */ (0, import_jsx_runtime295.jsx)(
+        content ? /* @__PURE__ */ (0, import_jsx_runtime295.jsx)(import_element90.RawHTML, { children: content }) : /* @__PURE__ */ (0, import_jsx_runtime295.jsx)(
           import_components14.Placeholder,
           {
             icon: /* @__PURE__ */ (0, import_jsx_runtime295.jsx)(import_block_editor30.BlockIcon, { icon: classic_default }),
@@ -35138,11 +35177,11 @@ var wp;
   };
 
   // packages/block-library/build-module/freeform/save.mjs
-  var import_element90 = __toESM(require_element(), 1);
+  var import_element91 = __toESM(require_element(), 1);
   var import_jsx_runtime296 = __toESM(require_jsx_runtime(), 1);
   function save8({ attributes: attributes2 }) {
     const { content } = attributes2;
-    return /* @__PURE__ */ (0, import_jsx_runtime296.jsx)(import_element90.RawHTML, { children: content });
+    return /* @__PURE__ */ (0, import_jsx_runtime296.jsx)(import_element91.RawHTML, { children: content });
   }
 
   // packages/block-library/build-module/freeform/index.mjs
@@ -35461,7 +35500,7 @@ var wp;
   var import_block_editor34 = __toESM(require_block_editor(), 1);
   var import_components15 = __toESM(require_components(), 1);
   var import_data18 = __toESM(require_data(), 1);
-  var import_element91 = __toESM(require_element(), 1);
+  var import_element92 = __toESM(require_element(), 1);
   var import_i18n33 = __toESM(require_i18n(), 1);
   var import_jsx_runtime300 = __toESM(require_jsx_runtime(), 1);
   function ColumnInspectorControls({ width, setAttributes }) {
@@ -35531,7 +35570,7 @@ var wp;
       });
     };
     const widthWithUnit = Number.isFinite(width) ? width + "%" : width;
-    const [dropZoneElement, setDropZoneElement] = (0, import_element91.useState)(null);
+    const [dropZoneElement, setDropZoneElement] = (0, import_element92.useState)(null);
     const blockProps = (0, import_block_editor34.useBlockProps)({
       ref: setDropZoneElement,
       className: classes,
@@ -36813,7 +36852,7 @@ var wp;
   var import_i18n39 = __toESM(require_i18n(), 1);
   var import_data21 = __toESM(require_data(), 1);
   var import_core_data9 = __toESM(require_core_data(), 1);
-  var import_element92 = __toESM(require_element(), 1);
+  var import_element93 = __toESM(require_element(), 1);
 
   // packages/block-library/build-module/post-comments-form/form.mjs
   var import_i18n38 = __toESM(require_i18n(), 1);
@@ -36989,7 +37028,7 @@ var wp;
                 "To get started with moderating, editing, and deleting comments, please visit the Comments screen in the dashboard."
               ),
               /* @__PURE__ */ (0, import_jsx_runtime309.jsx)("br", {}),
-              (0, import_element92.createInterpolateElement)(
+              (0, import_element93.createInterpolateElement)(
                 (0, import_i18n39.__)(
                   "Commenter avatars come from <a>Gravatar</a>."
                 ),
@@ -37716,7 +37755,7 @@ var wp;
 
   // packages/block-library/build-module/comment-content/edit.mjs
   var import_i18n43 = __toESM(require_i18n(), 1);
-  var import_element93 = __toESM(require_element(), 1);
+  var import_element94 = __toESM(require_element(), 1);
   var import_components22 = __toESM(require_components(), 1);
   var import_core_data12 = __toESM(require_core_data(), 1);
   var import_block_editor48 = __toESM(require_block_editor(), 1);
@@ -37736,7 +37775,7 @@ var wp;
     if (!commentId || !content) {
       return /* @__PURE__ */ (0, import_jsx_runtime315.jsx)(import_jsx_runtime315.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime315.jsx)("div", { ...blockProps, children: /* @__PURE__ */ (0, import_jsx_runtime315.jsx)("p", { children: (0, import_i18n43._x)("Comment Content", "block title") }) }) });
     }
-    return /* @__PURE__ */ (0, import_jsx_runtime315.jsx)(import_jsx_runtime315.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime315.jsx)("div", { ...blockProps, children: /* @__PURE__ */ (0, import_jsx_runtime315.jsx)(import_components22.Disabled, { children: /* @__PURE__ */ (0, import_jsx_runtime315.jsx)(import_element93.RawHTML, { children: content.rendered }, "html") }) }) });
+    return /* @__PURE__ */ (0, import_jsx_runtime315.jsx)(import_jsx_runtime315.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime315.jsx)("div", { ...blockProps, children: /* @__PURE__ */ (0, import_jsx_runtime315.jsx)(import_components22.Disabled, { children: /* @__PURE__ */ (0, import_jsx_runtime315.jsx)(import_element94.RawHTML, { children: content.rendered }, "html") }) }) });
   }
 
   // packages/block-library/build-module/comment-content/deprecated.mjs
@@ -38417,7 +38456,7 @@ var wp;
   };
 
   // packages/block-library/build-module/comment-template/edit.mjs
-  var import_element95 = __toESM(require_element(), 1);
+  var import_element96 = __toESM(require_element(), 1);
   var import_data25 = __toESM(require_data(), 1);
   var import_i18n47 = __toESM(require_i18n(), 1);
   var import_block_editor53 = __toESM(require_block_editor(), 1);
@@ -38425,7 +38464,7 @@ var wp;
   var import_core_data14 = __toESM(require_core_data(), 1);
 
   // packages/block-library/build-module/comment-template/hooks.mjs
-  var import_element94 = __toESM(require_element(), 1);
+  var import_element95 = __toESM(require_element(), 1);
   var import_data24 = __toESM(require_data(), 1);
   var import_block_editor52 = __toESM(require_block_editor(), 1);
   var import_url4 = __toESM(require_url(), 1);
@@ -38455,7 +38494,7 @@ var wp;
       perPage,
       queryArgs
     });
-    return (0, import_element94.useMemo)(() => {
+    return (0, import_element95.useMemo)(() => {
       return page ? {
         ...queryArgs,
         post: postId,
@@ -38465,10 +38504,10 @@ var wp;
     }, [postId, perPage, page]);
   };
   var useDefaultPageIndex = ({ defaultPage, postId, perPage, queryArgs }) => {
-    const [defaultPages, setDefaultPages] = (0, import_element94.useState)({});
+    const [defaultPages, setDefaultPages] = (0, import_element95.useState)({});
     const key = `${postId}_${perPage}`;
     const page = defaultPages[key] || 0;
-    (0, import_element94.useEffect)(() => {
+    (0, import_element95.useEffect)(() => {
       if (page || defaultPage !== "newest") {
         return;
       }
@@ -38498,7 +38537,7 @@ var wp;
     return defaultPage === "newest" ? page : 1;
   };
   var useCommentTree = (topLevelComments) => {
-    const commentTree = (0, import_element94.useMemo)(
+    const commentTree = (0, import_element95.useMemo)(
       () => topLevelComments?.map(({ id, _embedded }) => {
         const [children] = _embedded?.children || [[]];
         return {
@@ -38609,7 +38648,7 @@ var wp;
       }
     );
   };
-  var MemoizedCommentTemplatePreview = (0, import_element95.memo)(CommentTemplatePreview);
+  var MemoizedCommentTemplatePreview = (0, import_element96.memo)(CommentTemplatePreview);
   var CommentsList = ({
     comments,
     blockProps,
@@ -38646,7 +38685,7 @@ var wp;
     context: { postId }
   }) {
     const blockProps = (0, import_block_editor53.useBlockProps)();
-    const [activeCommentId, setActiveCommentId] = (0, import_element95.useState)();
+    const [activeCommentId, setActiveCommentId] = (0, import_element96.useState)();
     const {
       commentOrder,
       threadCommentsDepth,
@@ -39407,7 +39446,7 @@ var wp;
   var import_i18n54 = __toESM(require_i18n(), 1);
   var import_core_data15 = __toESM(require_core_data(), 1);
   var import_components28 = __toESM(require_components(), 1);
-  var import_element96 = __toESM(require_element(), 1);
+  var import_element97 = __toESM(require_element(), 1);
   var import_data27 = __toESM(require_data(), 1);
   var import_api_fetch2 = __toESM(require_api_fetch(), 1);
   var import_url5 = __toESM(require_url(), 1);
@@ -39423,7 +39462,7 @@ var wp;
     } = attributes2;
     const { postId, postType } = context;
     const TagName2 = "h" + level;
-    const [commentsCount, setCommentsCount] = (0, import_element96.useState)();
+    const [commentsCount, setCommentsCount] = (0, import_element97.useState)();
     const [rawTitle] = (0, import_core_data15.useEntityProp)("postType", postType, "title", postId);
     const isSiteEditor = typeof postId === "undefined";
     const blockProps = (0, import_block_editor60.useBlockProps)();
@@ -39437,7 +39476,7 @@ var wp;
       return getSettings2().__experimentalDiscussionSettings ?? {};
     }, []);
     const dropdownMenuProps = useToolsPanelDropdownMenuProps();
-    (0, import_element96.useEffect)(() => {
+    (0, import_element97.useEffect)(() => {
       if (isSiteEditor) {
         const nestedCommentsNumber = threadComments ? Math.min(threadCommentsDepth, 3) - 1 : 0;
         const topLevelCommentsNumber = pageComments ? commentsPerPage : 3;
@@ -41565,7 +41604,7 @@ var wp;
 
   // packages/block-library/build-module/cover/edit/index.mjs
   var import_core_data17 = __toESM(require_core_data(), 1);
-  var import_element103 = __toESM(require_element(), 1);
+  var import_element104 = __toESM(require_element(), 1);
   var import_components34 = __toESM(require_components(), 1);
   var import_compose20 = __toESM(require_compose(), 1);
   var import_block_editor69 = __toESM(require_block_editor(), 1);
@@ -41576,7 +41615,7 @@ var wp;
   var import_notices4 = __toESM(require_notices(), 1);
 
   // packages/block-library/build-module/cover/edit/inspector-controls.mjs
-  var import_element99 = __toESM(require_element(), 1);
+  var import_element100 = __toESM(require_element(), 1);
   var import_components31 = __toESM(require_components(), 1);
   var import_compose19 = __toESM(require_compose(), 1);
   var import_block_editor65 = __toESM(require_block_editor(), 1);
@@ -41713,14 +41752,14 @@ var wp;
   var import_components29 = __toESM(require_components(), 1);
   var import_blob5 = __toESM(require_blob(), 1);
   var import_i18n56 = __toESM(require_i18n(), 1);
-  var import_element97 = __toESM(require_element(), 1);
+  var import_element98 = __toESM(require_element(), 1);
   var import_compose18 = __toESM(require_compose(), 1);
   var import_data28 = __toESM(require_data(), 1);
   var import_jsx_runtime329 = __toESM(require_jsx_runtime(), 1);
   var POSTER_IMAGE_ALLOWED_MEDIA_TYPES = ["image"];
   function PosterImage({ poster, onChange }) {
-    const posterButtonRef = (0, import_element97.useRef)();
-    const [isLoading, setIsLoading] = (0, import_element97.useState)(false);
+    const posterButtonRef = (0, import_element98.useRef)();
+    const [isLoading, setIsLoading] = (0, import_element98.useState)(false);
     const descriptionId = (0, import_compose18.useInstanceId)(
       PosterImage,
       "block-library-poster-image-description"
@@ -41863,7 +41902,7 @@ var wp;
   var import_components30 = __toESM(require_components(), 1);
   var import_block_editor64 = __toESM(require_block_editor(), 1);
   var import_dom34 = __toESM(require_dom(), 1);
-  var import_element98 = __toESM(require_element(), 1);
+  var import_element99 = __toESM(require_element(), 1);
   var import_i18n57 = __toESM(require_i18n(), 1);
   var import_data29 = __toESM(require_data(), 1);
   var import_url6 = __toESM(require_url(), 1);
@@ -41927,7 +41966,7 @@ var wp;
         multiple: false
       });
     };
-    const containerRef = (0, import_element98.useRef)();
+    const containerRef = (0, import_element99.useRef)();
     return /* @__PURE__ */ (0, import_jsx_runtime330.jsxs)(
       "div",
       {
@@ -42004,7 +42043,7 @@ var wp;
       }
       onChange(inputValue);
     };
-    const computedValue = (0, import_element99.useMemo)(() => {
+    const computedValue = (0, import_element100.useMemo)(() => {
       const [parsedQuantity] = (0, import_components31.__experimentalParseQuantityAndUnitFromRawValue)(value);
       return [parsedQuantity, unit].join("");
     }, [unit, value]);
@@ -42462,13 +42501,13 @@ var wp;
   }
 
   // packages/block-library/build-module/cover/edit/block-controls.mjs
-  var import_element101 = __toESM(require_element(), 1);
+  var import_element102 = __toESM(require_element(), 1);
   var import_block_editor66 = __toESM(require_block_editor(), 1);
   var import_i18n60 = __toESM(require_i18n(), 1);
   var import_components33 = __toESM(require_components(), 1);
 
   // packages/block-library/build-module/cover/edit/embed-video-url-input.mjs
-  var import_element100 = __toESM(require_element(), 1);
+  var import_element101 = __toESM(require_element(), 1);
   var import_components32 = __toESM(require_components(), 1);
   var import_i18n59 = __toESM(require_i18n(), 1);
 
@@ -42601,8 +42640,8 @@ var wp;
     initialUrl = "",
     allowedVideoProviders
   }) {
-    const [url, setUrl] = (0, import_element100.useState)(initialUrl);
-    const [error2, setError] = (0, import_element100.useState)("");
+    const [url, setUrl] = (0, import_element101.useState)(initialUrl);
+    const [error2, setError] = (0, import_element101.useState)("");
     const handleConfirm = () => {
       if (!url) {
         setError((0, import_i18n59.__)("Please enter a URL."));
@@ -42683,9 +42722,9 @@ var wp;
       allowedVideoProviders
     );
     const hasAllowedVideoProviders = filteredVideoProviders.length > 0;
-    const [prevMinHeightValue, setPrevMinHeightValue] = (0, import_element101.useState)(minHeight);
-    const [prevMinHeightUnit, setPrevMinHeightUnit] = (0, import_element101.useState)(minHeightUnit);
-    const [isEmbedUrlInputOpen, setIsEmbedUrlInputOpen] = (0, import_element101.useState)(false);
+    const [prevMinHeightValue, setPrevMinHeightValue] = (0, import_element102.useState)(minHeight);
+    const [prevMinHeightUnit, setPrevMinHeightUnit] = (0, import_element102.useState)(minHeightUnit);
+    const [isEmbedUrlInputOpen, setIsEmbedUrlInputOpen] = (0, import_element102.useState)(false);
     const isMinFullHeight = minHeightUnit === "vh" && minHeight === 100 && !attributes2?.style?.dimensions?.aspectRatio;
     const isContentOnlyMode = blockEditingMode === "contentOnly";
     const toggleMinFullHeight = () => {
@@ -42826,7 +42865,7 @@ var wp;
   }
 
   // packages/block-library/build-module/cover/edit/resizable-cover-popover.mjs
-  var import_element102 = __toESM(require_element(), 1);
+  var import_element103 = __toESM(require_element(), 1);
   var import_block_editor68 = __toESM(require_block_editor(), 1);
   var import_jsx_runtime335 = __toESM(require_jsx_runtime(), 1);
   var RESIZABLE_BOX_ENABLE_OPTION = {
@@ -42852,7 +42891,7 @@ var wp;
     width,
     ...props
   }) {
-    const [isResizing, setIsResizing] = (0, import_element102.useState)(false);
+    const [isResizing, setIsResizing] = (0, import_element103.useState)(false);
     const resizableBoxProps = {
       className: clsx_default(className, { "is-resizing": isResizing }),
       enable: RESIZABLE_BOX_ENABLE_OPTION,
@@ -43663,8 +43702,8 @@ var wp;
     );
     const { __unstableMarkNextChangeAsNotPersistent, replaceInnerBlocks } = (0, import_data31.useDispatch)(import_block_editor69.store);
     const registry = (0, import_data31.useRegistry)();
-    const propsRef = (0, import_element103.useRef)({ attributes: attributes2, overlayColor });
-    (0, import_element103.useLayoutEffect)(() => {
+    const propsRef = (0, import_element104.useRef)({ attributes: attributes2, overlayColor });
+    (0, import_element104.useLayoutEffect)(() => {
       propsRef.current = { attributes: attributes2, overlayColor };
     });
     const { media } = (0, import_data31.useSelect)(
@@ -43683,7 +43722,7 @@ var wp;
       [featuredImage, useFeaturedImage]
     );
     const mediaUrl = media?.media_details?.sizes?.[sizeSlug]?.source_url ?? media?.source_url;
-    (0, import_element103.useEffect)(() => {
+    (0, import_element104.useEffect)(() => {
       (async () => {
         if (!useFeaturedImage) {
           return;
@@ -43879,7 +43918,7 @@ var wp;
       [url, backgroundType]
     );
     const prefersReducedMotion = (0, import_compose20.useReducedMotion)();
-    const embedHtml = (0, import_element103.useMemo)(() => {
+    const embedHtml = (0, import_element104.useMemo)(() => {
       if (backgroundType !== EMBED_VIDEO_BACKGROUND_TYPE || !embedPreview?.html) {
         return null;
       }
@@ -43887,7 +43926,7 @@ var wp;
         autoplay: !prefersReducedMotion
       });
     }, [embedPreview, backgroundType, prefersReducedMotion]);
-    const [isSwappingMedia, setIsSwappingMedia] = (0, import_element103.useState)(false);
+    const [isSwappingMedia, setIsSwappingMedia] = (0, import_element104.useState)(false);
     const isUploadingMedia = isTemporaryMedia(id, url);
     const isImageBackground = IMAGE_BACKGROUND_TYPE === backgroundType;
     const isVideoBackground = VIDEO_BACKGROUND_TYPE === backgroundType;
@@ -43895,7 +43934,7 @@ var wp;
     const blockEditingMode = (0, import_block_editor69.useBlockEditingMode)();
     const hasNonContentControls = blockEditingMode === "default";
     const [resizeListener, { height, width }] = (0, import_compose20.useResizeObserver)();
-    const resizableBoxDimensions = (0, import_element103.useMemo)(() => {
+    const resizableBoxDimensions = (0, import_element104.useMemo)(() => {
       return {
         height: minHeightUnit === "px" && minHeight ? minHeight : "auto",
         width: "auto"
@@ -43917,8 +43956,8 @@ var wp;
       (select10) => select10(import_block_editor69.store).getBlock(clientId).innerBlocks.length > 0,
       [clientId]
     );
-    const ref = (0, import_element103.useRef)();
-    const [dropZoneElement, setDropZoneElement] = (0, import_element103.useState)(null);
+    const ref = (0, import_element104.useRef)();
+    const [dropZoneElement, setDropZoneElement] = (0, import_element104.useState)(null);
     const blockProps = (0, import_block_editor69.useBlockProps)({
       ref: (0, import_compose20.useMergeRefs)([ref, setDropZoneElement])
     });
@@ -43932,9 +43971,9 @@ var wp;
         dropZoneElement
       }
     );
-    const mediaElement = (0, import_element103.useRef)();
-    const editMediaButtonRef = (0, import_element103.useRef)();
-    (0, import_element103.useEffect)(() => {
+    const mediaElement = (0, import_element104.useRef)();
+    const editMediaButtonRef = (0, import_element104.useRef)();
+    (0, import_element104.useEffect)(() => {
       if (prefersReducedMotion && isVideoBackground) {
         mediaElement.current?.pause();
       }
@@ -43948,7 +43987,7 @@ var wp;
       isImgElement,
       overlayColor
     };
-    const openCoverMediaEditorModal = (0, import_element103.useCallback)(() => {
+    const openCoverMediaEditorModal = (0, import_element104.useCallback)(() => {
       if (!id || !openMediaEditorModal) {
         return;
       }
@@ -44990,7 +45029,7 @@ var wp;
   var import_block_editor72 = __toESM(require_block_editor(), 1);
   var import_components35 = __toESM(require_components(), 1);
   var import_i18n65 = __toESM(require_i18n(), 1);
-  var import_element104 = __toESM(require_element(), 1);
+  var import_element105 = __toESM(require_element(), 1);
   var import_data32 = __toESM(require_data(), 1);
   var import_keycodes2 = __toESM(require_keycodes(), 1);
   var import_jsx_runtime338 = __toESM(require_jsx_runtime(), 1);
@@ -45001,7 +45040,7 @@ var wp;
       __experimentalCaptureToolbars: true,
       allowedBlocks
     });
-    const [isOpen, setIsOpen] = (0, import_element104.useState)(showContent);
+    const [isOpen, setIsOpen] = (0, import_element105.useState)(showContent);
     const dropdownMenuProps = useToolsPanelDropdownMenuProps();
     const hasSelectedInnerBlock = (0, import_data32.useSelect)(
       (select10) => select10(import_block_editor72.store).hasSelectedInnerBlock(clientId, true),
@@ -45208,7 +45247,7 @@ var wp;
 
   // packages/block-library/build-module/embed/edit.mjs
   var import_i18n70 = __toESM(require_i18n(), 1);
-  var import_element107 = __toESM(require_element(), 1);
+  var import_element108 = __toESM(require_element(), 1);
   var import_data33 = __toESM(require_data(), 1);
   var import_block_editor77 = __toESM(require_block_editor(), 1);
   var import_core_data18 = __toESM(require_core_data(), 1);
@@ -45504,12 +45543,12 @@ var wp;
   var import_i18n69 = __toESM(require_i18n(), 1);
   var import_components40 = __toESM(require_components(), 1);
   var import_block_editor76 = __toESM(require_block_editor(), 1);
-  var import_element106 = __toESM(require_element(), 1);
+  var import_element107 = __toESM(require_element(), 1);
   var import_url8 = __toESM(require_url(), 1);
 
   // packages/block-library/build-module/embed/wp-embed-preview.mjs
   var import_compose21 = __toESM(require_compose(), 1);
-  var import_element105 = __toESM(require_element(), 1);
+  var import_element106 = __toESM(require_element(), 1);
   var import_jsx_runtime344 = __toESM(require_jsx_runtime(), 1);
   var attributeMap = {
     class: "className",
@@ -45518,8 +45557,8 @@ var wp;
     marginwidth: "marginWidth"
   };
   function WpEmbedPreview({ html }) {
-    const ref = (0, import_element105.useRef)();
-    const props = (0, import_element105.useMemo)(() => {
+    const ref = (0, import_element106.useRef)();
+    const props = (0, import_element106.useMemo)(() => {
       const doc = new window.DOMParser().parseFromString(html, "text/html");
       const iframe = doc.querySelector("iframe");
       const iframeProps = {};
@@ -45534,7 +45573,7 @@ var wp;
       });
       return iframeProps;
     }, [html]);
-    (0, import_element105.useEffect)(() => {
+    (0, import_element106.useEffect)(() => {
       const { ownerDocument: ownerDocument2 } = ref.current;
       const { defaultView } = ownerDocument2;
       function resizeWPembeds({ data: { secret, message, value } = {} }) {
@@ -45570,7 +45609,7 @@ var wp;
     icon: icon2,
     label
   }) {
-    const [interactive, setInteractive] = (0, import_element106.useState)(false);
+    const [interactive, setInteractive] = (0, import_element107.useState)(false);
     if (!isSelected && interactive) {
       setInteractive(false);
     }
@@ -45651,8 +45690,8 @@ var wp;
       icon: embedContentIcon
     };
     const { icon: icon2, title } = getEmbedInfoByProvider(providerNameSlug) || defaultEmbedInfo;
-    const [url, setURL] = (0, import_element107.useState)(attributesUrl);
-    const [isEditingURL, setIsEditingURL] = (0, import_element107.useState)(false);
+    const [url, setURL] = (0, import_element108.useState)(attributesUrl);
+    const [isEditingURL, setIsEditingURL] = (0, import_element108.useState)(false);
     const { invalidateResolution } = (0, import_data33.useDispatch)(import_core_data18.store);
     const { __unstableMarkNextChangeAsNotPersistent } = (0, import_data33.useDispatch)(import_block_editor77.store);
     const {
@@ -45708,7 +45747,7 @@ var wp;
         )
       });
     }
-    (0, import_element107.useEffect)(() => {
+    (0, import_element108.useEffect)(() => {
       if (!cannotEmbed || !hasResolved || !attributesUrl) {
         return;
       }
@@ -45727,7 +45766,7 @@ var wp;
       setAttributes,
       __unstableMarkNextChangeAsNotPersistent
     ]);
-    (0, import_element107.useEffect)(() => {
+    (0, import_element108.useEffect)(() => {
       if (!preview || isEditingURL) {
         return;
       }
@@ -46664,7 +46703,7 @@ ${url}
   var import_components42 = __toESM(require_components(), 1);
   var import_data34 = __toESM(require_data(), 1);
   var import_block_editor82 = __toESM(require_block_editor(), 1);
-  var import_element108 = __toESM(require_element(), 1);
+  var import_element109 = __toESM(require_element(), 1);
   var import_compose22 = __toESM(require_compose(), 1);
   var import_i18n74 = __toESM(require_i18n(), 1);
   var import_core_data19 = __toESM(require_core_data(), 1);
@@ -46885,7 +46924,7 @@ ${url}
       displayPreview,
       previewHeight
     } = attributes2;
-    const [temporaryURL, setTemporaryURL] = (0, import_element108.useState)(attributes2.blob);
+    const [temporaryURL, setTemporaryURL] = (0, import_element109.useState)(attributes2.blob);
     const { media } = (0, import_data34.useSelect)(
       (select10) => ({
         media: !!id ? select10(import_core_data19.store).getEntityRecord(
@@ -48401,7 +48440,7 @@ ${url}
   // packages/block-library/build-module/gallery/edit.mjs
   var import_components45 = __toESM(require_components(), 1);
   var import_block_editor89 = __toESM(require_block_editor(), 1);
-  var import_element113 = __toESM(require_element(), 1);
+  var import_element114 = __toESM(require_element(), 1);
   var import_i18n83 = __toESM(require_i18n(), 1);
   var import_data39 = __toESM(require_data(), 1);
   var import_blocks25 = __toESM(require_blocks(), 1);
@@ -48585,9 +48624,9 @@ ${url}
   }
 
   // packages/block-library/build-module/gallery/use-image-sizes.mjs
-  var import_element109 = __toESM(require_element(), 1);
+  var import_element110 = __toESM(require_element(), 1);
   function useImageSizes(images, isSelected, getSettings2) {
-    return (0, import_element109.useMemo)(() => getImageSizing(), [images, isSelected]);
+    return (0, import_element110.useMemo)(() => getImageSizing(), [images, isSelected]);
     function getImageSizing() {
       if (!images || images.length === 0) {
         return;
@@ -48621,10 +48660,10 @@ ${url}
   }
 
   // packages/block-library/build-module/gallery/use-get-new-images.mjs
-  var import_element110 = __toESM(require_element(), 1);
+  var import_element111 = __toESM(require_element(), 1);
   function useGetNewImages(images, imageData) {
-    const [currentImages, setCurrentImages] = (0, import_element110.useState)([]);
-    return (0, import_element110.useMemo)(() => getNewImages(), [images, imageData]);
+    const [currentImages, setCurrentImages] = (0, import_element111.useState)([]);
+    return (0, import_element111.useMemo)(() => getNewImages(), [images, imageData]);
     function getNewImages() {
       let imagesUpdated = false;
       const newCurrentImages = currentImages.filter(
@@ -49420,7 +49459,7 @@ ${url}
   }
 
   // packages/block-library/build-module/gallery/use-dynamic-gallery.mjs
-  var import_element111 = __toESM(require_element(), 1);
+  var import_element112 = __toESM(require_element(), 1);
   var import_data38 = __toESM(require_data(), 1);
   var import_block_editor87 = __toESM(require_block_editor(), 1);
   var import_core_data22 = __toESM(require_core_data(), 1);
@@ -49517,7 +49556,7 @@ ${url}
     const sourceOrder = dynamicContent?.args?.order ?? DEFAULT_ORDER;
     const registry = (0, import_data38.useRegistry)();
     const { replaceInnerBlocks, __unstableMarkNextChangeAsNotPersistent } = (0, import_data38.useDispatch)(import_block_editor87.store);
-    const query = (0, import_element111.useMemo)(
+    const query = (0, import_element112.useMemo)(
       () => dynamicContent ? getSourceQuery(dynamicContent, { postId }) : null,
       [dynamicContent, postId]
     );
@@ -49549,15 +49588,15 @@ ${url}
     );
     const hasMoreImagesThanCap = dynamicMediaTotal > MAX_IMAGES;
     const { sizeSlug, linkTo, linkTarget, aspectRatio } = attributes2;
-    const imageAttributes = (0, import_element111.useMemo)(
+    const imageAttributes = (0, import_element112.useMemo)(
       () => ({ sizeSlug, linkTo, linkTarget, aspectRatio }),
       [sizeSlug, linkTo, linkTarget, aspectRatio]
     );
-    const dynamicImageBlocks = (0, import_element111.useMemo)(
+    const dynamicImageBlocks = (0, import_element112.useMemo)(
       () => buildImageBlocks(dynamicMedia, imageAttributes),
       [dynamicMedia, imageAttributes]
     );
-    const galleryContext = (0, import_element111.useMemo)(
+    const galleryContext = (0, import_element112.useMemo)(
       () => ({
         allowResize: attributes2.allowResize ?? false,
         imageCrop: attributes2.imageCrop,
@@ -49624,7 +49663,7 @@ ${url}
 
   // packages/block-library/build-module/gallery/dynamic-gallery.mjs
   var import_i18n80 = __toESM(require_i18n(), 1);
-  var import_element112 = __toESM(require_element(), 1);
+  var import_element113 = __toESM(require_element(), 1);
   var import_components43 = __toESM(require_components(), 1);
   var import_block_editor88 = __toESM(require_block_editor(), 1);
   var import_jsx_runtime356 = __toESM(require_jsx_runtime(), 1);
@@ -49657,8 +49696,8 @@ ${url}
       dynamicMediaTotal
     } = dynamic;
     const isDynamic = !!dynamicContent;
-    const [isConfirming, setIsConfirming] = (0, import_element112.useState)(false);
-    const [isConfirmingDetach, setIsConfirmingDetach] = (0, import_element112.useState)(false);
+    const [isConfirming, setIsConfirming] = (0, import_element113.useState)(false);
+    const [isConfirmingDetach, setIsConfirmingDetach] = (0, import_element113.useState)(false);
     function requestEnableDynamicMode() {
       if (hasImages) {
         setIsConfirming(true);
@@ -49782,8 +49821,8 @@ ${url}
       convertToStatic
     } = dynamic;
     const blockEditingMode = (0, import_block_editor88.useBlockEditingMode)();
-    const [isConfirmingDetach, setIsConfirmingDetach] = (0, import_element112.useState)(false);
-    const previewLayout = (0, import_element112.useMemo)(
+    const [isConfirmingDetach, setIsConfirmingDetach] = (0, import_element113.useState)(false);
+    const previewLayout = (0, import_element113.useMemo)(
       () => isGalleryFlexLayout(attributes2.layout) ? { ...attributes2.layout, type: "flex" } : attributes2.layout,
       [attributes2.layout]
     );
@@ -50095,7 +50134,7 @@ ${url}
       layout
     } = attributes2;
     const isFlexLayout = isGalleryFlexLayout(layout);
-    const previousLayoutRef = (0, import_element113.useRef)(layout);
+    const previousLayoutRef = (0, import_element114.useRef)(layout);
     const {
       __unstableMarkNextChangeAsNotPersistent,
       replaceInnerBlocks,
@@ -50103,7 +50142,7 @@ ${url}
       selectBlock
     } = (0, import_data39.useDispatch)(import_block_editor89.store);
     const { createSuccessNotice, createErrorNotice } = (0, import_data39.useDispatch)(import_notices6.store);
-    (0, import_element113.useEffect)(() => {
+    (0, import_element114.useEffect)(() => {
       const previousLayout = previousLayoutRef.current;
       previousLayoutRef.current = layout;
       if (!isObject(previousLayout) || !isObject(layout) || previousLayout.type === layout.type) {
@@ -50167,7 +50206,7 @@ ${url}
     const activeColumns = hasViewportColumns ? viewportStyle.columns : baseColumns;
     const activeImageCrop = hasViewportImageCrop ? viewportStyle.imageCrop : baseImageCrop;
     const activeAspectRatio = hasViewportAspectRatio ? viewportStyle.aspectRatio : baseAspectRatio;
-    const images = (0, import_element113.useMemo)(
+    const images = (0, import_element114.useMemo)(
       () => innerBlockImages?.map((block) => ({
         clientId: block.clientId,
         id: block.attributes.id,
@@ -50181,7 +50220,7 @@ ${url}
     const newImages = useGetNewImages(images, imageData);
     const hasImages = !!images.length;
     const isDynamic = !!attributes2.dynamicContent;
-    const [appliedSort, setAppliedSort] = (0, import_element113.useState)(null);
+    const [appliedSort, setAppliedSort] = (0, import_element114.useState)(null);
     const currentOrder = appliedSort && appliedSort.clientIds.length === innerBlockImages.length && appliedSort.clientIds.every(
       (id, index3) => innerBlockImages[index3].clientId === id
     ) ? appliedSort.order : null;
@@ -50223,7 +50262,7 @@ ${url}
       ...showDefaultRatios ? defaultOptions || [] : [],
       ...themeOptions || []
     ];
-    (0, import_element113.useEffect)(() => {
+    (0, import_element114.useEffect)(() => {
       newImages?.forEach((newImage) => {
         __unstableMarkNextChangeAsNotPersistent();
         updateBlockAttributes(newImage.clientId, {
@@ -50516,7 +50555,7 @@ ${url}
         type: "snackbar"
       });
     }
-    (0, import_element113.useEffect)(() => {
+    (0, import_element114.useEffect)(() => {
       if (!linkTo) {
         __unstableMarkNextChangeAsNotPersistent();
         setAttributes({
@@ -51758,7 +51797,7 @@ ${url}
   // packages/block-library/build-module/group/edit.mjs
   var import_data41 = __toESM(require_data(), 1);
   var import_block_editor93 = __toESM(require_block_editor(), 1);
-  var import_element115 = __toESM(require_element(), 1);
+  var import_element116 = __toESM(require_element(), 1);
   var import_i18n86 = __toESM(require_i18n(), 1);
 
   // packages/block-library/build-module/group/placeholder.mjs
@@ -51767,7 +51806,7 @@ ${url}
   var import_i18n85 = __toESM(require_i18n(), 1);
   var import_blocks27 = __toESM(require_blocks(), 1);
   var import_components46 = __toESM(require_components(), 1);
-  var import_element114 = __toESM(require_element(), 1);
+  var import_element115 = __toESM(require_element(), 1);
   var import_jsx_runtime361 = __toESM(require_jsx_runtime(), 1);
   var getGroupPlaceholderIcons = (name118 = "group") => {
     const icons = {
@@ -51825,10 +51864,10 @@ ${url}
     hasInnerBlocks = false
   }) {
     const { style: style2, backgroundColor, textColor, fontSize } = attributes2;
-    const [showPlaceholder, setShowPlaceholder] = (0, import_element114.useState)(
+    const [showPlaceholder, setShowPlaceholder] = (0, import_element115.useState)(
       !hasInnerBlocks && !backgroundColor && !fontSize && !textColor && !style2 && usedLayoutType !== "flex" && usedLayoutType !== "grid"
     );
-    (0, import_element114.useEffect)(() => {
+    (0, import_element115.useEffect)(() => {
       if (!!hasInnerBlocks || !!backgroundColor || !!fontSize || !!textColor || !!style2 || usedLayoutType === "flex") {
         setShowPlaceholder(false);
       }
@@ -51850,7 +51889,7 @@ ${url}
     const blockProps = (0, import_block_editor92.useBlockProps)({
       className: "wp-block-group__placeholder"
     });
-    (0, import_element114.useEffect)(() => {
+    (0, import_element115.useEffect)(() => {
       if (variations19 && variations19.length === 1) {
         onSelect(variations19[0]);
       }
@@ -51928,7 +51967,7 @@ ${url}
     } = attributes2;
     const { type = "default" } = layout;
     const layoutSupportEnabled = themeSupportsLayout || type === "flex" || type === "grid";
-    const [dropZoneElement, setDropZoneElement] = (0, import_element115.useState)(null);
+    const [dropZoneElement, setDropZoneElement] = (0, import_element116.useState)(null);
     const blockProps = (0, import_block_editor93.useBlockProps)({ ref: setDropZoneElement });
     const [showPlaceholder, setShowPlaceholder] = useShouldShowPlaceHolder({
       attributes: attributes2,
@@ -52627,7 +52666,7 @@ ${url}
 
   // packages/block-library/build-module/heading/edit.mjs
   var import_i18n89 = __toESM(require_i18n(), 1);
-  var import_element116 = __toESM(require_element(), 1);
+  var import_element117 = __toESM(require_element(), 1);
   var import_data42 = __toESM(require_data(), 1);
   var import_block_editor96 = __toESM(require_block_editor(), 1);
 
@@ -52685,7 +52724,7 @@ ${url}
       };
     }, []);
     const { __unstableMarkNextChangeAsNotPersistent } = (0, import_data42.useDispatch)(import_block_editor96.store);
-    (0, import_element116.useEffect)(() => {
+    (0, import_element117.useEffect)(() => {
       if (!canGenerateAnchors) {
         return;
       }
@@ -53418,7 +53457,7 @@ ${url}
 
   // packages/block-library/build-module/html/edit.mjs
   var import_i18n97 = __toESM(require_i18n(), 1);
-  var import_element119 = __toESM(require_element(), 1);
+  var import_element120 = __toESM(require_element(), 1);
   var import_block_editor102 = __toESM(require_block_editor(), 1);
   var import_blocks31 = __toESM(require_blocks(), 1);
   var import_data46 = __toESM(require_data(), 1);
@@ -53428,14 +53467,14 @@ ${url}
 
   // packages/block-library/build-module/html/modal.mjs
   var import_i18n96 = __toESM(require_i18n(), 1);
-  var import_element118 = __toESM(require_element(), 1);
+  var import_element119 = __toESM(require_element(), 1);
   var import_data45 = __toESM(require_data(), 1);
   var import_components49 = __toESM(require_components(), 1);
   var import_block_editor101 = __toESM(require_block_editor(), 1);
   var import_compose23 = __toESM(require_compose(), 1);
 
   // packages/block-library/build-module/html/preview.mjs
-  var import_element117 = __toESM(require_element(), 1);
+  var import_element118 = __toESM(require_element(), 1);
   var import_block_editor100 = __toESM(require_block_editor(), 1);
   var import_components48 = __toESM(require_components(), 1);
   var import_data44 = __toESM(require_data(), 1);
@@ -53454,7 +53493,7 @@ ${url}
       (select10) => select10(import_block_editor100.store).getSettings().styles,
       []
     );
-    const styles = (0, import_element117.useMemo)(
+    const styles = (0, import_element118.useMemo)(
       () => [
         DEFAULT_STYLES,
         ...(0, import_block_editor100.transformStyles)(
@@ -53525,10 +53564,10 @@ ${js}
   var { useNativeUndo } = unlock2(import_block_editor101.privateApis);
   function HTMLEditModal({ onRequestClose, content, onUpdate }) {
     const { html, css, js } = parseContent(content);
-    const [editedHtml, setEditedHtml] = (0, import_element118.useState)(html);
-    const [editedCss, setEditedCss] = (0, import_element118.useState)(css);
-    const [editedJs, setEditedJs] = (0, import_element118.useState)(js);
-    const [isFullscreen, setIsFullscreen] = (0, import_element118.useState)(false);
+    const [editedHtml, setEditedHtml] = (0, import_element119.useState)(html);
+    const [editedCss, setEditedCss] = (0, import_element119.useState)(css);
+    const [editedJs, setEditedJs] = (0, import_element119.useState)(js);
+    const [isFullscreen, setIsFullscreen] = (0, import_element119.useState)(false);
     const nativeUndoRef = useNativeUndo();
     const isMobileViewport = (0, import_compose23.useViewportMatch)("small", "<");
     const { canUserUseUnfilteredHTML } = (0, import_data45.useSelect)((select10) => {
@@ -53727,7 +53766,7 @@ ${js}
   var import_jsx_runtime371 = __toESM(require_jsx_runtime(), 1);
   var { InnerContent } = unlock2(import_block_editor102.privateApis);
   function HTMLEdit({ clientId, attributes: attributes2 }) {
-    const [isModalOpen, setIsModalOpen] = (0, import_element119.useState)(false);
+    const [isModalOpen, setIsModalOpen] = (0, import_element120.useState)(false);
     const registry = (0, import_data46.useRegistry)();
     const { updateBlock, replaceInnerBlocks } = (0, import_data46.useDispatch)(import_block_editor102.store);
     const content = (0, import_data46.useSelect)(
@@ -53737,7 +53776,7 @@ ${js}
       },
       [clientId]
     );
-    const [hasNoRenderedSize, setHasNoRenderedSize] = (0, import_element119.useState)(false);
+    const [hasNoRenderedSize, setHasNoRenderedSize] = (0, import_element120.useState)(false);
     const resizeObserverRef = (0, import_compose24.useResizeObserver)(([entry]) => {
       const [box] = entry.borderBoxSize;
       setHasNoRenderedSize(!box.inlineSize || !box.blockSize);
@@ -53771,7 +53810,7 @@ ${nextContent}
         }
       });
     };
-    (0, import_element119.useEffect)(() => {
+    (0, import_element120.useEffect)(() => {
       if (!attributes2.content) {
         return;
       }
@@ -53936,7 +53975,7 @@ ${text}
   var import_components53 = __toESM(require_components(), 1);
   var import_block_editor104 = __toESM(require_block_editor(), 1);
   var import_blocks33 = __toESM(require_blocks(), 1);
-  var import_element122 = __toESM(require_element(), 1);
+  var import_element123 = __toESM(require_element(), 1);
   var import_primitives168 = __toESM(require_primitives(), 1);
   var import_data48 = __toESM(require_data(), 1);
   var import_core_data25 = __toESM(require_core_data(), 1);
@@ -53944,7 +53983,7 @@ ${text}
   // packages/block-library/build-module/icon/components/custom-inserter/index.mjs
   var import_i18n100 = __toESM(require_i18n(), 1);
   var import_components52 = __toESM(require_components(), 1);
-  var import_element121 = __toESM(require_element(), 1);
+  var import_element122 = __toESM(require_element(), 1);
   var import_compose26 = __toESM(require_compose(), 1);
   var import_data47 = __toESM(require_data(), 1);
   var import_core_data24 = __toESM(require_core_data(), 1);
@@ -53953,7 +53992,7 @@ ${text}
   var import_i18n99 = __toESM(require_i18n(), 1);
   var import_components51 = __toESM(require_components(), 1);
   var import_compose25 = __toESM(require_compose(), 1);
-  var import_element120 = __toESM(require_element(), 1);
+  var import_element121 = __toESM(require_element(), 1);
   var import_dom36 = __toESM(require_dom(), 1);
 
   // packages/block-library/build-module/icon/components/custom-inserter/utils.mjs
@@ -53973,8 +54012,8 @@ ${text}
   // packages/block-library/build-module/icon/components/custom-inserter/icon-grid.mjs
   var import_jsx_runtime372 = __toESM(require_jsx_runtime(), 1);
   var BATCH_SIZE = 20;
-  var IconGridItem = (0, import_element120.memo)(
-    (0, import_element120.forwardRef)(function IconGridItemContent({ icon: icon2, isSelected, onChange }, ref) {
+  var IconGridItem = (0, import_element121.memo)(
+    (0, import_element121.forwardRef)(function IconGridItemContent({ icon: icon2, isSelected, onChange }, ref) {
       return /* @__PURE__ */ (0, import_jsx_runtime372.jsxs)(
         import_components51.Button,
         {
@@ -53996,7 +54035,7 @@ ${text}
       IconGrid,
       "wp-block-icon__inserter-grid"
     );
-    const { groups, orderedIcons } = (0, import_element120.useMemo)(() => {
+    const { groups, orderedIcons } = (0, import_element121.useMemo)(() => {
       if (!icons?.length || !collections) {
         return { groups: null, orderedIcons: icons };
       }
@@ -54009,10 +54048,10 @@ ${text}
     const shownIcons = (0, import_compose25.useAsyncList)(orderedIcons, {
       step: BATCH_SIZE
     });
-    const selectedIconRef = (0, import_element120.useRef)();
+    const selectedIconRef = (0, import_element121.useRef)();
     const selectedIndex = orderedIcons?.findIndex((icon2) => icon2.name === value) ?? -1;
     const isReadyToScroll = selectedIndex >= 0 && (shownIcons.length >= selectedIndex + BATCH_SIZE || shownIcons.length === orderedIcons.length);
-    (0, import_element120.useLayoutEffect)(() => {
+    (0, import_element121.useLayoutEffect)(() => {
       const node = selectedIconRef.current;
       if (!isReadyToScroll || !node) {
         return;
@@ -54087,8 +54126,8 @@ ${text}
   // packages/block-library/build-module/icon/components/custom-inserter/index.mjs
   var import_jsx_runtime373 = __toESM(require_jsx_runtime(), 1);
   function CustomInserterModal({ onClose, value, onChange }) {
-    const [searchInput, setSearchInput] = (0, import_element121.useState)("");
-    const [currentCollection, setCurrentCollection] = (0, import_element121.useState)(null);
+    const [searchInput, setSearchInput] = (0, import_element122.useState)("");
+    const [currentCollection, setCurrentCollection] = (0, import_element122.useState)(null);
     const debouncedSetSearchInput = (0, import_compose26.useDebounce)(setSearchInput, 300);
     const collections = (0, import_data47.useSelect)(
       (select10) => select10(import_core_data24.store).getEntityRecords(
@@ -54117,7 +54156,7 @@ ${text}
       },
       [collectionSlug]
     );
-    const filteredIcons = (0, import_element121.useMemo)(() => {
+    const filteredIcons = (0, import_element122.useMemo)(() => {
       if (!icons) {
         return [];
       }
@@ -54247,8 +54286,8 @@ ${text}
       rotation,
       metadata
     } = attributes2;
-    const [isInserterOpen, setInserterOpen] = (0, import_element122.useState)(false);
-    const onChangeIcon = (0, import_element122.useCallback)(
+    const [isInserterOpen, setInserterOpen] = (0, import_element123.useState)(false);
+    const onChangeIcon = (0, import_element123.useCallback)(
       (name118) => {
         setAttributes({ icon: name118 });
         setInserterOpen(false);
@@ -55839,7 +55878,7 @@ ${text}
   var import_components57 = __toESM(require_components(), 1);
   var import_data51 = __toESM(require_data(), 1);
   var import_block_editor108 = __toESM(require_block_editor(), 1);
-  var import_element126 = __toESM(require_element(), 1);
+  var import_element127 = __toESM(require_element(), 1);
   var import_i18n103 = __toESM(require_i18n(), 1);
   var import_notices8 = __toESM(require_notices(), 1);
   var import_compose29 = __toESM(require_compose(), 1);
@@ -55851,7 +55890,7 @@ ${text}
   var import_compose27 = __toESM(require_compose(), 1);
   var import_data50 = __toESM(require_data(), 1);
   var import_block_editor107 = __toESM(require_block_editor(), 1);
-  var import_element124 = __toESM(require_element(), 1);
+  var import_element125 = __toESM(require_element(), 1);
   var import_i18n102 = __toESM(require_i18n(), 1);
   var import_url12 = __toESM(require_url(), 1);
   var import_blocks34 = __toESM(require_blocks(), 1);
@@ -55863,7 +55902,7 @@ ${text}
   var import_block_editor106 = __toESM(require_block_editor(), 1);
   var import_dom37 = __toESM(require_dom(), 1);
   var import_data49 = __toESM(require_data(), 1);
-  var import_element123 = __toESM(require_element(), 1);
+  var import_element124 = __toESM(require_element(), 1);
   function normalizeImageBlockCaption(caption) {
     if (typeof caption !== "string") {
       return "";
@@ -55981,7 +56020,7 @@ ${text}
       (select10) => select10(import_block_editor106.store).getSettings()[openMediaEditorModalKey2],
       []
     );
-    const blockAttributesRef = (0, import_element123.useRef)({
+    const blockAttributesRef = (0, import_element124.useRef)({
       id,
       url,
       alt,
@@ -55990,9 +56029,9 @@ ${text}
       linkDestination,
       href
     });
-    const mediaEditorMetadataBaselineRef = (0, import_element123.useRef)();
-    const mediaEditorMetadataSyncRequestRef = (0, import_element123.useRef)(0);
-    (0, import_element123.useEffect)(() => {
+    const mediaEditorMetadataBaselineRef = (0, import_element124.useRef)();
+    const mediaEditorMetadataSyncRequestRef = (0, import_element124.useRef)(0);
+    (0, import_element124.useEffect)(() => {
       blockAttributesRef.current = {
         id,
         url,
@@ -56003,7 +56042,7 @@ ${text}
         href
       };
     }, [alt, caption, href, id, linkDestination, sizeSlug, url]);
-    const getCachedAttachmentRecord = (0, import_element123.useCallback)(
+    const getCachedAttachmentRecord = (0, import_element124.useCallback)(
       (attachmentId) => registry.select(import_core_data26.store).getEditedEntityRecord(
         "postType",
         "attachment",
@@ -56011,7 +56050,7 @@ ${text}
       ),
       [registry]
     );
-    const resolveAttachmentRecord = (0, import_element123.useCallback)(
+    const resolveAttachmentRecord = (0, import_element124.useCallback)(
       async (attachmentId) => {
         const resolveSelect = registry.resolveSelect(import_core_data26.store);
         try {
@@ -56026,7 +56065,7 @@ ${text}
       },
       [registry]
     );
-    const resolveFreshAttachmentRecord = (0, import_element123.useCallback)(
+    const resolveFreshAttachmentRecord = (0, import_element124.useCallback)(
       async (attachmentId) => {
         const { invalidateResolution } = registry.dispatch(import_core_data26.store);
         invalidateResolution("getEntityRecord", [
@@ -56038,7 +56077,7 @@ ${text}
       },
       [registry, resolveAttachmentRecord]
     );
-    const handleMediaUpdate = (0, import_element123.useCallback)(
+    const handleMediaUpdate = (0, import_element124.useCallback)(
       async ({ id: newId, url: newUrl }, undoState) => {
         if (typeof newId !== "number") {
           return;
@@ -56116,7 +56155,7 @@ ${text}
         setAttributes
       ]
     );
-    const openImageMediaEditorModal = (0, import_element123.useCallback)(async () => {
+    const openImageMediaEditorModal = (0, import_element124.useCallback)(async () => {
       if (!id || !openMediaEditorModal) {
         return;
       }
@@ -56213,9 +56252,9 @@ ${text}
     lockTitleControls,
     lockTitleControlsMessage
   }) {
-    const [popoverAnchor, setPopoverAnchor] = (0, import_element124.useState)(null);
-    const [isAltDialogOpen, setIsAltDialogOpen] = (0, import_element124.useState)(false);
-    const [isTitleDialogOpen, setIsTitleDialogOpen] = (0, import_element124.useState)(false);
+    const [popoverAnchor, setPopoverAnchor] = (0, import_element125.useState)(null);
+    const [isAltDialogOpen, setIsAltDialogOpen] = (0, import_element125.useState)(false);
+    const [isTitleDialogOpen, setIsTitleDialogOpen] = (0, import_element125.useState)(false);
     return /* @__PURE__ */ (0, import_jsx_runtime377.jsxs)(import_jsx_runtime377.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime377.jsx)(import_components56.ToolbarItem, { ref: setPopoverAnchor, children: (toggleProps) => /* @__PURE__ */ (0, import_jsx_runtime377.jsx)(
         import_components56.DropdownMenu,
@@ -56312,7 +56351,7 @@ ${text}
                 title: value
               }),
               disabled: lockTitleControls,
-              help: lockTitleControls ? /* @__PURE__ */ (0, import_jsx_runtime377.jsx)(import_jsx_runtime377.Fragment, { children: lockTitleControlsMessage }) : (0, import_element124.createInterpolateElement)(
+              help: lockTitleControls ? /* @__PURE__ */ (0, import_jsx_runtime377.jsx)(import_jsx_runtime377.Fragment, { children: lockTitleControlsMessage }) : (0, import_element125.createInterpolateElement)(
                 (0, import_i18n102.__)(
                   "Describe the role of this image on the page. <a>(Note: many devices and browsers do not display this text.)</a>"
                 ),
@@ -56364,10 +56403,10 @@ ${text}
       metadata,
       isDecorative
     } = attributes2;
-    const [imageElement, setImageElement] = (0, import_element124.useState)();
-    const [resizeDelta, setResizeDelta] = (0, import_element124.useState)(null);
-    const [pixelSize, setPixelSize] = (0, import_element124.useState)({});
-    const [offsetTop, setOffsetTop] = (0, import_element124.useState)(0);
+    const [imageElement, setImageElement] = (0, import_element125.useState)();
+    const [resizeDelta, setResizeDelta] = (0, import_element125.useState)(null);
+    const [pixelSize, setPixelSize] = (0, import_element125.useState)({});
+    const [offsetTop, setOffsetTop] = (0, import_element125.useState)(0);
     const setResizeObserved = (0, import_compose27.useResizeObserver)(([entry]) => {
       if (!resizeDelta) {
         const [box] = entry.borderBoxSize;
@@ -56375,7 +56414,7 @@ ${text}
       }
       setOffsetTop(entry.target.offsetTop);
     });
-    const effectResizeableBoxPlacement = (0, import_element124.useCallback)(() => {
+    const effectResizeableBoxPlacement = (0, import_element125.useCallback)(() => {
       setOffsetTop(imageElement?.offsetTop ?? 0);
     }, [imageElement]);
     const setRefs = (0, import_compose27.useMergeRefs)([setImageElement, setResizeObserved]);
@@ -56430,10 +56469,10 @@ ${text}
       [clientId]
     );
     const { getBlock, getSettings: getSettings2 } = (0, import_data50.useSelect)(import_block_editor107.store);
-    const cropButtonRef = (0, import_element124.useRef)();
-    const [pendingSwapUrl, setPendingSwapUrl] = (0, import_element124.useState)();
+    const cropButtonRef = (0, import_element125.useRef)();
+    const [pendingSwapUrl, setPendingSwapUrl] = (0, import_element125.useState)();
     const isSwappingMedia = !!pendingSwapUrl;
-    const handleMediaEditorModalClose = (0, import_element124.useCallback)(
+    const handleMediaEditorModalClose = (0, import_element125.useCallback)(
       () => cropButtonRef.current?.focus(),
       []
     );
@@ -56455,8 +56494,8 @@ ${text}
     const [
       { loadedNaturalWidth, loadedNaturalHeight },
       setLoadedNaturalSize
-    ] = (0, import_element124.useState)({});
-    const [hasImageErrored, setHasImageErrored] = (0, import_element124.useState)(false);
+    ] = (0, import_element125.useState)({});
+    const [hasImageErrored, setHasImageErrored] = (0, import_element125.useState)(false);
     const hasNonContentControls = blockEditingMode === "default";
     const isContentOnlyMode = blockEditingMode === "contentOnly";
     const showDimensionsControls = allowResize && hasNonContentControls;
@@ -56465,7 +56504,7 @@ ${text}
     const imageSizeOptions = imageSizes.filter(
       ({ slug }) => image?.media_details?.sizes?.[slug]?.source_url
     ).map(({ name: name118, slug }) => ({ value: slug, label: name118 }));
-    (0, import_element124.useEffect)(() => {
+    (0, import_element125.useEffect)(() => {
       if (!id || !isSingleSelected) {
         return;
       }
@@ -56481,13 +56520,13 @@ ${text}
       __unstableMarkNextChangeAsNotPersistent
     ]);
     const canUploadExternalImage = isSingleSelected && isExternalImage(id, url) && !!getSettings2()[mediaSideloadFromUrlKey];
-    const { naturalWidth, naturalHeight } = (0, import_element124.useMemo)(() => {
+    const { naturalWidth, naturalHeight } = (0, import_element125.useMemo)(() => {
       return {
         naturalWidth: imageElement?.naturalWidth || loadedNaturalWidth || void 0,
         naturalHeight: imageElement?.naturalHeight || loadedNaturalHeight || void 0
       };
     }, [loadedNaturalWidth, loadedNaturalHeight, imageElement?.complete]);
-    (0, import_element124.useEffect)(() => {
+    (0, import_element125.useEffect)(() => {
       if (pendingSwapUrl && pendingSwapUrl === url && imageElement?.complete) {
         setPendingSwapUrl(void 0);
       }
@@ -57033,7 +57072,7 @@ ${text}
           value: title || "",
           onChange: onSetTitle,
           readOnly: lockTitleControls,
-          help: lockTitleControls ? /* @__PURE__ */ (0, import_jsx_runtime377.jsx)(import_jsx_runtime377.Fragment, { children: lockTitleControlsMessage }) : (0, import_element124.createInterpolateElement)(
+          help: lockTitleControls ? /* @__PURE__ */ (0, import_jsx_runtime377.jsx)(import_jsx_runtime377.Fragment, { children: lockTitleControlsMessage }) : (0, import_element125.createInterpolateElement)(
             (0, import_i18n102.__)(
               "Describe the role of this image on the page. <a>(Note: many devices and browsers do not display this text.)</a>"
             ),
@@ -57243,12 +57282,12 @@ ${text}
   }
 
   // packages/block-library/build-module/image/use-max-width-observer.mjs
-  var import_element125 = __toESM(require_element(), 1);
+  var import_element126 = __toESM(require_element(), 1);
   var import_compose28 = __toESM(require_compose(), 1);
   var import_jsx_runtime378 = __toESM(require_jsx_runtime(), 1);
   function useMaxWidthObserver() {
     const [contentResizeListener, { width }] = (0, import_compose28.useResizeObserver)();
-    const observerRef = (0, import_element125.useRef)();
+    const observerRef = (0, import_element126.useRef)();
     const maxWidthObserver = /* @__PURE__ */ (0, import_jsx_runtime378.jsx)(
       "div",
       {
@@ -57306,19 +57345,19 @@ ${text}
       align,
       metadata
     } = attributes2;
-    const [temporaryURL, setTemporaryURL] = (0, import_element126.useState)(attributes2.blob);
-    const containerRef = (0, import_element126.useRef)();
+    const [temporaryURL, setTemporaryURL] = (0, import_element127.useState)(attributes2.blob);
+    const containerRef = (0, import_element127.useRef)();
     const layoutType = parentLayout?.type || parentLayout?.default?.type;
     const isMaxWidthContainerWidth = !layoutType || layoutType !== "flex" && layoutType !== "grid";
     const [maxWidthObserver, maxContentWidth] = useMaxWidthObserver();
     const [placeholderResizeListener, { width: placeholderWidth }] = (0, import_compose29.useResizeObserver)();
     const isSmallContainer = placeholderWidth && placeholderWidth < 160;
-    const captionRef = (0, import_element126.useRef)();
-    (0, import_element126.useEffect)(() => {
+    const captionRef = (0, import_element127.useRef)();
+    (0, import_element127.useEffect)(() => {
       captionRef.current = caption;
     }, [caption]);
     const { __unstableMarkNextChangeAsNotPersistent, replaceBlock } = (0, import_data51.useDispatch)(import_block_editor108.store);
-    (0, import_element126.useEffect)(() => {
+    (0, import_element127.useEffect)(() => {
       if (["wide", "full"].includes(align)) {
         __unstableMarkNextChangeAsNotPersistent();
         setAttributes({
@@ -58773,7 +58812,7 @@ ${text}
   var import_core_data29 = __toESM(require_core_data(), 1);
   var import_notices9 = __toESM(require_notices(), 1);
   var import_compose31 = __toESM(require_compose(), 1);
-  var import_element127 = __toESM(require_element(), 1);
+  var import_element128 = __toESM(require_element(), 1);
 
   // packages/block-library/build-module/latest-posts/constants.mjs
   var MIN_EXCERPT_LENGTH = 10;
@@ -59343,7 +59382,7 @@ ${text}
         const needsReadMore = excerptLength < excerpt.trim().split(" ").length && post.excerpt.raw === "";
         const postExcerpt = needsReadMore ? /* @__PURE__ */ (0, import_jsx_runtime382.jsxs)(import_jsx_runtime382.Fragment, { children: [
           excerpt.trim().split(" ", excerptLength).join(" "),
-          (0, import_element127.createInterpolateElement)(
+          (0, import_element128.createInterpolateElement)(
             (0, import_i18n106.sprintf)(
               /* translators: 1: Hidden accessibility text: Post title */
               (0, import_i18n106.__)(
@@ -59808,7 +59847,7 @@ ${text}
   var import_data54 = __toESM(require_data(), 1);
   var import_i18n108 = __toESM(require_i18n(), 1);
   var import_blocks38 = __toESM(require_blocks(), 1);
-  var import_element129 = __toESM(require_element(), 1);
+  var import_element130 = __toESM(require_element(), 1);
   var import_deprecated25 = __toESM(require_deprecated(), 1);
 
   // packages/block-library/build-module/list/ordered-list-settings.mjs
@@ -59932,14 +59971,14 @@ ${text}
   var ordered_list_settings_default = OrderedListSettings;
 
   // packages/block-library/build-module/list/tag-name.mjs
-  var import_element128 = __toESM(require_element(), 1);
+  var import_element129 = __toESM(require_element(), 1);
   var import_jsx_runtime385 = __toESM(require_jsx_runtime(), 1);
   function TagName(props, ref) {
     const { ordered, ...extraProps } = props;
     const Tag = ordered ? "ol" : "ul";
     return /* @__PURE__ */ (0, import_jsx_runtime385.jsx)(Tag, { ref, ...extraProps });
   }
-  var tag_name_default = (0, import_element128.forwardRef)(TagName);
+  var tag_name_default = (0, import_element129.forwardRef)(TagName);
 
   // packages/block-library/build-module/list/edit.mjs
   var import_jsx_runtime386 = __toESM(require_jsx_runtime(), 1);
@@ -59949,7 +59988,7 @@ ${text}
   function useMigrateOnLoad(attributes2, clientId) {
     const registry = (0, import_data54.useRegistry)();
     const { updateBlockAttributes, replaceInnerBlocks, selectBlock } = (0, import_data54.useDispatch)(import_block_editor114.store);
-    (0, import_element129.useEffect)(() => {
+    (0, import_element130.useEffect)(() => {
       if (!attributes2.values) {
         return;
       }
@@ -59972,7 +60011,7 @@ ${text}
   function useOutdentList(clientId) {
     const { replaceBlocks, selectionChange } = (0, import_data54.useDispatch)(import_block_editor114.store);
     const { getBlockRootClientId, getBlockAttributes: getBlockAttributes4, getBlock } = (0, import_data54.useSelect)(import_block_editor114.store);
-    return (0, import_element129.useCallback)(() => {
+    return (0, import_element130.useCallback)(() => {
       const parentBlockId = getBlockRootClientId(clientId);
       const parentBlockAttributes = getBlockAttributes4(parentBlockId);
       const newParentBlock = (0, import_blocks38.createBlock)(
@@ -60355,15 +60394,15 @@ ${text}
   var import_i18n110 = __toESM(require_i18n(), 1);
   var import_block_editor116 = __toESM(require_block_editor(), 1);
   var import_components62 = __toESM(require_components(), 1);
-  var import_element130 = __toESM(require_element(), 1);
+  var import_element131 = __toESM(require_element(), 1);
   var import_data55 = __toESM(require_data(), 1);
   var import_compose32 = __toESM(require_compose(), 1);
   var import_jsx_runtime388 = __toESM(require_jsx_runtime(), 1);
   function MathEdit({ attributes: attributes2, setAttributes, isSelected }) {
     const { latex, mathML } = attributes2;
-    const [blockRef, setBlockRef] = (0, import_element130.useState)();
-    const [error2, setError] = (0, import_element130.useState)(null);
-    const [latexToMathML, setLatexToMathML] = (0, import_element130.useState)();
+    const [blockRef, setBlockRef] = (0, import_element131.useState)();
+    const [error2, setError] = (0, import_element131.useState)(null);
+    const [latexToMathML, setLatexToMathML] = (0, import_element131.useState)();
     const { __unstableMarkNextChangeAsNotPersistent } = (0, import_data55.useDispatch)(import_block_editor116.store);
     const renderLatest = (0, import_compose32.useEvent)((convert) => {
       if (!latex) {
@@ -60377,7 +60416,7 @@ ${text}
         setError(err.message);
       }
     });
-    (0, import_element130.useEffect)(() => {
+    (0, import_element131.useEffect)(() => {
       import("@wordpress/latex-to-mathml").then((module) => {
         setLatexToMathML(() => module.default);
         renderLatest(module.default);
@@ -62414,7 +62453,7 @@ ${text}
   // packages/block-library/build-module/media-text/edit.mjs
   var import_i18n115 = __toESM(require_i18n(), 1);
   var import_data62 = __toESM(require_data(), 1);
-  var import_element132 = __toESM(require_element(), 1);
+  var import_element133 = __toESM(require_element(), 1);
   var import_block_editor130 = __toESM(require_block_editor(), 1);
   var import_components66 = __toESM(require_components(), 1);
   var import_blob15 = __toESM(require_blob(), 1);
@@ -62428,7 +62467,7 @@ ${text}
   var import_i18n114 = __toESM(require_i18n(), 1);
   var import_compose38 = __toESM(require_compose(), 1);
   var import_data61 = __toESM(require_data(), 1);
-  var import_element131 = __toESM(require_element(), 1);
+  var import_element132 = __toESM(require_element(), 1);
   var import_blob14 = __toESM(require_blob(), 1);
   var import_notices10 = __toESM(require_notices(), 1);
 
@@ -62445,7 +62484,7 @@ ${text}
   var import_jsx_runtime395 = __toESM(require_jsx_runtime(), 1);
   var noop5 = () => {
   };
-  var ResizableBoxContainer = (0, import_element131.forwardRef)(
+  var ResizableBoxContainer = (0, import_element132.forwardRef)(
     ({ isSelected, isStackedOnMobile, ...props }, ref) => {
       const isMobile = (0, import_compose38.useViewportMatch)("small", "<");
       return /* @__PURE__ */ (0, import_jsx_runtime395.jsx)(
@@ -62624,7 +62663,7 @@ ${text}
       /* @__PURE__ */ (0, import_jsx_runtime395.jsx)(PlaceholderContainer, { ...props })
     ] });
   }
-  var media_container_default = (0, import_element131.forwardRef)(MediaContainer);
+  var media_container_default = (0, import_element132.forwardRef)(MediaContainer);
 
   // packages/block-library/build-module/media-text/edit.mjs
   var import_jsx_runtime396 = __toESM(require_jsx_runtime(), 1);
@@ -62813,13 +62852,13 @@ ${text}
         useFeaturedImage: !useFeaturedImage
       });
     };
-    const refMedia = (0, import_element132.useRef)();
+    const refMedia = (0, import_element133.useRef)();
     const imperativeFocalPointPreview = (value) => {
       const { style: style22 } = refMedia.current;
       const { x: x3, y: y2 } = value;
       style22.objectPosition = `${x3 * 100}% ${y2 * 100}%`;
     };
-    const [temporaryMediaWidth, setTemporaryMediaWidth] = (0, import_element132.useState)(null);
+    const [temporaryMediaWidth, setTemporaryMediaWidth] = (0, import_element133.useState)(null);
     const onSelectMedia = attributesFromMedia2({ attributes: attributes2, setAttributes });
     const onSetHref = (props) => {
       setAttributes(props);
@@ -63613,7 +63652,7 @@ ${text}
 
   // packages/block-library/build-module/missing/edit.mjs
   var import_i18n117 = __toESM(require_i18n(), 1);
-  var import_element133 = __toESM(require_element(), 1);
+  var import_element134 = __toESM(require_element(), 1);
   var import_components67 = __toESM(require_components(), 1);
   var import_blocks46 = __toESM(require_blocks(), 1);
   var import_data63 = __toESM(require_data(), 1);
@@ -63689,7 +63728,7 @@ ${text}
     }
     return /* @__PURE__ */ (0, import_jsx_runtime398.jsxs)("div", { ...(0, import_block_editor132.useBlockProps)({ className: "has-warning" }), children: [
       /* @__PURE__ */ (0, import_jsx_runtime398.jsx)(import_block_editor132.Warning, { actions, children: messageHTML }),
-      /* @__PURE__ */ (0, import_jsx_runtime398.jsx)(import_element133.RawHTML, { children: (0, import_dom39.safeHTML)(originalUndelimitedContent) })
+      /* @__PURE__ */ (0, import_jsx_runtime398.jsx)(import_element134.RawHTML, { children: (0, import_dom39.safeHTML)(originalUndelimitedContent) })
     ] });
   }
 
@@ -63731,10 +63770,10 @@ ${text}
   };
 
   // packages/block-library/build-module/missing/save.mjs
-  var import_element134 = __toESM(require_element(), 1);
+  var import_element135 = __toESM(require_element(), 1);
   var import_jsx_runtime399 = __toESM(require_jsx_runtime(), 1);
   function save27({ attributes: attributes2 }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime399.jsx)(import_element134.RawHTML, { children: attributes2.originalContent });
+    return /* @__PURE__ */ (0, import_jsx_runtime399.jsx)(import_element135.RawHTML, { children: attributes2.originalContent });
   }
 
   // packages/block-library/build-module/missing/index.mjs
@@ -63865,12 +63904,12 @@ ${text}
   };
 
   // packages/block-library/build-module/more/save.mjs
-  var import_element135 = __toESM(require_element(), 1);
+  var import_element136 = __toESM(require_element(), 1);
   var import_jsx_runtime401 = __toESM(require_jsx_runtime(), 1);
   function save28({ attributes: { customText, noTeaser } }) {
     const moreTag = customText ? `<!--more ${customText}-->` : "<!--more-->";
     const noTeaserTag = noTeaser ? "<!--noteaser-->" : "";
-    return /* @__PURE__ */ (0, import_jsx_runtime401.jsx)(import_element135.RawHTML, { children: [moreTag, noTeaserTag].filter(Boolean).join("\n") });
+    return /* @__PURE__ */ (0, import_jsx_runtime401.jsx)(import_element136.RawHTML, { children: [moreTag, noTeaserTag].filter(Boolean).join("\n") });
   }
 
   // packages/block-library/build-module/more/transforms.mjs
@@ -64091,7 +64130,7 @@ ${text}
   };
 
   // packages/block-library/build-module/navigation/edit/index.mjs
-  var import_element158 = __toESM(require_element(), 1);
+  var import_element159 = __toESM(require_element(), 1);
   var import_block_editor156 = __toESM(require_block_editor(), 1);
   var import_core_data54 = __toESM(require_core_data(), 1);
   var import_data92 = __toESM(require_data(), 1);
@@ -64213,7 +64252,7 @@ ${text}
   var import_components70 = __toESM(require_components(), 1);
   var import_i18n121 = __toESM(require_i18n(), 1);
   var import_a11y2 = __toESM(require_a11y(), 1);
-  var import_element137 = __toESM(require_element(), 1);
+  var import_element138 = __toESM(require_element(), 1);
   var import_core_data33 = __toESM(require_core_data(), 1);
 
   // packages/block-library/build-module/navigation/edit/placeholder/placeholder-preview.mjs
@@ -64238,7 +64277,7 @@ ${text}
   var import_components69 = __toESM(require_components(), 1);
   var import_i18n120 = __toESM(require_i18n(), 1);
   var import_html_entities3 = __toESM(require_html_entities(), 1);
-  var import_element136 = __toESM(require_element(), 1);
+  var import_element137 = __toESM(require_element(), 1);
   var import_core_data32 = __toESM(require_core_data(), 1);
   var import_jsx_runtime403 = __toESM(require_jsx_runtime(), 1);
   function buildMenuLabel(title, id, status) {
@@ -64265,7 +64304,7 @@ ${text}
     createNavigationMenuIsError
   }) {
     const createActionLabel = (0, import_i18n120.__)("Create from '%s'");
-    const [isUpdatingMenuRef, setIsUpdatingMenuRef] = (0, import_element136.useState)(false);
+    const [isUpdatingMenuRef, setIsUpdatingMenuRef] = (0, import_element137.useState)(false);
     actionLabel3 = actionLabel3 || createActionLabel;
     const { records: classicMenus } = (0, import_core_data32.useEntityRecords)("root", "menu", {
       per_page: -1,
@@ -64285,7 +64324,7 @@ ${text}
       "title",
       currentMenuId
     );
-    const menuChoices = (0, import_element136.useMemo)(() => {
+    const menuChoices = (0, import_element137.useMemo)(() => {
       return navigationMenus?.map(({ id, title, status }, index3) => {
         const label = buildMenuLabel(
           title?.rendered,
@@ -64322,7 +64361,7 @@ ${text}
     } else {
       selectorLabel = currentTitle;
     }
-    (0, import_element136.useEffect)(() => {
+    (0, import_element137.useEffect)(() => {
       if (isUpdatingMenuRef && (createNavigationMenuIsSuccess || createNavigationMenuIsError)) {
         setIsUpdatingMenuRef(false);
       }
@@ -64408,7 +64447,7 @@ ${text}
     onCreateEmpty
   }) {
     const { isResolving: isResolvingMenus, hasResolved: hasResolvedMenus } = (0, import_core_data33.useEntityRecords)("root", "menu", { per_page: -1, context: "view" });
-    (0, import_element137.useEffect)(() => {
+    (0, import_element138.useEffect)(() => {
       if (!isSelected) {
         return;
       }
@@ -64627,7 +64666,7 @@ ${text}
   var import_core_data35 = __toESM(require_core_data(), 1);
   var import_block_editor135 = __toESM(require_block_editor(), 1);
   var import_data66 = __toESM(require_data(), 1);
-  var import_element138 = __toESM(require_element(), 1);
+  var import_element139 = __toESM(require_element(), 1);
   var import_jsx_runtime407 = __toESM(require_jsx_runtime(), 1);
   function NavigationInnerBlocks({
     clientId,
@@ -64667,7 +64706,7 @@ ${text}
       "wp_navigation"
     );
     const parentOrChildHasSelection = isSelected || isImmediateParentOfSelectedBlock && !selectedBlockHasChildren;
-    const placeholder2 = (0, import_element138.useMemo)(() => /* @__PURE__ */ (0, import_jsx_runtime407.jsx)(placeholder_preview_default, {}), []);
+    const placeholder2 = (0, import_element139.useMemo)(() => /* @__PURE__ */ (0, import_jsx_runtime407.jsx)(placeholder_preview_default, {}), []);
     const hasMenuItems = !!blocks?.length;
     const showPlaceholder = !hasCustomPlaceholder && !hasMenuItems && !isSelected;
     const innerBlocksProps = (0, import_block_editor135.useInnerBlocksProps)(
@@ -64724,7 +64763,7 @@ ${text}
   var import_components73 = __toESM(require_components(), 1);
   var import_core_data37 = __toESM(require_core_data(), 1);
   var import_data67 = __toESM(require_data(), 1);
-  var import_element139 = __toESM(require_element(), 1);
+  var import_element140 = __toESM(require_element(), 1);
 
   // packages/block-library/build-module/navigation/edit/are-blocks-dirty.mjs
   function areBlocksDirty(originalBlocks, blocks) {
@@ -64766,8 +64805,8 @@ ${text}
     createNavigationMenu,
     hasSelection
   }) {
-    const originalBlocksRef = (0, import_element139.useRef)();
-    (0, import_element139.useEffect)(() => {
+    const originalBlocksRef = (0, import_element140.useRef)();
+    (0, import_element140.useEffect)(() => {
       if (!originalBlocksRef?.current) {
         originalBlocksRef.current = blocks;
       }
@@ -64776,7 +64815,7 @@ ${text}
       originalBlocksRef?.current,
       blocks
     );
-    const isDisabled = (0, import_element139.useContext)(import_components73.Disabled.Context);
+    const isDisabled = (0, import_element140.useContext)(import_components73.Disabled.Context);
     const innerBlocksProps = (0, import_block_editor136.useInnerBlocksProps)(
       {
         className: "wp-block-navigation__container"
@@ -64803,7 +64842,7 @@ ${text}
       },
       [isDisabled]
     );
-    (0, import_element139.useEffect)(() => {
+    (0, import_element140.useEffect)(() => {
       if (isDisabled || isSaving || !hasResolvedAllNavigationMenus || !hasSelection || !innerBlocksAreDirty) {
         return;
       }
@@ -64825,11 +64864,11 @@ ${text}
   var import_components74 = __toESM(require_components(), 1);
   var import_core_data38 = __toESM(require_core_data(), 1);
   var import_data68 = __toESM(require_data(), 1);
-  var import_element140 = __toESM(require_element(), 1);
+  var import_element141 = __toESM(require_element(), 1);
   var import_i18n124 = __toESM(require_i18n(), 1);
   var import_jsx_runtime410 = __toESM(require_jsx_runtime(), 1);
   function NavigationMenuDeleteControl({ onDelete }) {
-    const [isConfirmDialogVisible, setIsConfirmDialogVisible] = (0, import_element140.useState)(false);
+    const [isConfirmDialogVisible, setIsConfirmDialogVisible] = (0, import_element141.useState)(false);
     const id = (0, import_core_data38.useEntityId)("postType", "wp_navigation");
     const { deleteEntityRecord } = (0, import_data68.useDispatch)(import_core_data38.store);
     return /* @__PURE__ */ (0, import_jsx_runtime410.jsxs)(import_jsx_runtime410.Fragment, { children: [
@@ -64870,13 +64909,13 @@ ${text}
   }
 
   // packages/block-library/build-module/navigation/edit/use-navigation-notice.mjs
-  var import_element141 = __toESM(require_element(), 1);
+  var import_element142 = __toESM(require_element(), 1);
   var import_data69 = __toESM(require_data(), 1);
   var import_notices12 = __toESM(require_notices(), 1);
   function useNavigationNotice({ name: name118, message = "" } = {}) {
-    const noticeRef = (0, import_element141.useRef)();
+    const noticeRef = (0, import_element142.useRef)();
     const { createWarningNotice, removeNotice } = (0, import_data69.useDispatch)(import_notices12.store);
-    const showNotice = (0, import_element141.useCallback)(
+    const showNotice = (0, import_element142.useCallback)(
       (customMsg) => {
         if (noticeRef.current) {
           return;
@@ -64889,7 +64928,7 @@ ${text}
       },
       [noticeRef, createWarningNotice, message, name118]
     );
-    const hideNotice = (0, import_element141.useCallback)(() => {
+    const hideNotice = (0, import_element142.useCallback)(() => {
       if (!noticeRef.current) {
         return;
       }
@@ -64969,10 +65008,10 @@ ${text}
   // packages/block-library/build-module/navigation/edit/overlay-panel.mjs
   var import_components82 = __toESM(require_components(), 1);
   var import_i18n133 = __toESM(require_i18n(), 1);
-  var import_element146 = __toESM(require_element(), 1);
+  var import_element147 = __toESM(require_element(), 1);
 
   // packages/block-library/build-module/navigation/edit/overlay-template-part-selector.mjs
-  var import_element144 = __toESM(require_element(), 1);
+  var import_element145 = __toESM(require_element(), 1);
   var import_compose39 = __toESM(require_compose(), 1);
   var import_core_data40 = __toESM(require_core_data(), 1);
   var import_data71 = __toESM(require_data(), 1);
@@ -64982,7 +65021,7 @@ ${text}
   var import_notices13 = __toESM(require_notices(), 1);
 
   // packages/block-library/build-module/navigation/edit/use-create-overlay.mjs
-  var import_element142 = __toESM(require_element(), 1);
+  var import_element143 = __toESM(require_element(), 1);
   var import_data70 = __toESM(require_data(), 1);
   var import_core_data39 = __toESM(require_core_data(), 1);
   var import_block_editor137 = __toESM(require_block_editor(), 1);
@@ -65084,7 +65123,7 @@ ${text}
       ),
       []
     );
-    const createOverlayTemplatePart = (0, import_element142.useCallback)(async () => {
+    const createOverlayTemplatePart = (0, import_element143.useCallback)(async () => {
       const templatePartsWithTitles = overlayTemplateParts.filter(
         (templatePart2) => templatePart2.title?.rendered
       );
@@ -65121,10 +65160,10 @@ ${text}
   // packages/block-library/build-module/navigation/edit/deleted-overlay-warning.mjs
   var import_components76 = __toESM(require_components(), 1);
   var import_i18n127 = __toESM(require_i18n(), 1);
-  var import_element143 = __toESM(require_element(), 1);
+  var import_element144 = __toESM(require_element(), 1);
   var import_jsx_runtime412 = __toESM(require_jsx_runtime(), 1);
   function DeletedOverlayWarning({ onClear, onCreate, isCreating = false }) {
-    const message = (0, import_element143.createInterpolateElement)(
+    const message = (0, import_element144.createInterpolateElement)(
       (0, import_i18n127.__)(
         "The selected overlay template part is missing or has been deleted. <clearButton>Reset to default overlay</clearButton> or <createButton>create a new overlay</createButton>."
       ),
@@ -65190,10 +65229,10 @@ ${text}
       (select10) => select10(import_core_data40.store).getCurrentTheme()?.stylesheet,
       []
     );
-    const [localIsCreating, setLocalIsCreating] = (0, import_element144.useState)(false);
+    const [localIsCreating, setLocalIsCreating] = (0, import_element145.useState)(false);
     const isCreating = isCreatingOverlay !== void 0 ? isCreatingOverlay : localIsCreating;
     const setIsCreating = setIsCreatingOverlay !== void 0 ? setIsCreatingOverlay : setLocalIsCreating;
-    const overlayTemplateParts = (0, import_element144.useMemo)(() => {
+    const overlayTemplateParts = (0, import_element145.useMemo)(() => {
       if (!templateParts) {
         return [];
       }
@@ -65202,7 +65241,7 @@ ${text}
       );
     }, [templateParts]);
     const createOverlayTemplatePart = useCreateOverlayTemplatePart(overlayTemplateParts);
-    const selectedTemplatePart = (0, import_element144.useMemo)(() => {
+    const selectedTemplatePart = (0, import_element145.useMemo)(() => {
       if (!overlay || !overlayTemplateParts) {
         return null;
       }
@@ -65210,7 +65249,7 @@ ${text}
         (templatePart) => templatePart.slug === overlay
       );
     }, [overlay, overlayTemplateParts]);
-    const options2 = (0, import_element144.useMemo)(() => {
+    const options2 = (0, import_element145.useMemo)(() => {
       const baseOptions = [
         {
           label: (0, import_i18n128.__)("Default"),
@@ -65267,7 +65306,7 @@ ${text}
       }
       onNavigateToEntityRecord(params);
     };
-    const handleCreateOverlay = (0, import_element144.useCallback)(async () => {
+    const handleCreateOverlay = (0, import_element145.useCallback)(async () => {
       try {
         setIsCreating(true);
         const templatePart = await createOverlayTemplatePart();
@@ -65305,20 +65344,20 @@ ${text}
       setIsCreating,
       overlayMenu
     ]);
-    const handleClearOverlay = (0, import_element144.useCallback)(() => {
+    const handleClearOverlay = (0, import_element145.useCallback)(() => {
       setAttributes({ overlay: void 0 });
     }, [setAttributes]);
     const isCreateButtonDisabled = isResolving || isCreating;
-    const isOverlayMissing = (0, import_element144.useMemo)(() => {
+    const isOverlayMissing = (0, import_element145.useMemo)(() => {
       return overlay && hasResolved && !isResolving && !selectedTemplatePart;
     }, [overlay, hasResolved, isResolving, selectedTemplatePart]);
-    const helpText = (0, import_element144.useMemo)(() => {
+    const helpText = (0, import_element145.useMemo)(() => {
       if (overlayTemplateParts.length === 0 && hasResolved) {
         return (0, import_i18n128.__)("No overlays found.");
       }
       return (0, import_i18n128.__)("Select an overlay for navigation.");
     }, [overlayTemplateParts.length, hasResolved]);
-    const editButtonLabel = (0, import_element144.useMemo)(() => {
+    const editButtonLabel = (0, import_element145.useMemo)(() => {
       return selectedTemplatePart ? (0, import_i18n128.sprintf)(
         /* translators: %s: Overlay title. */
         (0, import_i18n128.__)("Edit overlay: %s"),
@@ -65564,14 +65603,14 @@ ${text}
   // packages/block-library/build-module/navigation/edit/overlay-preview.mjs
   var import_data72 = __toESM(require_data(), 1);
   var import_core_data41 = __toESM(require_core_data(), 1);
-  var import_element145 = __toESM(require_element(), 1);
+  var import_element146 = __toESM(require_element(), 1);
   var import_blocks51 = __toESM(require_blocks(), 1);
   var import_components81 = __toESM(require_components(), 1);
   var import_i18n132 = __toESM(require_i18n(), 1);
   var import_block_editor138 = __toESM(require_block_editor(), 1);
   var import_jsx_runtime417 = __toESM(require_jsx_runtime(), 1);
   function OverlayPreview({ overlay, currentTheme }) {
-    const templatePartId = (0, import_element145.useMemo)(() => {
+    const templatePartId = (0, import_element146.useMemo)(() => {
       if (!overlay || !currentTheme) {
         return null;
       }
@@ -65606,7 +65645,7 @@ ${text}
       },
       [templatePartId]
     );
-    const blocks = (0, import_element145.useMemo)(() => {
+    const blocks = (0, import_element146.useMemo)(() => {
       if (!templatePartId) {
         return null;
       }
@@ -65665,7 +65704,7 @@ ${text}
     currentTheme,
     hasOverlays
   }) {
-    const [isCreatingOverlay, setIsCreatingOverlay] = (0, import_element146.useState)(false);
+    const [isCreatingOverlay, setIsCreatingOverlay] = (0, import_element147.useState)(false);
     return /* @__PURE__ */ (0, import_jsx_runtime418.jsx)(import_components82.PanelBody, { title: (0, import_i18n133.__)("Overlay"), initialOpen: true, children: /* @__PURE__ */ (0, import_jsx_runtime418.jsxs)(import_components82.__experimentalVStack, { spacing: 4, children: [
       /* @__PURE__ */ (0, import_jsx_runtime418.jsx)(
         OverlayVisibilityControl,
@@ -65711,7 +65750,7 @@ ${text}
   // packages/block-library/build-module/navigation/edit/use-convert-classic-menu-to-block-menu.mjs
   var import_data74 = __toESM(require_data(), 1);
   var import_core_data43 = __toESM(require_core_data(), 1);
-  var import_element148 = __toESM(require_element(), 1);
+  var import_element149 = __toESM(require_element(), 1);
   var import_i18n134 = __toESM(require_i18n(), 1);
 
   // packages/block-library/build-module/navigation/menu-items-to-blocks.mjs
@@ -65719,7 +65758,7 @@ ${text}
   var import_hooks37 = __toESM(require_hooks(), 1);
 
   // packages/block-library/build-module/navigation-link/shared/use-entity-binding.mjs
-  var import_element147 = __toESM(require_element(), 1);
+  var import_element148 = __toESM(require_element(), 1);
   var import_block_editor139 = __toESM(require_block_editor(), 1);
   var import_data73 = __toESM(require_data(), 1);
   var import_core_data42 = __toESM(require_core_data(), 1);
@@ -65781,12 +65820,12 @@ ${text}
       },
       [kind, type, id, hasCorrectBinding, blockEditingMode]
     );
-    const clearBinding = (0, import_element147.useCallback)(() => {
+    const clearBinding = (0, import_element148.useCallback)(() => {
       if (hasUrlBinding) {
         updateBlockBindings({ url: void 0 });
       }
     }, [updateBlockBindings, hasUrlBinding]);
-    const createBinding = (0, import_element147.useCallback)(
+    const createBinding = (0, import_element148.useCallback)(
       (updatedAttributes) => {
         const kindToUse = updatedAttributes?.kind ?? kind;
         if (!kindToUse) {
@@ -65952,9 +65991,9 @@ ${text}
   function useConvertClassicToBlockMenu(createNavigationMenu, { throwOnError = false } = {}) {
     const registry = (0, import_data74.useRegistry)();
     const { editEntityRecord } = (0, import_data74.useDispatch)(import_core_data43.store);
-    const [status, setStatus] = (0, import_element148.useState)(CLASSIC_MENU_CONVERSION_IDLE);
-    const [error2, setError] = (0, import_element148.useState)(null);
-    const convertClassicMenuToBlockMenu = (0, import_element148.useCallback)(
+    const [status, setStatus] = (0, import_element149.useState)(CLASSIC_MENU_CONVERSION_IDLE);
+    const [error2, setError] = (0, import_element149.useState)(null);
+    const convertClassicMenuToBlockMenu = (0, import_element149.useCallback)(
       async (menuId, menuName, postStatus = "publish") => {
         let navigationMenu;
         let classicMenuItems;
@@ -66017,7 +66056,7 @@ ${text}
       },
       [createNavigationMenu, editEntityRecord, registry]
     );
-    const convert = (0, import_element148.useCallback)(
+    const convert = (0, import_element149.useCallback)(
       async (menuId, menuName, postStatus) => {
         if (classicMenuBeingConvertedId === menuId) {
           return;
@@ -66070,13 +66109,13 @@ ${text}
   var import_blocks53 = __toESM(require_blocks(), 1);
   var import_core_data46 = __toESM(require_core_data(), 1);
   var import_data77 = __toESM(require_data(), 1);
-  var import_element150 = __toESM(require_element(), 1);
+  var import_element151 = __toESM(require_element(), 1);
 
   // packages/block-library/build-module/navigation/edit/use-generate-default-navigation-title.mjs
   var import_components83 = __toESM(require_components(), 1);
   var import_core_data45 = __toESM(require_core_data(), 1);
   var import_data76 = __toESM(require_data(), 1);
-  var import_element149 = __toESM(require_element(), 1);
+  var import_element150 = __toESM(require_element(), 1);
   var import_i18n135 = __toESM(require_i18n(), 1);
 
   // packages/block-library/build-module/navigation/use-template-part-area-label.mjs
@@ -66157,10 +66196,10 @@ ${text}
     { per_page: -1, status: "publish" }
   ];
   function useGenerateDefaultNavigationTitle(clientId) {
-    const isDisabled = (0, import_element149.useContext)(import_components83.Disabled.Context);
+    const isDisabled = (0, import_element150.useContext)(import_components83.Disabled.Context);
     const area = useTemplatePartAreaLabel(isDisabled ? void 0 : clientId);
     const registry = (0, import_data76.useRegistry)();
-    return (0, import_element149.useCallback)(async () => {
+    return (0, import_element150.useCallback)(async () => {
       if (isDisabled) {
         return "";
       }
@@ -66195,12 +66234,12 @@ ${text}
   var CREATE_NAVIGATION_MENU_PENDING = "pending";
   var CREATE_NAVIGATION_MENU_IDLE = "idle";
   function useCreateNavigationMenu(clientId) {
-    const [status, setStatus] = (0, import_element150.useState)(CREATE_NAVIGATION_MENU_IDLE);
-    const [value, setValue] = (0, import_element150.useState)(null);
-    const [error2, setError] = (0, import_element150.useState)(null);
+    const [status, setStatus] = (0, import_element151.useState)(CREATE_NAVIGATION_MENU_IDLE);
+    const [value, setValue] = (0, import_element151.useState)(null);
+    const [error2, setError] = (0, import_element151.useState)(null);
     const { saveEntityRecord, editEntityRecord } = (0, import_data77.useDispatch)(import_core_data46.store);
     const generateDefaultTitle = useGenerateDefaultNavigationTitle(clientId);
-    const create5 = (0, import_element150.useCallback)(
+    const create5 = (0, import_element151.useCallback)(
       async (title = null, blocks = [], postStatus) => {
         if (title && typeof title !== "string") {
           setError(
@@ -66322,21 +66361,21 @@ ${text}
   var import_components92 = __toESM(require_components(), 1);
   var import_data90 = __toESM(require_data(), 1);
   var import_i18n148 = __toESM(require_i18n(), 1);
-  var import_element157 = __toESM(require_element(), 1);
+  var import_element158 = __toESM(require_element(), 1);
 
   // packages/block-library/build-module/navigation/edit/deleted-navigation-warning.mjs
   var import_block_editor142 = __toESM(require_block_editor(), 1);
   var import_components85 = __toESM(require_components(), 1);
   var import_i18n137 = __toESM(require_i18n(), 1);
-  var import_element151 = __toESM(require_element(), 1);
+  var import_element152 = __toESM(require_element(), 1);
   var import_jsx_runtime420 = __toESM(require_jsx_runtime(), 1);
   function DeletedNavigationWarning({ onCreateNew, isNotice = false }) {
-    const [isButtonDisabled, setIsButtonDisabled] = (0, import_element151.useState)(false);
+    const [isButtonDisabled, setIsButtonDisabled] = (0, import_element152.useState)(false);
     const handleButtonClick = () => {
       setIsButtonDisabled(true);
       onCreateNew();
     };
-    const message = (0, import_element151.createInterpolateElement)(
+    const message = (0, import_element152.createInterpolateElement)(
       (0, import_i18n137.__)(
         "Navigation Menu has been deleted or is unavailable. <button>Create a new Menu?</button>"
       ),
@@ -66585,7 +66624,7 @@ ${text}
   var import_core_data51 = __toESM(require_core_data(), 1);
 
   // packages/block-library/build-module/navigation-link/shared/use-handle-link-change.mjs
-  var import_element152 = __toESM(require_element(), 1);
+  var import_element153 = __toESM(require_element(), 1);
   var import_data80 = __toESM(require_data(), 1);
   var import_block_editor144 = __toESM(require_block_editor(), 1);
   var import_dom40 = __toESM(require_dom(), 1);
@@ -66720,7 +66759,7 @@ ${text}
       clientId,
       attributes: attributes2
     });
-    return (0, import_element152.useCallback)(
+    return (0, import_element153.useCallback)(
       (updatedLink) => {
         if (!updatedLink) {
           return;
@@ -66781,7 +66820,7 @@ ${text}
   var import_components89 = __toESM(require_components(), 1);
   var import_i18n142 = __toESM(require_i18n(), 1);
   var import_block_editor146 = __toESM(require_block_editor(), 1);
-  var import_element154 = __toESM(require_element(), 1);
+  var import_element155 = __toESM(require_element(), 1);
   var import_core_data48 = __toESM(require_core_data(), 1);
   var import_data83 = __toESM(require_data(), 1);
   var import_compose41 = __toESM(require_compose(), 1);
@@ -66794,7 +66833,7 @@ ${text}
   var import_core_data47 = __toESM(require_core_data(), 1);
   var import_notices14 = __toESM(require_notices(), 1);
   var import_html_entities5 = __toESM(require_html_entities(), 1);
-  var import_element153 = __toESM(require_element(), 1);
+  var import_element154 = __toESM(require_element(), 1);
 
   // packages/block-library/build-module/navigation-link/link-ui/dialog-wrapper.mjs
   var import_components87 = __toESM(require_components(), 1);
@@ -66856,8 +66895,8 @@ ${text}
     onPageCreated,
     initialTitle = ""
   }) {
-    const [title, setTitle] = (0, import_element153.useState)(initialTitle);
-    const [shouldPublish, setShouldPublish] = (0, import_element153.useState)(true);
+    const [title, setTitle] = (0, import_element154.useState)(initialTitle);
+    const [shouldPublish, setShouldPublish] = (0, import_element154.useState)(true);
     const isTitleValid = title.trim().length > 0;
     const { lastError, isSaving } = (0, import_data81.useSelect)(
       (select10) => ({
@@ -67066,23 +67105,23 @@ ${text}
     });
     const { clientId } = props;
     const postType = type || "page";
-    const [addingBlock, setAddingBlock] = (0, import_element154.useState)(false);
-    const [addingPage, setAddingPage] = (0, import_element154.useState)(false);
-    const [shouldFocusPane, setShouldFocusPane] = (0, import_element154.useState)(null);
-    const [initialSearchValue, setInitialSearchValue] = (0, import_element154.useState)("");
-    const searchInputValueRef = (0, import_element154.useRef)("");
+    const [addingBlock, setAddingBlock] = (0, import_element155.useState)(false);
+    const [addingPage, setAddingPage] = (0, import_element155.useState)(false);
+    const [shouldFocusPane, setShouldFocusPane] = (0, import_element155.useState)(null);
+    const [initialSearchValue, setInitialSearchValue] = (0, import_element155.useState)("");
+    const searchInputValueRef = (0, import_element155.useRef)("");
     const updateSearchValue = (value) => {
       searchInputValueRef.current = value;
       setInitialSearchValue(value);
     };
-    const linkControlWrapperRef = (0, import_element154.useRef)();
-    const addPageButtonRef = (0, import_element154.useRef)();
-    const addBlockButtonRef = (0, import_element154.useRef)();
+    const linkControlWrapperRef = (0, import_element155.useRef)();
+    const addPageButtonRef = (0, import_element155.useRef)();
+    const addBlockButtonRef = (0, import_element155.useRef)();
     const { isBoundEntityAvailable } = useEntityBinding({
       clientId,
       attributes: props.link
     });
-    const link = (0, import_element154.useMemo)(
+    const link = (0, import_element155.useMemo)(
       () => ({
         url,
         opensInNewTab,
@@ -67120,7 +67159,7 @@ ${text}
       LinkUI,
       "link-ui-link-control__description"
     );
-    (0, import_element154.useEffect)(() => {
+    (0, import_element155.useEffect)(() => {
       if (shouldFocusPane && linkControlWrapperRef.current) {
         if (shouldFocusPane?.current) {
           shouldFocusPane.current.focus();
@@ -67261,7 +67300,7 @@ ${text}
       }
     );
   }
-  var LinkUI = (0, import_element154.forwardRef)(UnforwardedLinkUI);
+  var LinkUI = (0, import_element155.forwardRef)(UnforwardedLinkUI);
   var LinkUITools = ({
     addPageButtonRef,
     addBlockButtonRef,
@@ -67845,10 +67884,10 @@ ${text}
   }
 
   // packages/block-library/build-module/navigation-link/shared/use-is-dragging-within.mjs
-  var import_element155 = __toESM(require_element(), 1);
+  var import_element156 = __toESM(require_element(), 1);
   var useIsDraggingWithin = (elementRef) => {
-    const [isDraggingWithin, setIsDraggingWithin] = (0, import_element155.useState)(false);
-    (0, import_element155.useEffect)(() => {
+    const [isDraggingWithin, setIsDraggingWithin] = (0, import_element156.useState)(false);
+    (0, import_element156.useEffect)(() => {
       const { ownerDocument: ownerDocument2 } = elementRef.current;
       function handleDragStart(event) {
         handleDragEnter(event);
@@ -67890,7 +67929,7 @@ ${text}
   // packages/block-library/build-module/navigation-link/shared/use-block-suggestions.mjs
   var import_i18n146 = __toESM(require_i18n(), 1);
   var import_a11y3 = __toESM(require_a11y(), 1);
-  var import_element156 = __toESM(require_element(), 1);
+  var import_element157 = __toESM(require_element(), 1);
   var import_data88 = __toESM(require_data(), 1);
   var import_blocks55 = __toESM(require_blocks(), 1);
   var import_block_editor151 = __toESM(require_block_editor(), 1);
@@ -67924,7 +67963,7 @@ ${text}
         blockItemId: item.id,
         type: BLOCK_SUGGESTION_TYPE,
         title: item.title,
-        icon: (0, import_element156.createElement)(import_block_editor151.BlockIcon, { icon: item.icon }),
+        icon: (0, import_element157.createElement)(import_block_editor151.BlockIcon, { icon: item.icon }),
         typeLabel: (0, import_i18n146.__)("Block")
       };
       if (normalizeString2(item.title).startsWith(search)) {
@@ -67949,7 +67988,7 @@ ${text}
       getInserterItems
     } = (0, import_data88.useSelect)(import_block_editor151.store);
     const { insertBlock, replaceBlock } = (0, import_data88.useDispatch)(import_block_editor151.store);
-    const transformSuggestions = (0, import_element156.useCallback)(
+    const transformSuggestions = (0, import_element157.useCallback)(
       (suggestions, { isInitialSuggestions, searchTerm }) => {
         if (isInitialSuggestions || allowedBlockNames?.length === 0) {
           return suggestions;
@@ -68201,7 +68240,7 @@ ${text}
       isManageMenusButtonDisabled,
       blockEditingMode
     } = props;
-    const { isSelectionWithinCurrentSection } = (0, import_element157.useContext)(PrivateBlockContext);
+    const { isSelectionWithinCurrentSection } = (0, import_element158.useContext)(PrivateBlockContext);
     const blockTitle = useBlockDisplayTitle2({
       clientId,
       context: "list-view"
@@ -68351,7 +68390,7 @@ ${text}
   function NavigationAddPageButton({ clientId }) {
     const { insertBlock } = (0, import_data92.useDispatch)(import_block_editor156.store);
     const { getBlockCount } = (0, import_data92.useSelect)(import_block_editor156.store);
-    const onAddPage = (0, import_element158.useCallback)(() => {
+    const onAddPage = (0, import_element159.useCallback)(() => {
       const blockCount = getBlockCount(clientId);
       const newBlock = (0, import_blocks56.createBlock)(DEFAULT_BLOCK5.name, {
         kind: DEFAULT_BLOCK5.attributes.kind,
@@ -68382,15 +68421,15 @@ ${text}
     navRef,
     hasCustomOverlay
   }) {
-    const [detectedBackgroundColor, setDetectedBackgroundColor] = (0, import_element158.useState)();
-    const [detectedColor, setDetectedColor] = (0, import_element158.useState)();
+    const [detectedBackgroundColor, setDetectedBackgroundColor] = (0, import_element159.useState)();
+    const [detectedColor, setDetectedColor] = (0, import_element159.useState)();
     const [
       detectedOverlayBackgroundColor,
       setDetectedOverlayBackgroundColor
-    ] = (0, import_element158.useState)();
-    const [detectedOverlayColor, setDetectedOverlayColor] = (0, import_element158.useState)();
+    ] = (0, import_element159.useState)();
+    const [detectedOverlayColor, setDetectedOverlayColor] = (0, import_element159.useState)();
     const isWithinOverlay = (0, import_data92.useSelect)(() => isWithinNavigationOverlay(), []);
-    (0, import_element158.useEffect)(() => {
+    (0, import_element159.useEffect)(() => {
       detectColors(
         navRef.current,
         setDetectedColor,
@@ -68518,7 +68557,7 @@ ${text}
       layout: attributes2.layout,
       style: attributes2.style
     });
-    const setRef = (0, import_element158.useCallback)(
+    const setRef = (0, import_element159.useCallback)(
       (postId) => {
         setAttributes({ ref: postId });
       },
@@ -68591,7 +68630,7 @@ ${text}
       selectBlock,
       __unstableMarkNextChangeAsNotPersistent
     } = (0, import_data92.useDispatch)(import_block_editor156.store);
-    (0, import_element158.useEffect)(() => {
+    (0, import_element159.useEffect)(() => {
       if (orientation === "horizontal" && submenuVisibility === "always") {
         __unstableMarkNextChangeAsNotPersistent();
         setAttributes({
@@ -68605,7 +68644,7 @@ ${text}
       setAttributes,
       __unstableMarkNextChangeAsNotPersistent
     ]);
-    const hasPageListWithSubmenuRef = (0, import_element158.useRef)(false);
+    const hasPageListWithSubmenuRef = (0, import_element159.useRef)(false);
     const hasSubmenus = (0, import_data92.useSelect)(
       (select10) => {
         const hasNavigationSubmenu = innerBlocks.some(
@@ -68644,8 +68683,8 @@ ${text}
     const hasOverlays = overlayTemplateParts?.some(
       (templatePart) => templatePart.area === NAVIGATION_OVERLAY_TEMPLATE_PART_AREA
     ) ?? false;
-    const [isResponsiveMenuOpen, setResponsiveMenuVisibility] = (0, import_element158.useState)(false);
-    const [overlayMenuPreview, setOverlayMenuPreview] = (0, import_element158.useState)(false);
+    const [isResponsiveMenuOpen, setResponsiveMenuVisibility] = (0, import_element159.useState)(false);
+    const [overlayMenuPreview, setOverlayMenuPreview] = (0, import_element159.useState)(false);
     const {
       hasResolvedNavigationMenus,
       isNavigationMenuResolved,
@@ -68665,7 +68704,7 @@ ${text}
       error: classicMenuConversionError
     } = use_convert_classic_menu_to_block_menu_default(createNavigationMenu);
     const isConvertingClassicMenu = classicMenuConversionStatus === CLASSIC_MENU_CONVERSION_PENDING;
-    const handleUpdateMenu = (0, import_element158.useCallback)(
+    const handleUpdateMenu = (0, import_element159.useCallback)(
       (menuId, options2 = { focusNavigationBlock: false }) => {
         const { focusNavigationBlock } = options2;
         setRef(menuId);
@@ -68679,7 +68718,7 @@ ${text}
     const hasUnsavedBlocks = hasUncontrolledInnerBlocks && !isEntityAvailable;
     const { getNavigationFallbackId } = unlock2((0, import_data92.useSelect)(import_core_data54.store));
     const navigationFallbackId = !(ref || hasUnsavedBlocks) ? getNavigationFallbackId() : null;
-    (0, import_element158.useEffect)(() => {
+    (0, import_element159.useEffect)(() => {
       if (ref || hasUnsavedBlocks || !navigationFallbackId) {
         return;
       }
@@ -68692,7 +68731,7 @@ ${text}
       navigationFallbackId,
       __unstableMarkNextChangeAsNotPersistent
     ]);
-    const navRef = (0, import_element158.useRef)();
+    const navRef = (0, import_element159.useRef)();
     const isWithinOverlay = (0, import_data92.useSelect)(() => isWithinNavigationOverlay(), []);
     const TagName2 = isWithinOverlay ? "div" : "nav";
     const isPlaceholder = !ref && !isCreatingNavigationMenu && !isConvertingClassicMenu && hasResolvedNavigationMenus && classicMenus?.length === 0 && !hasUncontrolledInnerBlocks;
@@ -68704,8 +68743,8 @@ ${text}
       ),
       [clientId]
     );
-    const hasSetOverlayDefault = (0, import_element158.useRef)(false);
-    (0, import_element158.useEffect)(() => {
+    const hasSetOverlayDefault = (0, import_element159.useRef)(false);
+    (0, import_element159.useEffect)(() => {
       if (!isWithinOverlay) {
         return;
       }
@@ -68768,7 +68807,7 @@ ${text}
     const onSelectNavigationMenu = (menuId) => {
       handleUpdateMenu(menuId);
     };
-    (0, import_element158.useEffect)(() => {
+    (0, import_element159.useEffect)(() => {
       hideNavigationMenuStatusNotice();
       if (isCreatingNavigationMenu) {
         (0, import_a11y4.speak)((0, import_i18n150.__)(`Creating Navigation Menu.`));
@@ -68797,7 +68836,7 @@ ${text}
       hideNavigationMenuStatusNotice,
       showNavigationMenuStatusNotice
     ]);
-    (0, import_element158.useEffect)(() => {
+    (0, import_element159.useEffect)(() => {
       hideClassicMenuConversionNotice();
       if (classicMenuConversionStatus === CLASSIC_MENU_CONVERSION_PENDING) {
         (0, import_a11y4.speak)((0, import_i18n150.__)("Classic menu importing."));
@@ -68823,7 +68862,7 @@ ${text}
       createNavigationMenuPost?.id,
       handleUpdateMenu
     ]);
-    (0, import_element158.useEffect)(() => {
+    (0, import_element159.useEffect)(() => {
       if (!isSelected && !isInnerBlockSelected) {
         hideNavigationMenuPermissionsNotice();
       }
@@ -68863,8 +68902,8 @@ ${text}
     const submenuAccessibilityNotice = !showSubmenuIcon && submenuVisibility !== "click" && submenuVisibility !== "always" ? (0, import_i18n150.__)(
       'The current menu options offer reduced accessibility for users and are not recommended. Enabling either "Open on Click" or "Show arrow" offers enhanced accessibility by allowing keyboard users to browse submenus selectively.'
     ) : "";
-    const isFirstRender = (0, import_element158.useRef)(true);
-    (0, import_element158.useEffect)(() => {
+    const isFirstRender = (0, import_element159.useRef)(true);
+    (0, import_element159.useEffect)(() => {
       if (!isFirstRender.current && submenuAccessibilityNotice) {
         (0, import_a11y4.speak)(submenuAccessibilityNotice);
       }
@@ -70109,7 +70148,7 @@ ${text}
   var import_i18n152 = __toESM(require_i18n(), 1);
   var import_block_editor160 = __toESM(require_block_editor(), 1);
   var import_url19 = __toESM(require_url(), 1);
-  var import_element159 = __toESM(require_element(), 1);
+  var import_element160 = __toESM(require_element(), 1);
   var import_compose44 = __toESM(require_compose(), 1);
   var import_jsx_runtime437 = __toESM(require_jsx_runtime(), 1);
   var DEFAULT_BLOCK6 = { name: "core/navigation-link" };
@@ -70154,15 +70193,15 @@ ${text}
       __unstableMarkNextChangeAsNotPersistent,
       selectBlock
     } = (0, import_data94.useDispatch)(import_block_editor160.store);
-    const [isLinkOpen, setIsLinkOpen] = (0, import_element159.useState)(isSelected && !url);
-    const [popoverAnchor, setPopoverAnchor] = (0, import_element159.useState)(null);
-    const listItemRef = (0, import_element159.useRef)(null);
+    const [isLinkOpen, setIsLinkOpen] = (0, import_element160.useState)(isSelected && !url);
+    const [popoverAnchor, setPopoverAnchor] = (0, import_element160.useState)(null);
+    const listItemRef = (0, import_element160.useRef)(null);
     const isDraggingWithin = useIsDraggingWithin(listItemRef);
     const itemLabelPlaceholder = (0, import_i18n152.__)("Add label\u2026");
-    const ref = (0, import_element159.useRef)();
-    const linkUIref = (0, import_element159.useRef)();
-    const isNewLink = (0, import_element159.useRef)(label === void 0);
-    const shouldSelectSubmenuAppenderOnClose = (0, import_element159.useRef)(false);
+    const ref = (0, import_element160.useRef)();
+    const linkUIref = (0, import_element160.useRef)();
+    const isNewLink = (0, import_element160.useRef)(label === void 0);
+    const shouldSelectSubmenuAppenderOnClose = (0, import_element160.useRef)(false);
     const {
       isAtMaxNesting,
       isTopLevelLink,
@@ -70219,7 +70258,7 @@ ${text}
       id,
       validateLinkStatus
     );
-    const transformToSubmenu = (0, import_element159.useCallback)(() => {
+    const transformToSubmenu = (0, import_element160.useCallback)(() => {
       let innerBlocks = getBlocks(clientId);
       if (innerBlocks.length === 0) {
         innerBlocks = [(0, import_blocks57.createBlock)("core/navigation-link")];
@@ -70232,12 +70271,12 @@ ${text}
       );
       replaceBlock(clientId, newSubmenu);
     }, [getBlocks, clientId, selectBlock, replaceBlock, attributes2]);
-    (0, import_element159.useEffect)(() => {
+    (0, import_element160.useEffect)(() => {
       if (isNewLink.current && isSelected) {
         selectBlock(parentBlockClientId);
       }
     }, []);
-    (0, import_element159.useEffect)(() => {
+    (0, import_element160.useEffect)(() => {
       if (hasChildren) {
         __unstableMarkNextChangeAsNotPersistent();
         transformToSubmenu();
@@ -70247,7 +70286,7 @@ ${text}
       __unstableMarkNextChangeAsNotPersistent,
       transformToSubmenu
     ]);
-    (0, import_element159.useEffect)(() => {
+    (0, import_element160.useEffect)(() => {
       if (!isNewLink.current || !url || !isLinkOpen) {
         return;
       }
@@ -70804,7 +70843,7 @@ ${text}
   var import_i18n155 = __toESM(require_i18n(), 1);
   var import_block_editor162 = __toESM(require_block_editor(), 1);
   var import_url20 = __toESM(require_url(), 1);
-  var import_element160 = __toESM(require_element(), 1);
+  var import_element161 = __toESM(require_element(), 1);
   var import_a11y5 = __toESM(require_a11y(), 1);
   var import_blocks59 = __toESM(require_blocks(), 1);
   var import_compose45 = __toESM(require_compose(), 1);
@@ -70856,12 +70895,12 @@ ${text}
       allowTextUpdate: true
     });
     const { __unstableMarkNextChangeAsNotPersistent, replaceBlock } = (0, import_data95.useDispatch)(import_block_editor162.store);
-    const [isLinkOpen, setIsLinkOpen] = (0, import_element160.useState)(false);
-    const [popoverAnchor, setPopoverAnchor] = (0, import_element160.useState)(null);
-    const listItemRef = (0, import_element160.useRef)(null);
+    const [isLinkOpen, setIsLinkOpen] = (0, import_element161.useState)(false);
+    const [popoverAnchor, setPopoverAnchor] = (0, import_element161.useState)(null);
+    const listItemRef = (0, import_element161.useRef)(null);
     const isDraggingWithin = useIsDraggingWithin(listItemRef);
     const itemLabelPlaceholder = (0, import_i18n155.__)("Add text\u2026");
-    const ref = (0, import_element160.useRef)();
+    const ref = (0, import_element161.useRef)();
     const {
       parentCount,
       isParentOfSelectedBlock,
@@ -70914,17 +70953,17 @@ ${text}
       id,
       validateLinkStatus
     );
-    (0, import_element160.useEffect)(() => {
+    (0, import_element161.useEffect)(() => {
       if (!openSubmenusOnClick && !url) {
         setIsLinkOpen(true);
       }
     }, []);
-    (0, import_element160.useEffect)(() => {
+    (0, import_element161.useEffect)(() => {
       if (!isSelected) {
         setIsLinkOpen(false);
       }
     }, [isSelected]);
-    (0, import_element160.useEffect)(() => {
+    (0, import_element161.useEffect)(() => {
       if (isLinkOpen && url) {
         if ((0, import_url20.isURL)((0, import_url20.prependHTTP)(label)) && /^.+\.[a-z]+/.test(label)) {
           selectLabelText(ref);
@@ -70993,7 +71032,7 @@ ${text}
       const newLinkBlock = (0, import_blocks59.createBlock)("core/navigation-link", attributes2);
       replaceBlock(clientId, newLinkBlock);
     }
-    (0, import_element160.useEffect)(() => {
+    (0, import_element161.useEffect)(() => {
       if (!hasChildren && prevHasChildren) {
         __unstableMarkNextChangeAsNotPersistent();
         transformToLink();
@@ -71229,10 +71268,10 @@ ${text}
   };
 
   // packages/block-library/build-module/nextpage/save.mjs
-  var import_element161 = __toESM(require_element(), 1);
+  var import_element162 = __toESM(require_element(), 1);
   var import_jsx_runtime443 = __toESM(require_jsx_runtime(), 1);
   function save32() {
-    return /* @__PURE__ */ (0, import_jsx_runtime443.jsx)(import_element161.RawHTML, { children: "<!--nextpage-->" });
+    return /* @__PURE__ */ (0, import_jsx_runtime443.jsx)(import_element162.RawHTML, { children: "<!--nextpage-->" });
   }
 
   // packages/block-library/build-module/nextpage/transforms.mjs
@@ -71494,7 +71533,7 @@ ${text}
   // packages/block-library/build-module/pattern/edit.mjs
   var import_blocks62 = __toESM(require_blocks(), 1);
   var import_data97 = __toESM(require_data(), 1);
-  var import_element162 = __toESM(require_element(), 1);
+  var import_element163 = __toESM(require_element(), 1);
   var import_block_editor166 = __toESM(require_block_editor(), 1);
   var import_core_data56 = __toESM(require_core_data(), 1);
   var import_i18n159 = __toESM(require_i18n(), 1);
@@ -71573,7 +71612,7 @@ ${text}
       __unstableMarkNextChangeAsNotPersistent
     } = (0, import_data97.useDispatch)(import_block_editor166.store);
     const { getBlockRootClientId, getBlockEditingMode } = (0, import_data97.useSelect)(import_block_editor166.store);
-    const [hasRecursionError, setHasRecursionError] = (0, import_element162.useState)(false);
+    const [hasRecursionError, setHasRecursionError] = (0, import_element163.useState)(false);
     const parsePatternDependencies2 = useParsePatternDependencies();
     function injectThemeAttributeInBlockTemplateContent(block) {
       if (block.innerBlocks.find(
@@ -71591,7 +71630,7 @@ ${text}
       }
       return block;
     }
-    (0, import_element162.useEffect)(() => {
+    (0, import_element163.useEffect)(() => {
       if (!hasRecursionError && selectedPattern?.blocks) {
         try {
           parsePatternDependencies2(selectedPattern);
@@ -71770,7 +71809,7 @@ ${text}
   var import_block_editor168 = __toESM(require_block_editor(), 1);
   var import_components98 = __toESM(require_components(), 1);
   var import_i18n160 = __toESM(require_i18n(), 1);
-  var import_element163 = __toESM(require_element(), 1);
+  var import_element164 = __toESM(require_element(), 1);
   var import_core_data57 = __toESM(require_core_data(), 1);
   var import_data99 = __toESM(require_data(), 1);
 
@@ -71933,7 +71972,7 @@ ${text}
     setAttributes
   }) {
     const { parentPageID } = attributes2;
-    const [isConfirmingDetach, setIsConfirmingDetach] = (0, import_element163.useState)(false);
+    const [isConfirmingDetach, setIsConfirmingDetach] = (0, import_element164.useState)(false);
     const dropdownMenuProps = useToolsPanelDropdownMenuProps();
     const { records: pages, hasResolved: hasResolvedPages } = (0, import_core_data57.useEntityRecords)(
       "postType",
@@ -71949,7 +71988,7 @@ ${text}
       }
     );
     const allowConvertToLinks = "showSubmenuIcon" in context && pages?.length > 0 && pages?.length <= MAX_PAGE_COUNT;
-    const pagesByParentId = (0, import_element163.useMemo)(() => {
+    const pagesByParentId = (0, import_element164.useMemo)(() => {
       if (pages === null) {
         return /* @__PURE__ */ new Map();
       }
@@ -71983,7 +72022,7 @@ ${text}
       }),
       style: { ...context.style?.color }
     });
-    const pagesTree = (0, import_element163.useMemo)(
+    const pagesTree = (0, import_element164.useMemo)(
       function makePagesTree(parentId = 0, level = 0) {
         const childPages = pagesByParentId.get(parentId);
         if (!childPages?.length) {
@@ -72005,7 +72044,7 @@ ${text}
       },
       [pagesByParentId]
     );
-    const blockList = (0, import_element163.useMemo)(
+    const blockList = (0, import_element164.useMemo)(
       function getBlockList(parentId = parentPageID) {
         const childPages = pagesByParentId.get(parentId);
         if (!childPages?.length) {
@@ -72080,7 +72119,7 @@ ${text}
       value: blockList
     });
     const { selectBlock } = (0, import_data99.useDispatch)(import_block_editor168.store);
-    (0, import_element163.useEffect)(() => {
+    (0, import_element164.useEffect)(() => {
       if (hasSelectedChild || hasDraggedChild) {
         setIsConfirmingDetach(true);
         selectBlock(parentClientId);
@@ -72379,7 +72418,7 @@ ${text}
   var import_blocks68 = __toESM(require_blocks(), 1);
 
   // packages/block-library/build-module/paragraph/deprecated.mjs
-  var import_element164 = __toESM(require_element(), 1);
+  var import_element165 = __toESM(require_element(), 1);
   var import_block_editor170 = __toESM(require_block_editor(), 1);
   var import_i18n161 = __toESM(require_i18n(), 1);
   var import_jsx_runtime450 = __toESM(require_jsx_runtime(), 1);
@@ -72770,7 +72809,7 @@ ${text}
         }
       },
       save({ attributes: attributes2 }) {
-        return /* @__PURE__ */ (0, import_jsx_runtime450.jsx)(import_element164.RawHTML, { children: attributes2.content });
+        return /* @__PURE__ */ (0, import_jsx_runtime450.jsx)(import_element165.RawHTML, { children: attributes2.content });
       },
       migrate: (attributes2) => attributes2
     }
@@ -72785,7 +72824,7 @@ ${text}
   var import_blocks66 = __toESM(require_blocks(), 1);
 
   // packages/block-library/build-module/paragraph/use-enter.mjs
-  var import_element165 = __toESM(require_element(), 1);
+  var import_element166 = __toESM(require_element(), 1);
   var import_compose46 = __toESM(require_compose(), 1);
   var import_rich_text7 = __toESM(require_rich_text(), 1);
   var import_data101 = __toESM(require_data(), 1);
@@ -72803,7 +72842,7 @@ ${text}
       getBlock,
       canInsertBlockType
     } = (0, import_data101.useSelect)(import_block_editor171.store);
-    const propsRef = (0, import_element165.useRef)(props);
+    const propsRef = (0, import_element166.useRef)(props);
     propsRef.current = props;
     return (0, import_compose46.useRefEffect)((element) => {
       function onBeforeInput(event) {
@@ -72879,7 +72918,7 @@ ${text}
 
   // packages/block-library/build-module/paragraph/deprecated-attributes.mjs
   var import_compose47 = __toESM(require_compose(), 1);
-  var import_element166 = __toESM(require_element(), 1);
+  var import_element167 = __toESM(require_element(), 1);
   var import_deprecated31 = __toESM(require_deprecated(), 1);
   var import_data102 = __toESM(require_data(), 1);
   var import_block_editor172 = __toESM(require_block_editor(), 1);
@@ -72901,8 +72940,8 @@ ${text}
         }
       });
     });
-    const lastUpdatedAlignRef = (0, import_element166.useRef)();
-    (0, import_element166.useEffect)(() => {
+    const lastUpdatedAlignRef = (0, import_element167.useRef)();
+    (0, import_element167.useEffect)(() => {
       if (align === "full" || align === "wide" || align === lastUpdatedAlignRef.current) {
         return;
       }
@@ -73361,7 +73400,7 @@ ${text}
   };
 
   // packages/block-library/build-module/playlist/edit.mjs
-  var import_element169 = __toESM(require_element(), 1);
+  var import_element170 = __toESM(require_element(), 1);
   var import_block_editor175 = __toESM(require_block_editor(), 1);
   var import_components101 = __toESM(require_components(), 1);
   var import_data104 = __toESM(require_data(), 1);
@@ -73371,7 +73410,7 @@ ${text}
   var import_blob16 = __toESM(require_blob(), 1);
 
   // packages/block-library/build-module/utils/waveform-player.mjs
-  var import_element167 = __toESM(require_element(), 1);
+  var import_element168 = __toESM(require_element(), 1);
   var import_compose48 = __toESM(require_compose(), 1);
   var import_i18n165 = __toESM(require_i18n(), 1);
 
@@ -74983,20 +75022,20 @@ ${text}
     showPlayButtonArtwork = false
   }) {
     const onEndedEvent = (0, import_compose48.useEvent)(onEnded);
-    const playerRef = (0, import_element167.useRef)();
+    const playerRef = (0, import_element168.useRef)();
     const hasSrc = !!src;
-    const metadataRef = (0, import_element167.useRef)({ src, title, artist, image, imageAlt });
-    const stylesRef = (0, import_element167.useRef)({
+    const metadataRef = (0, import_element168.useRef)({ src, title, artist, image, imageAlt });
+    const stylesRef = (0, import_element168.useRef)({
       color,
       gradient,
       backgroundColor,
       backgroundGradient,
       textColor
     });
-    (0, import_element167.useEffect)(() => {
+    (0, import_element168.useEffect)(() => {
       metadataRef.current = { src, title, artist, image, imageAlt };
     }, [src, title, artist, image, imageAlt]);
-    (0, import_element167.useEffect)(() => {
+    (0, import_element168.useEffect)(() => {
       stylesRef.current = {
         color,
         gradient,
@@ -75005,7 +75044,7 @@ ${text}
         textColor
       };
     }, [color, gradient, backgroundColor, backgroundGradient, textColor]);
-    (0, import_element167.useEffect)(() => {
+    (0, import_element168.useEffect)(() => {
       if (playerRef.current?.container) {
         applyWaveformPlayerStyles(playerRef.current.container, {
           backgroundColor,
@@ -75079,7 +75118,7 @@ ${text}
         showPlayButtonArtwork
       ]
     );
-    (0, import_element167.useEffect)(() => {
+    (0, import_element168.useEffect)(() => {
       if (playerRef.current?.instance) {
         const player = playerRef.current;
         if (player) {
@@ -75096,7 +75135,7 @@ ${text}
         }
       }
     }, [title, artist, image, imageAlt, showPlayButtonArtwork]);
-    (0, import_element167.useEffect)(() => {
+    (0, import_element168.useEffect)(() => {
       if (src && playerRef.current?.instance) {
         const wasPlaying = playerRef.current.instance.isPlaying;
         const promise = playerRef.current.instance.loadTrack(
@@ -75125,8 +75164,8 @@ ${text}
   }
 
   // packages/block-library/build-module/playlist/context.mjs
-  var import_element168 = __toESM(require_element(), 1);
-  var PlaylistContext = (0, import_element168.createContext)({
+  var import_element169 = __toESM(require_element(), 1);
+  var PlaylistContext = (0, import_element169.createContext)({
     currentTrackClientId: null,
     setCurrentTrackClientId: () => {
     }
@@ -75233,13 +75272,13 @@ ${text}
     const { createErrorNotice } = (0, import_data104.useDispatch)(import_notices15.store);
     const dropdownMenuProps = useToolsPanelDropdownMenuProps();
     const colorGradientSettings = (0, import_block_editor175.__experimentalUseMultipleOriginColorsAndGradients)();
-    const colors = (0, import_element169.useMemo)(
+    const colors = (0, import_element170.useMemo)(
       () => colorGradientSettings.colors.flatMap(
         (origin) => origin?.colors ?? []
       ),
       [colorGradientSettings.colors]
     );
-    const gradients = (0, import_element169.useMemo)(
+    const gradients = (0, import_element170.useMemo)(
       () => colorGradientSettings.gradients.flatMap(
         (origin) => origin?.gradients ?? []
       ),
@@ -75251,13 +75290,13 @@ ${text}
     const waveformBackgroundGradientValue = waveformBackgroundGradient;
     let waveformColorGradientChange;
     let waveformBackgroundColorGradientChange;
-    const onUploadError = (0, import_element169.useCallback)(
+    const onUploadError = (0, import_element170.useCallback)(
       (message) => {
         createErrorNotice(message, { type: "snackbar" });
       },
       [createErrorNotice]
     );
-    const [currentTrackClientId, setCurrentTrackClientId] = (0, import_element169.useState)(null);
+    const [currentTrackClientId, setCurrentTrackClientId] = (0, import_element170.useState)(null);
     const { innerBlockTracks } = (0, import_data104.useSelect)(
       (select10) => {
         const { getBlock: _getBlock } = select10(import_block_editor175.store);
@@ -75267,20 +75306,20 @@ ${text}
       },
       [clientId]
     );
-    const validTracks = (0, import_element169.useMemo)(
+    const validTracks = (0, import_element170.useMemo)(
       () => innerBlockTracks.filter(
         (block) => !!block.attributes.src || !!block.attributes.blob
       ),
       [innerBlockTracks]
     );
-    const tracks = (0, import_element169.useMemo)(
+    const tracks = (0, import_element170.useMemo)(
       () => validTracks.map((block) => ({
         ...block.attributes,
         clientId: block.clientId
       })),
       [validTracks]
     );
-    (0, import_element169.useEffect)(() => {
+    (0, import_element170.useEffect)(() => {
       if (validTracks.length === 0) {
         if (currentTrackClientId !== null) {
           setCurrentTrackClientId(null);
@@ -75294,7 +75333,7 @@ ${text}
         setCurrentTrackClientId(validTracks[0].clientId);
       }
     }, [currentTrackClientId, setCurrentTrackClientId, validTracks]);
-    (0, import_element169.useEffect)(() => {
+    (0, import_element170.useEffect)(() => {
       if (validTracks.length > 0 || innerBlockTracks.length === 0) {
         return;
       }
@@ -75307,7 +75346,7 @@ ${text}
       validTracks,
       __unstableMarkNextChangeAsNotPersistent
     ]);
-    const createTrackBlocks = (0, import_element169.useCallback)(
+    const createTrackBlocks = (0, import_element170.useCallback)(
       (media) => {
         if (!media) {
           return [];
@@ -75342,7 +75381,7 @@ ${text}
       },
       [onUploadError]
     );
-    const onSelectTracks = (0, import_element169.useCallback)(
+    const onSelectTracks = (0, import_element170.useCallback)(
       (media) => {
         const newBlocks = createTrackBlocks(media);
         if (newBlocks.length === 0) {
@@ -75358,7 +75397,7 @@ ${text}
         setCurrentTrackClientId
       ]
     );
-    const onAddTracks = (0, import_element169.useCallback)(
+    const onAddTracks = (0, import_element170.useCallback)(
       (media) => {
         const existingIds = new Set(
           validTracks.map((block) => getTrackIdentifier(block.attributes)).filter(Boolean)
@@ -75382,13 +75421,13 @@ ${text}
         validTracks
       ]
     );
-    const removeTrack = (0, import_element169.useCallback)(
+    const removeTrack = (0, import_element170.useCallback)(
       (trackClientId) => {
         replaceBlocks(trackClientId, []);
       },
       [replaceBlocks]
     );
-    const playlistContext = (0, import_element169.useMemo)(
+    const playlistContext = (0, import_element170.useMemo)(
       () => ({
         currentTrackClientId,
         setCurrentTrackClientId,
@@ -75397,7 +75436,7 @@ ${text}
       [currentTrackClientId, setCurrentTrackClientId, removeTrack]
     );
     const currentTrackData = tracks.find((track) => track.clientId === currentTrackClientId) ?? tracks[0];
-    const onTrackEnded = (0, import_element169.useCallback)(() => {
+    const onTrackEnded = (0, import_element170.useCallback)(() => {
       const currentIndex = tracks.findIndex(
         (track) => track.clientId === currentTrackClientId
       );
@@ -75406,7 +75445,7 @@ ${text}
         setCurrentTrackClientId(nextTrack.clientId);
       }
     }, [currentTrackClientId, setCurrentTrackClientId, tracks]);
-    const onChangeOrder = (0, import_element169.useCallback)(
+    const onChangeOrder = (0, import_element170.useCallback)(
       (trackOrder) => {
         const sortedBlocks = innerBlockTracks.toSorted((a, b) => {
           const titleA = a.attributes.title || "";
@@ -75435,7 +75474,7 @@ ${text}
         setAttributes({ [attribute]: newValue });
       };
     }
-    const onChangeWaveformStyle = (0, import_element169.useCallback)(
+    const onChangeWaveformStyle = (0, import_element170.useCallback)(
       (newWaveformStyle) => {
         setAttributes({
           waveformStyle: newWaveformStyle === DEFAULT_WAVEFORM_STYLE ? void 0 : newWaveformStyle
@@ -75999,7 +76038,7 @@ ${text}
 
   // packages/block-library/build-module/playlist-track/edit.mjs
   var import_blob17 = __toESM(require_blob(), 1);
-  var import_element170 = __toESM(require_element(), 1);
+  var import_element171 = __toESM(require_element(), 1);
   var import_block_editor177 = __toESM(require_block_editor(), 1);
   var import_components102 = __toESM(require_components(), 1);
   var import_data105 = __toESM(require_data(), 1);
@@ -76017,12 +76056,12 @@ ${text}
     isSelected
   }) => {
     const { id, src, album, artist, image, imageAlt, length, title } = attributes2;
-    const [temporaryURL, setTemporaryURL] = (0, import_element170.useState)(attributes2.blob);
+    const [temporaryURL, setTemporaryURL] = (0, import_element171.useState)(attributes2.blob);
     const showArtists = context?.showArtists;
     const showImages = context?.showImages ?? true;
-    const imageButton = (0, import_element170.useRef)();
+    const imageButton = (0, import_element171.useRef)();
     const blockProps = (0, import_block_editor177.useBlockProps)();
-    const { currentTrackClientId, setCurrentTrackClientId, removeTrack } = (0, import_element170.useContext)(PlaylistContext);
+    const { currentTrackClientId, setCurrentTrackClientId, removeTrack } = (0, import_element171.useContext)(PlaylistContext);
     const { createErrorNotice } = (0, import_data105.useDispatch)(import_notices16.store);
     function onUploadError(message, { removeTrackOnError = false } = {}) {
       createErrorNotice(message, { type: "snackbar" });
@@ -76033,7 +76072,7 @@ ${text}
       setTemporaryURL();
     }
     const hasTrackSource = !!src || !!temporaryURL;
-    (0, import_element170.useEffect)(() => {
+    (0, import_element171.useEffect)(() => {
       if (isSelected && hasTrackSource && currentTrackClientId !== clientId) {
         setCurrentTrackClientId(clientId);
       }
@@ -76395,7 +76434,7 @@ ${text}
   var import_compose49 = __toESM(require_compose(), 1);
   var import_core_data59 = __toESM(require_core_data(), 1);
   var import_data106 = __toESM(require_data(), 1);
-  var import_element171 = __toESM(require_element(), 1);
+  var import_element172 = __toESM(require_element(), 1);
   var import_html_entities9 = __toESM(require_html_entities(), 1);
   var import_i18n170 = __toESM(require_i18n(), 1);
   var import_blocks72 = __toESM(require_blocks(), 1);
@@ -76522,7 +76561,7 @@ ${text}
     context: "view"
   };
   function AuthorCombobox({ value, onChange }) {
-    const [filterValue, setFilterValue] = (0, import_element171.useState)("");
+    const [filterValue, setFilterValue] = (0, import_element172.useState)("");
     const { authors, isLoading } = (0, import_data106.useSelect)(
       (select10) => {
         const { getUsers, isResolving } = select10(import_core_data59.store);
@@ -76538,7 +76577,7 @@ ${text}
       },
       [filterValue]
     );
-    const authorOptions = (0, import_element171.useMemo)(() => {
+    const authorOptions = (0, import_element172.useMemo)(() => {
       const fetchedAuthors = (authors ?? []).map((author) => {
         return {
           value: author.id,
@@ -77381,11 +77420,11 @@ ${text}
   // packages/block-library/build-module/post-comment/edit.mjs
   var import_i18n174 = __toESM(require_i18n(), 1);
   var import_components105 = __toESM(require_components(), 1);
-  var import_element172 = __toESM(require_element(), 1);
+  var import_element173 = __toESM(require_element(), 1);
   var import_block_editor182 = __toESM(require_block_editor(), 1);
   var import_jsx_runtime460 = __toESM(require_jsx_runtime(), 1);
   function Edit15({ attributes: { commentId }, setAttributes }) {
-    const [commentIdInput, setCommentIdInput] = (0, import_element172.useState)(commentId);
+    const [commentIdInput, setCommentIdInput] = (0, import_element173.useState)(commentId);
     const blockProps = (0, import_block_editor182.useBlockProps)();
     const innerBlocksProps = (0, import_block_editor182.useInnerBlocksProps)(blockProps);
     if (!commentId) {
@@ -77518,15 +77557,15 @@ ${text}
 
   // packages/block-library/build-module/post-comments-count/edit.mjs
   var import_block_editor184 = __toESM(require_block_editor(), 1);
-  var import_element173 = __toESM(require_element(), 1);
+  var import_element174 = __toESM(require_element(), 1);
   var import_api_fetch3 = __toESM(require_api_fetch(), 1);
   var import_url22 = __toESM(require_url(), 1);
   var import_jsx_runtime462 = __toESM(require_jsx_runtime(), 1);
   function PostCommentsCountEdit({ context }) {
     const { postId } = context;
-    const [commentsCount, setCommentsCount] = (0, import_element173.useState)();
+    const [commentsCount, setCommentsCount] = (0, import_element174.useState)();
     const blockProps = (0, import_block_editor184.useBlockProps)();
-    (0, import_element173.useEffect)(() => {
+    (0, import_element174.useEffect)(() => {
       if (!postId) {
         return;
       }
@@ -77891,7 +77930,7 @@ ${text}
 
   // packages/block-library/build-module/post-comments-link/edit.mjs
   var import_block_editor186 = __toESM(require_block_editor(), 1);
-  var import_element174 = __toESM(require_element(), 1);
+  var import_element175 = __toESM(require_element(), 1);
   var import_data109 = __toESM(require_data(), 1);
   var import_api_fetch4 = __toESM(require_api_fetch(), 1);
   var import_url23 = __toESM(require_url(), 1);
@@ -77900,9 +77939,9 @@ ${text}
   var import_jsx_runtime464 = __toESM(require_jsx_runtime(), 1);
   function PostCommentsLinkEdit({ context }) {
     const { postType, postId } = context;
-    const [commentsCount, setCommentsCount] = (0, import_element174.useState)();
+    const [commentsCount, setCommentsCount] = (0, import_element175.useState)();
     const blockProps = (0, import_block_editor186.useBlockProps)();
-    (0, import_element174.useEffect)(() => {
+    (0, import_element175.useEffect)(() => {
       if (!postId) {
         return;
       }
@@ -78157,7 +78196,7 @@ ${text}
   var import_blocks76 = __toESM(require_blocks(), 1);
   var import_core_data63 = __toESM(require_core_data(), 1);
   var import_data110 = __toESM(require_data(), 1);
-  var import_element175 = __toESM(require_element(), 1);
+  var import_element176 = __toESM(require_element(), 1);
   var import_jsx_runtime465 = __toESM(require_jsx_runtime(), 1);
   var { HTMLElementControl: HTMLElementControl5 } = unlock2(import_block_editor187.privateApis);
   function ReadOnlyContent({
@@ -78175,7 +78214,7 @@ ${text}
       postId
     );
     const blockProps = (0, import_block_editor187.useBlockProps)({ className: layoutClassNames });
-    const blocks = (0, import_element175.useMemo)(() => {
+    const blocks = (0, import_element176.useMemo)(() => {
       return content?.raw ? (0, import_blocks76.parse)(content.raw) : [];
     }, [content?.raw]);
     const blockPreviewProps = (0, import_block_editor187.__experimentalUseBlockPreview)({
@@ -78433,7 +78472,7 @@ ${text}
 
   // packages/block-library/build-module/post-date/edit.mjs
   var import_core_data64 = __toESM(require_core_data(), 1);
-  var import_element176 = __toESM(require_element(), 1);
+  var import_element177 = __toESM(require_element(), 1);
   var import_date3 = __toESM(require_date(), 1);
   var import_block_editor188 = __toESM(require_block_editor(), 1);
   var import_components106 = __toESM(require_components(), 1);
@@ -78453,13 +78492,13 @@ ${text}
     const { datetime, format: format3, isLink } = attributes2;
     const blockProps = (0, import_block_editor188.useBlockProps)();
     const dropdownMenuProps = useToolsPanelDropdownMenuProps();
-    const [popoverAnchor, setPopoverAnchor] = (0, import_element176.useState)(null);
-    const popoverProps = (0, import_element176.useMemo)(
+    const [popoverAnchor, setPopoverAnchor] = (0, import_element177.useState)(null);
+    const popoverProps = (0, import_element177.useMemo)(
       () => ({ anchor: popoverAnchor }),
       [popoverAnchor]
     );
     const { __unstableMarkNextChangeAsNotPersistent } = (0, import_data111.useDispatch)(import_block_editor188.store);
-    (0, import_element176.useEffect)(() => {
+    (0, import_element177.useEffect)(() => {
       if (datetime === void 0) {
         __unstableMarkNextChangeAsNotPersistent();
         setAttributes({ datetime: /* @__PURE__ */ new Date() });
@@ -79068,7 +79107,7 @@ ${text}
 
   // packages/block-library/build-module/post-excerpt/edit.mjs
   var import_core_data65 = __toESM(require_core_data(), 1);
-  var import_element177 = __toESM(require_element(), 1);
+  var import_element178 = __toESM(require_element(), 1);
   var import_block_editor189 = __toESM(require_block_editor(), 1);
   var import_components107 = __toESM(require_components(), 1);
   var import_i18n180 = __toESM(require_i18n(), 1);
@@ -79103,7 +79142,7 @@ ${text}
     const isEditable = userCanEdit && !isDescendentOfQueryLoop && postTypeSupportsExcerpts;
     const blockProps = (0, import_block_editor189.useBlockProps)();
     const wordCountType = (0, import_i18n180._x)("words", "Word count type. Do not translate!");
-    const strippedRenderedExcerpt = (0, import_element177.useMemo)(() => {
+    const strippedRenderedExcerpt = (0, import_element178.useMemo)(() => {
       if (!renderedExcerpt) {
         return "";
       }
@@ -79460,7 +79499,7 @@ ${text}
   var import_data113 = __toESM(require_data(), 1);
   var import_components110 = __toESM(require_components(), 1);
   var import_block_editor193 = __toESM(require_block_editor(), 1);
-  var import_element178 = __toESM(require_element(), 1);
+  var import_element179 = __toESM(require_element(), 1);
   var import_i18n183 = __toESM(require_i18n(), 1);
   var import_notices17 = __toESM(require_notices(), 1);
 
@@ -79742,7 +79781,7 @@ ${text}
       linkTarget,
       useFirstImageFromPost
     } = attributes2;
-    const [temporaryURL, setTemporaryURL] = (0, import_element178.useState)();
+    const [temporaryURL, setTemporaryURL] = (0, import_element179.useState)();
     const [storedFeaturedImage, setFeaturedImage] = (0, import_core_data66.useEntityProp)(
       "postType",
       postTypeSlug,
@@ -79755,7 +79794,7 @@ ${text}
       "content",
       postId
     );
-    const featuredImage = (0, import_element178.useMemo)(() => {
+    const featuredImage = (0, import_element179.useMemo)(() => {
       if (storedFeaturedImage) {
         return storedFeaturedImage;
       }
@@ -79841,7 +79880,7 @@ ${text}
       });
       setFeaturedImage(0);
     };
-    (0, import_element178.useEffect)(() => {
+    (0, import_element179.useEffect)(() => {
       if (mediaUrl && temporaryURL) {
         setTemporaryURL();
       }
@@ -79963,7 +80002,7 @@ ${text}
                   import_components110.TextControl,
                   {
                     label: (0, import_i18n183.__)("Link relation"),
-                    help: (0, import_element178.createInterpolateElement)(
+                    help: (0, import_element179.createInterpolateElement)(
                       (0, import_i18n183.__)(
                         "The <a>Link Relation</a> attribute defines the relationship between a linked resource and the current document."
                       ),
@@ -80681,7 +80720,7 @@ ${text}
   };
 
   // packages/block-library/build-module/post-template/edit.mjs
-  var import_element179 = __toESM(require_element(), 1);
+  var import_element180 = __toESM(require_element(), 1);
   var import_data115 = __toESM(require_data(), 1);
   var import_i18n187 = __toESM(require_i18n(), 1);
   var import_block_editor195 = __toESM(require_block_editor(), 1);
@@ -80730,7 +80769,7 @@ ${text}
       }
     );
   }
-  var MemoizedPostTemplateBlockPreview = (0, import_element179.memo)(PostTemplateBlockPreview);
+  var MemoizedPostTemplateBlockPreview = (0, import_element180.memo)(PostTemplateBlockPreview);
   function PostTemplateEdit({
     setAttributes,
     clientId,
@@ -80772,7 +80811,7 @@ ${text}
       columnCount = 3,
       minimumColumnWidth
     } = layout || {};
-    const [activeBlockContextId, setActiveBlockContextId] = (0, import_element179.useState)();
+    const [activeBlockContextId, setActiveBlockContextId] = (0, import_element180.useState)();
     const { posts, blocks } = (0, import_data115.useSelect)(
       (select10) => {
         const { getEntityRecords, getTaxonomies } = select10(import_core_data68.store);
@@ -80902,7 +80941,7 @@ ${text}
         previewPostType
       ]
     );
-    const blockContexts = (0, import_element179.useMemo)(
+    const blockContexts = (0, import_element180.useMemo)(
       () => posts?.map((post) => ({
         postType: post.type,
         postId: post.id,
@@ -81467,7 +81506,7 @@ ${text}
 
   // packages/block-library/build-module/post-time-to-read/edit.mjs
   var import_i18n189 = __toESM(require_i18n(), 1);
-  var import_element180 = __toESM(require_element(), 1);
+  var import_element181 = __toESM(require_element(), 1);
   var import_block_editor198 = __toESM(require_block_editor(), 1);
   var import_components114 = __toESM(require_components(), 1);
   var import_blocks80 = __toESM(require_blocks(), 1);
@@ -81487,7 +81526,7 @@ ${text}
     const [blocks] = (0, import_core_data71.useEntityBlockEditor)("postType", postType, {
       id: postId
     });
-    const displayString = (0, import_element180.useMemo)(() => {
+    const displayString = (0, import_element181.useMemo)(() => {
       let content;
       if (contentStructure instanceof Function) {
         content = contentStructure({ blocks });
@@ -81816,7 +81855,7 @@ ${text}
   var import_i18n191 = __toESM(require_i18n(), 1);
   var import_core_data72 = __toESM(require_core_data(), 1);
   var import_data118 = __toESM(require_data(), 1);
-  var import_element181 = __toESM(require_element(), 1);
+  var import_element182 = __toESM(require_element(), 1);
   var import_jsx_runtime477 = __toESM(require_jsx_runtime(), 1);
   function PostTitleEdit({
     attributes: {
@@ -81982,7 +82021,7 @@ ${text}
                       import_components115.TextControl,
                       {
                         label: (0, import_i18n191.__)("Link relation"),
-                        help: (0, import_element181.createInterpolateElement)(
+                        help: (0, import_element182.createInterpolateElement)(
                           (0, import_i18n191.__)(
                             "The <a>Link Relation</a> attribute defines the relationship between a linked resource and the current document."
                           ),
@@ -83349,13 +83388,13 @@ ${text}
 
   // packages/block-library/build-module/query/edit/index.mjs
   var import_data130 = __toESM(require_data(), 1);
-  var import_element189 = __toESM(require_element(), 1);
+  var import_element190 = __toESM(require_element(), 1);
   var import_block_editor210 = __toESM(require_block_editor(), 1);
 
   // packages/block-library/build-module/query/edit/query-content.mjs
   var import_data128 = __toESM(require_data(), 1);
   var import_compose56 = __toESM(require_compose(), 1);
-  var import_element187 = __toESM(require_element(), 1);
+  var import_element188 = __toESM(require_element(), 1);
   var import_block_editor208 = __toESM(require_block_editor(), 1);
   var import_i18n210 = __toESM(require_i18n(), 1);
   var import_core_data79 = __toESM(require_core_data(), 1);
@@ -83367,7 +83406,7 @@ ${text}
 
   // packages/block-library/build-module/query/utils.mjs
   var import_data120 = __toESM(require_data(), 1);
-  var import_element182 = __toESM(require_element(), 1);
+  var import_element183 = __toESM(require_element(), 1);
   var import_core_data73 = __toESM(require_core_data(), 1);
   var import_block_editor205 = __toESM(require_block_editor(), 1);
   var import_html_entities11 = __toESM(require_html_entities(), 1);
@@ -83412,7 +83451,7 @@ ${text}
       );
       return filteredPostTypes;
     }, []);
-    const postTypesTaxonomiesMap = (0, import_element182.useMemo)(() => {
+    const postTypesTaxonomiesMap = (0, import_element183.useMemo)(() => {
       if (!postTypes?.length) {
         return;
       }
@@ -83421,14 +83460,14 @@ ${text}
         return accumulator;
       }, {});
     }, [postTypes]);
-    const postTypesSelectOptions = (0, import_element182.useMemo)(
+    const postTypesSelectOptions = (0, import_element183.useMemo)(
       () => (postTypes || []).map(({ labels, slug }) => ({
         label: labels.singular_name,
         value: slug
       })),
       [postTypes]
     );
-    const postTypeFormatSupportMap = (0, import_element182.useMemo)(() => {
+    const postTypeFormatSupportMap = (0, import_element183.useMemo)(() => {
       if (!postTypes?.length) {
         return {};
       }
@@ -83457,7 +83496,7 @@ ${text}
       },
       [postType]
     );
-    return (0, import_element182.useMemo)(() => {
+    return (0, import_element183.useMemo)(() => {
       return taxonomies?.filter(
         ({ visibility }) => !!visibility?.publicly_queryable
       );
@@ -83480,7 +83519,7 @@ ${text}
       },
       [postType]
     );
-    return (0, import_element182.useMemo)(() => {
+    return (0, import_element183.useMemo)(() => {
       const orderByOptions = [
         {
           label: (0, import_i18n196.__)("Newest to oldest"),
@@ -83594,7 +83633,7 @@ ${text}
       },
       [attributes2]
     );
-    const variations19 = (0, import_element182.useMemo)(() => {
+    const variations19 = (0, import_element183.useMemo)(() => {
       const isNotConnected = (variation) => !variation.attributes?.namespace;
       if (!activeVariationName) {
         return blockVariations.filter(isNotConnected);
@@ -83710,7 +83749,7 @@ ${text}
   var import_core_data78 = __toESM(require_core_data(), 1);
   var import_i18n207 = __toESM(require_i18n(), 1);
   var import_compose55 = __toESM(require_compose(), 1);
-  var import_element185 = __toESM(require_element(), 1);
+  var import_element186 = __toESM(require_element(), 1);
 
   // packages/block-library/build-module/query/edit/inspector-controls/order-control.mjs
   var import_components117 = __toESM(require_components(), 1);
@@ -83828,7 +83867,7 @@ ${text}
   var import_components119 = __toESM(require_components(), 1);
   var import_data122 = __toESM(require_data(), 1);
   var import_core_data75 = __toESM(require_core_data(), 1);
-  var import_element183 = __toESM(require_element(), 1);
+  var import_element184 = __toESM(require_element(), 1);
   var import_compose53 = __toESM(require_compose(), 1);
   var import_jsx_runtime486 = __toESM(require_jsx_runtime(), 1);
   var EMPTY_ARRAY7 = [];
@@ -83838,9 +83877,9 @@ ${text}
     context: "view"
   };
   function ParentControl({ parents, postType, onChange }) {
-    const [search, setSearch] = (0, import_element183.useState)("");
-    const [value, setValue] = (0, import_element183.useState)(EMPTY_ARRAY7);
-    const [suggestions, setSuggestions] = (0, import_element183.useState)(EMPTY_ARRAY7);
+    const [search, setSearch] = (0, import_element184.useState)("");
+    const [value, setValue] = (0, import_element184.useState)(EMPTY_ARRAY7);
+    const [suggestions, setSuggestions] = (0, import_element184.useState)(EMPTY_ARRAY7);
     const debouncedSearch = (0, import_compose53.useDebounce)(setSearch, 250);
     const { searchResults, searchHasResolved } = (0, import_data122.useSelect)(
       (select10) => {
@@ -83883,7 +83922,7 @@ ${text}
       },
       [parents, postType]
     );
-    (0, import_element183.useEffect)(() => {
+    (0, import_element184.useEffect)(() => {
       if (!parents?.length) {
         setValue(EMPTY_ARRAY7);
       }
@@ -83905,7 +83944,7 @@ ${text}
       }, []);
       setValue(sanitizedValue);
     }, [parents, currentParents]);
-    const entitiesInfo = (0, import_element183.useMemo)(() => {
+    const entitiesInfo = (0, import_element184.useMemo)(() => {
       if (!searchResults?.length) {
         return EMPTY_ARRAY7;
       }
@@ -83913,7 +83952,7 @@ ${text}
         mapToIHasNameAndId(searchResults, "title.rendered")
       );
     }, [searchResults]);
-    (0, import_element183.useEffect)(() => {
+    (0, import_element184.useEffect)(() => {
       if (!searchHasResolved) {
         return;
       }
@@ -83956,7 +83995,7 @@ ${text}
   var import_components120 = __toESM(require_components(), 1);
   var import_data123 = __toESM(require_data(), 1);
   var import_core_data76 = __toESM(require_core_data(), 1);
-  var import_element184 = __toESM(require_element(), 1);
+  var import_element185 = __toESM(require_element(), 1);
   var import_compose54 = __toESM(require_compose(), 1);
   var import_a11y6 = __toESM(require_a11y(), 1);
   var import_html_entities12 = __toESM(require_html_entities(), 1);
@@ -84081,7 +84120,7 @@ ${text}
           ) ? void 0 : newTaxQuery
         });
       };
-      return /* @__PURE__ */ (0, import_jsx_runtime487.jsxs)(import_element184.Fragment, { children: [
+      return /* @__PURE__ */ (0, import_jsx_runtime487.jsxs)(import_element185.Fragment, { children: [
         /* @__PURE__ */ (0, import_jsx_runtime487.jsx)(
           TaxonomyItem,
           {
@@ -84115,10 +84154,10 @@ ${text}
     onChange,
     label
   }) {
-    const [hasOpened, setHasOpened] = (0, import_element184.useState)(false);
-    const [inputValue, setInputValue] = (0, import_element184.useState)("");
-    const [search, setSearch] = (0, import_element184.useState)("");
-    const [value, setValue] = (0, import_element184.useState)(EMPTY_ARRAY8);
+    const [hasOpened, setHasOpened] = (0, import_element185.useState)(false);
+    const [inputValue, setInputValue] = (0, import_element185.useState)("");
+    const [search, setSearch] = (0, import_element185.useState)("");
+    const [value, setValue] = (0, import_element185.useState)(EMPTY_ARRAY8);
     const debouncedSearch = (0, import_compose54.useDebounce)(setSearch, 250);
     const isHierarchical = !!taxonomy.hierarchical;
     const needsTree = isHierarchical && (hasOpened || !!termIds?.length);
@@ -84141,7 +84180,7 @@ ${text}
       },
       [needsTree, taxonomy.slug]
     );
-    const treeItemById = (0, import_element184.useMemo)(
+    const treeItemById = (0, import_element185.useMemo)(
       () => tree ? getTreeItems(tree) : EMPTY_MAP,
       [tree]
     );
@@ -84184,8 +84223,8 @@ ${text}
       },
       [isHierarchical, hasOpened, search, taxonomy.slug, oppositeTermIds]
     );
-    const [lastListedTerms, setLastListedTerms] = (0, import_element184.useState)(EMPTY_ARRAY8);
-    (0, import_element184.useEffect)(() => {
+    const [lastListedTerms, setLastListedTerms] = (0, import_element185.useState)(EMPTY_ARRAY8);
+    (0, import_element185.useEffect)(() => {
       if (listHasResolved) {
         setLastListedTerms(listedTerms);
       }
@@ -84205,7 +84244,7 @@ ${text}
       },
       [isHierarchical, taxonomy.slug, termIds]
     );
-    const selectedItemById = (0, import_element184.useMemo)(() => {
+    const selectedItemById = (0, import_element185.useMemo)(() => {
       if (isHierarchical) {
         return treeItemById;
       }
@@ -84216,7 +84255,7 @@ ${text}
         ])
       );
     }, [isHierarchical, treeItemById, existingTerms]);
-    (0, import_element184.useEffect)(() => {
+    (0, import_element185.useEffect)(() => {
       if (!termIds?.length) {
         setValue(EMPTY_ARRAY8);
       }
@@ -84227,7 +84266,7 @@ ${text}
         termIds.map((id) => selectedItemById.get(id)).filter(Boolean)
       );
     }, [termIds, selectedItemById]);
-    const items = (0, import_element184.useMemo)(() => {
+    const items = (0, import_element185.useMemo)(() => {
       const excludedIds = new Set(oppositeTermIds.map(String));
       const listed = isHierarchical ? Array.from(treeItemById.values()) : shownTerms.map(termToItem);
       return listed.filter((item) => !excludedIds.has(item.value));
@@ -84545,8 +84584,8 @@ ${text}
       }
       setQuery(updateQuery);
     };
-    const [querySearch, setQuerySearch] = (0, import_element185.useState)(query.search);
-    const debouncedQuerySearch = (0, import_element185.useMemo)(() => {
+    const [querySearch, setQuerySearch] = (0, import_element186.useState)(query.search);
+    const debouncedQuerySearch = (0, import_element186.useMemo)(() => {
       return (0, import_compose55.debounce)((newQuerySearch) => {
         setQuery({ search: newQuerySearch });
       }, 250);
@@ -84941,7 +84980,7 @@ ${text}
   var import_block_editor207 = __toESM(require_block_editor(), 1);
 
   // packages/block-library/build-module/query/edit/pattern-selection.mjs
-  var import_element186 = __toESM(require_element(), 1);
+  var import_element187 = __toESM(require_element(), 1);
   var import_data126 = __toESM(require_data(), 1);
   var import_components127 = __toESM(require_components(), 1);
   var import_block_editor206 = __toESM(require_block_editor(), 1);
@@ -84969,7 +85008,7 @@ ${text}
       attributes2
     );
     const allPatterns = usePatterns(clientId, blockNameForPatterns);
-    const rootBlockPatterns = (0, import_element186.useMemo)(() => {
+    const rootBlockPatterns = (0, import_element187.useMemo)(() => {
       return allPatterns.filter((pattern) => {
         return pattern.blocks?.[0]?.name === "core/query";
       });
@@ -84982,16 +85021,16 @@ ${text}
     showTitlesAsTooltip = false,
     showSearch = true
   }) {
-    const [searchValue, setSearchValue] = (0, import_element186.useState)("");
+    const [searchValue, setSearchValue] = (0, import_element187.useState)("");
     const { replaceBlock, selectBlock } = (0, import_data126.useDispatch)(import_block_editor206.store);
     const blockPatterns = useBlockPatterns(clientId, attributes2);
-    const blockPreviewContext = (0, import_element186.useMemo)(
+    const blockPreviewContext = (0, import_element187.useMemo)(
       () => ({
         previewPostType: attributes2.query.postType
       }),
       [attributes2.query.postType]
     );
-    const filteredBlockPatterns = (0, import_element186.useMemo)(() => {
+    const filteredBlockPatterns = (0, import_element187.useMemo)(() => {
       return searchPatterns(blockPatterns, searchValue);
     }, [blockPatterns, searchValue]);
     const onBlockPatternSelect = (pattern, blocks) => {
@@ -85114,13 +85153,13 @@ ${text}
       };
     }, []);
     const shouldExcludeCurrentPost = isSingular && !inherit && (query.postType === postType || query.postType === templateType);
-    const updateQuery = (0, import_element187.useCallback)(
+    const updateQuery = (0, import_element188.useCallback)(
       (newQuery) => setAttributes((prevAttributes) => ({
         query: { ...prevAttributes.query, ...newQuery }
       })),
       [setAttributes]
     );
-    (0, import_element187.useEffect)(() => {
+    (0, import_element188.useEffect)(() => {
       const newQuery = {};
       if (inherit && query.perPage !== postsPerPage) {
         newQuery.perPage = postsPerPage;
@@ -85143,7 +85182,7 @@ ${text}
       __unstableMarkNextChangeAsNotPersistent,
       updateQuery
     ]);
-    (0, import_element187.useEffect)(() => {
+    (0, import_element188.useEffect)(() => {
       if (!Number.isFinite(queryId)) {
         __unstableMarkNextChangeAsNotPersistent();
         setAttributes({ queryId: instanceId });
@@ -85154,7 +85193,7 @@ ${text}
       __unstableMarkNextChangeAsNotPersistent,
       setAttributes
     ]);
-    (0, import_element187.useEffect)(() => {
+    (0, import_element188.useEffect)(() => {
       if (enhancedPagination && unsupportedBlocks.length) {
         __unstableMarkNextChangeAsNotPersistent();
         setAttributes({ enhancedPagination: false });
@@ -85233,7 +85272,7 @@ ${text}
   // packages/block-library/build-module/query/edit/query-placeholder.mjs
   var import_data129 = __toESM(require_data(), 1);
   var import_blocks86 = __toESM(require_blocks(), 1);
-  var import_element188 = __toESM(require_element(), 1);
+  var import_element189 = __toESM(require_element(), 1);
   var import_block_editor209 = __toESM(require_block_editor(), 1);
   var import_components129 = __toESM(require_components(), 1);
   var import_i18n211 = __toESM(require_i18n(), 1);
@@ -85246,8 +85285,8 @@ ${text}
     openPatternSelectionModal,
     isSelected
   }) {
-    const [isStartingBlank, setIsStartingBlank] = (0, import_element188.useState)(false);
-    const [containerWidth, setContainerWidth] = (0, import_element188.useState)(0);
+    const [isStartingBlank, setIsStartingBlank] = (0, import_element189.useState)(false);
+    const [containerWidth, setContainerWidth] = (0, import_element189.useState)(0);
     const resizeObserverRef = (0, import_compose57.useResizeObserver)(([entry]) => {
       setContainerWidth(entry.contentRect.width);
     });
@@ -85355,7 +85394,7 @@ ${text}
   var import_jsx_runtime498 = __toESM(require_jsx_runtime(), 1);
   var QueryEdit = (props) => {
     const { clientId, attributes: attributes2 } = props;
-    const [isPatternSelectionModalOpen, setIsPatternSelectionModalOpen] = (0, import_element189.useState)(false);
+    const [isPatternSelectionModalOpen, setIsPatternSelectionModalOpen] = (0, import_element190.useState)(false);
     const hasInnerBlocks = (0, import_data130.useSelect)(
       (select10) => !!select10(import_block_editor210.store).getBlocks(clientId).length,
       [clientId]
@@ -86275,7 +86314,7 @@ ${text}
   var import_block_editor215 = __toESM(require_block_editor(), 1);
   var import_data131 = __toESM(require_data(), 1);
   var import_components133 = __toESM(require_components(), 1);
-  var import_element190 = __toESM(require_element(), 1);
+  var import_element191 = __toESM(require_element(), 1);
 
   // packages/block-library/build-module/query-pagination/query-pagination-arrow-controls.mjs
   var import_i18n214 = __toESM(require_i18n(), 1);
@@ -86368,7 +86407,7 @@ ${text}
     const dropdownMenuProps = useToolsPanelDropdownMenuProps();
     const blockProps = (0, import_block_editor215.useBlockProps)();
     const innerBlocksProps = (0, import_block_editor215.useInnerBlocksProps)(blockProps);
-    (0, import_element190.useEffect)(() => {
+    (0, import_element191.useEffect)(() => {
       if (paginationArrow === "none" && !showLabel) {
         __unstableMarkNextChangeAsNotPersistent();
         setAttributes({ showLabel: true });
@@ -87872,13 +87911,13 @@ ${text}
   var import_block_editor224 = __toESM(require_block_editor(), 1);
   var import_components138 = __toESM(require_components(), 1);
   var import_data134 = __toESM(require_data(), 1);
-  var import_element191 = __toESM(require_element(), 1);
+  var import_element192 = __toESM(require_element(), 1);
   var import_deprecated48 = __toESM(require_deprecated(), 1);
   var import_jsx_runtime516 = __toESM(require_jsx_runtime(), 1);
   var useMigrateOnLoad2 = (attributes2, clientId) => {
     const registry = (0, import_data134.useRegistry)();
     const { updateBlockAttributes, replaceInnerBlocks, selectBlock } = (0, import_data134.useDispatch)(import_block_editor224.store);
-    (0, import_element191.useEffect)(() => {
+    (0, import_element192.useEffect)(() => {
       if (!attributes2.value) {
         return;
       }
@@ -88365,7 +88404,7 @@ ${text}
 
   // packages/block-library/build-module/block/edit.mjs
   var import_data136 = __toESM(require_data(), 1);
-  var import_element192 = __toESM(require_element(), 1);
+  var import_element193 = __toESM(require_element(), 1);
   var import_core_data83 = __toESM(require_core_data(), 1);
   var import_components140 = __toESM(require_components(), 1);
   var import_i18n226 = __toESM(require_i18n(), 1);
@@ -88431,8 +88470,8 @@ ${text}
   var { isOverridableBlock } = unlock2(import_patterns.privateApis);
   var fullAlignments = ["full", "wide", "left", "right"];
   var useInferredLayout = (blocks, parentLayout) => {
-    const initialInferredAlignmentRef = (0, import_element192.useRef)();
-    return (0, import_element192.useMemo)(() => {
+    const initialInferredAlignmentRef = (0, import_element193.useRef)();
+    return (0, import_element193.useMemo)(() => {
       if (!blocks?.length) {
         return {};
       }
@@ -88530,7 +88569,7 @@ ${text}
       [ref]
     );
     const patternContent = record?.content?.raw ?? record?.content;
-    const blocks = (0, import_element192.useMemo)(() => {
+    const blocks = (0, import_element193.useMemo)(() => {
       if (record?.blocks) {
         return record.blocks;
       }
@@ -88552,7 +88591,7 @@ ${text}
         supportedBlockTypesRaw: getSettings2().__experimentalBlockBindingsSupportedAttributes || EMPTY_OBJECT3
       };
     }, []);
-    const canOverrideBlocks = (0, import_element192.useMemo)(() => {
+    const canOverrideBlocks = (0, import_element193.useMemo)(() => {
       const supportedBlockTypes = Object.keys(supportedBlockTypesRaw);
       const hasOverridableBlocks = (_blocks) => _blocks?.some((block) => {
         if (supportedBlockTypes.includes(block.name) && isOverridableBlock(block)) {
@@ -89013,7 +89052,7 @@ ${text}
   // packages/block-library/build-module/rss/edit.mjs
   var import_block_editor230 = __toESM(require_block_editor(), 1);
   var import_components142 = __toESM(require_components(), 1);
-  var import_element193 = __toESM(require_element(), 1);
+  var import_element194 = __toESM(require_element(), 1);
   var import_i18n229 = __toESM(require_i18n(), 1);
   var import_url24 = __toESM(require_url(), 1);
   var import_server_side_render5 = __toESM(require_server_side_render(), 1);
@@ -89022,7 +89061,7 @@ ${text}
   var DEFAULT_MIN_ITEMS = 1;
   var DEFAULT_MAX_ITEMS = 20;
   function RSSEdit({ attributes: attributes2, setAttributes, name: name118 }) {
-    const [isEditing, setIsEditing] = (0, import_element193.useState)(!attributes2.feedURL);
+    const [isEditing, setIsEditing] = (0, import_element194.useState)(!attributes2.feedURL);
     const {
       blockLayout,
       columns,
@@ -89272,7 +89311,7 @@ ${text}
         import_components142.TextControl,
         {
           label: (0, import_i18n229.__)("Link relation"),
-          help: (0, import_element193.createInterpolateElement)(
+          help: (0, import_element194.createInterpolateElement)(
             (0, import_i18n229.__)(
               "The <a>Link Relation</a> attribute defines the relationship between a linked resource and the current document."
             ),
@@ -89439,7 +89478,7 @@ ${text}
   // packages/block-library/build-module/search/edit.mjs
   var import_block_editor231 = __toESM(require_block_editor(), 1);
   var import_data138 = __toESM(require_data(), 1);
-  var import_element194 = __toESM(require_element(), 1);
+  var import_element195 = __toESM(require_element(), 1);
   var import_components143 = __toESM(require_components(), 1);
   var import_compose59 = __toESM(require_compose(), 1);
   var import_i18n230 = __toESM(require_i18n(), 1);
@@ -89500,7 +89539,7 @@ ${text}
       [clientId]
     );
     const { __unstableMarkNextChangeAsNotPersistent } = (0, import_data138.useDispatch)(import_block_editor231.store);
-    (0, import_element194.useEffect)(() => {
+    (0, import_element195.useEffect)(() => {
       if (wasJustInsertedIntoNavigationBlock) {
         __unstableMarkNextChangeAsNotPersistent();
         setAttributes({
@@ -89529,7 +89568,7 @@ ${text}
     const backgroundProps = (0, import_block_editor231.useBackgroundProps)(attributes2);
     const shadowProps = (0, import_block_editor231.__experimentalGetShadowClassesAndStyles)(attributes2);
     const dimensionsProps = (0, import_block_editor231.getDimensionsClassesAndStyles)(attributes2);
-    const [isResizing, setIsResizing] = (0, import_element194.useState)(false);
+    const [isResizing, setIsResizing] = (0, import_element195.useState)(false);
     const [fluidTypographySettings, layout] = (0, import_block_editor231.useSettings)(
       "typography.fluid",
       "layout"
@@ -89549,8 +89588,8 @@ ${text}
     const hasNoButton = "no-button" === buttonPosition;
     const hasOnlyButton = "button-only" === buttonPosition;
     const isSearchFieldHidden = hasOnlyButton && !isSelected;
-    const searchFieldRef = (0, import_element194.useRef)();
-    const buttonRef = (0, import_element194.useRef)();
+    const searchFieldRef = (0, import_element195.useRef)();
+    const buttonRef = (0, import_element195.useRef)();
     const units = (0, import_components143.__experimentalUseCustomUnits)({
       availableUnits: ["%", "px"],
       defaultValues: { "%": PC_WIDTH_DEFAULT, px: PX_WIDTH_DEFAULT }
@@ -90007,17 +90046,17 @@ ${text}
   var import_i18n233 = __toESM(require_i18n(), 1);
 
   // packages/block-library/build-module/separator/use-deprecated-opacity.mjs
-  var import_element195 = __toESM(require_element(), 1);
+  var import_element196 = __toESM(require_element(), 1);
   var import_compose60 = __toESM(require_compose(), 1);
   function useDeprecatedOpacity(opacity, currentColor, setAttributes) {
-    const [deprecatedOpacityWithNoColor, setDeprecatedOpacityWithNoColor] = (0, import_element195.useState)(false);
+    const [deprecatedOpacityWithNoColor, setDeprecatedOpacityWithNoColor] = (0, import_element196.useState)(false);
     const previousColor = (0, import_compose60.usePrevious)(currentColor);
-    (0, import_element195.useEffect)(() => {
+    (0, import_element196.useEffect)(() => {
       if (opacity === "css" && !currentColor && !previousColor) {
         setDeprecatedOpacityWithNoColor(true);
       }
     }, [currentColor, previousColor, opacity]);
-    (0, import_element195.useEffect)(() => {
+    (0, import_element196.useEffect)(() => {
       if (opacity === "css" && (deprecatedOpacityWithNoColor && currentColor || previousColor && currentColor !== previousColor)) {
         setAttributes({ opacity: "alpha-channel" });
         setDeprecatedOpacityWithNoColor(false);
@@ -90293,10 +90332,10 @@ ${text}
   }
 
   // packages/block-library/build-module/shortcode/save.mjs
-  var import_element196 = __toESM(require_element(), 1);
+  var import_element197 = __toESM(require_element(), 1);
   var import_jsx_runtime527 = __toESM(require_jsx_runtime(), 1);
   function save41({ attributes: attributes2 }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime527.jsx)(import_element196.RawHTML, { children: attributes2.text });
+    return /* @__PURE__ */ (0, import_jsx_runtime527.jsx)(import_element197.RawHTML, { children: attributes2.text });
   }
 
   // packages/block-library/build-module/shortcode/transforms.mjs
@@ -90475,7 +90514,7 @@ ${text}
 
   // packages/block-library/build-module/site-logo/edit.mjs
   var import_blob19 = __toESM(require_blob(), 1);
-  var import_element197 = __toESM(require_element(), 1);
+  var import_element198 = __toESM(require_element(), 1);
   var import_i18n235 = __toESM(require_i18n(), 1);
   var import_components146 = __toESM(require_components(), 1);
   var import_compose62 = __toESM(require_compose(), 1);
@@ -90504,8 +90543,8 @@ ${text}
     const isLargeViewport = (0, import_compose62.useViewportMatch)("medium");
     const isWideAligned = ["wide", "full"].includes(align);
     const isResizable = !isWideAligned && isLargeViewport;
-    const [{ naturalWidth, naturalHeight }, setNaturalSize] = (0, import_element197.useState)({});
-    const cropButtonRef = (0, import_element197.useRef)();
+    const [{ naturalWidth, naturalHeight }, setNaturalSize] = (0, import_element198.useState)({});
+    const cropButtonRef = (0, import_element198.useRef)();
     const { toggleSelection, __unstableMarkNextChangeAsNotPersistent } = (0, import_data139.useDispatch)(import_block_editor236.store);
     const dropdownMenuProps = useToolsPanelDropdownMenuProps();
     const blockEditingMode = (0, import_block_editor236.useBlockEditingMode)();
@@ -90530,7 +90569,7 @@ ${text}
         openMediaEditorModal: settings117?.[openMediaEditorModalKey3]
       };
     }, []);
-    (0, import_element197.useEffect)(() => {
+    (0, import_element198.useEffect)(() => {
       if (shouldSyncIcon && logoId !== iconId) {
         __unstableMarkNextChangeAsNotPersistent();
         setAttributes({ shouldSyncIcon: false });
@@ -90610,7 +90649,7 @@ ${text}
     const shouldShowCropAndDimensions = !isContentOnlyMode;
     const shouldUseNewUrl = !window?.__experimentalUseCustomizerSiteLogoUrl;
     const siteIconSettingsUrl = shouldUseNewUrl ? siteUrl + "/wp-admin/options-general.php" : siteUrl + "/wp-admin/customize.php?autofocus[section]=title_tagline";
-    const syncSiteIconHelpText = (0, import_element197.createInterpolateElement)(
+    const syncSiteIconHelpText = (0, import_element198.createInterpolateElement)(
       (0, import_i18n235.__)(
         "Site Icons are what you see in browser tabs, bookmark bars, and within the WordPress mobile apps. To use a custom icon that is different from your site logo, use the <a>Site Icon settings</a>."
       ),
@@ -90816,7 +90855,7 @@ ${text}
       };
     }, []);
     const { getSettings: getSettings2 } = (0, import_data139.useSelect)(import_block_editor236.store);
-    const [temporaryURL, setTemporaryURL] = (0, import_element197.useState)();
+    const [temporaryURL, setTemporaryURL] = (0, import_element198.useState)();
     const dropdownMenuProps = useToolsPanelDropdownMenuProps();
     const { editEntityRecord } = (0, import_data139.useDispatch)(import_core_data85.store);
     const setLogo = (newValue, shouldForceSync = false) => {
@@ -90898,7 +90937,7 @@ ${text}
     if (isLoading) {
       logoImage = /* @__PURE__ */ (0, import_jsx_runtime528.jsx)(import_components146.Spinner, {});
     }
-    (0, import_element197.useEffect)(() => {
+    (0, import_element198.useEffect)(() => {
       if (logoUrl && temporaryURL) {
         setTemporaryURL();
       }
@@ -91723,7 +91762,7 @@ ${text}
   var import_keycodes9 = __toESM(require_keycodes(), 1);
   var import_data142 = __toESM(require_data(), 1);
   var import_block_editor239 = __toESM(require_block_editor(), 1);
-  var import_element198 = __toESM(require_element(), 1);
+  var import_element199 = __toESM(require_element(), 1);
   var import_components149 = __toESM(require_components(), 1);
   var import_compose63 = __toESM(require_compose(), 1);
   var import_i18n239 = __toESM(require_i18n(), 1);
@@ -92074,7 +92113,7 @@ ${text}
       iconBackgroundColor,
       iconBackgroundColorValue
     } = context;
-    const [showURLPopover, setPopover] = (0, import_element198.useState)(false);
+    const [showURLPopover, setPopover] = (0, import_element199.useState)(false);
     const wrapperClasses = clsx_default(
       "wp-social-link",
       // Manually adding this class for backwards compatibility of CSS when moving the
@@ -92087,7 +92126,7 @@ ${text}
         [`has-${iconBackgroundColor}-background-color`]: iconBackgroundColor
       }
     );
-    const [popoverAnchor, setPopoverAnchor] = (0, import_element198.useState)(null);
+    const [popoverAnchor, setPopoverAnchor] = (0, import_element199.useState)(null);
     const isContentOnlyMode = (0, import_block_editor239.useBlockEditingMode)() === "contentOnly";
     const { activeVariation } = (0, import_data142.useSelect)(
       (select10) => {
@@ -92100,7 +92139,7 @@ ${text}
     );
     const { icon: icon2, label: socialLinkName } = getSocialService(activeVariation);
     const socialLinkText = label.trim() === "" ? socialLinkName : label;
-    const ref = (0, import_element198.useRef)();
+    const ref = (0, import_element199.useRef)();
     const blockProps = (0, import_block_editor239.useBlockProps)({
       className: "wp-block-social-link-anchor",
       ref: (0, import_compose63.useMergeRefs)([setPopoverAnchor, ref]),
@@ -92181,7 +92220,7 @@ ${text}
         import_components149.TextControl,
         {
           label: (0, import_i18n239.__)("Link relation"),
-          help: (0, import_element198.createInterpolateElement)(
+          help: (0, import_element199.createInterpolateElement)(
             (0, import_i18n239.__)(
               "The <a>Link Relation</a> attribute defines the relationship between a linked resource and the current document."
             ),
@@ -92688,7 +92727,7 @@ ${text}
   var deprecated_default49 = deprecated18;
 
   // packages/block-library/build-module/social-links/edit.mjs
-  var import_element199 = __toESM(require_element(), 1);
+  var import_element200 = __toESM(require_element(), 1);
   var import_block_editor241 = __toESM(require_block_editor(), 1);
   var import_components150 = __toESM(require_components(), 1);
   var import_i18n241 = __toESM(require_i18n(), 1);
@@ -92737,7 +92776,7 @@ ${text}
     const hasAnySelected = isSelected || hasSelectedChild;
     const logosOnly = attributes2.className?.includes("is-style-logos-only");
     const dropdownMenuProps = useToolsPanelDropdownMenuProps();
-    (0, import_element199.useEffect)(() => {
+    (0, import_element200.useEffect)(() => {
       if (logosOnly) {
         let restore;
         setAttributes((prev) => {
@@ -93144,7 +93183,7 @@ ${text}
   // packages/block-library/build-module/spacer/edit.mjs
   var import_block_editor245 = __toESM(require_block_editor(), 1);
   var import_components152 = __toESM(require_components(), 1);
-  var import_element200 = __toESM(require_element(), 1);
+  var import_element201 = __toESM(require_element(), 1);
   var import_data144 = __toESM(require_data(), 1);
 
   // packages/block-library/build-module/spacer/controls.mjs
@@ -93337,9 +93376,9 @@ ${text}
     const { layout = {} } = blockStyle;
     const { selfStretch, flexSize } = layout;
     const spacingSizes = useSpacingSizes2();
-    const [isResizing, setIsResizing] = (0, import_element200.useState)(false);
-    const [temporaryHeight, setTemporaryHeight] = (0, import_element200.useState)(null);
-    const [temporaryWidth, setTemporaryWidth] = (0, import_element200.useState)(null);
+    const [isResizing, setIsResizing] = (0, import_element201.useState)(false);
+    const [temporaryHeight, setTemporaryHeight] = (0, import_element201.useState)(null);
+    const [temporaryWidth, setTemporaryWidth] = (0, import_element201.useState)(null);
     const onResizeStart = () => toggleSelection(false);
     const onResizeStop = () => toggleSelection(true);
     const { __unstableMarkNextChangeAsNotPersistent } = (0, import_data144.useDispatch)(import_block_editor245.store);
@@ -93450,7 +93489,7 @@ ${text}
         }
       ) });
     };
-    (0, import_element200.useEffect)(() => {
+    (0, import_element201.useEffect)(() => {
       const setAttributesCovertly = (nextAttributes) => {
         __unstableMarkNextChangeAsNotPersistent();
         setAttributes(nextAttributes);
@@ -93639,7 +93678,7 @@ ${text}
   // packages/block-library/build-module/tab-panel/edit.mjs
   var import_block_editor250 = __toESM(require_block_editor(), 1);
   var import_data148 = __toESM(require_data(), 1);
-  var import_element201 = __toESM(require_element(), 1);
+  var import_element202 = __toESM(require_element(), 1);
 
   // packages/block-library/build-module/tab-panel/controls.mjs
   var import_block_editor249 = __toESM(require_block_editor(), 1);
@@ -93856,7 +93895,7 @@ ${text}
     );
     const effectiveActiveIndex = editorActiveTabIndex ?? activeTabIndex;
     const { updateBlockAttributes, __unstableMarkNextChangeAsNotPersistent } = (0, import_data148.useDispatch)(import_block_editor250.store);
-    (0, import_element201.useEffect)(() => {
+    (0, import_element202.useEffect)(() => {
       const isTabSelected = isSelected || hasInnerBlocksSelected;
       if (isTabSelected && tabsClientId && effectiveActiveIndex !== blockIndex) {
         __unstableMarkNextChangeAsNotPersistent();
@@ -94786,7 +94825,7 @@ ${text}
   var deprecated_default51 = [v411, v313, v222, v145];
 
   // packages/block-library/build-module/table/edit.mjs
-  var import_element202 = __toESM(require_element(), 1);
+  var import_element203 = __toESM(require_element(), 1);
   var import_block_editor255 = __toESM(require_block_editor(), 1);
   var import_i18n246 = __toESM(require_i18n(), 1);
   var import_components155 = __toESM(require_components(), 1);
@@ -95014,9 +95053,9 @@ ${text}
     isSelected: isSingleSelected
   }) {
     const { hasFixedLayout, head, foot } = attributes2;
-    const [initialRowCount, setInitialRowCount] = (0, import_element202.useState)(2);
-    const [initialColumnCount, setInitialColumnCount] = (0, import_element202.useState)(2);
-    const [selectedCell, setSelectedCell] = (0, import_element202.useState)();
+    const [initialRowCount, setInitialRowCount] = (0, import_element203.useState)(2);
+    const [initialColumnCount, setInitialColumnCount] = (0, import_element203.useState)(2);
+    const [selectedCell, setSelectedCell] = (0, import_element203.useState)();
     const colorProps = (0, import_block_editor255.__experimentalUseColorProps)({
       ...attributes2,
       style: { ...attributes2.style, elements: void 0 }
@@ -95025,8 +95064,8 @@ ${text}
     const backgroundProps = (0, import_block_editor255.useBackgroundProps)(attributes2);
     const textAlign = attributes2?.style?.typography?.textAlign;
     const blockEditingMode = (0, import_block_editor255.useBlockEditingMode)();
-    const tableRef = (0, import_element202.useRef)();
-    const [hasTableCreated, setHasTableCreated] = (0, import_element202.useState)(false);
+    const tableRef = (0, import_element203.useRef)();
+    const [hasTableCreated, setHasTableCreated] = (0, import_element203.useState)(false);
     const dropdownMenuProps = useToolsPanelDropdownMenuProps();
     function onChangeInitialColumnCount(count) {
       setInitialColumnCount(count);
@@ -95047,7 +95086,7 @@ ${text}
     function onChangeFixedLayout() {
       setAttributes({ hasFixedLayout: !hasFixedLayout });
     }
-    const onChange = (0, import_element202.useCallback)(
+    const onChange = (0, import_element203.useCallback)(
       function(content) {
         if (!selectedCell) {
           return;
@@ -95161,12 +95200,12 @@ ${text}
         deleteColumn(attributes2, { sectionName, columnIndex })
       );
     }
-    (0, import_element202.useEffect)(() => {
+    (0, import_element203.useEffect)(() => {
       if (!isSingleSelected) {
         setSelectedCell();
       }
     }, [isSingleSelected]);
-    (0, import_element202.useEffect)(() => {
+    (0, import_element203.useEffect)(() => {
       if (hasTableCreated) {
         tableRef?.current?.querySelector('td div[contentEditable="true"]')?.focus();
         setHasTableCreated(false);
@@ -95410,7 +95449,7 @@ ${text}
       )
     ] });
   }
-  var Cell = (0, import_element202.memo)(function({
+  var Cell = (0, import_element203.memo)(function({
     tag: CellTag,
     name: name118,
     scope,
@@ -96202,7 +96241,7 @@ ${text}
   var import_blocks102 = __toESM(require_blocks(), 1);
   var import_components156 = __toESM(require_components(), 1);
   var import_data151 = __toESM(require_data(), 1);
-  var import_element204 = __toESM(require_element(), 1);
+  var import_element205 = __toESM(require_element(), 1);
   var import_i18n248 = __toESM(require_i18n(), 1);
   var import_compose65 = __toESM(require_compose(), 1);
   var import_notices20 = __toESM(require_notices(), 1);
@@ -96304,7 +96343,7 @@ ${text}
   var import_core_data88 = __toESM(require_core_data(), 1);
   var import_data150 = __toESM(require_data(), 1);
   var import_dom46 = __toESM(require_dom(), 1);
-  var import_element203 = __toESM(require_element(), 1);
+  var import_element204 = __toESM(require_element(), 1);
   var import_url25 = __toESM(require_url(), 1);
   var EMPTY_ARRAY10 = [];
   function flattenBlocks(blocks) {
@@ -96388,7 +96427,7 @@ ${text}
       )?.link : void 0,
       [postType, postId]
     );
-    return (0, import_element203.useMemo)(() => {
+    return (0, import_element204.useMemo)(() => {
       if (!postId || !blocks) {
         return EMPTY_ARRAY10;
       }
@@ -96423,7 +96462,7 @@ ${text}
       [clientId]
     );
     const { replaceBlocks } = (0, import_data151.useDispatch)(import_block_editor258.store);
-    const [isConfirmingDetach, setIsConfirmingDetach] = (0, import_element204.useState)(false);
+    const [isConfirmingDetach, setIsConfirmingDetach] = (0, import_element205.useState)(false);
     return /* @__PURE__ */ (0, import_jsx_runtime599.jsxs)(import_jsx_runtime599.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime599.jsxs)(import_block_editor258.BlockControls, { children: [
         /* @__PURE__ */ (0, import_jsx_runtime599.jsxs)(import_components156.ToolbarGroup, { children: [
@@ -96655,7 +96694,7 @@ ${text}
   var import_block_editor260 = __toESM(require_block_editor(), 1);
   var import_components158 = __toESM(require_components(), 1);
   var import_data153 = __toESM(require_data(), 1);
-  var import_element205 = __toESM(require_element(), 1);
+  var import_element206 = __toESM(require_element(), 1);
 
   // packages/block-library/build-module/tab-list/tab-movers.mjs
   var import_i18n249 = __toESM(require_i18n(), 1);
@@ -96750,7 +96789,7 @@ ${text}
     } = (0, import_data153.useDispatch)(import_block_editor260.store);
     const { insertTab, removeTab } = useTabActions(tabsClientId);
     const effectiveActiveIndex = editorActiveTabIndex ?? activeTabIndex;
-    const tabsList = (0, import_element205.useMemo)(
+    const tabsList = (0, import_element206.useMemo)(
       () => tabPanels.map((tab) => ({
         label: tab.attributes.label || "",
         clientId: tab.clientId
@@ -96774,9 +96813,9 @@ ${text}
         updateBlockAttributes(tab.clientId, { label: newLabel });
       }
     }
-    const menuRef = (0, import_element205.useRef)();
-    const prevTabCountRef = (0, import_element205.useRef)(tabsList.length);
-    (0, import_element205.useEffect)(() => {
+    const menuRef = (0, import_element206.useRef)();
+    const prevTabCountRef = (0, import_element206.useRef)(tabsList.length);
+    (0, import_element206.useEffect)(() => {
       const prevCount = prevTabCountRef.current;
       prevTabCountRef.current = tabsList.length;
       if (!menuRef.current || tabsList.length === prevCount) {
@@ -97050,7 +97089,7 @@ ${text}
   // packages/block-library/build-module/tabs/use-tab-list-items-sync.mjs
   var import_block_editor262 = __toESM(require_block_editor(), 1);
   var import_data154 = __toESM(require_data(), 1);
-  var import_element206 = __toESM(require_element(), 1);
+  var import_element207 = __toESM(require_element(), 1);
   var EMPTY_ARRAY12 = [];
   function useTabListItemsSync(tabsClientId) {
     const { tabPanels, tabListClientId } = (0, import_data154.useSelect)(
@@ -97072,7 +97111,7 @@ ${text}
     );
     const { updateBlockAttributes, __unstableMarkNextChangeAsNotPersistent } = (0, import_data154.useDispatch)(import_block_editor262.store);
     const { getBlockAttributes: getBlockAttributes4 } = (0, import_data154.useSelect)(import_block_editor262.store);
-    (0, import_element206.useEffect)(() => {
+    (0, import_element207.useEffect)(() => {
       if (!tabListClientId) {
         return;
       }
@@ -97630,13 +97669,13 @@ ${text}
   var import_components165 = __toESM(require_components(), 1);
   var import_i18n259 = __toESM(require_i18n(), 1);
   var import_core_data95 = __toESM(require_core_data(), 1);
-  var import_element213 = __toESM(require_element(), 1);
+  var import_element214 = __toESM(require_element(), 1);
   var import_notices23 = __toESM(require_notices(), 1);
 
   // packages/block-library/build-module/template-part/edit/placeholder.mjs
   var import_i18n255 = __toESM(require_i18n(), 1);
   var import_components161 = __toESM(require_components(), 1);
-  var import_element209 = __toESM(require_element(), 1);
+  var import_element210 = __toESM(require_element(), 1);
   var import_data157 = __toESM(require_data(), 1);
   var import_core_data91 = __toESM(require_core_data(), 1);
 
@@ -97644,7 +97683,7 @@ ${text}
   var import_data156 = __toESM(require_data(), 1);
   var import_core_data90 = __toESM(require_core_data(), 1);
   var import_block_editor266 = __toESM(require_block_editor(), 1);
-  var import_element207 = __toESM(require_element(), 1);
+  var import_element208 = __toESM(require_element(), 1);
   var import_blocks104 = __toESM(require_blocks(), 1);
   var import_i18n253 = __toESM(require_i18n(), 1);
   function useAlternativeTemplateParts(area, excludedId) {
@@ -97664,7 +97703,7 @@ ${text}
         ])
       };
     }, []);
-    const filteredTemplateParts = (0, import_element207.useMemo)(() => {
+    const filteredTemplateParts = (0, import_element208.useMemo)(() => {
       if (!templateParts) {
         return [];
       }
@@ -97736,12 +97775,12 @@ ${text}
   }
 
   // packages/block-library/build-module/template-part/edit/title-modal.mjs
-  var import_element208 = __toESM(require_element(), 1);
+  var import_element209 = __toESM(require_element(), 1);
   var import_i18n254 = __toESM(require_i18n(), 1);
   var import_components160 = __toESM(require_components(), 1);
   var import_jsx_runtime606 = __toESM(require_jsx_runtime(), 1);
   function TitleModal({ areaLabel, onClose, onSubmit }) {
-    const [title, setTitle] = (0, import_element208.useState)("");
+    const [title, setTitle] = (0, import_element209.useState)("");
     const submitForCreation = (event) => {
       event.preventDefault();
       onSubmit(title);
@@ -97824,7 +97863,7 @@ ${text}
       },
       []
     );
-    const [showTitleModal, setShowTitleModal] = (0, import_element209.useState)(false);
+    const [showTitleModal, setShowTitleModal] = (0, import_element210.useState)(false);
     const areaObject = useTemplatePartArea(area);
     const createFromBlocks = useCreateTemplatePartFromBlocks(
       area,
@@ -97882,7 +97921,7 @@ ${text}
   }
 
   // packages/block-library/build-module/template-part/edit/selection-modal.mjs
-  var import_element210 = __toESM(require_element(), 1);
+  var import_element211 = __toESM(require_element(), 1);
   var import_i18n256 = __toESM(require_i18n(), 1);
   var import_notices21 = __toESM(require_notices(), 1);
   var import_data158 = __toESM(require_data(), 1);
@@ -97909,19 +97948,19 @@ ${text}
     area,
     clientId
   }) {
-    const [searchValue, setSearchValue] = (0, import_element210.useState)("");
+    const [searchValue, setSearchValue] = (0, import_element211.useState)("");
     const { templateParts } = useAlternativeTemplateParts(
       area,
       templatePartId
     );
-    const filteredTemplateParts = (0, import_element210.useMemo)(() => {
+    const filteredTemplateParts = (0, import_element211.useMemo)(() => {
       const partsAsPatterns = templateParts.map(
         (templatePart) => mapTemplatePartToBlockPattern(templatePart)
       );
       return searchPatterns(partsAsPatterns, searchValue);
     }, [templateParts, searchValue]);
     const blockPatterns = useAlternativeBlockPatterns(area, clientId);
-    const filteredBlockPatterns = (0, import_element210.useMemo)(() => {
+    const filteredBlockPatterns = (0, import_element211.useMemo)(() => {
       return searchPatterns(blockPatterns, searchValue);
     }, [blockPatterns, searchValue]);
     const { createSuccessNotice } = (0, import_data158.useDispatch)(import_notices21.store);
@@ -97980,7 +98019,7 @@ ${text}
 
   // packages/block-library/build-module/template-part/edit/import-controls.mjs
   var import_i18n257 = __toESM(require_i18n(), 1);
-  var import_element211 = __toESM(require_element(), 1);
+  var import_element212 = __toESM(require_element(), 1);
   var import_data159 = __toESM(require_data(), 1);
   var import_components163 = __toESM(require_components(), 1);
   var import_core_data92 = __toESM(require_core_data(), 1);
@@ -98068,8 +98107,8 @@ ${text}
     _fields: "id,name,description,status,widgets"
   };
   function TemplatePartImportControls({ area, setAttributes }) {
-    const [selectedSidebar, setSelectedSidebar] = (0, import_element211.useState)("");
-    const [isBusy, setIsBusy] = (0, import_element211.useState)(false);
+    const [selectedSidebar, setSelectedSidebar] = (0, import_element212.useState)("");
+    const [isBusy, setIsBusy] = (0, import_element212.useState)(false);
     const registry = (0, import_data159.useRegistry)();
     const { sidebars, hasResolved } = (0, import_data159.useSelect)((select10) => {
       const { getSidebars, hasFinishedResolution } = select10(import_core_data92.store);
@@ -98085,7 +98124,7 @@ ${text}
       area,
       setAttributes
     );
-    const options2 = (0, import_element211.useMemo)(() => {
+    const options2 = (0, import_element212.useMemo)(() => {
       const sidebarOptions = (sidebars ?? []).filter(
         (widgetArea) => widgetArea.id !== "wp_inactive_widgets" && widgetArea.widgets.length > 0
       ).map((widgetArea) => {
@@ -98284,7 +98323,7 @@ ${text}
   var import_core_data94 = __toESM(require_core_data(), 1);
   var import_block_editor269 = __toESM(require_block_editor(), 1);
   var import_data161 = __toESM(require_data(), 1);
-  var import_element212 = __toESM(require_element(), 1);
+  var import_element213 = __toESM(require_element(), 1);
   var import_blocks107 = __toESM(require_blocks(), 1);
   var import_jsx_runtime611 = __toESM(require_jsx_runtime(), 1);
   function useRenderAppender(hasInnerBlocks) {
@@ -98332,7 +98371,7 @@ ${text}
       },
       [id]
     );
-    const blocks = (0, import_element212.useMemo)(() => {
+    const blocks = (0, import_element213.useMemo)(() => {
       if (!id) {
         return void 0;
       }
@@ -98488,7 +98527,7 @@ ${text}
     const { slug, theme: theme2 = currentTheme, tagName, layout = {} } = attributes2;
     const templatePartId = createTemplatePartId(theme2, slug);
     const hasAlreadyRendered = (0, import_block_editor270.useHasRecursion)(templatePartId);
-    const [isTemplatePartSelectionOpen, setIsTemplatePartSelectionOpen] = (0, import_element213.useState)(false);
+    const [isTemplatePartSelectionOpen, setIsTemplatePartSelectionOpen] = (0, import_element214.useState)(false);
     const {
       isResolved,
       hasInnerBlocks,
@@ -99607,7 +99646,7 @@ ${text}
   var import_block_editor278 = __toESM(require_block_editor(), 1);
 
   // packages/block-library/build-module/terms-query/edit/terms-query-content.mjs
-  var import_element216 = __toESM(require_element(), 1);
+  var import_element217 = __toESM(require_element(), 1);
   var import_block_editor276 = __toESM(require_block_editor(), 1);
 
   // packages/block-library/build-module/terms-query/edit/inspector-controls/index.mjs
@@ -99618,13 +99657,13 @@ ${text}
   // packages/block-library/build-module/terms-query/utils.mjs
   var import_core_data101 = __toESM(require_core_data(), 1);
   var import_data168 = __toESM(require_data(), 1);
-  var import_element214 = __toESM(require_element(), 1);
+  var import_element215 = __toESM(require_element(), 1);
   function usePublicTaxonomies() {
     const taxonomies = (0, import_data168.useSelect)(
       (select10) => select10(import_core_data101.store).getTaxonomies({ per_page: -1 }),
       []
     );
-    return (0, import_element214.useMemo)(() => {
+    return (0, import_element215.useMemo)(() => {
       return taxonomies?.filter(
         ({ visibility }) => visibility?.publicly_queryable
       ) || [];
@@ -99791,7 +99830,7 @@ ${text}
   var import_components175 = __toESM(require_components(), 1);
   var import_data169 = __toESM(require_data(), 1);
   var import_core_data102 = __toESM(require_core_data(), 1);
-  var import_element215 = __toESM(require_element(), 1);
+  var import_element216 = __toESM(require_element(), 1);
   var import_compose67 = __toESM(require_compose(), 1);
   var import_html_entities17 = __toESM(require_html_entities(), 1);
   var import_jsx_runtime624 = __toESM(require_jsx_runtime(), 1);
@@ -99807,9 +99846,9 @@ ${text}
     onChange,
     ...props
   }) {
-    const [search, setSearch] = (0, import_element215.useState)("");
-    const [value, setValue] = (0, import_element215.useState)(EMPTY_ARRAY13);
-    const [suggestions, setSuggestions] = (0, import_element215.useState)(EMPTY_ARRAY13);
+    const [search, setSearch] = (0, import_element216.useState)("");
+    const [value, setValue] = (0, import_element216.useState)(EMPTY_ARRAY13);
+    const [suggestions, setSuggestions] = (0, import_element216.useState)(EMPTY_ARRAY13);
     const debouncedSearch = (0, import_compose67.useDebounce)(setSearch, 250);
     const { searchResults, searchHasResolved } = (0, import_data169.useSelect)(
       (select10) => {
@@ -99852,7 +99891,7 @@ ${text}
       },
       [include, taxonomy]
     );
-    (0, import_element215.useEffect)(() => {
+    (0, import_element216.useEffect)(() => {
       if (!include?.length) {
         setValue(EMPTY_ARRAY13);
       }
@@ -99871,7 +99910,7 @@ ${text}
       }, []);
       setValue(sanitizedValue);
     }, [include, currentTerms]);
-    const entitiesInfo = (0, import_element215.useMemo)(() => {
+    const entitiesInfo = (0, import_element216.useMemo)(() => {
       if (!searchResults?.length) {
         return { names: EMPTY_ARRAY13, mapByName: {} };
       }
@@ -99884,7 +99923,7 @@ ${text}
       });
       return { names, mapByName };
     }, [searchResults]);
-    (0, import_element215.useEffect)(() => {
+    (0, import_element216.useEffect)(() => {
       if (!searchHasResolved) {
         return;
       }
@@ -100141,7 +100180,7 @@ ${text}
     const { tagName: TagName2 } = attributes2;
     const blockProps = (0, import_block_editor276.useBlockProps)();
     const innerBlocksProps = (0, import_block_editor276.useInnerBlocksProps)(blockProps, {});
-    const setQuery = (0, import_element216.useCallback)(
+    const setQuery = (0, import_element217.useCallback)(
       (newQuery) => setAttributes((prevAttributes) => ({
         termQuery: { ...prevAttributes.termQuery, ...newQuery }
       })),
@@ -100387,7 +100426,7 @@ ${text}
 
   // packages/block-library/build-module/term-template/edit.mjs
   var import_components178 = __toESM(require_components(), 1);
-  var import_element217 = __toESM(require_element(), 1);
+  var import_element218 = __toESM(require_element(), 1);
   var import_data172 = __toESM(require_data(), 1);
   var import_i18n269 = __toESM(require_i18n(), 1);
   var import_block_editor280 = __toESM(require_block_editor(), 1);
@@ -100435,7 +100474,7 @@ ${text}
       }
     );
   }
-  var MemoizedTermTemplateBlockPreview = (0, import_element217.memo)(TermTemplateBlockPreview);
+  var MemoizedTermTemplateBlockPreview = (0, import_element218.memo)(TermTemplateBlockPreview);
   function TermTemplateEdit({
     clientId,
     attributes: { layout },
@@ -100454,7 +100493,7 @@ ${text}
     __unstableLayoutClassNames
   }) {
     const { type: layoutType, columnCount = 3 } = layout || {};
-    const [activeBlockContextId, setActiveBlockContextId] = (0, import_element217.useState)();
+    const [activeBlockContextId, setActiveBlockContextId] = (0, import_element218.useState)();
     const queryArgs = {
       hide_empty: hideEmpty,
       order,
@@ -100484,7 +100523,7 @@ ${text}
     const blockProps = (0, import_block_editor280.useBlockProps)({
       className: __unstableLayoutClassNames
     });
-    const blockContexts = (0, import_element217.useMemo)(
+    const blockContexts = (0, import_element218.useMemo)(
       () => terms?.map((term) => ({
         taxonomy,
         termId: term.id,
@@ -101293,7 +101332,7 @@ ${text}
   var import_blob20 = __toESM(require_blob(), 1);
   var import_components182 = __toESM(require_components(), 1);
   var import_block_editor289 = __toESM(require_block_editor(), 1);
-  var import_element220 = __toESM(require_element(), 1);
+  var import_element221 = __toESM(require_element(), 1);
   var import_compose68 = __toESM(require_compose(), 1);
   var import_i18n275 = __toESM(require_i18n(), 1);
   var import_data174 = __toESM(require_data(), 1);
@@ -101303,7 +101342,7 @@ ${text}
   // packages/block-library/build-module/video/edit-common-settings.mjs
   var import_i18n273 = __toESM(require_i18n(), 1);
   var import_components180 = __toESM(require_components(), 1);
-  var import_element218 = __toESM(require_element(), 1);
+  var import_element219 = __toESM(require_element(), 1);
   var import_jsx_runtime640 = __toESM(require_jsx_runtime(), 1);
   var options = [
     { value: "auto", label: (0, import_i18n273.__)("Auto") },
@@ -101315,10 +101354,10 @@ ${text}
     const autoPlayHelpText = (0, import_i18n273.__)(
       "Autoplay may cause usability issues for some users."
     );
-    const getAutoplayHelp = (0, import_element218.useCallback)((checked) => {
+    const getAutoplayHelp = (0, import_element219.useCallback)((checked) => {
       return checked ? autoPlayHelpText : null;
     }, []);
-    const toggleFactory = (0, import_element218.useMemo)(() => {
+    const toggleFactory = (0, import_element219.useMemo)(() => {
       const toggleAttribute = (attribute) => {
         return (newValue) => {
           setAttributes({
@@ -101340,7 +101379,7 @@ ${text}
         playsInline: toggleAttribute("playsInline")
       };
     }, []);
-    const onChangePreload = (0, import_element218.useCallback)((value) => {
+    const onChangePreload = (0, import_element219.useCallback)((value) => {
       setAttributes({ preload: value });
     }, []);
     return /* @__PURE__ */ (0, import_jsx_runtime640.jsxs)(import_jsx_runtime640.Fragment, { children: [
@@ -101476,7 +101515,7 @@ ${text}
   var import_components181 = __toESM(require_components(), 1);
   var import_block_editor288 = __toESM(require_block_editor(), 1);
   var import_data173 = __toESM(require_data(), 1);
-  var import_element219 = __toESM(require_element(), 1);
+  var import_element220 = __toESM(require_element(), 1);
   var import_url26 = __toESM(require_url(), 1);
   var import_jsx_runtime641 = __toESM(require_jsx_runtime(), 1);
   var ALLOWED_TYPES = ["text/vtt"];
@@ -101541,7 +101580,7 @@ ${text}
     onRemove,
     allowSettingDefault
   }) {
-    const [trackState, setTrackState] = (0, import_element219.useState)({
+    const [trackState, setTrackState] = (0, import_element220.useState)({
       ...DEFAULT_TRACK,
       ...track
     });
@@ -101644,8 +101683,8 @@ ${text}
     const mediaUpload = (0, import_data173.useSelect)((select10) => {
       return select10(import_block_editor288.store).getSettings().mediaUpload;
     }, []);
-    const [trackBeingEdited, setTrackBeingEdited] = (0, import_element219.useState)(null);
-    const dropdownPopoverRef = (0, import_element219.useRef)();
+    const [trackBeingEdited, setTrackBeingEdited] = (0, import_element220.useState)(null);
+    const dropdownPopoverRef = (0, import_element220.useRef)();
     const handleTrackSelect = (selectedTracks = [], appendTracks = false) => {
       const existingTracksMap = new Map(
         tracks.map((track) => [track.id, track])
@@ -101685,7 +101724,7 @@ ${text}
         }
       });
     }
-    (0, import_element219.useEffect)(() => {
+    (0, import_element220.useEffect)(() => {
       dropdownPopoverRef.current?.focus();
     }, [trackBeingEdited]);
     if (!mediaUpload) {
@@ -101817,7 +101856,7 @@ ${text}
     insertBlocksAfter,
     onReplace
   }) {
-    const videoPlayer = (0, import_element220.useRef)();
+    const videoPlayer = (0, import_element221.useRef)();
     const {
       id,
       controls,
@@ -101837,7 +101876,7 @@ ${text}
       ...(0, import_block_editor289.__experimentalGetDimensionsClassesAndStyles)(attributes2).style,
       ...(0, import_block_editor289.__experimentalGetShadowClassesAndStyles)(attributes2).style
     };
-    const [temporaryURL, setTemporaryURL] = (0, import_element220.useState)(attributes2.blob);
+    const [temporaryURL, setTemporaryURL] = (0, import_element221.useState)(attributes2.blob);
     const dropdownMenuProps = useToolsPanelDropdownMenuProps();
     const blockEditingMode = (0, import_block_editor289.useBlockEditingMode)();
     const hasNonContentControls = blockEditingMode === "default";
@@ -101848,12 +101887,12 @@ ${text}
       onChange: onSelectVideo,
       onError: onUploadError
     });
-    (0, import_element220.useEffect)(() => {
+    (0, import_element221.useEffect)(() => {
       if (videoPlayer.current) {
         videoPlayer.current.load();
       }
     }, [poster]);
-    (0, import_element220.useEffect)(() => {
+    (0, import_element221.useEffect)(() => {
       if (prefersReducedMotion) {
         videoPlayer.current?.pause();
       }
