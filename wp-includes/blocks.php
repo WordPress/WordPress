@@ -2369,7 +2369,7 @@ function excerpt_remove_blocks( $content ) {
  * @return string Given input HTML without the footnote references.
  */
 function excerpt_remove_footnotes( $content ) {
-	if ( ! str_contains( $content, 'data-fn' ) ) {
+	if ( false === stripos( $content, 'data-fn' ) ) {
 		return $content;
 	}
 
