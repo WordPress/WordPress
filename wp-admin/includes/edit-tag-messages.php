@@ -56,4 +56,9 @@ if ( isset( $_REQUEST['message'] ) && (int) $_REQUEST['message'] ) {
 	} elseif ( ! isset( $messages[ $taxonomy ] ) && isset( $messages['_item'][ $msg ] ) ) {
 		$message = $messages['_item'][ $msg ];
 	}
+
+	// Explain why the item was not updated. Only known error codes add text.
+	if ( 5 === $msg && $message && isset( $_REQUEST['error'] ) && 'duplicate_term_slug' === $_REQUEST['error'] ) {
+		$message .= ' ' . __( 'The slug is already in use by another term.' );
+	}
 }
