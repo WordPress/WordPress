@@ -42,6 +42,44 @@ final class WP_Post_Type {
 	 *
 	 * @since 4.6.0
 	 * @var stdClass $labels
+	 * @phpstan-var stdClass&object{
+	 *     name:                     string,
+	 *     singular_name:            string,
+	 *     add_new:                  string,
+	 *     add_new_item:             string,
+	 *     edit_item:                string,
+	 *     new_item:                 string,
+	 *     view_item:                string,
+	 *     view_items:               string,
+	 *     search_items:             string,
+	 *     not_found:                string,
+	 *     not_found_in_trash:       string,
+	 *     parent_item_colon:        string|null,
+	 *     all_items:                string,
+	 *     archives:                 string,
+	 *     attributes:               string,
+	 *     insert_into_item:         string,
+	 *     uploaded_to_this_item:    string,
+	 *     featured_image:           string,
+	 *     set_featured_image:       string,
+	 *     remove_featured_image:    string,
+	 *     use_featured_image:       string,
+	 *     menu_name:                string,
+	 *     name_admin_bar:           string,
+	 *     filter_items_list:        string,
+	 *     filter_by_date:           string,
+	 *     items_list_navigation:    string,
+	 *     items_list:               string,
+	 *     item_published:           string,
+	 *     item_published_privately: string,
+	 *     item_reverted_to_draft:   string,
+	 *     item_trashed:             string,
+	 *     item_scheduled:           string,
+	 *     item_updated:             string,
+	 *     item_link:                string,
+	 *     item_link_description:    string,
+	 *     template_name?:           string
+	 * }
 	 */
 	public $labels;
 
@@ -354,6 +392,23 @@ final class WP_Post_Type {
 	 *
 	 * @since 4.6.0
 	 * @var stdClass $cap
+	 * @phpstan-var stdClass&object{
+	 *     edit_post:               string,
+	 *     read_post:               string,
+	 *     delete_post:             string,
+	 *     edit_posts:              string,
+	 *     edit_others_posts:       string,
+	 *     delete_posts:            string,
+	 *     publish_posts:           string,
+	 *     read_private_posts:      string,
+	 *     create_posts:            string,
+	 *     read?:                   string,
+	 *     delete_private_posts?:   string,
+	 *     delete_published_posts?: string,
+	 *     delete_others_posts?:    string,
+	 *     edit_private_posts?:     string,
+	 *     edit_published_posts?:   string
+	 * }
 	 */
 	public $cap;
 

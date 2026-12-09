@@ -40,6 +40,39 @@ final class WP_Taxonomy {
 	 *
 	 * @since 4.7.0
 	 * @var stdClass
+	 * @phpstan-var stdClass&object{
+	 *     name:                       string,
+	 *     singular_name:              string,
+	 *     menu_name:                  string,
+	 *     name_admin_bar:             string,
+	 *     search_items:               string,
+	 *     popular_items:              string|null,
+	 *     all_items:                  string,
+	 *     parent_item:                string|null,
+	 *     parent_item_colon:          string|null,
+	 *     name_field_description:     string,
+	 *     slug_field_description:     string,
+	 *     parent_field_description:   string|null,
+	 *     desc_field_description:     string,
+	 *     edit_item:                  string,
+	 *     view_item:                  string,
+	 *     update_item:                string,
+	 *     add_new_item:               string,
+	 *     new_item_name:              string,
+	 *     template_name:              string,
+	 *     separate_items_with_commas: string|null,
+	 *     add_or_remove_items:        string|null,
+	 *     choose_from_most_used:      string|null,
+	 *     not_found:                  string,
+	 *     no_terms:                   string,
+	 *     filter_by_item:             string|null,
+	 *     items_list_navigation:      string,
+	 *     items_list:                 string,
+	 *     most_used:                  string,
+	 *     back_to_items:              string,
+	 *     item_link:                  string,
+	 *     item_link_description:      string
+	 * }
 	 */
 	public $labels;
 
@@ -170,6 +203,12 @@ final class WP_Taxonomy {
 	 *     @type string $edit_terms   Capability to edit terms. Default 'manage_categories'.
 	 *     @type string $delete_terms Capability to delete terms. Default 'manage_categories'.
 	 *     @type string $assign_terms Capability to assign terms. Default 'edit_posts'.
+	 * }
+	 * @phpstan-var stdClass&object{
+	 *     manage_terms: string,
+	 *     edit_terms:   string,
+	 *     delete_terms: string,
+	 *     assign_terms: string
 	 * }
 	 */
 	public $cap;

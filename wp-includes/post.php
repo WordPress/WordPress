@@ -2220,8 +2220,9 @@ function _post_type_meta_capabilities( $capabilities = array() ): void {
  *                                                 Default is 'Post Link' / 'Page Link'.
  *     @type string      $item_link_description    Description for a navigation link block variation.
  *                                                 Default is 'A link to a post.' / 'A link to a page.'
- *     @type string      $template_name            Label for the single item template. Only set when the post type is
- *                                                 given a `singular_name` label.
+ *     @type string      $template_name            Optional. Label for the single item template. Only set when the
+ *                                                 post type is given a `label` argument, or a `name` or
+ *                                                 `singular_name` label.
  *                                                 Default is 'Single item: ' followed by the singular name.
  * }
  */
