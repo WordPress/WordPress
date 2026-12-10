@@ -159,7 +159,7 @@ class WP_REST_Abilities_V1_Run_Controller extends WP_REST_Controller {
 	 *
 	 * @since 6.9.0
 	 * @since 7.2.0 Prepares the input read from the raw request.
-	 * @since 7.3.0 Rejects PUT input outside the JSON body and DELETE input outside the query string.
+	 * @since 7.3.0 Rejects POST and PUT input in the query string, and DELETE input in the body.
 	 *
 	 * @param WP_REST_Request $request Full details about the request.
 	 * @return true|WP_Error True if the request has execution permission, WP_Error object otherwise.
@@ -183,18 +183,18 @@ class WP_REST_Abilities_V1_Run_Controller extends WP_REST_Controller {
 		}
 
 		/*
-		 * PUT reads the input only from the JSON body, and DELETE only from the query string.
-		 * Reject input sent anywhere else, so that a destructive ability does not silently run
-		 * with its default input.
+		 * POST and PUT read the input only from the body, and DELETE only from the query string.
+		 * Reject input sent in the other place, so that an ability does not silently run with
+		 * its default input.
 		 */
 		$method = $request->get_method();
 		if (
-			'PUT' === $method &&
-			( isset( $request->get_query_params()['input'] ) || isset( $request->get_body_params()['input'] ) )
+			in_array( $method, array( 'POST', 'PUT' ), true ) &&
+			isset( $request->get_query_params()['input'] )
 		) {
 			return new WP_Error(
 				'rest_ability_invalid_input_location',
-				__( 'PUT requests must send the input in the JSON body.' ),
+				__( 'POST and PUT requests must send the input in the request body.' ),
 				array( 'status' => 400 )
 			);
 		}
@@ -252,6 +252,7 @@ class WP_REST_Abilities_V1_Run_Controller extends WP_REST_Controller {
 	 * Extracts input parameters from the request.
 	 *
 	 * @since 6.9.0
+	 * @since 7.3.0 Reads POST and PUT input from a form-encoded body when the JSON body has none.
 	 *
 	 * @param WP_REST_Request $request The request object.
 	 * @return mixed|null The input parameters.
@@ -263,9 +264,10 @@ class WP_REST_Abilities_V1_Run_Controller extends WP_REST_Controller {
 			return $query_params['input'] ?? null;
 		}
 
-		// For POST and PUT requests, look for 'input' in JSON body.
+		// For POST and PUT requests, look for 'input' in the JSON body, then in the form body.
 		$json_params = $request->get_json_params();
-		return $json_params['input'] ?? null;
+		$body_params = $request->get_body_params();
+		return $json_params['input'] ?? $body_params['input'] ?? null;
 	}
 
 	/**
