@@ -685,10 +685,21 @@ class WP_User_Query {
 		// Limit.
 		if ( isset( $qv['number'] ) && $qv['number'] > 0 ) {
 			if ( $qv['offset'] ) {
-				$this->query_limit = $wpdb->prepare( 'LIMIT %d, %d', $qv['offset'], $qv['number'] );
+				$offset = $qv['offset'];
 			} else {
-				$this->query_limit = $wpdb->prepare( 'LIMIT %d, %d', $qv['number'] * ( $qv['paged'] - 1 ), $qv['number'] );
+				$offset = $qv['number'] * ( $qv['paged'] - 1 );
 			}
+
+			/*
+			 * An offset that is too large for an integer is a float, which the `%d` placeholder
+			 * would wrap around to a negative or unrelated number. No row can be at such an offset,
+			 * so the largest integer gives the same empty result.
+			 */
+			if ( is_float( $offset ) && $offset >= PHP_INT_MAX ) {
+				$offset = PHP_INT_MAX;
+			}
+
+			$this->query_limit = $wpdb->prepare( 'LIMIT %d, %d', $offset, $qv['number'] );
 		}
 
 		$search = '';

@@ -399,7 +399,13 @@ class WP_REST_Users_Controller extends WP_REST_Controller {
 
 		// Store pagination values for headers then unset for count query.
 		$per_page = (int) $prepared_args['number'];
-		$page     = (int) ceil( ( ( (int) $prepared_args['offset'] ) / $per_page ) + 1 );
+
+		if ( is_float( $prepared_args['offset'] ) ) {
+			// The offset of a very large page does not fit in an integer, so the page cannot be worked out from it.
+			$page = (int) $request['page'];
+		} else {
+			$page = (int) ceil( ( ( (int) $prepared_args['offset'] ) / $per_page ) + 1 );
+		}
 
 		$prepared_args['fields'] = 'ID';
 
