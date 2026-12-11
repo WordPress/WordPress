@@ -2716,6 +2716,7 @@ function rest_validate_array_value_from_schema( $value, $args, $param ) {
  * Validates a number value based on a schema.
  *
  * @since 5.7.0
+ * @since 7.3.0 Values that are not finite numbers are no longer valid.
  *
  * @param mixed  $value The value to validate.
  * @param array  $args  Schema array to use for validation.
@@ -2724,6 +2725,16 @@ function rest_validate_array_value_from_schema( $value, $args, $param ) {
  */
 function rest_validate_number_value_from_schema( $value, $args, $param ) {
 	if ( ! is_numeric( $value ) ) {
+		return new WP_Error(
+			'rest_invalid_type',
+			/* translators: 1: Parameter, 2: Type name. */
+			sprintf( __( '%1$s is not of type %2$s.' ), $param, $args['type'] ),
+			array( 'param' => $param )
+		);
+	}
+
+	// A value beyond the range of a float, such as `1e400`, is infinite and cannot be used as a number.
+	if ( ! is_finite( (float) $value ) ) {
 		return new WP_Error(
 			'rest_invalid_type',
 			/* translators: 1: Parameter, 2: Type name. */
