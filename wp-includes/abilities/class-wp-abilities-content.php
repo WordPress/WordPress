@@ -1968,31 +1968,6 @@ final class WP_Abilities_Content {
 	}
 
 	/**
-	 * Returns the field paths the `fields` input accepts, in output order.
-	 *
-	 * Each post field is followed by the path of each of its sub-fields, such as `title`,
-	 * `title.raw` and `title.rendered`. Requesting a field returns all of its sub-fields
-	 * that apply, while a sub-field path returns only that sub-field, as the REST API's
-	 * `_fields` parameter does.
-	 *
-	 * @since 7.2.0
-	 *
-	 * @return list<string> The field paths.
-	 */
-	private function get_field_paths(): array {
-		$paths = array();
-		foreach ( $this->get_post_properties() as $name => $schema ) {
-			$paths[] = $name;
-
-			foreach ( array_keys( (array) ( $schema['properties'] ?? array() ) ) as $sub_field ) {
-				$paths[] = "{$name}.{$sub_field}";
-			}
-		}
-
-		return $paths;
-	}
-
-	/**
 	 * Builds the schema of the `fields` input, shared by the query, create, and update abilities.
 	 *
 	 * @since 7.2.0
@@ -2007,7 +1982,7 @@ final class WP_Abilities_Content {
 			'uniqueItems' => true,
 			'items'       => array(
 				'type' => 'string',
-				'enum' => $this->get_field_paths(),
+				'enum' => WP_Abilities_Utils::get_field_paths( $this->get_post_properties() ),
 			),
 			'description' => sprintf( $description, '`' . implode( '`, `', self::DEFAULT_FIELDS ) . '`' ),
 		);
@@ -2542,10 +2517,15 @@ final class WP_Abilities_Content {
 		foreach ( array( 'date', 'modified' ) as $field ) {
 			$dates = array();
 			if ( $this->is_field_requested( "{$field}.site", $fields ) ) {
-				$dates['site'] = $this->format_date( $post, $field, false );
+				$dates['site'] = WP_Abilities_Utils::format_site_date( get_post_datetime( $post, $field ) );
 			}
 			if ( $this->is_field_requested( "{$field}.gmt", $fields ) ) {
-				$dates['gmt'] = $this->format_date( $post, $field, true );
+				// The GMT date can be missing, such as for drafts. The local date is then used, as in the REST posts controller.
+				$datetime = get_post_datetime( $post, $field, 'gmt' );
+				if ( ! $datetime ) {
+					$datetime = get_post_datetime( $post, $field );
+				}
+				$dates['gmt'] = WP_Abilities_Utils::format_gmt_date( $datetime );
 			}
 			if ( ! empty( $dates ) ) {
 				$data[ $field ] = $dates;
@@ -2822,39 +2802,6 @@ final class WP_Abilities_Content {
 				unset( $wp_actions['the_post'] );
 			}
 		}
-	}
-
-	/**
-	 * Formats a post date field as an ISO 8601 string, in the site's timezone or in GMT.
-	 *
-	 * In GMT, it reads the stored GMT date, deriving it from the local date when it is
-	 * missing (e.g. drafts), mirroring the REST posts controller.
-	 *
-	 * @since 7.2.0
-	 *
-	 * @param WP_Post $post  The post object.
-	 * @param string  $field Either 'date' or 'modified'.
-	 * @param bool    $gmt   Whether to format the date in GMT instead of the site's timezone.
-	 * @return string|null The ISO 8601 date, or null if unavailable.
-	 */
-	private function format_date( WP_Post $post, string $field, bool $gmt ): ?string {
-		$datetime = $gmt ? get_post_datetime( $post, $field, 'gmt' ) : false;
-		if ( ! $datetime ) {
-			$datetime = get_post_datetime( $post, $field );
-		}
-
-		if ( ! $datetime ) {
-			return null;
-		}
-
-		/*
-		 * A malformed stored date can still parse: a zero month formats with a negative
-		 * year. The `date-time` format rejects it, which would fail output validation for
-		 * the whole call, so it is reported as null too.
-		 */
-		$date = ( $gmt ? $datetime->setTimezone( new DateTimeZone( 'UTC' ) ) : $datetime )->format( 'c' );
-
-		return false !== rest_parse_date( $date ) ? $date : null;
 	}
 
 	/**

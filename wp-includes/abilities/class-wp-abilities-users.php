@@ -399,7 +399,7 @@ final class WP_Abilities_Users {
 	 *
 	 * An empty or absent `fields` value selects a lean set of common read fields.
 	 * Otherwise the requested paths are returned. The input schema has already
-	 * validated them against the paths from {@see self::get_field_paths()} before the
+	 * validated them against the paths from {@see WP_Abilities_Utils::get_field_paths()} before the
 	 * ability executes, and {@see self::format_user()} ignores any other path.
 	 *
 	 * The `id` field is always included, matching the REST users controller
@@ -539,30 +539,6 @@ final class WP_Abilities_Users {
 				),
 			),
 		);
-	}
-
-	/**
-	 * Returns the field paths the `fields` input accepts, in output order.
-	 *
-	 * Each user field is followed by the path of each sub-field its definition declares,
-	 * such as `registered`, `registered.site` and `registered.gmt`. Requesting a field
-	 * returns all of its sub-fields, while a sub-field path returns only that sub-field.
-	 *
-	 * @since 7.2.0
-	 *
-	 * @return string[] The field paths.
-	 */
-	private function get_field_paths(): array {
-		$paths = array();
-		foreach ( $this->get_user_properties() as $name => $schema ) {
-			$paths[] = $name;
-
-			foreach ( array_keys( (array) ( $schema['properties'] ?? array() ) ) as $sub_field ) {
-				$paths[] = "{$name}.{$sub_field}";
-			}
-		}
-
-		return $paths;
 	}
 
 	/**
@@ -764,7 +740,7 @@ final class WP_Abilities_Users {
 					'uniqueItems' => true,
 					'items'       => array(
 						'type' => 'string',
-						'enum' => $this->get_field_paths(),
+						'enum' => WP_Abilities_Utils::get_field_paths( $this->get_user_properties() ),
 					),
 					'default'     => self::DEFAULT_FIELDS,
 					'description' => sprintf(
@@ -917,10 +893,10 @@ final class WP_Abilities_Users {
 
 			$registered = array();
 			if ( $this->is_field_requested( 'registered.site', $fields ) ) {
-				$registered['site'] = $this->format_registered_date( $user, wp_timezone() );
+				$registered['site'] = WP_Abilities_Utils::format_site_date( $user->user_registered );
 			}
 			if ( $this->is_field_requested( 'registered.gmt', $fields ) ) {
-				$registered['gmt'] = $this->format_registered_date( $user, new DateTimeZone( 'UTC' ) );
+				$registered['gmt'] = WP_Abilities_Utils::format_gmt_date( $user->user_registered );
 			}
 			if ( ! empty( $registered ) ) {
 				$data['registered'] = $registered;
@@ -939,36 +915,6 @@ final class WP_Abilities_Users {
 		}
 
 		return $data;
-	}
-
-	/**
-	 * Formats the user's registration date as an ISO 8601 string in a timezone.
-	 *
-	 * The `user_registered` column holds the date in GMT, so it is parsed as UTC
-	 * whatever the PHP default timezone is, then converted to the given timezone.
-	 *
-	 * @since 7.2.0
-	 *
-	 * @param WP_User      $user     The user object.
-	 * @param DateTimeZone $timezone The timezone to format the date in.
-	 * @return string|null The ISO 8601 date, or null when the stored date is not a valid date.
-	 */
-	private function format_registered_date( WP_User $user, DateTimeZone $timezone ): ?string {
-		$datetime = date_create_immutable_from_format( 'Y-m-d H:i:s', (string) $user->user_registered, new DateTimeZone( 'UTC' ) );
-		if ( ! $datetime ) {
-			return null;
-		}
-
-		/*
-		 * A malformed stored date can still parse, since out-of-range parts roll over: the
-		 * zero date, the column default, formats with a negative year, and converting a
-		 * date at either end of the range can push its year outside four digits. The
-		 * `date-time` format rejects these, which would fail output validation for the
-		 * whole call, so they are reported as null too, like an unusable email.
-		 */
-		$date = $datetime->setTimezone( $timezone )->format( 'c' );
-
-		return false !== rest_parse_date( $date ) ? $date : null;
 	}
 
 	/**
