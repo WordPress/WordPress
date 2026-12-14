@@ -407,6 +407,8 @@ class WP_Ability {
 			);
 		}
 
+		$args['input_schema']          ??= array();
+		$args['output_schema']         ??= array();
 		$args['required_capabilities'] ??= array();
 
 		// Set defaults for optional meta.

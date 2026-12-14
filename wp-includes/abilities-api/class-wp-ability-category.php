@@ -146,6 +146,8 @@ final class WP_Ability_Category {
 			);
 		}
 
+		$args['meta'] ??= array();
+
 		return $args;
 	}
 
