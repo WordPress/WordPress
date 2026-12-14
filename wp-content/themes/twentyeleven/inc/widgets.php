@@ -60,7 +60,7 @@ class Twenty_Eleven_Ephemera_Widget extends WP_Widget {
 		}
 
 		if ( ! isset( $args['widget_id'] ) ) {
-			$args['widget_id'] = null;
+			$args['widget_id'] = '';
 		}
 
 		if ( ! is_customize_preview() && isset( $cache[ $args['widget_id'] ] ) ) {
