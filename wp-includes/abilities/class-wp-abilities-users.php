@@ -766,7 +766,12 @@ final class WP_Abilities_Users {
 						'type' => 'string',
 						'enum' => $this->get_field_paths(),
 					),
-					'description' => __( 'Limit each returned user to these fields. A field such as `registered` returns all of its sub-fields, while a path such as `registered.gmt` returns only that sub-field. If omitted or empty, a lean set of common read fields is returned. The `id` field is always included, and fields the current user cannot view are omitted rather than causing an error.' ),
+					'default'     => self::DEFAULT_FIELDS,
+					'description' => sprintf(
+						/* translators: %s: The names of the default fields. */
+						__( 'Limit each returned user to these fields. A field such as `registered` returns all of its sub-fields, while a path such as `registered.gmt` returns only that sub-field. If omitted or empty, the default fields are returned: %s. The `id` field is always included, and fields the current user cannot view are omitted rather than causing an error.' ),
+						'`' . implode( '`, `', self::DEFAULT_FIELDS ) . '`'
+					),
 				),
 				'pagination' => array(
 					'type'                 => 'object',

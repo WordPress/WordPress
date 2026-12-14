@@ -241,13 +241,25 @@ function wp_register_core_abilities(): void {
 			),
 		),
 	);
-	$user_info_fields     = array_keys( $user_info_properties );
+
+	// Each field is followed by the paths of its sub-fields, such as `user_registered.gmt`.
+	$user_info_fields = array();
+	foreach ( $user_info_properties as $field => $schema ) {
+		$user_info_fields[] = $field;
+
+		foreach ( array_keys( $schema['properties'] ?? array() ) as $sub_field ) {
+			$user_info_fields[] = "{$field}.{$sub_field}";
+		}
+	}
+
+	// The fields that the ability has returned since WordPress 6.9. Fields added later are returned only on request.
+	$user_info_default_fields = array( 'id', 'display_name', 'user_nicename', 'user_login', 'roles', 'locale' );
 
 	wp_register_ability(
 		'core/get-user-info',
 		array(
 			'label'               => __( 'Get User Information' ),
-			'description'         => __( 'Returns profile details for the current authenticated user to support personalization, auditing, and access-aware behavior. By default returns all fields, or optionally a filtered subset.' ),
+			'description'         => __( 'Returns profile details for the current authenticated user to support personalization, auditing, and access-aware behavior. By default returns only the basic fields. Use `fields` to request others, such as the first name or the email address.' ),
 			'category'            => $category_user,
 			'input_schema'        => array(
 				'type'                 => 'object',
@@ -258,7 +270,12 @@ function wp_register_core_abilities(): void {
 							'type' => 'string',
 							'enum' => $user_info_fields,
 						),
-						'description' => __( 'Optional: Limit response to specific fields. If omitted, all fields are returned.' ),
+						'default'     => $user_info_default_fields,
+						'description' => sprintf(
+							/* translators: %s: The names of the default fields. */
+							__( 'Optional: The fields to return. A field such as `user_registered` returns all of its sub-fields, while a path such as `user_registered.gmt` returns only that sub-field. If omitted or empty, the default fields are returned: %s.' ),
+							'`' . implode( '`, `', $user_info_default_fields ) . '`'
+						),
 					),
 				),
 				'additionalProperties' => false,
@@ -269,11 +286,11 @@ function wp_register_core_abilities(): void {
 				'properties'           => $user_info_properties,
 				'additionalProperties' => false,
 			),
-			'execute_callback'    => static function ( $input = array() ) use ( $user_info_fields ): array {
+			'execute_callback'    => static function ( $input = array() ) use ( $user_info_default_fields ): array {
 				$input            = rest_sanitize_object( $input );
 				$requested_fields = rest_sanitize_array( $input['fields'] ?? array() );
 				if ( empty( $requested_fields ) ) {
-					$requested_fields = $user_info_fields;
+					$requested_fields = $user_info_default_fields;
 				}
 				$current_user = wp_get_current_user();
 
@@ -308,7 +325,22 @@ function wp_register_core_abilities(): void {
 					),
 				);
 
-				return array_intersect_key( $all, array_flip( $requested_fields ) );
+				// A path such as `user_registered.gmt` returns only that sub-field.
+				$all['user_registered'] = array_filter(
+					$all['user_registered'],
+					static function ( string $key ) use ( $requested_fields ): bool {
+						return rest_is_field_included( "user_registered.{$key}", $requested_fields );
+					},
+					ARRAY_FILTER_USE_KEY
+				);
+
+				return array_filter(
+					$all,
+					static function ( string $field ) use ( $requested_fields ): bool {
+						return rest_is_field_included( $field, $requested_fields );
+					},
+					ARRAY_FILTER_USE_KEY
+				);
 			},
 			'permission_callback' => static function (): bool {
 				return is_user_logged_in();
