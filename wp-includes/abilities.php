@@ -159,27 +159,27 @@ function wp_register_core_abilities(): void {
 	);
 
 	$user_info_properties = array(
-		'id'            => array(
+		'id'              => array(
 			'type'        => 'integer',
 			'title'       => __( 'User ID' ),
 			'description' => __( 'Unique identifier for the user.' ),
 		),
-		'display_name'  => array(
+		'display_name'    => array(
 			'type'        => 'string',
 			'title'       => __( 'Display Name' ),
 			'description' => __( 'Public-facing name selected by the user.' ),
 		),
-		'user_nicename' => array(
+		'user_nicename'   => array(
 			'type'        => 'string',
 			'title'       => __( 'User Nicename' ),
 			'description' => __( 'URL-friendly slug for the user. Defaults to the username.' ),
 		),
-		'user_login'    => array(
+		'user_login'      => array(
 			'type'        => 'string',
 			'title'       => __( 'Username' ),
 			'description' => __( 'Login identifier for the user. Cannot be changed once set.' ),
 		),
-		'roles'         => array(
+		'roles'           => array(
 			'type'        => 'array',
 			'title'       => __( 'Roles' ),
 			'description' => __( 'Roles assigned to the user, such as administrator, editor, author, contributor, or subscriber.' ),
@@ -187,35 +187,58 @@ function wp_register_core_abilities(): void {
 				'type' => 'string',
 			),
 		),
-		'locale'        => array(
+		'locale'          => array(
 			'type'        => 'string',
 			'title'       => __( 'Language' ),
 			'description' => __( 'Locale code for the user, such as en_US.' ),
 		),
-		'first_name'    => array(
+		'first_name'      => array(
 			'type'        => 'string',
 			'title'       => __( 'First Name' ),
 			'description' => __( 'Given name.' ),
 		),
-		'last_name'     => array(
+		'last_name'       => array(
 			'type'        => 'string',
 			'title'       => __( 'Last Name' ),
 			'description' => __( 'Family name.' ),
 		),
-		'nickname'      => array(
+		'nickname'        => array(
 			'type'        => 'string',
 			'title'       => __( 'Nickname' ),
 			'description' => __( 'Informal name. Defaults to the username.' ),
 		),
-		'description'   => array(
+		'description'     => array(
 			'type'        => 'string',
 			'title'       => __( 'Biographical Info' ),
 			'description' => __( 'User-authored biography. May be empty.' ),
 		),
-		'user_url'      => array(
+		'user_url'        => array(
 			'type'        => 'string',
 			'title'       => __( 'Website' ),
 			'description' => __( 'Personal website URL.' ),
+		),
+		'user_email'      => array(
+			'type'        => 'string',
+			'title'       => __( 'Email' ),
+			'description' => __( 'Email address of the user.' ),
+		),
+		'user_registered' => array(
+			'type'                 => 'object',
+			'title'                => __( 'Registration Date' ),
+			'description'          => __( 'Date the user registered.' ),
+			'additionalProperties' => false,
+			'properties'           => array(
+				'site' => array(
+					'type'        => array( 'string', 'null' ),
+					'format'      => 'date-time',
+					'description' => __( "The registration date, in ISO 8601 format using the site's timezone. Null when the stored date is not a valid date." ),
+				),
+				'gmt'  => array(
+					'type'        => array( 'string', 'null' ),
+					'format'      => 'date-time',
+					'description' => __( 'The registration date, in ISO 8601 format as GMT. Null when the stored date is not a valid date.' ),
+				),
+			),
 		),
 	);
 	$user_info_fields     = array_keys( $user_info_properties );
@@ -254,19 +277,35 @@ function wp_register_core_abilities(): void {
 				}
 				$current_user = wp_get_current_user();
 
+				// The `user_registered` column holds the date in GMT. Dates that do not
+				// parse, or that fall outside the `date-time` format, are returned as null.
+				$registered        = date_create_immutable_from_format( 'Y-m-d H:i:s', (string) $current_user->user_registered, new DateTimeZone( 'UTC' ) );
+				$format_registered = static function ( DateTimeZone $timezone ) use ( $registered ): ?string {
+					if ( ! $registered ) {
+						return null;
+					}
+					$date = $registered->setTimezone( $timezone )->format( 'c' );
+					return false !== rest_parse_date( $date ) ? $date : null;
+				};
+
 				$all = array(
-					'id'            => $current_user->ID,
-					'display_name'  => $current_user->display_name,
-					'user_nicename' => $current_user->user_nicename,
-					'user_login'    => $current_user->user_login,
+					'id'              => $current_user->ID,
+					'display_name'    => $current_user->display_name,
+					'user_nicename'   => $current_user->user_nicename,
+					'user_login'      => $current_user->user_login,
 					// Ensure roles are encoded as a JSON array, regardless of their array keys.
-					'roles'         => array_values( $current_user->roles ),
-					'locale'        => get_user_locale( $current_user ),
-					'first_name'    => $current_user->first_name,
-					'last_name'     => $current_user->last_name,
-					'nickname'      => $current_user->nickname,
-					'description'   => $current_user->description,
-					'user_url'      => $current_user->user_url,
+					'roles'           => array_values( $current_user->roles ),
+					'locale'          => get_user_locale( $current_user ),
+					'first_name'      => $current_user->first_name,
+					'last_name'       => $current_user->last_name,
+					'nickname'        => $current_user->nickname,
+					'description'     => $current_user->description,
+					'user_url'        => $current_user->user_url,
+					'user_email'      => $current_user->user_email,
+					'user_registered' => array(
+						'site' => $format_registered( wp_timezone() ),
+						'gmt'  => $format_registered( new DateTimeZone( 'UTC' ) ),
+					),
 				);
 
 				return array_intersect_key( $all, array_flip( $requested_fields ) );
