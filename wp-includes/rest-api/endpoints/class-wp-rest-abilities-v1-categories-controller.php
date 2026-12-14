@@ -218,7 +218,7 @@ class WP_REST_Abilities_V1_Categories_Controller extends WP_REST_Controller {
 					'href' => rest_url( sprintf( '%s/%s', $this->namespace, $this->rest_base ) ),
 				),
 				'abilities'  => array(
-					'href' => rest_url( sprintf( '%s/abilities?category=%s', $this->namespace, $category->get_slug() ) ),
+					'href' => add_query_arg( 'category', $category->get_slug(), rest_url( sprintf( '%s/abilities', $this->namespace ) ) ),
 				),
 			);
 
