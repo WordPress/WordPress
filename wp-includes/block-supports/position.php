@@ -56,7 +56,7 @@ function wp_get_position_support_styles( $selector, $position, $allowed_position
 
 	foreach ( $sides as $side ) {
 		$side_value = $position[ $side ] ?? null;
-		if ( null !== $side_value ) {
+		if ( is_string( $side_value ) || is_numeric( $side_value ) ) {
 			/*
 			 * For fixed or sticky top positions,
 			 * ensure the value includes an offset for the logged in admin bar.
@@ -96,6 +96,7 @@ function wp_get_position_support_styles( $selector, $position, $allowed_position
  *
  * @since 6.2.0
  * @since 7.2.0 Added support for viewport states.
+ * @since 7.3.0 Added sticky styles for a template part whose only child block is sticky.
  * @access private
  *
  * @param string $block_content Rendered block content.
@@ -153,6 +154,7 @@ function wp_render_position_support( $block_content, $block ) {
 	$position_styles          = array();
 	$wrapper_classes          = array();
 	$base_position            = $style_attribute['position'] ?? null;
+	$viewport_positions       = array();
 
 	// Default viewport (base) position styles.
 	$base_styles = wp_get_position_support_styles(
@@ -181,6 +183,8 @@ function wp_render_position_support( $block_content, $block ) {
 		$viewport_position = is_array( $base_position )
 			? array_replace( $base_position, $viewport_position_style )
 			: $viewport_position_style;
+
+		$viewport_positions[ $breakpoint ] = $viewport_position;
 
 		$viewport_styles = wp_get_position_support_styles(
 			$selector,
@@ -213,6 +217,50 @@ function wp_render_position_support( $block_content, $block ) {
 	}
 
 	if ( ! empty( $position_styles ) ) {
+		/*
+		 * A sticky block can only stick within its parent. A template part wrapper
+		 * has no height of its own, so when the block is its only child, the block
+		 * has nowhere to move. Give the template part the block's sticky position
+		 * instead, with the same specificity as the block's own selector. Template
+		 * parts don't support position, so there's no rule of their own to conflict
+		 * with.
+		 *
+		 * With viewport states, output a rule for each viewport range where the
+		 * block is sticky, rather than a default rule plus resets. A reset would
+		 * override a theme's own template part position in ranges where the block
+		 * isn't sticky.
+		 */
+		$template_part_selector  = ":where(.wp-block-template-part):has(> $selector:where(:only-child))";
+		$template_part_positions = array( '' => $base_position );
+
+		if ( ! empty( $viewport_positions ) ) {
+			$template_part_positions = array();
+			$media_queries           = WP_Theme_JSON::get_viewport_media_queries(
+				$viewport_settings,
+				array( 'include_desktop' => true )
+			);
+			foreach ( $media_queries as $breakpoint => $media_query ) {
+				$template_part_positions[ $media_query ] = $viewport_positions[ $breakpoint ] ?? $base_position;
+			}
+		}
+
+		foreach ( $template_part_positions as $media_query => $template_part_position ) {
+			if ( ! is_array( $template_part_position ) || 'sticky' !== ( $template_part_position['type'] ?? null ) ) {
+				continue;
+			}
+
+			$template_part_styles = wp_get_position_support_styles(
+				$template_part_selector,
+				$template_part_position,
+				$allowed_position_types
+			);
+
+			foreach ( $template_part_styles as $rule ) {
+				$rule['rules_group'] = $media_query;
+				$position_styles[]   = $rule;
+			}
+		}
+
 		/*
 		 * Add to the style engine store to enqueue and render position styles.
 		 */
