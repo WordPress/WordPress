@@ -11,6 +11,7 @@ declare( strict_types = 1 );
 
 require_once __DIR__ . '/abilities/class-wp-abilities-content.php';
 require_once __DIR__ . '/abilities/class-wp-abilities-settings.php';
+require_once __DIR__ . '/abilities/class-wp-abilities-terms.php';
 require_once __DIR__ . '/abilities/class-wp-abilities-users.php';
 
 /**
@@ -50,7 +51,7 @@ function wp_register_core_ability_categories(): void {
  *
  * @since 6.9.0
  * @since 7.2.0 Added the `core/content-query`, `core/settings-get`, and `core/users-query` abilities.
- * @since 7.3.0 Added the `core/content-create`, `core/content-update`, `core/content-delete`, `core/settings-update`, `core/user-create`, `core/user-update`, and `core/user-delete` abilities.
+ * @since 7.3.0 Added the `core/content-create`, `core/content-update`, `core/content-delete`, `core/settings-update`, `core/user-create`, `core/user-update`, `core/user-delete`, and `core/terms-query` abilities.
  *
  * @global wpdb $wpdb WordPress database abstraction object.
  */
@@ -430,4 +431,7 @@ function wp_register_core_abilities(): void {
 
 	// Register the content abilities (query, create, update, and delete).
 	( new WP_Abilities_Content() )->register();
+
+	// Register the term abilities (currently the read-only `core/terms-query`).
+	( new WP_Abilities_Terms() )->register();
 }
