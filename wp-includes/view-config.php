@@ -47,6 +47,7 @@ function wp_get_entity_view_config_hook_name( $kind, $name ) {
  * @since 7.1.0
  * @since 7.2.0 Shows a placeholder for an empty excerpt and a missing author,
  *              and summarizes the `date` panel with the `publish_date` field.
+ * @since 7.3.0 Shows the `featured_media` field's label above the field.
  *
  * @return array The default form configuration.
  */
@@ -58,7 +59,7 @@ function _wp_get_default_posttype_form() {
 				'id'     => 'featured_media',
 				'layout' => array(
 					'type'          => 'regular',
-					'labelPosition' => 'none',
+					'labelPosition' => 'top',
 				),
 			),
 			array(
