@@ -8,9 +8,9 @@
  * @param {JQueryStatic} $ The jQuery object.
  */
 ( function( $ ) {
-	var wrap,
-		tempHidden,
-		tempHiddenTimeout;
+	var /** @type {JQuery} */ wrap,
+		/** @type {boolean|undefined} */ tempHidden,
+		/** @type {number|undefined} */ tempHiddenTimeout;
 
 	/**
 	 * Shows the authentication form popup.
@@ -27,7 +27,7 @@
 		if ( form.length ) {
 			// Add unload confirmation to counter (frame-busting) JS redirects.
 			$( window ).on( 'beforeunload.wp-auth-check', function( event ) {
-				event.originalEvent.returnValue = window.wp.i18n.__( 'Your session has expired. You can log in again from this page or go to the login page.' );
+				/** @type {BeforeUnloadEvent} */ ( event.originalEvent ).returnValue = window.wp.i18n.__( 'Your session has expired. You can log in again from this page or go to the login page.' );
 			});
 
 			frame = $( '<iframe id="wp-auth-check-frame" frameborder="0">' ).attr( 'title', noframe.text() );
@@ -143,7 +143,7 @@
 	 *
 	 * @since 3.6.0
 	 *
-	 * @param {Object} e    The heartbeat-tick event that has been triggered.
+	 * @param {Object} _e   The heartbeat-tick event that has been triggered.
 	 * @param {Object} data Response data.
 	 */
 	$( function() {
@@ -160,7 +160,7 @@
 			hide();
 			setShowTimeout();
 		});
-	}).on( 'heartbeat-tick.wp-auth-check', function( e, data ) {
+	}).on( 'heartbeat-tick.wp-auth-check', function( _e, data ) {
 		if ( ! ( 'wp-auth-check' in data ) ) {
 			return;
 		}
