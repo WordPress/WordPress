@@ -349,6 +349,7 @@ class WP_REST_Attachments_Controller extends WP_REST_Posts_Controller {
 	 *
 	 * @since 4.7.0
 	 * @since 6.9.0 Extends the `media_type` and `mime_type` request arguments to support array values.
+	 * @since 7.3.0 Matches the `media_type` and `mime_type` request arguments against the stored type.
 	 *
 	 * @param array           $prepared_args Optional. Array of prepared arguments. Default empty array.
 	 * @param WP_REST_Request $request       Optional. Request to prepare items for.
@@ -362,22 +363,23 @@ class WP_REST_Attachments_Controller extends WP_REST_Posts_Controller {
 		}
 
 		$all_mime_types = array();
-		$media_types    = $this->get_media_types();
 
 		if ( ! empty( $request['media_type'] ) && is_array( $request['media_type'] ) ) {
-			foreach ( $request['media_type'] as $type ) {
-				if ( isset( $media_types[ $type ] ) ) {
-					$all_mime_types = array_merge( $all_mime_types, $media_types[ $type ] );
-				}
-			}
+			// WP_Query matches a media type, such as "image", against every stored "image/*" type.
+			$all_mime_types = $request['media_type'];
 		}
 
 		if ( ! empty( $request['mime_type'] ) && is_array( $request['mime_type'] ) ) {
 			foreach ( $request['mime_type'] as $mime_type ) {
-				$parts = explode( '/', $mime_type );
-				if ( isset( $media_types[ $parts[0] ] ) && in_array( $mime_type, $media_types[ $parts[0] ], true ) ) {
+				// Only exact types are matched; a value without a subtype or with wildcards matches nothing.
+				if ( is_string( $mime_type ) && preg_match( '#^[-.a-zA-Z0-9]+/[-+.a-zA-Z0-9]+$#', $mime_type ) ) {
 					$all_mime_types[] = $mime_type;
 				}
+			}
+
+			// A MIME type filter without matching values returns no attachments.
+			if ( empty( $all_mime_types ) ) {
+				$query_args['post__in'] = array( 0 );
 			}
 		}
 
