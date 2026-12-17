@@ -254,7 +254,7 @@ final class WP_Abilities_Content {
 				'execute_callback'    => function ( $input ) {
 					return $this->execute_content_update( $input );
 				},
-				'permission_callback' => function ( $input ): bool {
+				'permission_callback' => function ( $input ) {
 					return $this->check_post_permission( $input, 'edit_post' );
 				},
 				'meta'                => array(
@@ -283,7 +283,7 @@ final class WP_Abilities_Content {
 				'execute_callback'    => function ( $input ) {
 					return $this->execute_content_delete( $input );
 				},
-				'permission_callback' => function ( $input ): bool {
+				'permission_callback' => function ( $input ) {
 					return $this->check_post_permission( $input, 'delete_post' );
 				},
 				'meta'                => array(
@@ -507,8 +507,11 @@ final class WP_Abilities_Content {
 	 *
 	 * Requires a logged-in user, a `where.type` that is exposed to abilities, the given
 	 * capability on the post that `where` names and, on update, the capabilities that the sent
-	 * attributes need. A `where` that names no post of that type is let through, so that the
-	 * execute callback reports it as not found.
+	 * attributes need.
+	 *
+	 * When `where` names no post of that type, the callback returns the not found error to
+	 * callers who can edit posts of the type or, on delete, delete them. Every other caller gets
+	 * false, as for a post they cannot write.
 	 *
 	 * @since 7.3.0
 	 *
@@ -516,9 +519,9 @@ final class WP_Abilities_Content {
 	 *                           WP_Ability::check_permissions() is called directly.
 	 * @param string $capability The capability required on the post: `edit_post` for an
 	 *                           update, or `delete_post` for a delete.
-	 * @return bool True if the request may proceed, false otherwise.
+	 * @return bool|WP_Error True if the request may proceed, false or the not found error otherwise.
 	 */
-	private function check_post_permission( $input, string $capability ): bool {
+	private function check_post_permission( $input, string $capability ) {
 		if ( ! is_user_logged_in() ) {
 			return false;
 		}
@@ -533,7 +536,10 @@ final class WP_Abilities_Content {
 		// get_requested_post() only returns a post of the type that `where` names.
 		$post = $this->get_requested_post( $where );
 		if ( ! $post ) {
-			return true;
+			$can_write_type = $this->current_user_can_for_post_type( $post_type_object, 'edit_posts' )
+				|| ( 'delete_post' === $capability && $this->current_user_can_for_post_type( $post_type_object, 'delete_posts' ) );
+
+			return $can_write_type ? $this->get_not_found_error() : false;
 		}
 
 		if ( ! current_user_can( $capability, $post->ID ) ) {
