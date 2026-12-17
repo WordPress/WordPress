@@ -142,9 +142,9 @@ final class WP_Abilities_Content {
 		/*
 		 * Post types must be registered with `show_in_abilities` before the abilities are
 		 * registered so they are included in the input schemas. Without one, no content
-		 * ability is registered.
+		 * ability is registered. Attachments are exposed through the media abilities instead.
 		 */
-		$post_types = array_values( get_post_types( array( 'show_in_abilities' => true ) ) );
+		$post_types = $this->get_exposed_post_types();
 		if ( empty( $post_types ) ) {
 			return;
 		}
@@ -168,9 +168,8 @@ final class WP_Abilities_Content {
 		/*
 		 * Of the internal statuses, only `trash` can be requested, and only by name: it is never
 		 * one of the statuses a query covers by default. The others, such as `inherit`, can never
-		 * be queried, so the posts of post types that rely on them (attachments) cannot be
-		 * queried, not even by ID. Revisit if such a post type is ever exposed via
-		 * `show_in_abilities`.
+		 * be queried, so the posts of post types that rely on them cannot be queried, not even
+		 * by ID.
 		 */
 		$statuses[] = 'trash';
 
@@ -1161,11 +1160,10 @@ final class WP_Abilities_Content {
 		 * Checked before wp_trash_post() is called: without a Trash, it deletes the post
 		 * permanently instead.
 		 */
-		$can_trash = EMPTY_TRASH_DAYS > 0 && ( 'attachment' !== $post->post_type || MEDIA_TRASH );
-		if ( ! $can_trash ) {
+		if ( EMPTY_TRASH_DAYS <= 0 ) {
 			return new WP_Error(
 				'content_trash_not_supported',
-				__( 'The item does not support trashing. Set `permanent` to true to delete it.' ),
+				__( 'The Trash is disabled on this site. Set `permanent` to true to delete the item.' ),
 				array( 'status' => 501 )
 			);
 		}
@@ -1685,9 +1683,22 @@ final class WP_Abilities_Content {
 	 * @return WP_Post_Type|null The post type object, or null when the post type is not exposed.
 	 */
 	private function get_exposed_post_type( $post_type ): ?WP_Post_Type {
-		$post_type_object = is_string( $post_type ) ? get_post_type_object( $post_type ) : null;
+		$post_type_object = is_string( $post_type ) && 'attachment' !== $post_type ? get_post_type_object( $post_type ) : null;
 
 		return empty( $post_type_object->show_in_abilities ) ? null : $post_type_object;
+	}
+
+	/**
+	 * Returns the names of the post types exposed through the Abilities API.
+	 *
+	 * Attachments are never exposed: the media abilities handle them.
+	 *
+	 * @since 7.3.0
+	 *
+	 * @return list<string> The post type names.
+	 */
+	private function get_exposed_post_types(): array {
+		return array_values( array_diff( get_post_types( array( 'show_in_abilities' => true ) ), array( 'attachment' ) ) );
 	}
 
 	/**
@@ -2417,7 +2428,7 @@ final class WP_Abilities_Content {
 		}
 
 		if ( ! isset( $this->visible_authors[ $user_id ] ) ) {
-			$post_types                        = array_values( array_filter( get_post_types( array( 'show_in_abilities' => true ), 'names' ), 'is_post_type_viewable' ) );
+			$post_types                        = array_values( array_filter( $this->get_exposed_post_types(), 'is_post_type_viewable' ) );
 			$this->visible_authors[ $user_id ] = (int) count_user_posts( $user_id, $post_types ) > 0;
 		}
 
