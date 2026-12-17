@@ -1146,6 +1146,7 @@ function wp_handle_sideload( &$file, $overrides = false, $time = null ) {
  * @since 2.5.0
  * @since 5.2.0 Signature Verification with SoftFail was added.
  * @since 5.9.0 Support for Content-Disposition filename was added.
+ * @since 7.3.0 The Content-Disposition filename is now passed to wp_tempnam() to ensure a unique temporary file.
  *
  * @param string $url                    The URL of the file to download.
  * @param int    $timeout                The timeout for the request to download the file.
@@ -1218,7 +1219,7 @@ function download_url( $url, $timeout = 300, $signature_verification = false ) {
 
 	$content_disposition = wp_remote_retrieve_header( $response, 'Content-Disposition' );
 
-	if ( $content_disposition ) {
+	if ( is_string( $content_disposition ) && '' !== $content_disposition ) {
 		$content_disposition = strtolower( $content_disposition );
 
 		if ( str_starts_with( $content_disposition, 'attachment; filename=' ) ) {
@@ -1231,7 +1232,7 @@ function download_url( $url, $timeout = 300, $signature_verification = false ) {
 		if ( $tmpfname_disposition && is_string( $tmpfname_disposition )
 			&& ( 0 === validate_file( $tmpfname_disposition ) )
 		) {
-			$tmpfname_disposition = dirname( $tmpfname ) . '/' . $tmpfname_disposition;
+			$tmpfname_disposition = wp_tempnam( $tmpfname_disposition, trailingslashit( dirname( $tmpfname ) ) );
 
 			if ( rename( $tmpfname, $tmpfname_disposition ) ) {
 				$tmpfname = $tmpfname_disposition;
