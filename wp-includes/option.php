@@ -2766,6 +2766,8 @@ function set_site_transient( $transient, $value, $expiration = 0 ) {
  * @since 6.0.1 The `show_on_front`, `page_on_front`, and `page_for_posts` options were added.
  * @since 7.2.0 The `wp_page_for_privacy_policy` option was registered, exposed as `page_for_privacy_policy`.
  * @since 7.2.0 Added `show_in_abilities` support for the exposed settings.
+ * @since 7.3.0 Defaults were added for the `date_format`, `time_format`, `start_of_week`, `show_on_front`,
+ *              `default_ping_status`, and `default_comment_status` options.
  */
 function register_initial_settings() {
 	register_setting(
@@ -2853,6 +2855,8 @@ function register_initial_settings() {
 			'show_in_abilities' => true,
 			'type'              => 'string',
 			'description'       => __( 'A date format for all date strings.' ),
+			/* translators: Default date format, see https://www.php.net/manual/datetime.format.php */
+			'default'           => __( 'F j, Y' ),
 		)
 	);
 
@@ -2864,6 +2868,8 @@ function register_initial_settings() {
 			'show_in_abilities' => true,
 			'type'              => 'string',
 			'description'       => __( 'A time format for all time strings.' ),
+			/* translators: Default time format, see https://www.php.net/manual/datetime.format.php */
+			'default'           => __( 'g:i a' ),
 		)
 	);
 
@@ -2880,6 +2886,8 @@ function register_initial_settings() {
 			'show_in_abilities' => true,
 			'type'              => 'integer',
 			'description'       => __( 'A day number of the week that the week should start on.' ),
+			/* translators: Default start of the week. 0 = Sunday, 1 = Monday. */
+			'default'           => (int) _x( '1', 'start of week' ),
 		)
 	);
 
@@ -2909,6 +2917,7 @@ function register_initial_settings() {
 		)
 	);
 
+	// No default: the category a new site starts with can be deleted once another category is the default.
 	register_setting(
 		'writing',
 		'default_category',
@@ -2957,6 +2966,7 @@ function register_initial_settings() {
 			'type'              => 'string',
 			'label'             => __( 'Show on front' ),
 			'description'       => __( 'What to show on the front page' ),
+			'default'           => 'posts',
 		)
 	);
 
@@ -3008,6 +3018,7 @@ function register_initial_settings() {
 			'show_in_abilities' => true,
 			'type'              => 'string',
 			'description'       => __( 'Allow link notifications from other blogs (pingbacks and trackbacks) on new articles.' ),
+			'default'           => 'open',
 		)
 	);
 
@@ -3024,6 +3035,7 @@ function register_initial_settings() {
 			'type'              => 'string',
 			'label'             => __( 'Allow comments on new posts' ),
 			'description'       => __( 'Allow people to submit comments on new posts.' ),
+			'default'           => 'open',
 		)
 	);
 }
@@ -3100,9 +3112,8 @@ function _wp_register_initial_settings_for_abilities(): void {
  *     @type bool|array    $show_in_abilities Whether this setting should be exposed through the Abilities API,
  *                                            where users who can manage options can read and update it.
  *                                            The WordPress address, the site address and the administration
- *                                            email address cannot be updated. The date format, the time format,
- *                                            the default category, what to show on the front page, and the
- *                                            default comment and ping statuses cannot be reset with a null value.
+ *                                            email address cannot be updated. The default category cannot be
+ *                                            reset with a null value.
  *                                            When true, it uses the same name and schema as `$show_in_rest`.
  *                                            It may also be an array with 'name' and 'schema' keys, used instead of
  *                                            `$show_in_rest` rather than merged with it.
