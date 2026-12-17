@@ -664,6 +664,21 @@ class WP_REST_Users_Controller extends WP_REST_Controller {
 		} else {
 			$user_id = wp_insert_user( wp_slash( (array) $user ) );
 
+			if ( is_wp_error( $user_id ) && 'empty_user_nicename' === $user_id->get_error_code() ) {
+				// Without a slug, the nicename is built from the username.
+				$param = empty( $request['slug'] ) ? 'username' : 'slug';
+
+				return new WP_Error(
+					'rest_invalid_param',
+					/* translators: %s: List of invalid parameters. */
+					sprintf( __( 'Invalid parameter(s): %s' ), $param ),
+					array(
+						'status' => 400,
+						'params' => array( $param => $user_id->get_error_message() ),
+					)
+				);
+			}
+
 			if ( is_wp_error( $user_id ) ) {
 				return $user_id;
 			}
