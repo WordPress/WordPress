@@ -60,7 +60,8 @@ declare( strict_types = 1 );
  *     post_date_gmt?: string,
  *     edit_date?: bool,
  *     post_name?: string,
- *     page_template?: ''
+ *     page_template?: '',
+ *     meta_input?: array<string, string>
  * }
  */
 final class WP_Abilities_Content {
@@ -97,13 +98,15 @@ final class WP_Abilities_Content {
 	 *
 	 * Requests that include any of these, directly or through their whole object, prime
 	 * the post meta and term caches for the page. Rendered excerpts and content may read
-	 * either, and permalinks read terms when the permalink structure contains `%category%`.
-	 * Other fields, such as the rendered title, do not need that cache priming.
+	 * either, raw content reads the post meta that lists the ignored hooked blocks, and
+	 * permalinks read terms when the permalink structure contains `%category%`. Other
+	 * fields, such as the rendered title, do not need that cache priming.
 	 *
 	 * @since 7.2.0
+	 * @since 7.3.0 Added `content.raw`.
 	 * @var list<string>
 	 */
-	private const CACHE_PRIMING_FIELDS = array( 'link', 'excerpt.rendered', 'content.rendered' );
+	private const CACHE_PRIMING_FIELDS = array( 'link', 'excerpt.rendered', 'content.raw', 'content.rendered' );
 
 	/**
 	 * Default field paths returned when the caller does not request a field subset.
@@ -1219,7 +1222,8 @@ final class WP_Abilities_Content {
 	 * Shared by the create and update abilities. Only the attributes of
 	 * {@see self::get_content_write_properties()} that were sent reach the array, each mapped
 	 * to the post fields it sets, next to the values the server sets: the post type on create,
-	 * the post ID on update. The first rule that fails is returned and nothing is written.
+	 * the post ID on update, and the ignored hooked blocks when an update writes the content.
+	 * The first rule that fails is returned and nothing is written.
 	 *
 	 * @since 7.3.0
 	 *
@@ -1282,6 +1286,21 @@ final class WP_Abilities_Content {
 
 			// A stored page template that no longer exists must not fail an unrelated update.
 			$postarr['page_template'] = '';
+
+			/*
+			 * Content read from `content.raw` holds the blocks hooked to it. Each hooked block
+			 * is listed as ignored, on its anchor block or, for a block hooked as the first or
+			 * last child of the content, in the `_wp_ignored_hooked_blocks` post meta. A hooked
+			 * block kept in the content is then not inserted again when it is rendered, and
+			 * one removed from it stays removed.
+			 */
+			if ( isset( $postarr['post_content'] ) ) {
+				$prepared                = update_ignored_hooked_blocks_postmeta( (object) ( $postarr + array( 'post_type' => $post_type ) ) );
+				$postarr['post_content'] = $prepared->post_content;
+				if ( isset( $prepared->meta_input ) ) {
+					$postarr['meta_input'] = $prepared->meta_input;
+				}
+			}
 		} else {
 			$postarr['post_type'] = $post_type;
 		}
@@ -1845,6 +1864,7 @@ final class WP_Abilities_Content {
 	 * posts the current user can edit.
 	 *
 	 * @since 7.2.0
+	 * @since 7.3.0 The raw content includes the blocks hooked to it.
 	 *
 	 * @return array<string, array<string, mixed>> Post field definitions.
 	 */
@@ -1945,7 +1965,7 @@ final class WP_Abilities_Content {
 				'properties'           => array(
 					'raw'       => array(
 						'type'        => 'string',
-						'description' => __( 'The raw, unfiltered post content (block markup). Present when the current user can edit the post.' ),
+						'description' => __( 'The raw post content (block markup), including the blocks inserted through Block Hooks. Present when the current user can edit the post.' ),
 					),
 					'rendered'  => array(
 						'type'        => 'string',
@@ -2513,6 +2533,7 @@ final class WP_Abilities_Content {
 	 * API behavior.
 	 *
 	 * @since 7.2.0
+	 * @since 7.3.0 The raw content includes the blocks hooked to it.
 	 *
 	 * @param WP_Post      $post         The post object.
 	 * @param list<string> $fields       The requested field paths.
@@ -2577,7 +2598,7 @@ final class WP_Abilities_Content {
 
 			$value = array();
 			if ( $can_edit && $this->is_field_requested( "{$field}.raw", $fields ) ) {
-				$value['raw'] = $post->$property;
+				$value['raw'] = 'content' === $field ? $this->get_raw_content( $post ) : $post->$property;
 			}
 			if ( $this->is_field_requested( "{$field}.rendered", $fields ) ) {
 				$value['rendered'] = ( $protectable && $is_protected ) ? '' : $this->$render( $post );
@@ -2691,6 +2712,34 @@ final class WP_Abilities_Content {
 		$excerpt = apply_filters( 'the_excerpt', $excerpt );
 
 		return is_string( $excerpt ) ? $excerpt : '';
+	}
+
+	/**
+	 * Returns the raw post content with the blocks hooked to it inserted.
+	 *
+	 * The rendered content gets the blocks hooked to the post's blocks through `the_content`,
+	 * so the raw content gets them too, and each anchor block lists the block types hooked to
+	 * it in its `metadata.ignoredHookedBlocks` attribute. Content edited from the raw value
+	 * can then keep or remove a hooked block, without the block being inserted again when it
+	 * is rendered. Blocks hooked as the first or last child of the post content have no anchor
+	 * block in the content to hold that list; the post's `_wp_ignored_hooked_blocks` meta
+	 * holds it instead and is not returned. Empty content is returned as is.
+	 *
+	 * @since 7.3.0
+	 *
+	 * @param WP_Post $post The post object.
+	 * @return string Raw post content.
+	 */
+	private function get_raw_content( WP_Post $post ): string {
+		if ( '' === $post->post_content ) {
+			return '';
+		}
+
+		return apply_block_hooks_to_content_from_post_object(
+			$post->post_content,
+			$post,
+			'insert_hooked_blocks_and_set_ignored_hooked_blocks_metadata'
+		);
 	}
 
 	/**
