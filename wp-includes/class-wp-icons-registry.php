@@ -512,6 +512,38 @@ class WP_Icons_Registry {
 	}
 
 	/**
+	 * Retrieves the registered icons of one collection.
+	 *
+	 * Icons of other collections are skipped before their content is loaded.
+	 *
+	 * @since 7.3.0
+	 *
+	 * @param string $collection Collection slug.
+	 * @param string $search     Optional. Search term matched against each icon's name,
+	 *                           label, and keywords. Default empty string, which matches
+	 *                           every icon in the collection.
+	 * @return array[] Array of arrays containing the registered icon properties.
+	 */
+	public function get_registered_icons_by_collection( $collection, $search = '' ) {
+		$icons = array();
+
+		foreach ( $this->registered_icons as $icon ) {
+			if ( ( $icon['collection'] ?? null ) !== $collection ) {
+				continue;
+			}
+
+			if ( ! empty( $search ) && ! $this->icon_matches_search( $icon, $search ) ) {
+				continue;
+			}
+
+			$icon['content'] ??= $this->get_content( $icon['name'] );
+			$icons[]           = $icon;
+		}
+
+		return $icons;
+	}
+
+	/**
 	 * Checks if an icon is registered.
 	 *
 	 * @since 7.0.0
