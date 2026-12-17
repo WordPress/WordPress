@@ -58,10 +58,10 @@ function wp_embed_unregister_handler( $id, $priority = 10 ) {
  *
  * @param string $url Optional. The URL that should be embedded. Default empty.
  * @return int[] {
- *     Indexed array of the embed width and height in pixels.
+ *     Associative array of the embed width and height in pixels.
  *
- *     @type int $0 The embed width.
- *     @type int $1 The embed height.
+ *     @type int $width  The embed width.
+ *     @type int $height The embed height.
  * }
  */
 function wp_embed_defaults( $url = '' ) {
@@ -81,10 +81,10 @@ function wp_embed_defaults( $url = '' ) {
 	 * @since 2.9.0
 	 *
 	 * @param int[]  $size {
-	 *     Indexed array of the embed width and height in pixels.
+	 *     Associative array of the embed width and height in pixels.
 	 *
-	 *     @type int $0 The embed width.
-	 *     @type int $1 The embed height.
+	 *     @type int $width  The embed width.
+	 *     @type int $height The embed height.
 	 * }
 	 * @param string $url  The URL that should be embedded.
 	 */
