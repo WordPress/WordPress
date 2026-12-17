@@ -1520,6 +1520,7 @@ div.error {
 	color: var(--wpds-color-foreground-content-neutral);
 	margin: 5px 15px 2px;
 	padding: 8px 12px;
+	text-wrap: pretty;
 }
 
 div[class="update-message"] { /* back-compat for pre-4.6 */

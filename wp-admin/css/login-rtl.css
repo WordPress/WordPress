@@ -58,6 +58,7 @@ p {
 	margin-right: 0;
 	margin-bottom: 20px;
 	word-wrap: break-word;
+	text-wrap: pretty;
 }
 
 .login .message p,
