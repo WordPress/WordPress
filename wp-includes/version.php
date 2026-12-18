@@ -16,7 +16,7 @@
  *
  * @global string $wp_version
  */
-$wp_version = '7.3-alpha-66077';
+$wp_version = '7.3-alpha-66078';
 
 /**
  * Holds the WordPress DB revision, increments when changes are made to the WordPress DB schema.
