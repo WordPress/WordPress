@@ -325,7 +325,7 @@ final class WP_Abilities_Content {
 		 * A `where` that is not an object is let through, so that the execute callback can
 		 * report it as an invalid filter.
 		 */
-		$where = $this->get_input_object( $input, 'where' );
+		$where = WP_Abilities_Utils::get_input_object( $input, 'where' );
 		if ( null === $where ) {
 			return true;
 		}
@@ -357,7 +357,7 @@ final class WP_Abilities_Content {
 			return false;
 		}
 
-		$data             = $this->get_input_object( rest_sanitize_object( $input ), 'data' ) ?? array();
+		$data             = WP_Abilities_Utils::get_input_object( rest_sanitize_object( $input ), 'data' ) ?? array();
 		$post_type_object = $this->get_exposed_post_type( $data['type'] ?? null );
 
 		return null !== $post_type_object
@@ -407,7 +407,7 @@ final class WP_Abilities_Content {
 
 		// An author sent for a post type that does not support authors is refused by the execute callbacks.
 		if ( array_key_exists( 'author', $data ) && post_type_supports( $post_type_object->name, 'author' ) ) {
-			$author_id = $this->parse_filter_int( $data['author'], 1 );
+			$author_id = WP_Abilities_Utils::parse_filter_int( $data['author'], 1 );
 			if ( null === $author_id ) {
 				return false;
 			}
@@ -419,7 +419,7 @@ final class WP_Abilities_Content {
 
 		// A parent sent for a post type that is not hierarchical is refused by the execute callbacks.
 		if ( array_key_exists( 'parent', $data ) && $post_type_object->hierarchical ) {
-			$parent_id = $this->parse_filter_int( $data['parent'], 0 );
+			$parent_id = WP_Abilities_Utils::parse_filter_int( $data['parent'], 0 );
 			if ( null === $parent_id ) {
 				return false;
 			}
@@ -494,7 +494,7 @@ final class WP_Abilities_Content {
 			$value = $data[ $attribute ];
 			if ( is_int( $stored_value ) ) {
 				// An author ID is at least 1, a parent ID at least 0.
-				$value = $this->parse_filter_int( $value, 'author' === $attribute ? 1 : 0 );
+				$value = WP_Abilities_Utils::parse_filter_int( $value, 'author' === $attribute ? 1 : 0 );
 			}
 
 			if ( $stored_value === $value ) {
@@ -530,7 +530,7 @@ final class WP_Abilities_Content {
 		}
 
 		$input            = rest_sanitize_object( $input );
-		$where            = $this->get_input_object( $input, 'where' ) ?? array();
+		$where            = WP_Abilities_Utils::get_input_object( $input, 'where' ) ?? array();
 		$post_type_object = $this->get_exposed_post_type( $where['type'] ?? null );
 		if ( ! $post_type_object ) {
 			return false;
@@ -554,51 +554,9 @@ final class WP_Abilities_Content {
 			return true;
 		}
 
-		$data = $this->get_input_object( $input, 'data' ) ?? array();
+		$data = WP_Abilities_Utils::get_input_object( $input, 'data' ) ?? array();
 
 		return $this->can_set_attributes( $data, $post_type_object, $post );
-	}
-
-	/**
-	 * Parses a raw input value into an integer of at least a minimum, or null when invalid.
-	 *
-	 * Accepts the whole numbers that the integer schema accepts: native integers, floats such
-	 * as the 2.0 that JSON encoders produce, and integer strings such as "2", "2.0", or "+2".
-	 * WP_Ability::prepare_input() converts input to the schema types before the permission
-	 * check, but a direct call to WP_Ability::check_permissions() that skips it can pass any of them.
-	 * Anything else, such as a fraction, is rejected rather than coerced: a malformed ID would
-	 * otherwise resolve to another post, and a malformed `parent` filter would be read as 0,
-	 * which asks for top-level posts.
-	 *
-	 * @since 7.2.0
-	 *
-	 * @param mixed $value The raw input value.
-	 * @param int   $min   The smallest acceptable value.
-	 * @return int|null The parsed integer, or null when the value is not an integer >= $min.
-	 */
-	private function parse_filter_int( $value, int $min ): ?int {
-		if ( is_int( $value ) ) {
-			return $value >= $min ? $value : null;
-		}
-
-		if ( is_string( $value ) && '' !== $value && ctype_digit( $value ) ) {
-			$int = (int) $value;
-
-			return $int >= $min ? $int : null;
-		}
-
-		if ( ! rest_is_integer( $value ) ) {
-			return null;
-		}
-
-		/*
-		 * Other whole numbers are read as floats, which hold every integer only up to 2 ** 53.
-		 * Past that, the value may not be the one that was sent, and casting a float beyond the
-		 * integer range wraps it to an arbitrary integer, such as the ID of another post.
-		 */
-		$number = (float) $value;
-
-		return $number >= $min && $number <= 2 ** 53 ? (int) $number : null;
 	}
 
 	/**
@@ -781,14 +739,14 @@ final class WP_Abilities_Content {
 		 * A `where` that is not an object cannot be honored. Reject it rather than reading it
 		 * as no filter at all.
 		 */
-		$where = $this->get_input_object( $input, 'where' );
+		$where = WP_Abilities_Utils::get_input_object( $input, 'where' );
 		if ( null === $where ) {
-			return $this->get_invalid_input_error( 'content_invalid_filter', 'where', __( 'The where filter must be an object.' ) );
+			return WP_Abilities_Utils::get_invalid_param_error( 'content_invalid_filter', 'where', __( 'The where filter must be an object.' ) );
 		}
 
 		// Pagination that is not an object falls back to the defaults, like page values that cannot be parsed.
-		$pagination = $this->get_input_object( $input, 'pagination' ) ?? array();
-		$page       = $this->parse_filter_int( $pagination['page'] ?? 1, 1 ) ?? 1;
+		$pagination = WP_Abilities_Utils::get_input_object( $input, 'pagination' ) ?? array();
+		$page       = WP_Abilities_Utils::parse_filter_int( $pagination['page'] ?? 1, 1 ) ?? 1;
 
 		/*
 		 * Unreachable through gated transports, which run check_query_permission() first and deny
@@ -817,12 +775,12 @@ final class WP_Abilities_Content {
 		$parent = null;
 		if ( isset( $where['parent'] ) ) {
 			if ( ! is_post_type_hierarchical( $post_type ) ) {
-				return $this->get_invalid_input_error( 'content_invalid_filter', 'where[parent]', __( 'The parent filter is only supported for hierarchical post types.' ) );
+				return WP_Abilities_Utils::get_invalid_param_error( 'content_invalid_filter', 'where[parent]', __( 'The parent filter is only supported for hierarchical post types.' ) );
 			}
 
-			$parent = $this->parse_filter_int( $where['parent'], 0 );
+			$parent = WP_Abilities_Utils::parse_filter_int( $where['parent'], 0 );
 			if ( null === $parent ) {
-				return $this->get_invalid_input_error( 'content_invalid_filter', 'where[parent]', __( 'The parent filter must be a non-negative integer.' ) );
+				return WP_Abilities_Utils::get_invalid_param_error( 'content_invalid_filter', 'where[parent]', __( 'The parent filter must be a non-negative integer.' ) );
 			}
 		}
 
@@ -834,7 +792,7 @@ final class WP_Abilities_Content {
 		$author_id = null;
 		if ( array_key_exists( 'author', $where ) ) {
 			if ( ! post_type_supports( $post_type, 'author' ) ) {
-				return $this->get_invalid_input_error(
+				return WP_Abilities_Utils::get_invalid_param_error(
 					'content_invalid_filter',
 					'where[author]',
 					/* translators: %s: Parameter. */
@@ -847,9 +805,9 @@ final class WP_Abilities_Content {
 			 * an unknown key, such as a list or a misspelled property, name no user and must not
 			 * fall through to an unrestricted query, like an empty `ids` filter.
 			 */
-			$author_filter = $this->get_input_object( $where, 'author' );
+			$author_filter = WP_Abilities_Utils::get_input_object( $where, 'author' );
 			if ( empty( $author_filter ) || ! empty( array_diff_key( $author_filter, array_flip( array( 'id', 'slug' ) ) ) ) ) {
-				return $this->get_invalid_input_error(
+				return WP_Abilities_Utils::get_invalid_param_error(
 					'content_invalid_filter',
 					'where[author]',
 					/* translators: %s: Parameter. */
@@ -862,9 +820,9 @@ final class WP_Abilities_Content {
 			 * filter, which would return every post of the type.
 			 */
 			if ( array_key_exists( 'id', $author_filter ) ) {
-				$author_id = $this->parse_filter_int( $author_filter['id'], 1 );
+				$author_id = WP_Abilities_Utils::parse_filter_int( $author_filter['id'], 1 );
 				if ( null === $author_id ) {
-					return $this->get_invalid_input_error(
+					return WP_Abilities_Utils::get_invalid_param_error(
 						'content_invalid_filter',
 						'where[author][id]',
 						/* translators: %s: Parameter. */
@@ -875,7 +833,7 @@ final class WP_Abilities_Content {
 
 			if ( array_key_exists( 'slug', $author_filter ) ) {
 				if ( ! is_string( $author_filter['slug'] ) || '' === $author_filter['slug'] ) {
-					return $this->get_invalid_input_error(
+					return WP_Abilities_Utils::get_invalid_param_error(
 						'content_invalid_filter',
 						'where[author][slug]',
 						/* translators: %s: Parameter. */
@@ -911,7 +869,7 @@ final class WP_Abilities_Content {
 		if ( isset( $where['ids'] ) ) {
 			$ids = $this->normalize_ids( $where );
 			if ( empty( $ids ) ) {
-				return $this->get_invalid_input_error(
+				return WP_Abilities_Utils::get_invalid_param_error(
 					'content_invalid_filter',
 					'where[ids]',
 					/* translators: %s: Parameter. */
@@ -924,7 +882,7 @@ final class WP_Abilities_Content {
 		if ( isset( $where['slugs'] ) ) {
 			$slugs = $this->normalize_slugs( $where );
 			if ( empty( $slugs ) ) {
-				return $this->get_invalid_input_error(
+				return WP_Abilities_Utils::get_invalid_param_error(
 					'content_invalid_filter',
 					'where[slugs]',
 					/* translators: %s: Parameter. */
@@ -940,7 +898,7 @@ final class WP_Abilities_Content {
 		 */
 		$statuses = $this->get_requested_statuses( $where );
 		if ( isset( $where['status'] ) && empty( $statuses ) ) {
-			return $this->get_invalid_input_error(
+			return WP_Abilities_Utils::get_invalid_param_error(
 				'content_invalid_filter',
 				'where[status]',
 				/* translators: %s: Parameter. */
@@ -955,7 +913,7 @@ final class WP_Abilities_Content {
 		 * `trash`. Of the internal statuses, only `trash` can be requested, by name.
 		 */
 		if ( ! empty( array_diff( $statuses, get_post_stati( array( 'internal' => false ) ), array( 'trash' ) ) ) ) {
-			return $this->get_invalid_input_error(
+			return WP_Abilities_Utils::get_invalid_param_error(
 				'content_invalid_filter',
 				'where[status]',
 				/* translators: %s: Parameter. */
@@ -1196,8 +1154,8 @@ final class WP_Abilities_Content {
 	 * Returns the post that `where` names, when it exists and has the named exposed type.
 	 *
 	 * The permission callback and the execute callback each call this method, and both read
-	 * the ID with {@see self::parse_filter_int()}, so they resolve the same post. An ID that is
-	 * not a whole number of at least 1 names no post.
+	 * the ID with {@see WP_Abilities_Utils::parse_filter_int()}, so they resolve the same
+	 * post. An ID that is not a whole number of at least 1 names no post.
 	 *
 	 * @since 7.3.0
 	 *
@@ -1206,7 +1164,7 @@ final class WP_Abilities_Content {
 	 */
 	private function get_requested_post( array $where ): ?WP_Post {
 		$post_type_object = $this->get_exposed_post_type( $where['type'] ?? null );
-		$post_id          = $this->parse_filter_int( $where['id'] ?? null, 1 );
+		$post_id          = WP_Abilities_Utils::parse_filter_int( $where['id'] ?? null, 1 );
 		if ( ! $post_type_object || null === $post_id ) {
 			return null;
 		}
@@ -1335,7 +1293,7 @@ final class WP_Abilities_Content {
 		);
 		foreach ( $features as $attribute => $feature ) {
 			if ( array_key_exists( $attribute, $data ) && ! post_type_supports( $post_type, $feature ) ) {
-				return $this->get_invalid_input_error(
+				return WP_Abilities_Utils::get_invalid_param_error(
 					'content_invalid_attribute',
 					"data[{$attribute}]",
 					/* translators: 1: Attribute name, such as "content", 2: Post type feature, such as "editor". */
@@ -1345,7 +1303,7 @@ final class WP_Abilities_Content {
 		}
 
 		if ( array_key_exists( 'parent', $data ) && ! is_post_type_hierarchical( $post_type ) ) {
-			return $this->get_invalid_input_error( 'content_invalid_attribute', 'data[parent]', __( 'The parent attribute is only supported for hierarchical post types.' ) );
+			return WP_Abilities_Utils::get_invalid_param_error( 'content_invalid_attribute', 'data[parent]', __( 'The parent attribute is only supported for hierarchical post types.' ) );
 		}
 
 		/*
@@ -1356,7 +1314,7 @@ final class WP_Abilities_Content {
 		if ( array_key_exists( 'status', $data ) ) {
 			$status_object = get_post_status_object( $data['status'] );
 			if ( ! $status_object instanceof stdClass || ! empty( $status_object->internal ) ) {
-				return $this->get_invalid_input_error( 'content_invalid_attribute', 'data[status]', __( 'The status must be a registered post status that is not internal.' ) );
+				return WP_Abilities_Utils::get_invalid_param_error( 'content_invalid_attribute', 'data[status]', __( 'The status must be a registered post status that is not internal.' ) );
 			}
 		}
 
@@ -1380,7 +1338,7 @@ final class WP_Abilities_Content {
 			get_current_user_id() !== $author_id
 			&& ( ! get_userdata( $author_id ) || ( is_multisite() && ! is_user_member_of_blog( $author_id ) ) )
 		) {
-			return $this->get_invalid_input_error( 'content_invalid_attribute', 'data[author]', __( 'The author must be an existing user of this site.' ) );
+			return WP_Abilities_Utils::get_invalid_param_error( 'content_invalid_attribute', 'data[author]', __( 'The author must be an existing user of this site.' ) );
 		}
 
 		return array( 'post_author' => $author_id );
@@ -1414,7 +1372,7 @@ final class WP_Abilities_Content {
 			|| $post_type !== $parent->post_type
 			|| ( $post && ( $post->ID === $parent->ID || in_array( $post->ID, get_post_ancestors( $parent ), true ) ) )
 		) {
-			return $this->get_invalid_input_error(
+			return WP_Abilities_Utils::get_invalid_param_error(
 				'content_invalid_attribute',
 				'data[parent]',
 				__( 'The parent must be 0, or a post of the same post type that is neither the post itself nor one of its descendants.' )
@@ -1446,7 +1404,7 @@ final class WP_Abilities_Content {
 
 		// Only reached by a direct call: the schema only accepts dates that can be read.
 		if ( null === $dates ) {
-			return $this->get_invalid_input_error( 'content_invalid_attribute', 'data[date]', __( 'The date must be a valid date in ISO 8601 format.' ) );
+			return WP_Abilities_Utils::get_invalid_param_error( 'content_invalid_attribute', 'data[date]', __( 'The date must be a valid date in ISO 8601 format.' ) );
 		}
 
 		$fields = array(
@@ -1503,7 +1461,7 @@ final class WP_Abilities_Content {
 
 		// Intentionally strict: a slug that sanitizes to nothing is an error.
 		if ( '' === $slug ) {
-			return $this->get_invalid_input_error( 'content_invalid_attribute', 'data[slug]', __( 'The slug must contain characters that are valid in a slug.' ) );
+			return WP_Abilities_Utils::get_invalid_param_error( 'content_invalid_attribute', 'data[slug]', __( 'The slug must contain characters that are valid in a slug.' ) );
 		}
 
 		/*
@@ -1554,7 +1512,7 @@ final class WP_Abilities_Content {
 				'invalid_date'  => 'data[date]',
 			);
 			if ( isset( $params[ $code ] ) ) {
-				return $this->get_invalid_input_error( 'content_invalid_attribute', $params[ $code ], $post_id->get_error_message() );
+				return WP_Abilities_Utils::get_invalid_param_error( 'content_invalid_attribute', $params[ $code ], $post_id->get_error_message() );
 			}
 
 			$is_database_error = in_array( $code, array( 'db_insert_error', 'db_update_error' ), true );
@@ -1581,29 +1539,6 @@ final class WP_Abilities_Content {
 	}
 
 	/**
-	 * Reads an object member of the input, such as `where` or `pagination`.
-	 *
-	 * Accepts what schema validation reads as an object: an array, a `stdClass`, or an
-	 * empty string. WP_Ability::prepare_input() converts input to the schema types before the
-	 * permission check, but a direct call to WP_Ability::check_permissions() that skips it can
-	 * pass any of them.
-	 *
-	 * @since 7.2.0
-	 *
-	 * @param array<mixed> $input The ability input.
-	 * @param string       $key   The member name.
-	 * @return array<mixed>|null The member as an array, an empty array when it is omitted,
-	 *                           or null when it is not an object.
-	 */
-	private function get_input_object( array $input, string $key ): ?array {
-		if ( ! array_key_exists( $key, $input ) ) {
-			return array();
-		}
-
-		return rest_is_object( $input[ $key ] ) ? rest_sanitize_object( $input[ $key ] ) : null;
-	}
-
-	/**
 	 * Normalizes the requested per-page value to the supported bounds.
 	 *
 	 * An explicit `per_page` always wins. Otherwise a request that lists posts by ID or slug
@@ -1623,7 +1558,7 @@ final class WP_Abilities_Content {
 	private function normalize_per_page( array $pagination, bool $lists_posts ): int {
 		$default_per_page = $lists_posts ? self::MAX_PER_PAGE : self::DEFAULT_PER_PAGE;
 
-		return min( self::MAX_PER_PAGE, $this->parse_filter_int( $pagination['per_page'] ?? null, 1 ) ?? $default_per_page );
+		return min( self::MAX_PER_PAGE, WP_Abilities_Utils::parse_filter_int( $pagination['per_page'] ?? null, 1 ) ?? $default_per_page );
 	}
 
 	/**
@@ -1777,11 +1712,11 @@ final class WP_Abilities_Content {
 	 * Normalizes the post IDs the `ids` filter lists.
 	 *
 	 * Like schema validation, it also accepts a single ID or a comma-separated string. Each
-	 * ID is read with {@see self::parse_filter_int()}, and one that is not a whole number of
-	 * at least 1, such as a fraction, a negative number, or a float too large to hold its
-	 * integer exactly, is dropped rather than coerced, so it can never select another post.
-	 * A digit string beyond the integer range saturates to PHP_INT_MAX, as REST sanitization
-	 * does, which selects no post either.
+	 * ID is read with {@see WP_Abilities_Utils::parse_filter_int()}, and one that is not a
+	 * whole number of at least 1, such as a fraction, a negative number, or a float too large
+	 * to hold its integer exactly, is dropped rather than coerced, so it can never select
+	 * another post. A digit string beyond the integer range saturates to PHP_INT_MAX, as REST
+	 * sanitization does, which selects no post either.
 	 *
 	 * @since 7.2.0
 	 *
@@ -1800,7 +1735,7 @@ final class WP_Abilities_Content {
 
 		$post_ids = array();
 		foreach ( $ids as $id ) {
-			$post_id = $this->parse_filter_int( $id, 1 );
+			$post_id = WP_Abilities_Utils::parse_filter_int( $id, 1 );
 			if ( null !== $post_id ) {
 				$post_ids[] = $post_id;
 			}
@@ -2005,27 +1940,6 @@ final class WP_Abilities_Content {
 	}
 
 	/**
-	 * Builds the schema of the `fields` input, shared by the query, create, and update abilities.
-	 *
-	 * @since 7.2.0
-	 * @since 7.3.0 Added the `$description` parameter.
-	 *
-	 * @param string $description Description of the input. Its `%s` placeholder receives the default fields.
-	 * @return array<string, mixed> The `fields` JSON Schema.
-	 */
-	private function get_fields_input_schema( string $description ): array {
-		return array(
-			'type'        => 'array',
-			'uniqueItems' => true,
-			'items'       => array(
-				'type' => 'string',
-				'enum' => WP_Abilities_Utils::get_field_paths( $this->get_post_properties() ),
-			),
-			'description' => sprintf( $description, '`' . implode( '`, `', self::DEFAULT_FIELDS ) . '`' ),
-		);
-	}
-
-	/**
 	 * Builds the input schema for the `core/content-query` ability.
 	 *
 	 * The input has three members: `where` selects the posts, `fields` selects the fields
@@ -2115,7 +2029,9 @@ final class WP_Abilities_Content {
 					),
 					'description'          => __( 'Selects the posts to return: the readable posts of a `type`, filtered by any of `ids`, `slugs`, `status`, `author`, and `parent`. A post must match every given filter.' ),
 				),
-				'fields'     => $this->get_fields_input_schema(
+				'fields'     => WP_Abilities_Utils::get_fields_input_schema(
+					$this->get_post_properties(),
+					self::DEFAULT_FIELDS,
 					/* translators: %s: Comma-separated list of field paths. */
 					__( 'Limit each returned post to these fields. A field such as `title` returns all of its sub-fields the current user can see, while a path such as `title.rendered` returns only that sub-field. The `id` is always included. If omitted or empty, the default fields are returned: %s. Requested fields that do not apply to a post are left out of it: raw sub-fields, such as `content.raw`, when the current user cannot edit the post, and fields its post type does not support, such as `parent` for a post type that is not hierarchical. A returned post may therefore hold only its `id`. Password-protected posts differ: when the current user cannot edit one, its `excerpt.rendered` and `content.rendered` are returned as empty strings rather than left out, with `protected` set to true.' )
 				),
@@ -2249,7 +2165,9 @@ final class WP_Abilities_Content {
 	 * @return array<string, mixed> The `fields` JSON Schema.
 	 */
 	private function get_content_write_fields_schema(): array {
-		return $this->get_fields_input_schema(
+		return WP_Abilities_Utils::get_fields_input_schema(
+			$this->get_post_properties(),
+			self::DEFAULT_FIELDS,
 			/* translators: %s: Comma-separated list of field paths. */
 			__( 'Limit the returned item to these fields. A field such as `title` returns all of its sub-fields the current user can see, while a path such as `title.rendered` returns only that sub-field. The `id` is always included. If omitted or empty, the default fields are returned: %s. Fields that do not apply to the item, such as `parent` for a type that is not hierarchical, are left out.' )
 		);
@@ -2905,30 +2823,6 @@ final class WP_Abilities_Content {
 			'content_invalid_page_number',
 			__( 'The page number requested is larger than the number of pages available.' ),
 			array( 'status' => 404 )
-		);
-	}
-
-	/**
-	 * Builds the error for a filter or a `data` attribute that cannot be honored.
-	 *
-	 * The error data maps the input path to the message under `params`, so callers can tell
-	 * which filter or attribute failed without parsing the translated message.
-	 *
-	 * @since 7.2.0
-	 *
-	 * @param string $code    The error code: `content_invalid_filter` or `content_invalid_attribute`.
-	 * @param string $param   The input path, such as `where[ids]` or `data[title]`.
-	 * @param string $message The error message.
-	 * @return WP_Error The invalid input error.
-	 */
-	private function get_invalid_input_error( string $code, string $param, string $message ): WP_Error {
-		return new WP_Error(
-			$code,
-			$message,
-			array(
-				'status' => 400,
-				'params' => array( $param => $message ),
-			)
 		);
 	}
 

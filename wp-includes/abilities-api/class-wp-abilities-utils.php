@@ -48,6 +48,120 @@ final class WP_Abilities_Utils {
 	}
 
 	/**
+	 * Builds the schema of the `fields` input of an ability.
+	 *
+	 * @since 7.3.0
+	 *
+	 * @param array<string, array<string, mixed>> $properties     The schemas of the fields, keyed by field name.
+	 * @param string[]                            $default_fields The field paths returned when `fields` is omitted or empty.
+	 * @param string                              $description    The description of the input. Its `%s` placeholder receives
+	 *                                                            the default fields.
+	 * @return array<string, mixed> The `fields` JSON Schema.
+	 */
+	public static function get_fields_input_schema( array $properties, array $default_fields, string $description ): array {
+		return array(
+			'type'        => 'array',
+			'uniqueItems' => true,
+			'items'       => array(
+				'type' => 'string',
+				'enum' => self::get_field_paths( $properties ),
+			),
+			'default'     => $default_fields,
+			'description' => sprintf( $description, '`' . implode( '`, `', $default_fields ) . '`' ),
+		);
+	}
+
+	/**
+	 * Reads an object member of the input, such as `where` or `pagination`.
+	 *
+	 * Accepts what schema validation reads as an object: an array, a `stdClass`, or an
+	 * empty string. WP_Ability::prepare_input() converts input to the schema types before the
+	 * permission check, but a direct call to WP_Ability::check_permissions() that skips it can
+	 * pass any of them.
+	 *
+	 * @since 7.3.0
+	 *
+	 * @param array<mixed> $input The ability input.
+	 * @param string       $key   The member name.
+	 * @return array<mixed>|null The member as an array, an empty array when it is omitted,
+	 *                           or null when it is not an object.
+	 */
+	public static function get_input_object( array $input, string $key ): ?array {
+		if ( ! array_key_exists( $key, $input ) ) {
+			return array();
+		}
+
+		return rest_is_object( $input[ $key ] ) ? rest_sanitize_object( $input[ $key ] ) : null;
+	}
+
+	/**
+	 * Parses a raw input value into an integer of at least a minimum, or null when invalid.
+	 *
+	 * Accepts the whole numbers that the integer schema accepts: native integers, floats such
+	 * as the 2.0 that JSON encoders produce, and integer strings such as "2", "2.0", or "+2".
+	 * WP_Ability::prepare_input() converts input to the schema types before the permission
+	 * check, but a direct call to WP_Ability::check_permissions() that skips it can pass any of them.
+	 * Anything else, such as a fraction, is rejected rather than coerced: a malformed ID would
+	 * otherwise resolve to another item.
+	 *
+	 * @since 7.3.0
+	 *
+	 * @param mixed $value The raw input value.
+	 * @param int   $min   The smallest acceptable value.
+	 * @return int|null The parsed integer, or null when the value is not an integer >= $min.
+	 */
+	public static function parse_filter_int( $value, int $min ): ?int {
+		if ( is_int( $value ) ) {
+			return $value >= $min ? $value : null;
+		}
+
+		if ( is_string( $value ) && '' !== $value && ctype_digit( $value ) ) {
+			$int = (int) $value;
+
+			return $int >= $min ? $int : null;
+		}
+
+		if ( ! rest_is_integer( $value ) ) {
+			return null;
+		}
+
+		/*
+		 * Other whole numbers are read as floats, which tell integers apart only below 2 ** 53.
+		 * From there on, the float may be a rounded neighbor of the value that was sent, such
+		 * as 2 ** 53 for "+9007199254740993". Casting a float beyond the integer range, which
+		 * ends below 2 ** 31 on 32-bit PHP, wraps it to an arbitrary integer, such as the ID of
+		 * another item.
+		 */
+		$number = (float) $value;
+
+		return $number >= $min && $number <= min( PHP_INT_MAX, 2 ** 53 - 1 ) ? (int) $number : null;
+	}
+
+	/**
+	 * Builds the error for an invalid parameter of the ability input.
+	 *
+	 * The error has the 400 status and names the parameter in `params`, as the REST API does
+	 * for an invalid parameter.
+	 *
+	 * @since 7.3.0
+	 *
+	 * @param string $code    The error code, such as `content_invalid_filter`.
+	 * @param string $param   The parameter, such as `where[parent]`.
+	 * @param string $message The error message.
+	 * @return WP_Error The error.
+	 */
+	public static function get_invalid_param_error( string $code, string $param, string $message ): WP_Error {
+		return new WP_Error(
+			$code,
+			$message,
+			array(
+				'status' => 400,
+				'params' => array( $param => $message ),
+			)
+		);
+	}
+
+	/**
 	 * Formats a date in the site's timezone, for the output of an ability.
 	 *
 	 * @since 7.3.0

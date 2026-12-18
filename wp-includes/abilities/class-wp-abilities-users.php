@@ -311,7 +311,7 @@ final class WP_Abilities_Users {
 		 * A `where` that is not an object is let through, so that the execute callback can
 		 * report it as an invalid filter.
 		 */
-		$where = $this->get_input_object( $input, 'where' ) ?? array();
+		$where = WP_Abilities_Utils::get_input_object( $input, 'where' ) ?? array();
 
 		// Roles and usernames are not public, so only callers who can list users may filter by them.
 		return ( empty( $where['roles'] ) && empty( $where['usernames'] ) ) || current_user_can( 'list_users' );
@@ -330,7 +330,7 @@ final class WP_Abilities_Users {
 	 * @return bool True if the request may proceed, false otherwise.
 	 */
 	private function check_create_permission( $input = array() ): bool {
-		$data = $this->get_input_object( rest_sanitize_object( $input ), 'data' ) ?? array();
+		$data = WP_Abilities_Utils::get_input_object( rest_sanitize_object( $input ), 'data' ) ?? array();
 
 		return ! array_key_exists( 'roles', $data ) || $this->can_assign_roles( $data['roles'], null );
 	}
@@ -357,14 +357,14 @@ final class WP_Abilities_Users {
 		}
 
 		$input  = rest_sanitize_object( $input );
-		$where  = $this->get_input_object( $input, 'where' ) ?? array();
+		$where  = WP_Abilities_Utils::get_input_object( $input, 'where' ) ?? array();
 		$target = $this->get_target_user( $where['id'] ?? null );
 		if ( ! $target ) {
 			return ( current_user_can( 'list_users' ) || current_user_can( 'edit_users' ) ) ? $this->not_found_error() : false;
 		}
 
 		// Only the keys of `data` choose the capability.
-		$data = $this->get_input_object( $input, 'data' ) ?? array();
+		$data = WP_Abilities_Utils::get_input_object( $input, 'data' ) ?? array();
 		$keys = array_keys( $data );
 
 		if ( in_array( 'roles', $keys, true )
@@ -393,7 +393,7 @@ final class WP_Abilities_Users {
 	 * @return bool|WP_Error True if the request may proceed, false or the not-found error otherwise.
 	 */
 	private function check_delete_permission( $input = array() ) {
-		$where  = $this->get_input_object( rest_sanitize_object( $input ), 'where' ) ?? array();
+		$where  = WP_Abilities_Utils::get_input_object( rest_sanitize_object( $input ), 'where' ) ?? array();
 		$target = $this->get_target_user( $where['id'] ?? null );
 		if ( ! $target ) {
 			return $this->not_found_error();
@@ -460,14 +460,14 @@ final class WP_Abilities_Users {
 		 * A `where` that is not an object cannot be honored. Reject it rather than reading it
 		 * as no filter at all, which would widen the request to every readable user.
 		 */
-		$where = $this->get_input_object( $input, 'where' );
+		$where = WP_Abilities_Utils::get_input_object( $input, 'where' );
 		if ( null === $where ) {
-			return $this->invalid_filter_error( 'where', __( 'The where filter must be an object.' ) );
+			return WP_Abilities_Utils::get_invalid_param_error( 'users_invalid_filter', 'where', __( 'The where filter must be an object.' ) );
 		}
 
 		// Pagination that is not an object falls back to the defaults, like page values that cannot be parsed.
-		$pagination = $this->get_input_object( $input, 'pagination' ) ?? array();
-		$page       = $this->parse_filter_int( $pagination['page'] ?? 1, 1 ) ?? 1;
+		$pagination = WP_Abilities_Utils::get_input_object( $input, 'pagination' ) ?? array();
+		$page       = WP_Abilities_Utils::parse_filter_int( $pagination['page'] ?? 1, 1 ) ?? 1;
 
 		/*
 		 * On transports that skip schema validation, a filter that cannot be honored must
@@ -483,7 +483,8 @@ final class WP_Abilities_Users {
 
 			$query_args[ $query_var ] = 'ids' === $key ? $this->normalize_id_list( $where[ $key ] ) : $this->normalize_string_list( $where[ $key ] );
 			if ( empty( $query_args[ $query_var ] ) ) {
-				return $this->invalid_filter_error(
+				return WP_Abilities_Utils::get_invalid_param_error(
+					'users_invalid_filter',
 					"where[{$key}]",
 					/* translators: %s: The name of the filter, such as ids. */
 					sprintf( __( 'The %s filter must list one or more valid values.' ), $key )
@@ -497,14 +498,14 @@ final class WP_Abilities_Users {
 		 * caps each list at the maximum page size.
 		 */
 		$default_per_page     = empty( $query_args ) ? self::DEFAULT_PER_PAGE : self::MAX_PER_PAGE;
-		$per_page             = min( self::MAX_PER_PAGE, $this->parse_filter_int( $pagination['per_page'] ?? null, 1 ) ?? $default_per_page );
+		$per_page             = min( self::MAX_PER_PAGE, WP_Abilities_Utils::parse_filter_int( $pagination['per_page'] ?? null, 1 ) ?? $default_per_page );
 		$query_args['number'] = $per_page;
 		$query_args['paged']  = $page;
 
 		if ( isset( $where['roles'] ) ) {
 			$query_args['role__in'] = $this->normalize_string_list( $where['roles'] );
 			if ( empty( $query_args['role__in'] ) ) {
-				return $this->invalid_filter_error( 'where[roles]', __( 'The roles filter must list one or more role names.' ) );
+				return WP_Abilities_Utils::get_invalid_param_error( 'users_invalid_filter', 'where[roles]', __( 'The roles filter must list one or more role names.' ) );
 			}
 		}
 
@@ -532,7 +533,7 @@ final class WP_Abilities_Users {
 
 		$has_published_posts = $this->normalize_has_published_posts( $where );
 		if ( array_key_exists( 'has_published_posts', $where ) && null === $has_published_posts ) {
-			return $this->invalid_filter_error( 'where[has_published_posts]', __( 'The has_published_posts filter must be true or list one or more post type names.' ) );
+			return WP_Abilities_Utils::get_invalid_param_error( 'users_invalid_filter', 'where[has_published_posts]', __( 'The has_published_posts filter must be true or list one or more post type names.' ) );
 		}
 
 		/*
@@ -603,7 +604,7 @@ final class WP_Abilities_Users {
 	 */
 	private function execute_user_create( array $input = array() ) {
 		/** @var User_Write_Data $data */
-		$data  = $this->get_input_object( $input, 'data' ) ?? array();
+		$data  = WP_Abilities_Utils::get_input_object( $input, 'data' ) ?? array();
 		$roles = null;
 		if ( array_key_exists( 'roles', $data ) ) {
 			$roles = $this->check_roles( $data['roles'], null );
@@ -631,11 +632,11 @@ final class WP_Abilities_Users {
 				);
 				foreach ( $params as $code => $param ) {
 					if ( in_array( $code, $signup['errors']->get_error_codes(), true ) ) {
-						return $this->invalid_attribute_error( $param, $signup['errors']->get_error_message( $code ) );
+						return WP_Abilities_Utils::get_invalid_param_error( 'user_invalid_attribute', $param, $signup['errors']->get_error_message( $code ) );
 					}
 				}
 
-				return $this->invalid_attribute_error( 'data', $signup['errors']->get_error_message() );
+				return WP_Abilities_Utils::get_invalid_param_error( 'user_invalid_attribute', 'data', $signup['errors']->get_error_message() );
 			}
 
 			$user_id = wpmu_create_user( $username, $password, $email );
@@ -698,14 +699,14 @@ final class WP_Abilities_Users {
 	 * @return array<string, mixed>|WP_Error The updated user, or a WP_Error on failure.
 	 */
 	private function execute_user_update( array $input = array() ) {
-		$where  = $this->get_input_object( $input, 'where' ) ?? array();
+		$where  = WP_Abilities_Utils::get_input_object( $input, 'where' ) ?? array();
 		$target = $this->get_target_user( $where['id'] ?? null );
 		if ( ! $target ) {
 			return $this->not_found_error();
 		}
 
 		/** @var User_Write_Data $data */
-		$data = $this->get_input_object( $input, 'data' ) ?? array();
+		$data = WP_Abilities_Utils::get_input_object( $input, 'data' ) ?? array();
 
 		$roles = null;
 		if ( array_key_exists( 'roles', $data ) ) {
@@ -754,7 +755,7 @@ final class WP_Abilities_Users {
 	 * @return array<string, string>|WP_Error The outcome, or a WP_Error on failure.
 	 */
 	private function execute_user_delete( array $input = array() ) {
-		$where  = $this->get_input_object( $input, 'where' ) ?? array();
+		$where  = WP_Abilities_Utils::get_input_object( $input, 'where' ) ?? array();
 		$target = $this->get_target_user( $where['id'] ?? null );
 		if ( ! $target ) {
 			return $this->not_found_error();
@@ -798,7 +799,7 @@ final class WP_Abilities_Users {
 			 * member of the current site, although the removal would hand it to any user.
 			 */
 			if ( ! $reassign_user || $reassign_user->ID === $target->ID || ! is_user_member_of_blog( $reassign_user->ID ) ) {
-				return $this->invalid_attribute_error( 'reassign', __( 'Invalid user ID for reassignment.' ), 'user_invalid_reassign' );
+				return WP_Abilities_Utils::get_invalid_param_error( 'user_invalid_reassign', 'reassign', __( 'Invalid user ID for reassignment.' ) );
 			}
 
 			$reassign = $reassign_user->ID;
@@ -845,7 +846,7 @@ final class WP_Abilities_Users {
 	 * @return WP_User|null The user, or null when the ID is invalid or the user is not a member of the current site.
 	 */
 	private function get_target_user( $id ): ?WP_User {
-		$id   = $this->parse_filter_int( $id, 1 );
+		$id   = WP_Abilities_Utils::parse_filter_int( $id, 1 );
 		$user = null !== $id ? get_userdata( $id ) : false;
 
 		return $user && is_user_member_of_blog( $user->ID ) ? $user : null;
@@ -882,7 +883,8 @@ final class WP_Abilities_Users {
 		$checked = array();
 		foreach ( $roles as $role ) {
 			if ( ! get_role( $role ) ) {
-				return $this->invalid_attribute_error(
+				return WP_Abilities_Utils::get_invalid_param_error(
+					'user_invalid_attribute',
 					'data[roles]',
 					/* translators: %s: Role key. */
 					sprintf( __( 'The role %s does not exist.' ), $role )
@@ -925,7 +927,7 @@ final class WP_Abilities_Users {
 			 * also when a filter of validate_username() accepts it.
 			 */
 			if ( ! is_string( $username ) || sanitize_user( $username, true ) !== $username || ! validate_username( $username ) ) {
-				return $this->invalid_attribute_error( 'data[username]', __( 'This username is invalid because it uses illegal characters. Please enter a valid username.' ) );
+				return WP_Abilities_Utils::get_invalid_param_error( 'user_invalid_attribute', 'data[username]', __( 'This username is invalid because it uses illegal characters. Please enter a valid username.' ) );
 			}
 
 			/** This filter is documented in wp-includes/user.php */
@@ -934,11 +936,11 @@ final class WP_Abilities_Users {
 				(array) apply_filters( 'illegal_user_logins', array() )
 			);
 			if ( in_array( strtolower( $username ), $illegal_logins, true ) ) {
-				return $this->invalid_attribute_error( 'data[username]', __( 'Sorry, that username is not allowed.' ) );
+				return WP_Abilities_Utils::get_invalid_param_error( 'user_invalid_attribute', 'data[username]', __( 'Sorry, that username is not allowed.' ) );
 			}
 
 			if ( username_exists( $username ) ) {
-				return $this->invalid_attribute_error( 'data[username]', __( 'Sorry, that username already exists!' ), 'user_exists' );
+				return WP_Abilities_Utils::get_invalid_param_error( 'user_exists', 'data[username]', __( 'Sorry, that username already exists!' ) );
 			}
 		}
 
@@ -950,13 +952,13 @@ final class WP_Abilities_Users {
 			 */
 			/** This filter is documented in wp-includes/user.php */
 			if ( wp_unslash( apply_filters( 'pre_user_email', wp_slash( $data['email'] ) ) ) !== $data['email'] ) {
-				return $this->invalid_attribute_error( 'data[email]', __( 'Invalid email address.' ) );
+				return WP_Abilities_Utils::get_invalid_param_error( 'user_invalid_attribute', 'data[email]', __( 'Invalid email address.' ) );
 			}
 
 			// The address of another user is refused, the target's own is not.
 			$email_user_id = email_exists( $data['email'] );
 			if ( $email_user_id && ( ! $target || $email_user_id !== $target->ID ) ) {
-				return $this->invalid_attribute_error( 'data[email]', __( 'Sorry, that email address is already used!' ), 'user_exists' );
+				return WP_Abilities_Utils::get_invalid_param_error( 'user_exists', 'data[email]', __( 'Sorry, that email address is already used!' ) );
 			}
 		}
 
@@ -990,17 +992,17 @@ final class WP_Abilities_Users {
 			/** This filter is documented in wp-includes/user.php */
 			$slug = (string) apply_filters( 'pre_user_nicename', sanitize_title( sanitize_user( wp_slash( sanitize_title( $data['slug'] ) ), true ) ) );
 			if ( '' === $slug ) {
-				return $this->invalid_attribute_error( 'data[slug]', __( 'Invalid slug.' ) );
+				return WP_Abilities_Utils::get_invalid_param_error( 'user_invalid_attribute', 'data[slug]', __( 'Invalid slug.' ) );
 			}
 
 			if ( mb_strlen( $slug ) > 50 ) {
-				return $this->invalid_attribute_error( 'data[slug]', __( 'Nicename may not be longer than 50 characters.' ) );
+				return WP_Abilities_Utils::get_invalid_param_error( 'user_invalid_attribute', 'data[slug]', __( 'Nicename may not be longer than 50 characters.' ) );
 			}
 
 			// Intentionally strict: the slug of another user is refused rather than saved with a numeric suffix.
 			$slug_user = get_user_by( 'slug', $slug );
 			if ( $slug_user && ( ! $target || $slug_user->ID !== $target->ID ) ) {
-				return $this->invalid_attribute_error( 'data[slug]', __( 'Sorry, that slug is already used by another user.' ), 'user_exists' );
+				return WP_Abilities_Utils::get_invalid_param_error( 'user_exists', 'data[slug]', __( 'Sorry, that slug is already used by another user.' ) );
 			}
 		}
 
@@ -1010,11 +1012,11 @@ final class WP_Abilities_Users {
 
 			// Intentionally strict: a URL with nothing left after sanitizing is refused rather than saved empty.
 			if ( '' === $url ) {
-				return $this->invalid_attribute_error( 'data[url]', __( 'Invalid URL.' ) );
+				return WP_Abilities_Utils::get_invalid_param_error( 'user_invalid_attribute', 'data[url]', __( 'Invalid URL.' ) );
 			}
 
 			if ( mb_strlen( $url ) > 100 ) {
-				return $this->invalid_attribute_error( 'data[url]', __( 'User URL may not be longer than 100 characters.' ) );
+				return WP_Abilities_Utils::get_invalid_param_error( 'user_invalid_attribute', 'data[url]', __( 'User URL may not be longer than 100 characters.' ) );
 			}
 		}
 
@@ -1128,10 +1130,10 @@ final class WP_Abilities_Users {
 		}
 
 		if ( in_array( $attribute, $sent, true ) ) {
-			return $this->invalid_attribute_error(
+			return WP_Abilities_Utils::get_invalid_param_error(
+				str_starts_with( $code, 'existing_' ) ? 'user_exists' : 'user_invalid_attribute',
 				"data[{$attribute}]",
-				$error->get_error_message(),
-				str_starts_with( $code, 'existing_' ) ? 'user_exists' : 'user_invalid_attribute'
+				$error->get_error_message()
 			);
 		}
 
@@ -1150,70 +1152,6 @@ final class WP_Abilities_Users {
 	 */
 	private function get_locales(): array {
 		return array_values( array_unique( array_merge( array( '', 'en_US' ), get_available_languages() ) ) );
-	}
-
-	/**
-	 * Reads an object member of the input, such as `where` or `pagination`.
-	 *
-	 * Accepts what schema validation reads as an object: an array, a `stdClass`, or an
-	 * empty string. WP_Ability::prepare_input() converts input to the schema types before the
-	 * permission check, but a direct call to WP_Ability::check_permissions() that skips it can
-	 * pass any of them.
-	 *
-	 * @since 7.2.0
-	 *
-	 * @param array<mixed> $input The ability input.
-	 * @param string       $key   The member name.
-	 * @return array<mixed>|null The member as an array, an empty array when it is omitted,
-	 *                           or null when it is not an object.
-	 */
-	private function get_input_object( array $input, string $key ): ?array {
-		if ( ! array_key_exists( $key, $input ) ) {
-			return array();
-		}
-
-		return rest_is_object( $input[ $key ] ) ? rest_sanitize_object( $input[ $key ] ) : null;
-	}
-
-	/**
-	 * Parses a raw input value into an integer of at least a minimum, or null when invalid.
-	 *
-	 * Accepts the whole numbers that the integer schema accepts: native integers, floats such
-	 * as the 2.0 that JSON encoders produce, and integer strings such as "2", "2.0", or "+2".
-	 * WP_Ability::prepare_input() converts input to the schema types before the permission
-	 * check, but a direct call to WP_Ability::check_permissions() that skips it can pass any of them.
-	 * Anything else, such as a fraction, is rejected rather than coerced: a malformed ID would
-	 * otherwise resolve to another user.
-	 *
-	 * @since 7.2.0
-	 *
-	 * @param mixed $value The raw input value.
-	 * @param int   $min   The smallest acceptable value.
-	 * @return int|null The parsed integer, or null when the value is not an integer >= $min.
-	 */
-	private function parse_filter_int( $value, int $min ): ?int {
-		if ( is_int( $value ) ) {
-			return $value >= $min ? $value : null;
-		}
-
-		if ( is_string( $value ) && '' !== $value && ctype_digit( $value ) ) {
-			$int = (int) $value;
-
-			return $int >= $min ? $int : null;
-		}
-
-		if ( ! rest_is_integer( $value ) ) {
-			return null;
-		}
-
-		/*
-		 * Other whole numbers are read as floats, which hold every integer only up to 2 ** 53.
-		 * Past that, the value may not be the one that was sent, and casting a float beyond the
-		 * integer range wraps it to an arbitrary integer, such as the ID of another user.
-		 */
-		$number = (float) $value;
-
-		return $number >= $min && $number <= 2 ** 53 ? (int) $number : null;
 	}
 
 	/**
@@ -1401,10 +1339,10 @@ final class WP_Abilities_Users {
 	 * Normalizes a mixed value into a list of user IDs.
 	 *
 	 * Accepts a list, a single ID, or a comma-separated string, which it parses with
-	 * wp_parse_list(), as schema validation does. Each item is read with parse_filter_int(),
-	 * so an item that is not a whole number of at least 1, such as a fraction or a negative
-	 * number, is dropped rather than truncated or made positive, which would read it as the
-	 * ID of another user.
+	 * wp_parse_list(), as schema validation does. Each item is read with
+	 * WP_Abilities_Utils::parse_filter_int(), so an item that is not a whole number of at
+	 * least 1, such as a fraction or a negative number, is dropped rather than truncated or
+	 * made positive, which would read it as the ID of another user.
 	 *
 	 * @since 7.2.0
 	 *
@@ -1415,7 +1353,7 @@ final class WP_Abilities_Users {
 		$items = is_array( $value ) || is_string( $value ) ? wp_parse_list( $value ) : array( $value );
 		$ids   = array();
 		foreach ( $items as $item ) {
-			$ids[] = $this->parse_filter_int( $item, 1 );
+			$ids[] = WP_Abilities_Utils::parse_filter_int( $item, 1 );
 		}
 
 		return array_values( array_unique( array_filter( $ids ) ) );
@@ -1571,7 +1509,9 @@ final class WP_Abilities_Users {
 					),
 					'description'          => __( 'Selects the users to return. Every given filter must match, and a list matches users with any of its values. Results are ordered by username, and values that match no readable user are left out rather than causing an error. If omitted, every readable user is returned. Callers without permission to list users only see public authors, who have published posts in a publicly viewable post type. To read your own profile, use the `core/get-user-info` ability.' ),
 				),
-				'fields'     => $this->get_fields_input_schema(
+				'fields'     => WP_Abilities_Utils::get_fields_input_schema(
+					$this->get_user_properties(),
+					self::DEFAULT_FIELDS,
 					/* translators: %s: The names of the default fields. */
 					__( 'Limit each returned user to these fields. A field such as `registered` returns all of its sub-fields, while a path such as `registered.gmt` returns only that sub-field. If omitted or empty, the default fields are returned: %s. The `id` field is always included, and fields the current user cannot view are omitted rather than causing an error.' )
 				),
@@ -1773,53 +1713,6 @@ final class WP_Abilities_Users {
 	}
 
 	/**
-	 * Builds the error for a filter that cannot be honored.
-	 *
-	 * As in the REST API's `rest_invalid_param` errors, the error data maps the filter's
-	 * input path to the message under `params`, so callers can tell which filter failed
-	 * without parsing the translated message.
-	 *
-	 * @since 7.2.0
-	 *
-	 * @param string $param   The filter's input path, such as `where[ids]`.
-	 * @param string $message The error message.
-	 * @return WP_Error The invalid filter error.
-	 */
-	private function invalid_filter_error( string $param, string $message ): WP_Error {
-		return new WP_Error(
-			'users_invalid_filter',
-			$message,
-			array(
-				'status' => 400,
-				'params' => array( $param => $message ),
-			)
-		);
-	}
-
-	/**
-	 * Builds the error for an input value that cannot be applied.
-	 *
-	 * The error data maps the value's input path to the message under `params`.
-	 *
-	 * @since 7.3.0
-	 *
-	 * @param string $param   The input path, such as `data[email]`.
-	 * @param string $message The error message.
-	 * @param string $code    Optional. The error code. Default 'user_invalid_attribute'.
-	 * @return WP_Error The error.
-	 */
-	private function invalid_attribute_error( string $param, string $message, string $code = 'user_invalid_attribute' ): WP_Error {
-		return new WP_Error(
-			$code,
-			$message,
-			array(
-				'status' => 400,
-				'params' => array( $param => $message ),
-			)
-		);
-	}
-
-	/**
 	 * Validates a value against a schema, and builds the error for it when it fails.
 	 *
 	 * Used for the checks that the input schema cannot make, such as the length of a value
@@ -1835,7 +1728,7 @@ final class WP_Abilities_Users {
 	private function get_validation_error( string $param, $value, array $schema ): ?WP_Error {
 		$result = rest_validate_value_from_schema( $value, $schema, $param );
 
-		return is_wp_error( $result ) ? $this->invalid_attribute_error( $param, $result->get_error_message() ) : null;
+		return is_wp_error( $result ) ? WP_Abilities_Utils::get_invalid_param_error( 'user_invalid_attribute', $param, $result->get_error_message() ) : null;
 	}
 
 	/**
@@ -1861,27 +1754,6 @@ final class WP_Abilities_Users {
 	}
 
 	/**
-	 * Builds the schema of the `fields` input, shared by the query, create, and update abilities.
-	 *
-	 * @since 7.3.0
-	 *
-	 * @param string $description The description of the input. Its `%s` placeholder receives the default fields.
-	 * @return array<string, mixed> The `fields` JSON Schema.
-	 */
-	private function get_fields_input_schema( string $description ): array {
-		return array(
-			'type'        => 'array',
-			'uniqueItems' => true,
-			'items'       => array(
-				'type' => 'string',
-				'enum' => WP_Abilities_Utils::get_field_paths( $this->get_user_properties() ),
-			),
-			'default'     => self::DEFAULT_FIELDS,
-			'description' => sprintf( $description, '`' . implode( '`, `', self::DEFAULT_FIELDS ) . '`' ),
-		);
-	}
-
-	/**
 	 * Builds the schema of the `fields` input of the create and update abilities.
 	 *
 	 * @since 7.3.0
@@ -1889,7 +1761,9 @@ final class WP_Abilities_Users {
 	 * @return array<string, mixed> The `fields` JSON Schema.
 	 */
 	private function get_user_fields_input_schema(): array {
-		return $this->get_fields_input_schema(
+		return WP_Abilities_Utils::get_fields_input_schema(
+			$this->get_user_properties(),
+			self::DEFAULT_FIELDS,
 			/* translators: %s: The names of the default fields. */
 			__( 'Limit the returned user to these fields. A field such as `registered` returns all of its sub-fields, while a path such as `registered.gmt` returns only that sub-field. If omitted or empty, the default fields are returned: %s. The `id` field is always included, and fields the current user cannot view are omitted rather than causing an error.' )
 		);

@@ -109,7 +109,12 @@ final class WP_Abilities_Media {
 		}
 
 		$item_schema   = $this->get_item_schema();
-		$fields_schema = $this->get_fields_input_schema( $item_schema['properties'] );
+		$fields_schema = WP_Abilities_Utils::get_fields_input_schema(
+			$item_schema['properties'],
+			self::DEFAULT_FIELDS,
+			/* translators: %s: Comma-separated list of field paths. */
+			__( 'Limit each returned attachment to these fields. A field such as `title` returns all of its sub-fields the current user can see, while a path such as `title.rendered` returns only that sub-field. The `id` is always included. If omitted or empty, the default fields are returned: %s. Requested fields that do not apply to an attachment are left out of it: raw sub-fields, such as `title.raw`, when the current user cannot edit the attachment, `filename` and `filesize` when they are not known, and the `media_details` sub-fields its stored metadata lacks. A returned attachment may therefore hold only its `id`.' )
+		);
 
 		wp_register_ability(
 			'core/media-query',
@@ -192,7 +197,7 @@ final class WP_Abilities_Media {
 	 * @return bool True if the user may query the requested statuses, false otherwise.
 	 */
 	private function can_query_statuses( $input ): bool {
-		$where = rest_sanitize_object( rest_sanitize_object( $input )['where'] ?? null );
+		$where = WP_Abilities_Utils::get_input_object( rest_sanitize_object( $input ), 'where' ) ?? array();
 
 		return array_all(
 			(array) ( $where['status'] ?? array() ),
@@ -258,7 +263,7 @@ final class WP_Abilities_Media {
 		if ( array_key_exists( 'slugs', $where ) ) {
 			$slugs = array_values( array_unique( array_filter( array_map( 'sanitize_title', $this->get_string_list( $where, 'slugs' ) ), static fn( $slug ): bool => '' !== $slug ) ) );
 			if ( empty( $slugs ) ) {
-				return $this->invalid_param_error( 'media_invalid_filter', 'where[slugs]', __( 'The slugs filter must list one or more attachment slugs.' ) );
+				return WP_Abilities_Utils::get_invalid_param_error( 'media_invalid_filter', 'where[slugs]', __( 'The slugs filter must list one or more attachment slugs.' ) );
 			}
 			$query_args['post_name__in'] = $slugs;
 		}
@@ -1220,30 +1225,6 @@ final class WP_Abilities_Media {
 	}
 
 	/**
-	 * Builds the schema of the `fields` input.
-	 *
-	 * @since 7.3.0
-	 *
-	 * @param array<string, array<string, mixed>> $properties The attachment field definitions.
-	 * @return array<string, mixed> The `fields` JSON Schema.
-	 */
-	private function get_fields_input_schema( array $properties ): array {
-		return array(
-			'type'        => 'array',
-			'uniqueItems' => true,
-			'items'       => array(
-				'type' => 'string',
-				'enum' => WP_Abilities_Utils::get_field_paths( $properties ),
-			),
-			'description' => sprintf(
-				/* translators: %s: Comma-separated list of field paths. */
-				__( 'Limit each returned attachment to these fields. A field such as `title` returns all of its sub-fields the current user can see, while a path such as `title.rendered` returns only that sub-field. The `id` is always included. If omitted or empty, the default fields are returned: %s. Requested fields that do not apply to an attachment are left out of it: raw sub-fields, such as `title.raw`, when the current user cannot edit the attachment, `filename` and `filesize` when they are not known, and the `media_details` sub-fields its stored metadata lacks. A returned attachment may therefore hold only its `id`.' ),
-				'`' . implode( '`, `', self::DEFAULT_FIELDS ) . '`'
-			),
-		);
-	}
-
-	/**
 	 * Builds the input schema for the `core/media-query` ability.
 	 *
 	 * @since 7.3.0
@@ -1372,27 +1353,6 @@ final class WP_Abilities_Media {
 					'description'          => __( 'Selects the page of results to return.' ),
 				),
 			),
-		);
-	}
-
-	/**
-	 * Builds the error for an input value that cannot be applied.
-	 *
-	 * @since 7.3.0
-	 *
-	 * @param string $code    The error code, such as `media_invalid_filter`.
-	 * @param string $param   The input path of the value, such as `where[slugs]`.
-	 * @param string $message The error message.
-	 * @return WP_Error The invalid parameter error.
-	 */
-	private function invalid_param_error( string $code, string $param, string $message ): WP_Error {
-		return new WP_Error(
-			$code,
-			$message,
-			array(
-				'status' => 400,
-				'params' => array( $param => $message ),
-			)
 		);
 	}
 }

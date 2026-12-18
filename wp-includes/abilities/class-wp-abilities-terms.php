@@ -138,26 +138,9 @@ final class WP_Abilities_Terms {
 		}
 
 		// The input is read defensively: a direct call to WP_Ability::check_permissions() does not prepare it.
-		$where = $this->get_raw_member( $input, 'where' );
+		$where = WP_Abilities_Utils::get_input_object( rest_sanitize_object( $input ), 'where' );
 
 		return null !== $where && null !== $this->get_exposed_taxonomy( $where['taxonomy'] ?? null );
-	}
-
-	/**
-	 * Reads an object member of the raw input, such as `where` or `pagination`.
-	 *
-	 * Accepts what schema validation reads as an object, such as an array or a `stdClass`.
-	 *
-	 * @since 7.3.0
-	 *
-	 * @param mixed  $input The raw ability input.
-	 * @param string $key   The member name.
-	 * @return array<mixed>|null The member as an array, or null when it is missing or not an object.
-	 */
-	private function get_raw_member( $input, string $key ): ?array {
-		$input = rest_sanitize_object( $input );
-
-		return isset( $input[ $key ] ) && rest_is_object( $input[ $key ] ) ? rest_sanitize_object( $input[ $key ] ) : null;
 	}
 
 	/**
@@ -214,7 +197,7 @@ final class WP_Abilities_Terms {
 	 * @return array<string, mixed>|WP_Error A page of terms, or a WP_Error on failure.
 	 */
 	private function execute_terms_query( array $input ) {
-		$where           = $this->get_raw_member( $input, 'where' ) ?? array();
+		$where           = WP_Abilities_Utils::get_input_object( $input, 'where' ) ?? array();
 		$taxonomy_object = $this->get_exposed_taxonomy( $where['taxonomy'] ?? null );
 		if ( ! $taxonomy_object ) {
 			return $this->taxonomy_not_found_error();
@@ -224,7 +207,8 @@ final class WP_Abilities_Terms {
 
 		// A flat taxonomy has no parents, so a parent filter on it is an error instead of being ignored.
 		if ( array_key_exists( 'parent', $where ) && ! $taxonomy_object->hierarchical ) {
-			return $this->invalid_filter_error(
+			return WP_Abilities_Utils::get_invalid_param_error(
+				'terms_invalid_filter',
 				'where[parent]',
 				/* translators: %s: Taxonomy name. */
 				sprintf( __( 'The "%s" taxonomy is not hierarchical. Leave out `parent`.' ), $taxonomy )
@@ -237,7 +221,8 @@ final class WP_Abilities_Terms {
 		 */
 		$hide_empty = true === ( $where['hide_empty'] ?? false );
 		if ( $hide_empty && isset( $where['content'] ) ) {
-			return $this->invalid_filter_error(
+			return WP_Abilities_Utils::get_invalid_param_error(
+				'terms_invalid_filter',
 				'where[hide_empty]',
 				/* translators: 1: Parameter name, 2: Parameter name. */
 				sprintf( __( 'The %1$s filter cannot be combined with the %2$s filter.' ), 'hide_empty', 'content' )
@@ -260,11 +245,11 @@ final class WP_Abilities_Terms {
 				|| ! is_object_in_taxonomy( $post->post_type, $taxonomy )
 				|| ! $this->can_read_post( $post )
 			) {
-				return $this->invalid_filter_error( 'where[content]', __( 'Invalid content item ID.' ) );
+				return WP_Abilities_Utils::get_invalid_param_error( 'terms_invalid_filter', 'where[content]', __( 'Invalid content item ID.' ) );
 			}
 		}
 
-		$pagination = $this->get_raw_member( $input, 'pagination' ) ?? array();
+		$pagination = WP_Abilities_Utils::get_input_object( $input, 'pagination' ) ?? array();
 		$page       = is_int( $pagination['page'] ?? null ) ? $pagination['page'] : 1;
 		$lists      = isset( $where['ids'] ) || isset( $where['slugs'] );
 		$per_page   = is_int( $pagination['per_page'] ?? null ) ? $pagination['per_page'] : ( $lists ? self::MAX_PER_PAGE : self::DEFAULT_PER_PAGE );
@@ -290,7 +275,8 @@ final class WP_Abilities_Terms {
 			$slugs = is_array( $where['slugs'] ) ? array_filter( $where['slugs'], 'is_string' ) : array();
 			$slugs = array_diff( array_map( 'sanitize_title', $slugs ), array( '' ) );
 			if ( empty( $slugs ) ) {
-				return $this->invalid_filter_error(
+				return WP_Abilities_Utils::get_invalid_param_error(
+					'terms_invalid_filter',
 					'where[slugs]',
 					/* translators: %s: Parameter name. */
 					sprintf( __( 'The %s filter must list one or more valid term slugs.' ), 'slugs' )
@@ -484,29 +470,6 @@ final class WP_Abilities_Terms {
 	}
 
 	/**
-	 * Builds the schema of the `fields` input.
-	 *
-	 * @since 7.3.0
-	 *
-	 * @return array<string, mixed> The `fields` JSON Schema.
-	 */
-	private function get_fields_input_schema(): array {
-		return array(
-			'type'        => 'array',
-			'uniqueItems' => true,
-			'items'       => array(
-				'type' => 'string',
-				'enum' => WP_Abilities_Utils::get_field_paths( $this->get_term_properties() ),
-			),
-			'description' => sprintf(
-				/* translators: %s: Comma-separated list of field names. */
-				__( 'Limit each returned term to these fields. The `id` is always included. If omitted or empty, the default fields are returned: %s. `parent` is left out for terms of a taxonomy that is not hierarchical.' ),
-				'`' . implode( '`, `', self::DEFAULT_FIELDS ) . '`'
-			),
-		);
-	}
-
-	/**
 	 * Builds the input schema for the `core/terms-query` ability.
 	 *
 	 * @since 7.3.0
@@ -569,7 +532,12 @@ final class WP_Abilities_Terms {
 					),
 					'description'          => __( 'Selects the terms to return: the terms of a `taxonomy`, filtered by any of `ids`, `slugs`, `parent`, `content`, and `hide_empty`. A term must match every given filter.' ),
 				),
-				'fields'     => $this->get_fields_input_schema(),
+				'fields'     => WP_Abilities_Utils::get_fields_input_schema(
+					$this->get_term_properties(),
+					self::DEFAULT_FIELDS,
+					/* translators: %s: Comma-separated list of field names. */
+					__( 'Limit each returned term to these fields. The `id` is always included. If omitted or empty, the default fields are returned: %s. `parent` is left out for terms of a taxonomy that is not hierarchical.' )
+				),
 				'pagination' => array(
 					'type'                 => 'object',
 					'additionalProperties' => false,
@@ -666,29 +634,6 @@ final class WP_Abilities_Terms {
 			'terms_taxonomy_not_found',
 			__( 'The requested taxonomy was not found.' ),
 			array( 'status' => 404 )
-		);
-	}
-
-	/**
-	 * Builds the error for a filter that cannot be honored.
-	 *
-	 * The error data maps the filter's input path to the message under `params`, so callers
-	 * can tell which filter failed without parsing the translated message.
-	 *
-	 * @since 7.3.0
-	 *
-	 * @param string $param   The filter's input path, such as `where[parent]`.
-	 * @param string $message The error message.
-	 * @return WP_Error The invalid filter error.
-	 */
-	private function invalid_filter_error( string $param, string $message ): WP_Error {
-		return new WP_Error(
-			'terms_invalid_filter',
-			$message,
-			array(
-				'status' => 400,
-				'params' => array( $param => $message ),
-			)
 		);
 	}
 }
