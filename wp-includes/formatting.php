@@ -4171,7 +4171,9 @@ function wp_trim_words( $text, $num_words = 55, $more = null ) {
 
 	$original_text = $text;
 	$text          = wp_strip_all_tags( $text );
-	$num_words     = (int) $num_words;
+
+	// Leave room for the one extra word requested below, so the limit stays an integer.
+	$num_words = min( (int) $num_words, PHP_INT_MAX - 1 );
 
 	if ( str_starts_with( wp_get_word_count_type(), 'characters' ) && preg_match( '/^utf\-?8$/i', get_option( 'blog_charset' ) ) ) {
 		$text = trim( preg_replace( "/[\n\r\t ]+/", ' ', $text ), ' ' );
