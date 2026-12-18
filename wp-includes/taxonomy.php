@@ -471,8 +471,10 @@ function is_taxonomy_hierarchical( $taxonomy ) {
  *                                                for the taxonomy to be available in the block editor.
  *     @type bool          $show_in_abilities     Whether to expose this taxonomy through the Abilities API. If true,
  *                                                any logged-in user can list the taxonomy's terms with
- *                                                `core/terms-query`, even when the taxonomy is not public.
- *                                                Default false.
+ *                                                `core/terms-query`, even when the taxonomy is not public,
+ *                                                and `core/term-create`, `core/term-update`, and
+ *                                                `core/term-delete` can write its terms, subject to the
+ *                                                current user's capabilities. Default false.
  *     @type string        $rest_base             To change the base url of REST API route. Default is $taxonomy.
  *     @type string        $rest_namespace        To change the namespace URL of REST API route. Default is wp/v2.
  *     @type string        $rest_controller_class REST API Controller class name. Default is 'WP_REST_Terms_Controller'.
