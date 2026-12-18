@@ -496,6 +496,7 @@ table.media .column-title .filename {
 	-moz-osx-font-smoothing: grayscale;
 	text-decoration: none !important;
 	color: #a7aaad;
+	overflow: hidden;
 }
 
 .sorting-indicator.asc::before {
@@ -528,6 +529,28 @@ th.sorted.asc:hover .sorting-indicator.desc::before,
 th.sorted.desc a:focus .sorting-indicator.asc::before,
 th.sorted.desc:hover .sorting-indicator.asc::before {
 	color: #1d2327;
+}
+
+@media all and (forced-colors: active) {
+	.sorting-indicator::before {
+		color: GrayText;
+	}
+
+	th.sorted.desc .sorting-indicator.desc::before,
+	th.sorted.asc .sorting-indicator.asc::before,
+	th.sorted.asc a:focus .sorting-indicator.desc::before,
+	th.sorted.asc:hover .sorting-indicator.desc::before,
+	th.sorted.desc a:focus .sorting-indicator.asc::before,
+	th.sorted.desc:hover .sorting-indicator.asc::before {
+		color: LinkText;
+	}
+
+	th.sorted.asc a:focus .sorting-indicator.asc::before,
+	th.sorted.asc:hover .sorting-indicator.asc::before,
+	th.sorted.desc a:focus .sorting-indicator.desc::before,
+	th.sorted.desc:hover .sorting-indicator.desc::before {
+		color: GrayText;
+	}
 }
 
 .wp-list-table .toggle-row {
