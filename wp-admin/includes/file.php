@@ -1245,7 +1245,7 @@ function download_url( $url, $timeout = 300, $signature_verification = false ) {
 	}
 
 	$mime_type = wp_remote_retrieve_header( $response, 'content-type' );
-	if ( $mime_type && 'tmp' === pathinfo( $tmpfname, PATHINFO_EXTENSION ) ) {
+	if ( is_string( $mime_type ) && '' !== $mime_type && 'tmp' === pathinfo( $tmpfname, PATHINFO_EXTENSION ) ) {
 		$valid_mime_types = array_flip( get_allowed_mime_types() );
 		if ( ! empty( $valid_mime_types[ $mime_type ] ) ) {
 			$extensions     = explode( '|', $valid_mime_types[ $mime_type ] );
