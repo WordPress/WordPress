@@ -8374,7 +8374,8 @@ function update_post_parent_caches( $posts ) {
  * @since 2.1.0
  *
  * @param int[] $post_ids Array of post IDs.
- * @return array|false An array of metadata on success, false if there is nothing to update.
+ * @return array<int, array<mixed>>|bool An array of metadata on success, false if there is nothing to update,
+ *                                       or a boolean if the update was short-circuited by the filter.
  */
 function update_postmeta_cache( $post_ids ) {
 	return update_meta_cache( 'post', $post_ids );

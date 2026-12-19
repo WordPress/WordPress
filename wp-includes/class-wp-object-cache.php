@@ -399,12 +399,16 @@ class WP_Object_Cache {
 	 *
 	 * @since 5.5.0
 	 *
-	 * @param array  $keys  Array of keys under which the cache contents are stored.
-	 * @param string $group Optional. Where the cache contents are grouped. Default 'default'.
-	 * @param bool   $force Optional. Whether to force an update of the local cache
-	 *                      from the persistent cache. Default false.
-	 * @return array Array of return values, grouped by key. Each value is either
-	 *               the cache contents on success, or false on failure.
+	 * @param array<string|int> $keys  Array of keys under which the cache contents are stored.
+	 * @param string            $group Optional. Where the cache contents are grouped. Default 'default'.
+	 * @param bool              $force Optional. Whether to force an update of the local cache
+	 *                                 from the persistent cache. Default false.
+	 * @return array<string|int, mixed> Array of return values, grouped by key. Each value is either
+	 *                                  the cache contents on success, or false on failure.
+	 *
+	 * @phpstan-template TKey of string|int
+	 * @phpstan-param array<TKey> $keys
+	 * @phpstan-return array<TKey, mixed>
 	 */
 	public function get_multiple( $keys, $group = 'default', $force = false ) {
 		$values = array();

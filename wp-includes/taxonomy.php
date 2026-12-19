@@ -1576,7 +1576,8 @@ function update_term_meta( $term_id, $meta_key, $meta_value, $prev_value = '' ) 
  * @since 4.4.0
  *
  * @param array $term_ids List of term IDs.
- * @return array|false An array of metadata on success, false if there is nothing to update.
+ * @return array<int, array<mixed>>|bool An array of metadata on success, false if there is nothing to update,
+ *                                       or a boolean if the update was short-circuited by the filter.
  */
 function update_termmeta_cache( $term_ids ) {
 	return update_meta_cache( 'term', $term_ids );
