@@ -6341,7 +6341,7 @@ class wp_xmlrpc_server extends IXR_Server {
 			$link = get_permalink( $postdata['ID'] );
 
 			// Get the author info.
-			$author = get_userdata( $postdata['post_author'] );
+			$author = get_userdata( (int) $postdata['post_author'] );
 
 			$allow_comments = ( 'open' === $postdata['comment_status'] ) ? 1 : 0;
 			$allow_pings    = ( 'open' === $postdata['ping_status'] ) ? 1 : 0;
@@ -6493,7 +6493,7 @@ class wp_xmlrpc_server extends IXR_Server {
 			$link = get_permalink( $entry['ID'] );
 
 			// Get the post author info.
-			$author = get_userdata( $entry['post_author'] );
+			$author = get_userdata( (int) $entry['post_author'] );
 
 			$allow_comments = ( 'open' === $entry['comment_status'] ) ? 1 : 0;
 			$allow_pings    = ( 'open' === $entry['ping_status'] ) ? 1 : 0;

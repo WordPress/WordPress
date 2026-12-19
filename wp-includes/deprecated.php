@@ -1239,7 +1239,10 @@ function gzip_compression() {
  * @param int $comment_id The ID of the comment
  * @param int $no_cache Whether to use the cache (cast to bool)
  * @param bool $include_unapproved Whether to include unapproved comments
- * @return array The comment data
+ * @return array|null The comment data, or null if the comment does not exist.
+ *
+ * @phpstan-import-type Data_Array from WP_Comment as Comment_Data_Array
+ * @phpstan-return Comment_Data_Array|null
  */
 function get_commentdata( $comment_id, $no_cache = 0, $include_unapproved = false ) {
 	_deprecated_function( __FUNCTION__, '2.7.0', 'get_comment()' );
@@ -4612,9 +4615,10 @@ function _filter_query_attachment_filenames( $clauses ) {
  * @param string|array $post_type  Optional. Post type or array of post types. Default 'page'.
  * @return WP_Post|array|null WP_Post (or array) on success, or null on failure.
  *
+ * @phpstan-import-type Data_Array from WP_Post as Post_Data_Array
  * @phpstan-param 'OBJECT'|'ARRAY_A'|'ARRAY_N' $output
  * @phpstan-return (
- *     $output is 'ARRAY_A' ? non-empty-array<string, mixed>|null : (
+ *     $output is 'ARRAY_A' ? Post_Data_Array|null : (
  *         $output is 'ARRAY_N' ? non-empty-array<int, mixed>|null : WP_Post|null
  *     )
  * )

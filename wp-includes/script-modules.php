@@ -67,6 +67,11 @@ function wp_script_modules(): WP_Script_Modules {
  *     @type bool                $in_footer     Whether to print the script module in the footer. Only relevant to block themes. Default 'false'. Optional.
  *     @type 'auto'|'low'|'high' $fetchpriority Fetch priority. Default 'auto'. Optional.
  * }
+ *
+ * @phpstan-import-type Script_Module_Dependency from WP_Script_Modules
+ * @phpstan-import-type Script_Module_Args from WP_Script_Modules
+ * @phpstan-param array<Script_Module_Dependency> $deps
+ * @phpstan-param Script_Module_Args $args
  */
 function wp_register_script_module( string $id, string $src, array $deps = array(), $version = false, array $args = array() ) {
 	wp_script_modules()->register( $id, $src, $deps, $version, $args );
@@ -111,6 +116,11 @@ function wp_register_script_module( string $id, string $src, array $deps = array
  *     @type bool                $in_footer     Whether to print the script module in the footer. Only relevant to block themes. Default 'false'. Optional.
  *     @type 'auto'|'low'|'high' $fetchpriority Fetch priority. Default 'auto'. Optional.
  * }
+ *
+ * @phpstan-import-type Script_Module_Dependency from WP_Script_Modules
+ * @phpstan-import-type Script_Module_Args from WP_Script_Modules
+ * @phpstan-param array<Script_Module_Dependency> $deps
+ * @phpstan-param Script_Module_Args $args
  */
 function wp_enqueue_script_module( string $id, string $src = '', array $deps = array(), $version = false, array $args = array() ) {
 	wp_script_modules()->enqueue( $id, $src, $deps, $version, $args );

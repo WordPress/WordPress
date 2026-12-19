@@ -13,6 +13,29 @@
  * @since 4.4.0
  *
  * @property-read object $data Sanitized term data.
+ *
+ * @phpstan-type Data_Array array{
+ *     term_id: non-negative-int,
+ *     name: string,
+ *     slug: string,
+ *     term_group: non-negative-int,
+ *     term_taxonomy_id: non-negative-int,
+ *     taxonomy: string,
+ *     description: string,
+ *     parent: non-negative-int,
+ *     count: non-negative-int,
+ *     filter: string,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type Category_Data_Array Data_Array&array{
+ *     cat_ID: non-negative-int,
+ *     category_count: non-negative-int,
+ *     category_description: string,
+ *     cat_name: string,
+ *     category_nicename: string,
+ *     category_parent: non-negative-int,
+ *     ...<string, mixed>
+ * }
  */
 #[AllowDynamicProperties]
 final class WP_Term {
@@ -226,9 +249,13 @@ final class WP_Term {
 	 * @since 4.4.0
 	 *
 	 * @return array<string, mixed> Object as array.
+	 *
+	 * @phpstan-return Data_Array
 	 */
 	public function to_array() {
-		return get_object_vars( $this );
+		/** @phpstan-var Data_Array $term */
+		$term = get_object_vars( $this );
+		return $term;
 	}
 
 	/**

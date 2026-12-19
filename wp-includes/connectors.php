@@ -66,23 +66,9 @@ function wp_is_connector_registered( string $id ): bool {
  *                                   Defaults to `__return_true`.
  *     }
  * }
- * @phpstan-return ?array{
- *     name: non-empty-string,
- *     description: string,
- *     logo_url?: non-empty-string,
- *     type: non-empty-string,
- *     authentication: array{
- *         method: 'api_key'|'application_password'|'none',
- *         credentials_url?: non-empty-string,
- *         setting_name?: non-empty-string,
- *         constant_name?: non-empty-string,
- *         env_var_name?: non-empty-string
- *     },
- *     plugin: array{
- *         file?: non-empty-string,
- *         is_active: callable(): bool,
- *     }
- * }
+ *
+ * @phpstan-import-type Connector from WP_Connector_Registry
+ * @phpstan-return Connector|null
  */
 function wp_get_connector( string $id ): ?array {
 	$registry = WP_Connector_Registry::get_instance();
@@ -133,23 +119,9 @@ function wp_get_connector( string $id ): ?array {
  *         }
  *     }
  * }
- * @phpstan-return array<string, array{
- *     name: non-empty-string,
- *     description: string,
- *     logo_url?: non-empty-string,
- *     type: non-empty-string,
- *     authentication: array{
- *         method: 'api_key'|'application_password'|'none',
- *         credentials_url?: non-empty-string,
- *         setting_name?: non-empty-string,
- *         constant_name?: non-empty-string,
- *         env_var_name?: non-empty-string
- *     },
- *     plugin: array{
- *         file?: non-empty-string,
- *         is_active: callable(): bool,
- *     }
- * }>
+ *
+ * @phpstan-import-type Connector from WP_Connector_Registry
+ * @phpstan-return array<string, Connector>
  */
 function wp_get_connectors(): array {
 	$registry = WP_Connector_Registry::get_instance();

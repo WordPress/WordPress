@@ -997,9 +997,10 @@ function get_tax_sql( $tax_query, $primary_table, $primary_id_column ) {
  * @return WP_Term|array|WP_Error|null WP_Term instance (or array) on success, depending on the `$output` value.
  *                                     WP_Error if `$taxonomy` does not exist. Null for miscellaneous failure.
  *
+ * @phpstan-import-type Data_Array from WP_Term as Term_Data_Array
  * @phpstan-param 'OBJECT'|'ARRAY_A'|'ARRAY_N' $output
  * @phpstan-return (
- *     $output is 'ARRAY_A' ? array<string, mixed>|WP_Error|null : (
+ *     $output is 'ARRAY_A' ? Term_Data_Array|WP_Error|null : (
  *         $output is 'ARRAY_N' ? list<mixed>|WP_Error|null : WP_Term|WP_Error|null
  *     )
  * )
@@ -1126,9 +1127,10 @@ function get_term( $term, $taxonomy = '', $output = OBJECT, $filter = 'raw' ) {
  * @return WP_Term|array|false WP_Term instance (or array) on success, depending on the `$output` value.
  *                             False if `$taxonomy` does not exist or `$term` was not found.
  *
+ * @phpstan-import-type Data_Array from WP_Term as Term_Data_Array
  * @phpstan-param 'OBJECT'|'ARRAY_A'|'ARRAY_N' $output
  * @phpstan-return (
- *     $output is 'ARRAY_A' ? array<string, mixed>|false : (
+ *     $output is 'ARRAY_A' ? Term_Data_Array|false : (
  *         $output is 'ARRAY_N' ? list<mixed>|false : WP_Term|false
  *     )
  * )

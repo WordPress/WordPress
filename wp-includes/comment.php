@@ -261,9 +261,11 @@ function get_approved_comments( $post_id, $args = array() ) {
  *                                       correspond to a WP_Comment object, an associative array, or a numeric array,
  *                                       respectively. Default OBJECT.
  * @return WP_Comment|array|null Depends on $output value.
+ *
+ * @phpstan-import-type Data_Array from WP_Comment as Comment_Data_Array
  * @phpstan-param 'OBJECT'|'ARRAY_A'|'ARRAY_N' $output
  * @phpstan-return (
- *     $output is 'ARRAY_A' ? non-empty-array<string, mixed>|null : (
+ *     $output is 'ARRAY_A' ? Comment_Data_Array|null : (
  *         $output is 'ARRAY_N' ? non-empty-list<mixed>|null : WP_Comment|null
  *     )
  * )
@@ -3053,7 +3055,7 @@ function wp_update_comment( $commentarr, $wp_error = false ) {
 
 	$filter_comment = false;
 	if ( ! has_filter( 'pre_comment_content', 'wp_filter_kses' ) ) {
-		$filter_comment = ! user_can( $comment['user_id'] ?? 0, 'unfiltered_html' );
+		$filter_comment = ! user_can( (int) $comment['user_id'], 'unfiltered_html' );
 	}
 
 	if ( $filter_comment ) {

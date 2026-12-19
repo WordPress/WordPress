@@ -13,7 +13,12 @@
  *
  * @since 6.5.0
  *
- * @phpstan-type ScriptModule array{
+ * @phpstan-type Script_Module_Dependency string|array{ id: string, import?: 'static'|'dynamic' }
+ * @phpstan-type Script_Module_Args array{
+ *     in_footer?: bool,
+ *     fetchpriority?: 'auto'|'low'|'high',
+ * }
+ * @phpstan-type Script_Module array{
  *     src: string,
  *     version: string|false|null,
  *     dependencies: array<int, array{ id: string, import: 'static'|'dynamic' }>,
@@ -29,7 +34,7 @@ class WP_Script_Modules {
 	 *
 	 * @since 6.5.0
 	 * @var array<string, array<string, mixed>>
-	 * @phpstan-var array<string, ScriptModule>
+	 * @phpstan-var array<string, Script_Module>
 	 */
 	private $registered = array();
 
@@ -141,6 +146,9 @@ class WP_Script_Modules {
 	 *     @type bool                $in_footer     Whether to print the script module in the footer. Only relevant to block themes. Default 'false'. Optional.
 	 *     @type 'auto'|'low'|'high' $fetchpriority Fetch priority. Default 'auto'. Optional.
 	 * }
+	 *
+	 * @phpstan-param array<Script_Module_Dependency> $deps
+	 * @phpstan-param Script_Module_Args $args
 	 */
 	public function register( string $id, string $src, array $deps = array(), $version = false, array $args = array() ) {
 		if ( '' === $id ) {
@@ -313,6 +321,9 @@ class WP_Script_Modules {
 	 *     @type bool                $in_footer     Whether to print the script module in the footer. Only relevant to block themes. Default 'false'. Optional.
 	 *     @type 'auto'|'low'|'high' $fetchpriority Fetch priority. Default 'auto'. Optional.
 	 * }
+	 *
+	 * @phpstan-param array<Script_Module_Dependency> $deps
+	 * @phpstan-param Script_Module_Args $args
 	 */
 	public function enqueue( string $id, string $src = '', array $deps = array(), $version = false, array $args = array() ) {
 		if ( '' === $id ) {
@@ -786,7 +797,7 @@ class WP_Script_Modules {
 	 * @since 6.5.0
 	 *
 	 * @return array<string, array<string, mixed>> Script modules marked for enqueue, keyed by script module identifier.
-	 * @phpstan-return array<string, ScriptModule>
+	 * @phpstan-return array<string, Script_Module>
 	 *
 	 * @phpstan-ignore method.unused (Kept for plugins that call it through the Reflection API.)
 	 */
@@ -810,7 +821,7 @@ class WP_Script_Modules {
 	 * @param string[] $import_types Optional. Import types of dependencies to retrieve: 'static', 'dynamic', or both.
 	 *                                         Default is both.
 	 * @return array<string, array<string, mixed>> List of dependencies, keyed by script module identifier.
-	 * @phpstan-return array<string, ScriptModule>
+	 * @phpstan-return array<string, Script_Module>
 	 */
 	private function get_dependencies( array $ids, array $import_types = array( 'static', 'dynamic' ) ): array {
 		$all_dependencies = array();
@@ -1006,7 +1017,7 @@ class WP_Script_Modules {
 	 *
 	 * @param string $id The script module identifier.
 	 * @return array|null The script module data, or null if not registered.
-	 * @phpstan-return ScriptModule|null
+	 * @phpstan-return Script_Module|null
 	 */
 	public function get_registered( string $id ): ?array {
 		return $this->registered[ $id ] ?? null;

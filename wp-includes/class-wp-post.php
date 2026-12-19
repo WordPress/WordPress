@@ -18,7 +18,7 @@
  * @property-read list<non-negative-int> $post_category
  * @property-read list<non-empty-string> $tags_input
  *
- * @phpstan-type Data_Array array{
+ * @phpstan-type Object_Vars_Array array{
  *     ID: non-negative-int,
  *     post_author: decimal-int-string|'',
  *     post_date: string,
@@ -43,11 +43,14 @@
  *     post_mime_type: string,
  *     comment_count: decimal-int-string,
  *     filter: 'raw'|'edit'|'db'|'display'|'attribute'|'js'|'sample'|null,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type Data_Array Object_Vars_Array&array{
  *     ancestors: list<non-negative-int>,
  *     page_template: string,
  *     post_category: list<non-negative-int>,
  *     tags_input: list<non-empty-string>,
- *     ...
+ *     ...<string, mixed>
  * }
  */
 #[AllowDynamicProperties]

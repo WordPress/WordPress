@@ -81,13 +81,9 @@ function _wp_scripts_maybe_doing_it_wrong( $function_name, $handle = '' ) {
  * @param string     $handle     Script handle.
  * @param array      $args       Array of extra args for the script.
  *
+ * @phpstan-import-type Script_Args from WP_Scripts
  * @phpstan-param non-empty-string $handle
- * @phpstan-param array{
- *     in_footer?: bool,
- *     strategy?: 'async'|'defer',
- *     fetchpriority?: 'low'|'auto'|'high',
- *     module_dependencies?: array<non-empty-string|array{ id: non-empty-string, ... }>,
- * } $args
+ * @phpstan-param Script_Args $args
  */
 function _wp_scripts_add_args_data( WP_Scripts $wp_scripts, string $handle, array $args ): void {
 	$allowed_keys = array( 'strategy', 'in_footer', 'fetchpriority', 'module_dependencies' );
@@ -268,15 +264,11 @@ function wp_add_inline_script( $handle, $data, $position = 'after' ) {
  * }
  * @return bool Whether the script has been registered. True on success, false on failure.
  *
+ * @phpstan-import-type Script_Args from WP_Scripts
  * @phpstan-param non-empty-string $handle
  * @phpstan-param non-empty-string|false $src
  * @phpstan-param non-empty-string[] $deps
- * @phpstan-param array{
- *     in_footer?: bool,
- *     strategy?: 'async'|'defer',
- *     fetchpriority?: 'low'|'auto'|'high',
- *     module_dependencies?: array<non-empty-string|array{ id: non-empty-string, ... }>,
- * }|bool $args
+ * @phpstan-param Script_Args|bool $args
  */
 function wp_register_script( $handle, $src, $deps = array(), $ver = false, $args = array() ) {
 	if ( ! is_array( $args ) ) {
@@ -466,15 +458,11 @@ function wp_deregister_script( $handle ) {
  *                                       the document has been parsed, so that their translations are available.
  * }
  *
+ * @phpstan-import-type Script_Args from WP_Scripts
  * @phpstan-param non-empty-string $handle
  * @phpstan-param string $src
  * @phpstan-param non-empty-string[] $deps
- * @phpstan-param array{
- *     in_footer?: bool,
- *     strategy?: 'async'|'defer',
- *     fetchpriority?: 'low'|'auto'|'high',
- *     module_dependencies?: array<non-empty-string|array{ id: non-empty-string, ... }>,
- * }|bool $args
+ * @phpstan-param Script_Args|bool $args
  */
 function wp_enqueue_script( $handle, $src = '', $deps = array(), $ver = false, $args = array() ) {
 	_wp_scripts_maybe_doing_it_wrong( __FUNCTION__, $handle );

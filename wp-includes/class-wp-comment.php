@@ -54,7 +54,7 @@
  *     comment_type: string,
  *     comment_parent: decimal-int-string,
  *     user_id: decimal-int-string,
- *     ...
+ *     ...<string, mixed>
  * }
  */
 #[AllowDynamicProperties]

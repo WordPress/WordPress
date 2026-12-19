@@ -481,6 +481,9 @@ function get_admin_users_for_domain( $domain = '', $path = '' ) {
  * }
  * @return array[] An empty array if the installation is considered "large" via wp_is_large_network(). Otherwise,
  *                 an associative array of WP_Site data as arrays.
+ *
+ * @phpstan-import-type Data_Array from WP_Site as Site_Data_Array
+ * @phpstan-return list<Site_Data_Array>
  */
 function wp_get_sites( $args = array() ) {
 	_deprecated_function( __FUNCTION__, '4.6.0', 'get_sites()' );

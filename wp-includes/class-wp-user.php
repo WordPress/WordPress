@@ -42,6 +42,22 @@
  *
  * @phpstan-property decimal-int-string        $user_status
  * @phpstan-property int|decimal-int-string|'' $user_level
+ *
+ * @phpstan-type Data_Array array{
+ *     ID: int|decimal-int-string,
+ *     user_login: string,
+ *     user_pass: string,
+ *     user_nicename: string,
+ *     user_email: string,
+ *     user_url: string,
+ *     user_registered: string,
+ *     user_activation_key: string,
+ *     user_status: decimal-int-string,
+ *     display_name: string,
+ *     spam?: decimal-int-string,
+ *     deleted?: decimal-int-string,
+ *     ...<string, mixed>
+ * }
  */
 #[AllowDynamicProperties]
 class WP_User {
@@ -444,10 +460,14 @@ class WP_User {
 	 *
 	 * @since 3.5.0
 	 *
-	 * @return array Array representation.
+	 * @return array Array representation. Empty, or holding only an `ID` of 0, if the user does not exist.
+	 *
+	 * @phpstan-return Data_Array|array{ ID: 0 }|array{}
 	 */
 	public function to_array() {
-		return get_object_vars( $this->data );
+		/** @phpstan-var Data_Array|array{ ID: 0 }|array{} $user */
+		$user = get_object_vars( $this->data );
+		return $user;
 	}
 
 	/**

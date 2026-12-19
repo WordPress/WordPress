@@ -14,6 +14,13 @@
  * @since 2.1.0
  *
  * @see WP_Dependencies
+ *
+ * @phpstan-type Script_Args array{
+ *     in_footer?: bool,
+ *     strategy?: 'async'|'defer',
+ *     fetchpriority?: 'low'|'auto'|'high',
+ *     module_dependencies?: array<non-empty-string|array{ id: non-empty-string, ... }>,
+ * }
  */
 class WP_Scripts extends WP_Dependencies {
 	/**
