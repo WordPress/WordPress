@@ -14,8 +14,8 @@
  *
  * @access private
  *
- * @phpstan-type ApplyCallback callable( WP_Block_Type, array<string, mixed> ): array<string, mixed>
- * @phpstan-type RegisterCallback callable( WP_Block_Type ): void
+ * @phpstan-type Apply_Callback callable( WP_Block_Type, array<string, mixed> ): array<string, mixed>
+ * @phpstan-type Register_Callback callable( WP_Block_Type ): void
  */
 #[AllowDynamicProperties]
 class WP_Block_Supports {
@@ -27,8 +27,8 @@ class WP_Block_Supports {
 	 * @var array
 	 * @phpstan-var array<string, array{
 	 *     name: string,
-	 *     apply?: ApplyCallback,
-	 *     register_attribute?: RegisterCallback,
+	 *     apply?: Apply_Callback,
+	 *     register_attribute?: Register_Callback,
 	 * }>
 	 */
 	private $block_supports = array();
@@ -88,8 +88,8 @@ class WP_Block_Supports {
 	 * @param array  $block_support_config Array containing the properties of the block support.
 	 *
 	 * @phpstan-param array{
-	 *     apply?: ApplyCallback,
-	 *     register_attribute?: RegisterCallback,
+	 *     apply?: Apply_Callback,
+	 *     register_attribute?: Register_Callback,
 	 * } $block_support_config
 	 *
 	 * @return void

@@ -18,7 +18,7 @@
  *     password: string,
  *     port: non-negative-int,
  * }
- * @phpstan-import-type FileListing from WP_Filesystem_Base
+ * @phpstan-import-type File_Listing from WP_Filesystem_Base
  */
 class WP_Filesystem_ftpsockets extends WP_Filesystem_Base {
 
@@ -708,7 +708,7 @@ class WP_Filesystem_ftpsockets extends WP_Filesystem_Base {
 	 *                                             files. False if unable to list directory contents.
 	 *     }
 	 * }
-	 * @phpstan-return array<string, FileListing>|false
+	 * @phpstan-return array<string, File_Listing>|false
 	 */
 	public function dirlist( $path = '.', $include_hidden = true, $recursive = false ) {
 		if ( $this->is_file( $path ) ) {
@@ -720,7 +720,7 @@ class WP_Filesystem_ftpsockets extends WP_Filesystem_Base {
 
 		mbstring_binary_safe_encoding();
 
-		/** @var array<string, FileListing>|false $list */
+		/** @phpstan-var array<string, File_Listing>|false $list */
 		$list = $this->ftp->dirlist( $path );
 
 		if ( ! is_array( $list ) || ( empty( $list ) && ! $this->exists( $path ) ) ) {

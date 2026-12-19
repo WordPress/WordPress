@@ -19,7 +19,7 @@
  *     port: non-negative-int,
  *     ssl: bool,
  * }
- * @phpstan-import-type FileListing from WP_Filesystem_Base
+ * @phpstan-import-type File_Listing from WP_Filesystem_Base
  */
 class WP_Filesystem_FTPext extends WP_Filesystem_Base {
 
@@ -684,7 +684,7 @@ class WP_Filesystem_FTPext extends WP_Filesystem_Base {
 	 *     @type array|false  $files       If a directory and `$recursive` is true, contains another array of files.
 	 *                                     False if unable to list directory contents.
 	 * }
-	 * @phpstan-return FileListing|''
+	 * @phpstan-return File_Listing|''
 	 */
 	public function parselisting( $line ) {
 		static $is_windows = null;
@@ -810,7 +810,7 @@ class WP_Filesystem_FTPext extends WP_Filesystem_Base {
 	 *                                             files. False if unable to list directory contents.
 	 *     }
 	 * }
-	 * @phpstan-return array<string, FileListing>|false
+	 * @phpstan-return array<string, File_Listing>|false
 	 */
 	public function dirlist( $path = '.', $include_hidden = true, $recursive = false ) {
 		if ( ! $this->link ) {
