@@ -471,6 +471,16 @@
 	color: #d63638;
 }
 
+@media (forced-colors: active) {
+	/* SVGs keep an author-set color in forced colors mode, so follow the parent text color instead. */
+	#dashboard_right_now li a > svg,
+	#dashboard_right_now li > span > svg,
+	#dashboard_right_now .warning a > svg,
+	#dashboard_right_now .search-engines-info svg {
+		color: inherit;
+	}
+}
+
 /* Dashboard WordPress events */
 
 .community-events-errors {
