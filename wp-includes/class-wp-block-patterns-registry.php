@@ -11,6 +11,22 @@
  * Class used for interacting with block patterns.
  *
  * @since 5.5.0
+ *
+ * @phpstan-type Registered_Pattern array{
+ *     name: string,
+ *     title: string,
+ *     content?: string,
+ *     description?: string,
+ *     viewportWidth?: int,
+ *     inserter?: bool,
+ *     categories?: string[],
+ *     keywords?: string[],
+ *     blockTypes?: string[],
+ *     postTypes?: string[],
+ *     templateTypes?: string[],
+ *     filePath?: string,
+ *     ...
+ * }
  */
 #[AllowDynamicProperties]
 final class WP_Block_Patterns_Registry {
@@ -18,7 +34,7 @@ final class WP_Block_Patterns_Registry {
 	 * Registered block patterns array.
 	 *
 	 * @since 5.5.0
-	 * @var array[]
+	 * @var array<string, Registered_Pattern>
 	 */
 	private $registered_patterns = array();
 
@@ -26,7 +42,7 @@ final class WP_Block_Patterns_Registry {
 	 * Patterns registered outside the `init` action.
 	 *
 	 * @since 6.0.0
-	 * @var array[]
+	 * @var array<string, Registered_Pattern>
 	 */
 	private $registered_patterns_outside_init = array();
 
@@ -200,6 +216,8 @@ final class WP_Block_Patterns_Registry {
 	 *
 	 * @param string $pattern_name Block pattern name including namespace.
 	 * @return array|null Registered pattern properties or `null` if the pattern is not registered.
+	 *
+	 * @phpstan-return (Registered_Pattern&array{ content: string, ... })|null
 	 */
 	public function get_registered( $pattern_name ) {
 		if ( ! $this->is_registered( $pattern_name ) ) {
@@ -225,6 +243,8 @@ final class WP_Block_Patterns_Registry {
 	 * @param bool $outside_init_only Return only patterns registered outside the `init` action.
 	 * @return array[] Array of arrays containing the registered block patterns properties,
 	 *                 and per style.
+	 *
+	 * @phpstan-return list<Registered_Pattern&array{ content: string, ... }>
 	 */
 	public function get_all_registered( $outside_init_only = false ) {
 		$patterns = $outside_init_only

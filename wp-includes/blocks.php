@@ -516,6 +516,9 @@ function wp_register_block_metadata_collection( $path, $manifest ) {
  *                               of `WP_Block_Type`. See WP_Block_Type::__construct() for information
  *                               on accepted arguments. Default empty array.
  * @return WP_Block_Type|false The registered block type on success, or false on failure.
+ *
+ * @phpstan-import-type Registration_Args from WP_Block_Type as Block_Type_Registration_Args
+ * @phpstan-param Block_Type_Registration_Args $args
  */
 function register_block_type_from_metadata( $file_or_folder, $args = array() ) {
 	/*
@@ -809,6 +812,8 @@ function register_block_type_from_metadata( $file_or_folder, $args = array() ) {
 	 *
 	 * @param array $settings Array of determined settings for registering a block type.
 	 * @param array $metadata Metadata provided for registering a block type.
+	 *
+	 * @phpstan-param Block_Type_Registration_Args $settings
 	 */
 	$settings = apply_filters( 'block_type_metadata_settings', $settings, $metadata );
 
@@ -837,6 +842,9 @@ function register_block_type_from_metadata( $file_or_folder, $args = array() ) {
  *                                         on accepted arguments. Default empty array.
  *
  * @return WP_Block_Type|false The registered block type on success, or false on failure.
+ *
+ * @phpstan-import-type Registration_Args from WP_Block_Type as Block_Type_Registration_Args
+ * @phpstan-param Block_Type_Registration_Args $args
  */
 function register_block_type( $block_type, $args = array() ) {
 	if ( is_string( $block_type ) && file_exists( $block_type ) ) {

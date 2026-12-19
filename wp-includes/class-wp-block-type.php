@@ -13,6 +13,79 @@
  * @since 5.0.0
  *
  * @see register_block_type()
+ *
+ * @phpstan-type Block_Style array{
+ *     name: string,
+ *     label?: string,
+ *     isDefault?: bool,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type Inner_Block_Template array{
+ *     name: string,
+ *     attributes?: array<string, mixed>,
+ *     innerBlocks?: array<Inner_Block_Template>,
+ *     ...<string, mixed>
+ * }|array{
+ *     0: string,
+ *     1?: array<string, mixed>,
+ *     2?: array<Inner_Block_Template>
+ * }
+ * @phpstan-type Block_Tuple array{
+ *     0: string,
+ *     1?: array<string, mixed>,
+ *     2?: array<Block_Tuple>
+ * }
+ * @phpstan-type Block_Example array{
+ *     attributes?: array<string, mixed>,
+ *     innerBlocks?: array<Inner_Block_Template>,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type Block_Variation array{
+ *     name: string,
+ *     title: string,
+ *     description?: string,
+ *     category?: string|null,
+ *     icon?: string|null,
+ *     isDefault?: bool,
+ *     attributes?: array<string, mixed>,
+ *     innerBlocks?: array<Inner_Block_Template>,
+ *     example?: Block_Example|null,
+ *     scope?: array<'block'|'inserter'|'transform'>|null,
+ *     keywords?: string[],
+ *     isActive?: string[],
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type Registration_Args array{
+ *     api_version?: int,
+ *     title?: string,
+ *     category?: string|null,
+ *     parent?: string[]|null,
+ *     ancestor?: string[]|null,
+ *     allowed_blocks?: string[]|null,
+ *     icon?: string|null,
+ *     description?: string,
+ *     keywords?: string[],
+ *     textdomain?: string|null,
+ *     styles?: array<Block_Style>,
+ *     variations?: array<Block_Variation>,
+ *     selectors?: array<string, string|array<string, string>>,
+ *     supports?: array<string, mixed>|null,
+ *     example?: Block_Example|null,
+ *     render_callback?: (callable(array<string, mixed>, string, WP_Block): string)|null,
+ *     variation_callback?: (callable(): array<Block_Variation>)|null,
+ *     attributes?: array<string, array<string, mixed>>|null,
+ *     uses_context?: string[],
+ *     provides_context?: array<string, string>|null,
+ *     block_hooks?: array<string, 'before'|'after'|'first_child'|'last_child'>,
+ *     editor_script_handles?: string[],
+ *     script_handles?: string[],
+ *     view_script_handles?: string[],
+ *     view_script_module_ids?: string[],
+ *     editor_style_handles?: string[],
+ *     style_handles?: string[],
+ *     view_style_handles?: string[],
+ *     ...
+ * }
  */
 #[AllowDynamicProperties]
 class WP_Block_Type {
@@ -113,7 +186,8 @@ class WP_Block_Type {
 	 * Alternative block styles.
 	 *
 	 * @since 5.5.0
-	 * @var array
+	 * @var array<array<string, mixed>>
+	 * @phpstan-var array<Block_Style>
 	 */
 	public $styles = array();
 
@@ -122,7 +196,8 @@ class WP_Block_Type {
 	 *
 	 * @since 5.8.0
 	 * @since 6.5.0 Only accessible through magic getter. null by default.
-	 * @var array[]|null
+	 * @var array<array<string, mixed>>|null
+	 * @phpstan-var array<Block_Variation>|null
 	 */
 	private $variations = null;
 
@@ -131,6 +206,7 @@ class WP_Block_Type {
 	 *
 	 * @since 6.5.0
 	 * @var callable|null
+	 * @phpstan-var (callable(): array<Block_Variation>)|null
 	 */
 	public $variation_callback = null;
 
@@ -153,7 +229,7 @@ class WP_Block_Type {
 	 * Supported features.
 	 *
 	 * @since 5.5.0
-	 * @var array|null
+	 * @var array<string, mixed>|null
 	 */
 	public $supports = null;
 
@@ -161,7 +237,8 @@ class WP_Block_Type {
 	 * Structured data for the block preview.
 	 *
 	 * @since 5.5.0
-	 * @var array|null
+	 * @var array<string, mixed>|null
+	 * @phpstan-var Block_Example|null
 	 */
 	public $example = null;
 
@@ -169,15 +246,16 @@ class WP_Block_Type {
 	 * Block type render callback.
 	 *
 	 * @since 5.0.0
-	 * @var callable
+	 * @var callable|null
+	 * @phpstan-var (callable(array<string, mixed>, string, WP_Block): string)|null
 	 */
 	public $render_callback = null;
 
 	/**
-	 * Block type attributes property schemas.
+	 * Block type attributes property schemas, keyed by attribute name.
 	 *
 	 * @since 5.0.0
-	 * @var array|null
+	 * @var array<string, array<string, mixed>>|null
 	 */
 	public $attributes = null;
 
@@ -193,7 +271,7 @@ class WP_Block_Type {
 	 * Context provided by blocks of this type.
 	 *
 	 * @since 5.5.0
-	 * @var string[]|null
+	 * @var array<string, string>|null
 	 */
 	public $provides_context = null;
 
@@ -205,7 +283,8 @@ class WP_Block_Type {
 	 * next to the "anchor" block whenever the latter is encountered.
 	 *
 	 * @since 6.4.0
-	 * @var string[]
+	 * @var array<string, string>
+	 * @phpstan-var array<string, 'before'|'after'|'first_child'|'last_child'>
 	 */
 	public $block_hooks = array();
 
@@ -318,39 +397,41 @@ class WP_Block_Type {
 	 *     Optional. Array or string of arguments for registering a block type. Any arguments may be defined,
 	 *     however the ones described below are supported by default. Default empty array.
 	 *
-	 *     @type string                                      $api_version            Block API version.
-	 *     @type string                                      $title                  Human-readable block type label.
-	 *     @type string|null                                 $category               Block type category classification, used in
-	 *                                                                               search interfaces to arrange block types by category.
-	 *     @type string[]|null                               $parent                 Setting parent lets a block require that it is only
-	 *                                                                               available when nested within the specified blocks.
-	 *     @type string[]|null                               $ancestor               Setting ancestor makes a block available only inside the specified
-	 *                                                                               block types at any position of the ancestor's block subtree.
-	 *     @type string[]|null                               $allowed_blocks         Limits which block types can be inserted as children of this block type.
-	 *     @type string|null                                 $icon                   Block type icon.
-	 *     @type string                                      $description            A detailed block type description.
-	 *     @type string[]                                    $keywords               Additional keywords to produce block type as
-	 *                                                                               result in search interfaces.
-	 *     @type string|null                                 $textdomain             The translation textdomain.
-	 *     @type array[]                                     $styles                 Alternative block styles.
-	 *     @type array[]                                     $variations             Block variations.
-	 *     @type array<string, string|array<string, string>> $selectors              Custom CSS selectors for theme.json style generation.
-	 *     @type array|null                                  $supports               Supported features.
-	 *     @type array|null                                  $example                Structured data for the block preview.
-	 *     @type callable|null                               $render_callback        Block type render callback.
-	 *     @type callable|null                               $variation_callback     Block type variations callback.
-	 *     @type array|null                                  $attributes             Block type attributes property schemas.
-	 *     @type string[]                                    $uses_context           Context values inherited by blocks of this type.
-	 *     @type string[]|null                               $provides_context       Context provided by blocks of this type.
-	 *     @type string[]                                    $block_hooks            Block hooks.
-	 *     @type string[]                                    $editor_script_handles  Block type editor only script handles.
-	 *     @type string[]                                    $script_handles         Block type front end and editor script handles.
-	 *     @type string[]                                    $view_script_handles    Block type front end only script handles.
-	 *     @type string[]                                    $view_script_module_ids Block type front end only script module IDs.
-	 *     @type string[]                                    $editor_style_handles   Block type editor only style handles.
-	 *     @type string[]                                    $style_handles          Block type front end and editor style handles.
-	 *     @type string[]                                    $view_style_handles     Block type front end only style handles.
+	 *     @type int                                                             $api_version            Block API version.
+	 *     @type string                                                          $title                  Human-readable block type label.
+	 *     @type string|null                                                     $category               Block type category classification, used in
+	 *                                                                                                   search interfaces to arrange block types by category.
+	 *     @type string[]|null                                                   $parent                 Setting parent lets a block require that it is only
+	 *                                                                                                   available when nested within the specified blocks.
+	 *     @type string[]|null                                                   $ancestor               Setting ancestor makes a block available only inside the specified
+	 *                                                                                                   block types at any position of the ancestor's block subtree.
+	 *     @type string[]|null                                                   $allowed_blocks         Limits which block types can be inserted as children of this block type.
+	 *     @type string|null                                                     $icon                   Block type icon.
+	 *     @type string                                                          $description            A detailed block type description.
+	 *     @type string[]                                                        $keywords               Additional keywords to produce block type as
+	 *                                                                                                   result in search interfaces.
+	 *     @type string|null                                                     $textdomain             The translation textdomain.
+	 *     @type array<array<string, mixed>>                                     $styles                 Alternative block styles.
+	 *     @type array<array<string, mixed>>                                     $variations             Block variations.
+	 *     @type array<string, string|array<string, string>>                     $selectors              Custom CSS selectors for theme.json style generation.
+	 *     @type array<string, mixed>|null                                       $supports               Supported features.
+	 *     @type array<string, mixed>|null                                       $example                Structured data for the block preview.
+	 *     @type null|(callable(array<string, mixed>, string, WP_Block): string) $render_callback        Block type render callback.
+	 *     @type null|(callable(): array<array<string, mixed>>)                  $variation_callback     Block type variations callback.
+	 *     @type array<string, array<string, mixed>>|null                        $attributes             Block type attributes property schemas.
+	 *     @type string[]                                                        $uses_context           Context values inherited by blocks of this type.
+	 *     @type array<string, string>|null                                      $provides_context       Context provided by blocks of this type.
+	 *     @type array<string, 'before'|'after'|'first_child'|'last_child'>      $block_hooks            Block hooks: relative positions keyed by anchor block name.
+	 *     @type string[]                                                        $editor_script_handles  Block type editor only script handles.
+	 *     @type string[]                                                        $script_handles         Block type front end and editor script handles.
+	 *     @type string[]                                                        $view_script_handles    Block type front end only script handles.
+	 *     @type string[]                                                        $view_script_module_ids Block type front end only script module IDs.
+	 *     @type string[]                                                        $editor_style_handles   Block type editor only style handles.
+	 *     @type string[]                                                        $style_handles          Block type front end and editor style handles.
+	 *     @type string[]                                                        $view_style_handles     Block type front end only style handles.
 	 * }
+	 *
+	 * @phpstan-param Registration_Args|string $args
 	 */
 	public function __construct( $block_type, $args = array() ) {
 		$this->name = $block_type;
@@ -464,6 +545,12 @@ class WP_Block_Type {
 	/**
 	 * Renders the block type output for given attributes.
 	 *
+	 * This is a legacy method: blocks are rendered with {@see WP_Block::render()}, and core
+	 * uses this method only for legacy rendering, such as the legacy widget block preview.
+	 * The render callback is passed only the attributes and content, not the block, so a block
+	 * whose callback requires the `WP_Block` argument, as most core blocks' callbacks do, cannot
+	 * be rendered with this method.
+	 *
 	 * @since 5.0.0
 	 *
 	 * @param array  $attributes Optional. Block attributes. Default empty array.
@@ -477,6 +564,7 @@ class WP_Block_Type {
 
 		$attributes = $this->prepare_attributes_for_render( $attributes );
 
+		// @phpstan-ignore arguments.count (The block is not passed, as documented above.)
 		return (string) call_user_func( $this->render_callback, $attributes, $content );
 	}
 
@@ -487,6 +575,8 @@ class WP_Block_Type {
 	 * @since 5.0.0
 	 *
 	 * @return bool Whether block type is dynamic.
+	 *
+	 * @phpstan-assert-if-true callable $this->render_callback
 	 */
 	public function is_dynamic() {
 		return is_callable( $this->render_callback );
@@ -546,6 +636,8 @@ class WP_Block_Type {
 	 *
 	 * @param array|string $args Array or string of arguments for registering a block type.
 	 *                           See WP_Block_Type::__construct() for information on accepted arguments.
+	 *
+	 * @phpstan-param Registration_Args|string $args
 	 */
 	public function set_props( $args ) {
 		$args = wp_parse_args(
@@ -576,6 +668,8 @@ class WP_Block_Type {
 		 *
 		 * @param array  $args       Array of arguments for registering a block type.
 		 * @param string $block_type Block type name including namespace.
+		 *
+		 * @phpstan-param Registration_Args $args
 		 */
 		$args = apply_filters( 'register_block_type_args', $args, $this->name );
 
@@ -603,6 +697,8 @@ class WP_Block_Type {
 	 * @since 6.5.0
 	 *
 	 * @return array[]
+	 *
+	 * @phpstan-return array<Block_Variation>
 	 */
 	public function get_variations() {
 		if ( ! isset( $this->variations ) ) {
@@ -619,6 +715,8 @@ class WP_Block_Type {
 		 *
 		 * @param array         $variations Array of registered variations for a block type.
 		 * @param WP_Block_Type $block_type The full block type object.
+		 *
+		 * @phpstan-param array<Block_Variation> $variations
 		 */
 		return apply_filters( 'get_block_type_variations', $this->variations, $this );
 	}
