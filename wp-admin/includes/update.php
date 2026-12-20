@@ -1367,7 +1367,7 @@ function wp_get_auto_update_message( $type = '' ) {
 
 	// Check if the event exists.
 	if ( false === $next_update_time ) {
-		$message = __( 'Automatic update not scheduled. There may be a problem with WP-Cron.' );
+		$message = __( 'Automatic update check not scheduled. There may be a problem with WP-Cron.' );
 	} else {
 		$time_to_next_update = human_time_diff( (int) $next_update_time );
 
@@ -1377,13 +1377,13 @@ function wp_get_auto_update_message( $type = '' ) {
 		if ( $overdue ) {
 			$message = sprintf(
 				/* translators: %s: Duration that WP-Cron has been overdue. */
-				__( 'Automatic update overdue by %s. There may be a problem with WP-Cron.' ),
+				__( 'Automatic update check overdue by %s. There may be a problem with WP-Cron.' ),
 				$time_to_next_update
 			);
 		} else {
 			$message = sprintf(
-				/* translators: %s: Time until the next update. */
-				__( 'Automatic update scheduled in %s.' ),
+				/* translators: %s: Time until the next update check. */
+				__( 'Automatic update check scheduled in %s.' ),
 				$time_to_next_update
 			);
 		}
