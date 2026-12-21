@@ -72,7 +72,8 @@ class WP_Site_Query {
 	 * Query vars set by the user.
 	 *
 	 * @since 4.6.0
-	 * @var array
+	 * @var array<string, mixed>
+	 * @phpstan-var array<array-key, mixed>
 	 */
 	public $query_vars;
 
@@ -80,7 +81,7 @@ class WP_Site_Query {
 	 * Default values for query vars.
 	 *
 	 * @since 4.6.0
-	 * @var array
+	 * @var array<string, mixed>
 	 */
 	public $query_var_defaults;
 

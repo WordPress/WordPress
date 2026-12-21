@@ -5325,13 +5325,13 @@ function wp_parse_slug_list( $input_list ): array {
  *
  * @since 3.1.0
  *
- * @param array<string, mixed> $input_array The original array.
- * @param string[]             $keys        The list of keys.
- * @return array<string, mixed> The array slice.
+ * @param array<int|string, mixed> $input_array The original array.
+ * @param array<int|string>        $keys        The list of keys.
+ * @return array<int|string, mixed> The array slice.
  *
- * @phpstan-template TKey of string
+ * @phpstan-template TKey of array-key
  * @phpstan-template TValue
- * @phpstan-param array<string, TValue> $input_array
+ * @phpstan-param array<TValue> $input_array
  * @phpstan-param array<TKey> $keys
  * @phpstan-return array<TKey, TValue>
  */

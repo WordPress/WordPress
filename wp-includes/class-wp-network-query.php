@@ -52,6 +52,7 @@ class WP_Network_Query {
 	 *
 	 * @since 4.6.0
 	 * @var array<string, mixed>
+	 * @phpstan-var array<array-key, mixed>
 	 */
 	public $query_vars;
 
