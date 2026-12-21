@@ -1790,6 +1790,9 @@ function get_comment_delimited_block_content( $block_name, $block_attributes, $b
  *                                     inner blocks were found.
  * }
  * @return string String of rendered HTML.
+ *
+ * @phpstan-import-type Parsed_Block from WP_Block_Parser_Block
+ * @phpstan-param Parsed_Block $block
  */
 function serialize_block( $block ) {
 	$block_content = '';
@@ -1832,6 +1835,9 @@ function serialize_block( $block ) {
  *     }
  * }
  * @return string String of rendered HTML.
+ *
+ * @phpstan-import-type Parsed_Block from WP_Block_Parser_Block
+ * @phpstan-param array<Parsed_Block> $blocks
  */
 function serialize_blocks( $blocks ) {
 	return implode( '', array_map( 'serialize_block', $blocks ) );
@@ -1870,6 +1876,9 @@ function serialize_blocks( $blocks ) {
  *                                It is called with the following arguments: &$block, $parent_block, $next_block.
  *                                Its string return value will be appended to the serialized block markup.
  * @return string Serialized block markup.
+ *
+ * @phpstan-import-type Parsed_Block from WP_Block_Parser_Block
+ * @phpstan-param Parsed_Block $block
  */
 function traverse_and_serialize_block( $block, $pre_callback = null, $post_callback = null ) {
 	$block_content = '';
@@ -1961,6 +1970,10 @@ function traverse_and_serialize_block( $block, $pre_callback = null, $post_callb
  *                                         recursive.
  *     }
  * }
+ *
+ * @phpstan-import-type Parsed_Block from WP_Block_Parser_Block
+ * @phpstan-param list<Parsed_Block> $blocks
+ * @phpstan-return list<Parsed_Block>
  */
 function resolve_pattern_blocks( $blocks ) {
 	static $inner_content;
@@ -2096,6 +2109,9 @@ function resolve_pattern_blocks( $blocks ) {
  *                                It is called with the following arguments: &$block, $parent_block, $next_block.
  *                                Its string return value will be appended to the serialized block markup.
  * @return string Serialized block markup.
+ *
+ * @phpstan-import-type Parsed_Block from WP_Block_Parser_Block
+ * @phpstan-param list<Parsed_Block> $blocks
  */
 function traverse_and_serialize_blocks( $blocks, $pre_callback = null, $post_callback = null ) {
 	$result       = '';
@@ -2183,13 +2199,18 @@ function _filter_block_content_callback( $matches ) {
  *
  * @since 5.3.1
  *
- * @param WP_Block_Parser_Block $block             The parsed block object.
- * @param array[]|string        $allowed_html      An array of allowed HTML elements and attributes,
- *                                                 or a context name such as 'post'. See wp_kses_allowed_html()
- *                                                 for the list of accepted context names.
- * @param string[]              $allowed_protocols Optional. Array of allowed URL protocols.
- *                                                 Defaults to the result of wp_allowed_protocols().
+ * @param array          $block             An associative array of a single parsed block object.
+ *                                          See WP_Block_Parser_Block.
+ * @param array[]|string $allowed_html      An array of allowed HTML elements and attributes,
+ *                                          or a context name such as 'post'. See wp_kses_allowed_html()
+ *                                          for the list of accepted context names.
+ * @param string[]       $allowed_protocols Optional. Array of allowed URL protocols.
+ *                                          Defaults to the result of wp_allowed_protocols().
  * @return array The filtered and sanitized block object result.
+ *
+ * @phpstan-import-type Parsed_Block from WP_Block_Parser_Block
+ * @phpstan-param Parsed_Block $block
+ * @phpstan-return Parsed_Block
  */
 function filter_block_kses( $block, $allowed_html, $allowed_protocols = array() ) {
 	$block['attrs'] = filter_block_kses_value( $block['attrs'], $allowed_html, $allowed_protocols, $block );
@@ -2210,14 +2231,22 @@ function filter_block_kses( $block, $allowed_html, $allowed_protocols = array() 
  * @since 5.3.1
  * @since 6.5.5 Added the `$block_context` parameter.
  *
- * @param string[]|string $value             The attribute value to filter.
- * @param array[]|string  $allowed_html      An array of allowed HTML elements and attributes,
- *                                           or a context name such as 'post'. See wp_kses_allowed_html()
- *                                           for the list of accepted context names.
- * @param string[]        $allowed_protocols Optional. Array of allowed URL protocols.
- *                                           Defaults to the result of wp_allowed_protocols().
- * @param array           $block_context     Optional. The block the attribute belongs to, in parsed block array format.
- * @return string[]|string The filtered and sanitized result.
+ * @param string|int|float|bool|array|null $value             The attribute value to filter: a scalar, null,
+ *                                                            or an array of such values, nested to any depth.
+ *                                                            Only strings are sanitized; other scalars and null
+ *                                                            are returned unchanged.
+ * @param array[]|string                   $allowed_html      An array of allowed HTML elements and attributes,
+ *                                                            or a context name such as 'post'. See wp_kses_allowed_html()
+ *                                                            for the list of accepted context names.
+ * @param string[]                         $allowed_protocols Optional. Array of allowed URL protocols.
+ *                                                            Defaults to the result of wp_allowed_protocols().
+ * @param array|null                       $block_context     Optional. The block the attribute belongs to, in parsed block
+ *                                                            array format. Default null.
+ * @return string|int|float|bool|array|null The filtered and sanitized value, of the same type as `$value`.
+ *
+ * @phpstan-import-type Block_Attribute_Value from WP_Block_Parser_Block
+ * @phpstan-param Block_Attribute_Value $value
+ * @phpstan-return Block_Attribute_Value
  */
 function filter_block_kses_value( $value, $allowed_html, $allowed_protocols = array(), $block_context = null ) {
 	if ( is_array( $value ) ) {
@@ -2563,6 +2592,9 @@ function _excerpt_render_inner_blocks( $parsed_block, $allowed_blocks ) {
  *                                     inner blocks were found.
  * }
  * @return string String of rendered HTML.
+ *
+ * @phpstan-import-type Parsed_Block from WP_Block_Parser_Block
+ * @phpstan-param Parsed_Block $parsed_block
  */
 function render_block( $parsed_block ) {
 	global $post;
@@ -2587,6 +2619,8 @@ function render_block( $parsed_block ) {
 	 *                                     inner blocks were found.
 	 * }
 	 * @param WP_Block|null $parent_block If this is a nested block, a reference to the parent block.
+	 *
+	 * @phpstan-param Parsed_Block $parsed_block
 	 */
 	$pre_render = apply_filters( 'pre_render_block', null, $parsed_block, $parent_block );
 	if ( ! is_null( $pre_render ) ) {
@@ -2625,6 +2659,9 @@ function render_block( $parsed_block ) {
 	 *                                     inner blocks were found.
 	 * }
 	 * @param WP_Block|null $parent_block If this is a nested block, a reference to the parent block.
+	 *
+	 * @phpstan-param Parsed_Block $parsed_block
+	 * @phpstan-param Parsed_Block $source_block
 	 */
 	$parsed_block = apply_filters( 'render_block_data', $parsed_block, $source_block, $parent_block );
 
@@ -2661,6 +2698,8 @@ function render_block( $parsed_block ) {
 	 *                                     inner blocks were found.
 	 * }
 	 * @param WP_Block|null $parent_block If this is a nested block, a reference to the parent block.
+	 *
+	 * @phpstan-param Parsed_Block $parsed_block
 	 */
 	$context = apply_filters( 'render_block_context', $context, $parsed_block, $parent_block );
 
@@ -2693,7 +2732,8 @@ function render_block( $parsed_block ) {
  *         An associative array of a single parsed block object. See WP_Block_Parser_Block.
  *
  *         @type string|null $blockName    Name of block.
- *         @type array       $attrs        Attributes from block comment delimiters.
+ *         @type array|null  $attrs        Attributes from block comment delimiters, or `null`
+ *                                         when they are not valid JSON.
  *         @type array[]     $innerBlocks  List of inner blocks. An array of arrays that
  *                                         have the same structure as this one.
  *         @type string      $innerHTML    HTML from inside block comment delimiters.
@@ -2701,6 +2741,9 @@ function render_block( $parsed_block ) {
  *                                         inner blocks were found.
  *     }
  * }
+ *
+ * @phpstan-import-type Parsed_Block from WP_Block_Parser_Block
+ * @phpstan-return list<Parsed_Block>
  */
 function parse_blocks( $content ) {
 	/**

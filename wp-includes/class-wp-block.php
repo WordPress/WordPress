@@ -11,6 +11,8 @@
  *
  * @since 5.5.0
  * @property array $attributes
+ *
+ * @phpstan-import-type Parsed_Block from WP_Block_Parser_Block
  */
 #[AllowDynamicProperties]
 class WP_Block {
@@ -126,6 +128,8 @@ class WP_Block {
 	 * }
 	 * @param array                  $available_context Optional array of ancestry context values.
 	 * @param WP_Block_Type_Registry $registry          Optional block type registry.
+	 *
+	 * @phpstan-param Parsed_Block $block
 	 */
 	public function __construct( $block, $available_context = array(), $registry = null ) {
 		$this->parsed_block = $block;

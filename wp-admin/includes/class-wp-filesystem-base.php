@@ -25,7 +25,7 @@
  *     type: 'd'|'f'|'l',
  *     islink?: bool,
  *     isdir?: bool,
- *     files?: mixed[]|false, // The mixed[] is actually File_Listing[] but PHPStan does not support recursive or self-referencing array shapes.
+ *     files?: array<string, File_Listing>|false,
  * }
  */
 #[AllowDynamicProperties]

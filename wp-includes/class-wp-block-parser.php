@@ -12,6 +12,8 @@
  *
  * @since 5.0.0
  * @since 4.0.0 returns arrays not objects, all attributes are arrays
+ *
+ * @phpstan-import-type Parsed_Block from WP_Block_Parser_Block
  */
 class WP_Block_Parser {
 	/**
@@ -39,6 +41,7 @@ class WP_Block_Parser {
 	 *
 	 * @since 5.0.0
 	 * @var array[]
+	 * @phpstan-var list<Parsed_Block>
 	 */
 	public $output;
 
@@ -80,7 +83,8 @@ class WP_Block_Parser {
 	 *
 	 *         @type string|null $blockName    Name of block, or `null` when the block is
 	 *                                         top-level freeform HTML content.
-	 *         @type array       $attrs        Attributes from block comment delimiters.
+	 *         @type array|null  $attrs        Attributes from block comment delimiters, or `null`
+	 *                                         when they are not valid JSON.
 	 *         @type array[]     $innerBlocks  List of inner blocks. An array of arrays that
 	 *                                         have the same structure as this one.
 	 *         @type string      $innerHTML    HTML from inside block comment delimiters.
@@ -88,6 +92,8 @@ class WP_Block_Parser {
 	 *                                         inner blocks were found.
 	 *     }
 	 * }
+	 *
+	 * @phpstan-return list<Parsed_Block>
 	 */
 	public function parse( $document ) {
 		if ( is_object( $document ) && method_exists( $document, '__toString' ) ) {
