@@ -44,7 +44,7 @@ declare( strict_types = 1 );
  *     status?: string,
  *     slug?: string,
  *     date?: non-empty-array<'site'|'gmt', string>,
- *     author?: int,
+ *     author?: array{ id: int },
  *     parent?: int
  * }
  * @phpstan-type Content_Post_Array array{
@@ -411,7 +411,7 @@ final class WP_Abilities_Content {
 
 		// An author sent for a post type that does not support authors is refused by the execute callbacks.
 		if ( array_key_exists( 'author', $data ) && post_type_supports( $post_type_object->name, 'author' ) ) {
-			$author_id = WP_Abilities_Utils::parse_filter_int( $data['author'], 1 );
+			$author_id = $this->parse_author_input( $data['author'] );
 			if ( null === $author_id ) {
 				return false;
 			}
@@ -496,9 +496,11 @@ final class WP_Abilities_Content {
 			}
 
 			$value = $data[ $attribute ];
-			if ( is_int( $stored_value ) ) {
-				// An author ID is at least 1, a parent ID at least 0.
-				$value = WP_Abilities_Utils::parse_filter_int( $value, 'author' === $attribute ? 1 : 0 );
+			if ( 'author' === $attribute ) {
+				$value = $this->parse_author_input( $value );
+			} elseif ( 'parent' === $attribute ) {
+				// A parent ID is at least 0.
+				$value = WP_Abilities_Utils::parse_filter_int( $value, 0 );
 			}
 
 			if ( $stored_value === $value ) {
@@ -507,6 +509,27 @@ final class WP_Abilities_Content {
 		}
 
 		return $unchanged;
+	}
+
+	/**
+	 * Parses the sent `author` into the user ID it names, or null when it is invalid.
+	 *
+	 * The `author` is an object with only an `id` of at least 1, the `id` that the `author`
+	 * field of a post returns. A direct call to WP_Ability::check_permissions() can pass any
+	 * value, so anything else is read as invalid.
+	 *
+	 * @since 7.3.0
+	 *
+	 * @param mixed $author The sent `author`.
+	 * @return int|null The author ID, or null when the value is not a valid author object.
+	 */
+	private function parse_author_input( $author ): ?int {
+		$author = WP_Abilities_Utils::get_input_object( array( 'author' => $author ), 'author' );
+		if ( null === $author || array( 'id' ) !== array_keys( $author ) ) {
+			return null;
+		}
+
+		return WP_Abilities_Utils::parse_filter_int( $author['id'], 1 );
 	}
 
 	/**
@@ -1217,7 +1240,7 @@ final class WP_Abilities_Content {
 			'content' => fn( string $content ) => array( 'post_content' => $content ),
 			'excerpt' => fn( string $excerpt ) => array( 'post_excerpt' => $excerpt ),
 			'status'  => fn( string $status ) => array( 'post_status' => $status ),
-			'author'  => fn( int $author_id ) => $this->prepare_author( $author_id ),
+			'author'  => fn( array $author ) => $this->prepare_author( $author ),
 			'parent'  => fn( int $parent_id ) => $this->prepare_parent( $parent_id, $post_type, $post ),
 			'date'    => fn( array $date ) => $this->prepare_date( $date, $post, $data['status'] ?? null ),
 			// Without a changed status, the save keeps the stored status, or defaults to `draft`.
@@ -1333,16 +1356,24 @@ final class WP_Abilities_Content {
 	 *
 	 * @since 7.3.0
 	 *
-	 * @param int $author_id The sent `author`, which differs from the stored one.
+	 * @param array<mixed> $author The sent `author`, which differs from the stored one.
 	 * @return array<string, int>|WP_Error The author field, or a WP_Error.
 	 */
-	private function prepare_author( int $author_id ) {
-		// Any other author must be an existing user who belongs to this site.
+	private function prepare_author( array $author ) {
+		$author_id = $this->parse_author_input( $author );
+
+		/*
+		 * Any other author must be an existing user who belongs to this site. An `author` that
+		 * cannot be read is only reached by a direct call, since the schema requires its `id`.
+		 */
 		if (
-			get_current_user_id() !== $author_id
-			&& ( ! get_userdata( $author_id ) || ( is_multisite() && ! is_user_member_of_blog( $author_id ) ) )
+			null === $author_id
+			|| (
+				get_current_user_id() !== $author_id
+				&& ( ! get_userdata( $author_id ) || ( is_multisite() && ! is_user_member_of_blog( $author_id ) ) )
+			)
 		) {
-			return WP_Abilities_Utils::get_invalid_param_error( 'content_invalid_attribute', 'data[author]', __( 'The author must be an existing user of this site.' ) );
+			return WP_Abilities_Utils::get_invalid_param_error( 'content_invalid_attribute', 'data[author][id]', __( 'The author must be an existing user of this site.' ) );
 		}
 
 		return array( 'post_author' => $author_id );
@@ -2116,9 +2147,17 @@ final class WP_Abilities_Content {
 				'description'          => __( 'The publication date. When both `site` and `gmt` are given, `site` is used.' ),
 			),
 			'author'  => array(
-				'type'        => 'integer',
-				'minimum'     => 1,
-				'description' => __( 'The user ID of the author. Naming a user other than the current one requires the capability to edit the items of others. Only supported for types that support authors.' ),
+				'type'                 => 'object',
+				'additionalProperties' => false,
+				'required'             => array( 'id' ),
+				'properties'           => array(
+					'id' => array(
+						'type'        => 'integer',
+						'minimum'     => 1,
+						'description' => __( 'The user ID of the author, as `author.id` is returned.' ),
+					),
+				),
+				'description'          => __( 'The author, given as the `id` the `author` field of an item returns. Naming a user other than the current one requires the capability to edit the items of others. Only supported for types that support authors.' ),
 			),
 			'parent'  => array(
 				'type'        => 'integer',
