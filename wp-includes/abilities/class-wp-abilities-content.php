@@ -1095,15 +1095,7 @@ final class WP_Abilities_Content {
 	 * the post saved, so a rejected call writes nothing. The capabilities are checked by
 	 * {@see self::check_post_permission()}.
 	 *
-	 * Known gap: a `data.status` sent for a post in the Trash moves it out of the Trash
-	 * through a regular save, not through wp_untrash_post(). The `_wp_trash_meta_status`
-	 * and `_wp_trash_meta_time` meta and the comments trashed with the post are left
-	 * behind. The cause is in the save path, so the fix belongs there, where it covers
-	 * every caller of wp_update_post().
-	 *
 	 * @since 7.3.0
-	 *
-	 * @link https://core.trac.wordpress.org/ticket/66809
 	 *
 	 * @param mixed $input The ability input, as prepared by WP_Ability::execute().
 	 * @return array<string, mixed>|WP_Error The updated post, or a WP_Error on failure.

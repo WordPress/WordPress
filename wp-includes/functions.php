@@ -7258,6 +7258,7 @@ function wp_scheduled_delete() {
 		if ( ! $del_post || 'trash' !== $del_post->post_status ) {
 			delete_post_meta( $post_id, '_wp_trash_meta_status' );
 			delete_post_meta( $post_id, '_wp_trash_meta_time' );
+			wp_untrash_post_comments( $post_id );
 		} else {
 			wp_delete_post( $post_id );
 		}
