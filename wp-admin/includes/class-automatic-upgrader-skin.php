@@ -22,6 +22,14 @@ class Automatic_Upgrader_Skin extends WP_Upgrader_Skin {
 	protected $messages = array();
 
 	/**
+	 * Number of open output buffers started by header().
+	 *
+	 * @since 7.3.0
+	 * @var int
+	 */
+	private $buffer_count = 0;
+
+	/**
 	 * Determines whether the upgrader needs FTP/SSH details in order to connect
 	 * to the filesystem.
 	 *
@@ -60,6 +68,28 @@ class Automatic_Upgrader_Skin extends WP_Upgrader_Skin {
 	 */
 	public function get_upgrade_messages() {
 		return $this->messages;
+	}
+
+	/**
+	 * Stores an error message about the upgrade.
+	 *
+	 * @since 7.3.0
+	 *
+	 * @param string|WP_Error $errors Errors.
+	 */
+	public function error( $errors ) {
+		/*
+		 * Prevent WP_Upgrader_Skin::error() from calling header(), which would
+		 * open an output buffer with no matching footer() call.
+		 */
+		$done_header       = $this->done_header;
+		$this->done_header = true;
+
+		try {
+			parent::error( $errors );
+		} finally {
+			$this->done_header = $done_header;
+		}
 	}
 
 	/**
@@ -118,15 +148,24 @@ class Automatic_Upgrader_Skin extends WP_Upgrader_Skin {
 	 * @since 3.7.0
 	 */
 	public function header() {
-		ob_start();
+		if ( ob_start() ) {
+			++$this->buffer_count;
+		}
 	}
 
 	/**
 	 * Retrieves the buffered content, deletes the buffer, and processes the output.
 	 *
 	 * @since 3.7.0
+	 * @since 7.3.0 Does nothing if no matching output buffer was opened by `header()`.
 	 */
 	public function footer() {
+		if ( $this->buffer_count < 1 ) {
+			return;
+		}
+
+		--$this->buffer_count;
+
 		$output = ob_get_clean();
 		if ( ! empty( $output ) ) {
 			$this->feedback( $output );
