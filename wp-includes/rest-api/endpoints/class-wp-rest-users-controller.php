@@ -650,6 +650,28 @@ class WP_REST_Users_Controller extends WP_REST_Controller {
 				);
 			}
 
+			/*
+			 * wpmu_create_user() stores the username as the display name, which wp_update_user()
+			 * would keep, so build it from the first and last names the way wp_insert_user() does.
+			 */
+			if ( empty( $user->display_name ) ) {
+				$first_name = $user->first_name ?? '';
+				$last_name  = $user->last_name ?? '';
+
+				if ( $first_name && $last_name ) {
+					$user->display_name = sprintf(
+						/* translators: 1: User's first name, 2: Last name. */
+						_x( '%1$s %2$s', 'Display name based on first name and last name' ),
+						$first_name,
+						$last_name
+					);
+				} elseif ( $first_name ) {
+					$user->display_name = $first_name;
+				} elseif ( $last_name ) {
+					$user->display_name = $last_name;
+				}
+			}
+
 			$user->ID = $user_id;
 			$user_id  = wp_update_user( wp_slash( (array) $user ) );
 
