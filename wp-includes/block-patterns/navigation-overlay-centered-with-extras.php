@@ -17,7 +17,7 @@ return array(
 <!-- wp:group {"align":"wide","layout":{"type":"constrained"}} -->
 <div class="wp-block-group alignwide"><!-- wp:site-logo {"width":80,"isLink":false,"align":"center","className":"is-style-rounded"} /-->
 
-<!-- wp:site-title {"textAlign":"center","fontSize":"large"} /-->
+<!-- wp:site-title {"level":0,"textAlign":"center","style":{"typography":{"lineHeight":"1.2"}},"fontSize":"large"} /-->
 
 <!-- wp:site-tagline {"textAlign":"center","fontSize":"medium"} /-->
 

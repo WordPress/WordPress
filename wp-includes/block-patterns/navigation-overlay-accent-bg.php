@@ -15,7 +15,7 @@ return array(
 <!-- /wp:group -->
 
 <!-- wp:group {"style":{"typography":{"lineHeight":"0.8"},"layout":{"columnStart":1,"rowStart":2}},"layout":{"type":"flex","orientation":"vertical","verticalAlignment":"bottom"}} -->
-<div class="wp-block-group" style="line-height:0.8"><!-- wp:site-title {"fontSize":"large"} /-->
+<div class="wp-block-group" style="line-height:0.8"><!-- wp:site-title {"level":0,"style":{"typography":{"lineHeight":"1.2"}},"fontSize":"large"} /-->
 
 <!-- wp:site-tagline {"style":{"typography":{"lineHeight":"1.2"},"elements":{"link":{"color":{"text":"#000000a6"}}},"color":{"text":"#000000a6"}},"fontSize":"large"} /--></div>
 <!-- /wp:group -->
