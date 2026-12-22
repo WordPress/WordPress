@@ -160,6 +160,7 @@ class Language_Pack_Upgrader extends WP_Upgrader {
 	 * Upgrades several language packs at once.
 	 *
 	 * @since 3.7.0
+	 * @since 7.3.0 Remote packages are downloaded concurrently when updating multiple language packs.
 	 *
 	 * @global WP_Filesystem_Base $wp_filesystem WordPress filesystem subclass.
 	 *
@@ -239,9 +240,11 @@ class Language_Pack_Upgrader extends WP_Upgrader {
 		$language_updates_results = array();
 		$successful_update_ids    = array();
 
-		foreach ( $language_updates as $language_update ) {
-
-			$this->skin->language_update = $language_update;
+		$run_options    = array();
+		$update_numbers = array();
+		$update_number  = 0;
+		foreach ( $language_updates as $key => $language_update ) {
+			++$update_number;
 
 			$destination = WP_LANG_DIR;
 			if ( 'plugin' === $language_update->type ) {
@@ -250,9 +253,8 @@ class Language_Pack_Upgrader extends WP_Upgrader {
 				$destination .= '/themes';
 			}
 
-			++$this->update_current;
-
-			$options = array(
+			$update_numbers[ $key ] = $update_number;
+			$run_options[ $key ]    = array(
 				'package'                     => $language_update->package,
 				'destination'                 => $destination,
 				'clear_destination'           => true,
@@ -264,8 +266,32 @@ class Language_Pack_Upgrader extends WP_Upgrader {
 					'language_update'      => $language_update,
 				),
 			);
+		}
 
-			$result = $this->run( $options );
+		$set_skin_language_update = function ( object $language_update ): void {
+			$this->skin->language_update = $language_update;
+		};
+
+		$prepared_options = $this->prefetch_packages(
+			$run_options,
+			function ( $key ) use ( $language_updates, $update_numbers, $set_skin_language_update ): void {
+				$this->update_current = $update_numbers[ $key ];
+				$set_skin_language_update( $language_updates[ $key ] );
+			}
+		);
+
+		$this->update_current = 0;
+		foreach ( $language_updates as $key => $language_update ) {
+
+			$set_skin_language_update( $language_update );
+
+			++$this->update_current;
+
+			if ( isset( $prepared_options[ $key ] ) ) {
+				$result = $this->run_prepared_package( $prepared_options[ $key ] );
+			} else {
+				$result = $this->run( $run_options[ $key ] );
+			}
 
 			$results[] = $this->result;
 
@@ -285,6 +311,8 @@ class Language_Pack_Upgrader extends WP_Upgrader {
 				'version'  => $language_update->version,
 			);
 		}
+
+		$this->cleanup_prefetched_packages();
 
 		if ( $successful_update_ids ) {
 			$deferred_updates = wp_get_deferred_translation_updates();

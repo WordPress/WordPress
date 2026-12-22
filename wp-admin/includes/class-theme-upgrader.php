@@ -377,6 +377,7 @@ class Theme_Upgrader extends WP_Upgrader {
 	 *
 	 * @since 3.0.0
 	 * @since 3.7.0 The `$args` parameter was added, making clearing the update cache optional.
+	 * @since 7.3.0 Remote packages are downloaded concurrently when updating multiple themes.
 	 *
 	 * @param string[] $themes Array of the theme slugs.
 	 * @param array    $args {
@@ -431,12 +432,63 @@ class Theme_Upgrader extends WP_Upgrader {
 
 		$results = array();
 
-		$this->update_count   = count( $themes );
+		$this->update_count = count( $themes );
+		$run_options        = array();
+		$update_numbers     = array();
+		$update_number      = 0;
+		foreach ( $themes as $key => $theme ) {
+			++$update_number;
+
+			if ( ! isset( $current->response[ $theme ] ) ) {
+				continue;
+			}
+
+			$upgrade_data = $current->response[ $theme ];
+
+			if ( isset( $upgrade_data['requires'] ) && ! is_wp_version_compatible( $upgrade_data['requires'] ) ) {
+				continue;
+			}
+
+			if ( isset( $upgrade_data['requires_php'] ) && ! is_php_version_compatible( $upgrade_data['requires_php'] ) ) {
+				continue;
+			}
+
+			$theme_root             = get_theme_root( $theme );
+			$update_numbers[ $key ] = $update_number;
+			$run_options[ $key ]    = array(
+				'package'           => $upgrade_data['package'],
+				'destination'       => $theme_root,
+				'clear_destination' => true,
+				'clear_working'     => true,
+				'is_multi'          => true,
+				'hook_extra'        => array(
+					'theme'       => $theme,
+					'temp_backup' => array(
+						'slug' => $theme,
+						'src'  => $theme_root,
+						'dir'  => 'themes',
+					),
+				),
+			);
+		}
+
+		$set_skin_theme = function ( string $theme ): void {
+			$this->skin->theme_info = $this->theme_info( $theme );
+		};
+
+		$prepared_options = $this->prefetch_packages(
+			$run_options,
+			function ( $key ) use ( $themes, $update_numbers, $set_skin_theme ): void {
+				$this->update_current = $update_numbers[ $key ];
+				$set_skin_theme( $themes[ $key ] );
+			}
+		);
+
 		$this->update_current = 0;
-		foreach ( $themes as $theme ) {
+		foreach ( $themes as $key => $theme ) {
 			++$this->update_current;
 
-			$this->skin->theme_info = $this->theme_info( $theme );
+			$set_skin_theme( $theme );
 
 			if ( ! isset( $current->response[ $theme ] ) ) {
 				$this->skin->set_result( true );
@@ -480,23 +532,11 @@ class Theme_Upgrader extends WP_Upgrader {
 				$this->skin->after();
 			} else {
 				add_filter( 'upgrader_source_selection', array( $this, 'check_package' ) );
-				$result = $this->run(
-					array(
-						'package'           => $upgrade_data['package'],
-						'destination'       => get_theme_root( $theme ),
-						'clear_destination' => true,
-						'clear_working'     => true,
-						'is_multi'          => true,
-						'hook_extra'        => array(
-							'theme'       => $theme,
-							'temp_backup' => array(
-								'slug' => $theme,
-								'src'  => get_theme_root( $theme ),
-								'dir'  => 'themes',
-							),
-						),
-					)
-				);
+				if ( isset( $prepared_options[ $key ] ) ) {
+					$result = $this->run_prepared_package( $prepared_options[ $key ] );
+				} else {
+					$result = $this->run( $run_options[ $key ] );
+				}
 				remove_filter( 'upgrader_source_selection', array( $this, 'check_package' ) );
 			}
 
@@ -507,6 +547,8 @@ class Theme_Upgrader extends WP_Upgrader {
 				break;
 			}
 		} // End foreach $themes.
+
+		$this->cleanup_prefetched_packages();
 
 		$this->maintenance_mode( false );
 

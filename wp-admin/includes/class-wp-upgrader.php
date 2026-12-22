@@ -133,6 +133,34 @@ class WP_Upgrader {
 	private $temp_restores = array();
 
 	/**
+	 * Prefetched package results queued by URL for consumption by download_package().
+	 *
+	 * Each URL maps to an ordered list of entries so duplicate URLs in a single bulk
+	 * upgrade each receive their own entry.
+	 *
+	 * @since 7.3.0
+	 * @var array
+	 * @phpstan-var array<string, array<int, array{
+	 *     check_signatures: bool,
+	 *     hook_extra: mixed,
+	 *     reply?: string|WP_Error,
+	 *     download?: string|WP_Error,
+	 * }>>
+	 */
+	private $prefetched_packages = array();
+
+	/**
+	 * Package options already passed through the 'upgrader_package_options' filter.
+	 *
+	 * Consumed once by the matching WP_Upgrader::run() call so the filter is not
+	 * applied twice during a bulk upgrade, while nested run() calls remain filtered.
+	 *
+	 * @since 7.3.0
+	 * @var array|null
+	 */
+	private $prepared_package_options = null;
+
+	/**
 	 * Construct the upgrader with a skin.
 	 *
 	 * @since 2.8.0
@@ -305,23 +333,31 @@ class WP_Upgrader {
 	 * @return string|WP_Error The full path to the downloaded package file, or a WP_Error object.
 	 */
 	public function download_package( $package, $check_signatures = false, $hook_extra = array() ) {
-		/**
-		 * Filters whether to download a package for a WordPress core, plugin, theme, or translation upgrade.
-		 *
-		 * Return a non-false value to short-circuit the download and return that value instead.
-		 *
-		 * @since 3.7.0
-		 * @since 5.5.0 Added the `$hook_extra` parameter.
-		 *
-		 * @param false|string|WP_Error $reply      Whether to short-circuit the download, the path to the downloaded package,
-		 *                                          or a WP_Error object. Default false.
-		 * @param string                $package    The package URI. May be a remote URL or local file path.
-		 * @param WP_Upgrader           $upgrader   The WP_Upgrader instance.
-		 * @param array                 $hook_extra Extra arguments passed to hooked filters.
-		 */
-		$reply = apply_filters( 'upgrader_pre_download', false, $package, $this, $hook_extra );
-		if ( false !== $reply ) {
-			return $reply;
+		$prefetched = $this->consume_prefetched_package( $package, (bool) $check_signatures, $hook_extra );
+
+		if ( null !== $prefetched ) {
+			if ( array_key_exists( 'reply', $prefetched ) ) {
+				return $prefetched['reply'];
+			}
+		} else {
+			/**
+			 * Filters whether to download a package for a WordPress core, plugin, theme, or translation upgrade.
+			 *
+			 * Return a non-false value to short-circuit the download and return that value instead.
+			 *
+			 * @since 3.7.0
+			 * @since 5.5.0 Added the `$hook_extra` parameter.
+			 *
+			 * @param false|string|WP_Error $reply      Whether to short-circuit the download, the path to the downloaded package,
+			 *                                          or a WP_Error object. Default false.
+			 * @param string                $package    The package URI. May be a remote URL or local file path.
+			 * @param WP_Upgrader           $upgrader   The WP_Upgrader instance.
+			 * @param array                 $hook_extra Extra arguments passed to hooked filters.
+			 */
+			$reply = apply_filters( 'upgrader_pre_download', false, $package, $this, $hook_extra );
+			if ( false !== $reply ) {
+				return $reply;
+			}
 		}
 
 		if ( ! preg_match( '!^(http|https|ftp)://!i', $package ) && file_exists( $package ) ) { // Local file or remote?
@@ -334,13 +370,219 @@ class WP_Upgrader {
 
 		$this->skin->feedback( 'downloading_package', $package );
 
-		$download_file = download_url( $package, 300, $check_signatures );
+		if ( null !== $prefetched && array_key_exists( 'download', $prefetched ) ) {
+			$download_file = $prefetched['download'];
+		} else {
+			$download_file = download_url( $package, 300, $check_signatures );
+		}
 
 		if ( is_wp_error( $download_file ) && ! $download_file->get_error_data( 'softfail-filename' ) ) {
 			return new WP_Error( 'download_failed', $this->strings['download_failed'], $download_file->get_error_message() );
 		}
 
 		return $download_file;
+	}
+
+	/**
+	 * Prepares and concurrently prefetches remote HTTP(S) packages for a bulk upgrade.
+	 *
+	 * Does nothing and returns an empty array when fewer than two HTTP(S) packages are
+	 * provided, or when a subclass overrides {@see WP_Upgrader::download_package()} or
+	 * {@see WP_Upgrader::run()}. Otherwise, for each HTTP(S) candidate, applies
+	 * {@see 'upgrader_package_options'} and {@see 'upgrader_pre_download'} once upfront,
+	 * leaving packages handled by a filter callback out of the batch, and downloads the
+	 * remaining packages concurrently via download_url_multiple() when at least two remain.
+	 *
+	 * Callers must pass returned option arrays to {@see WP_Upgrader::run_prepared_package()}
+	 * so {@see 'upgrader_package_options'} is not applied twice, and call
+	 * {@see WP_Upgrader::cleanup_prefetched_packages()} after the upgrade loop.
+	 *
+	 * @since 7.3.0
+	 *
+	 * @param array         $options_list Package option arrays for WP_Upgrader::run(),
+	 *                                    keyed by an identifier of the caller's choosing.
+	 * @param callable|null $before_item  Optional. Callback invoked with an item's key before its
+	 *                                    filters run, to populate per-item skin state. Default null.
+	 * @return array Filtered package option arrays keyed like `$options_list` for the items
+	 *               passed through {@see 'upgrader_package_options'}.
+	 *
+	 * @phpstan-param array<array-key, array<string, mixed>> $options_list
+	 * @phpstan-param (callable(array-key): void)|null        $before_item
+	 * @phpstan-return array<array-key, array<string, mixed>>
+	 */
+	protected function prefetch_packages( array $options_list, ?callable $before_item = null ): array {
+		$candidate_keys = array();
+		foreach ( $options_list as $key => $options ) {
+			if ( isset( $options['package'] ) && is_string( $options['package'] ) && preg_match( '!^https?://!i', $options['package'] ) ) {
+				$candidate_keys[] = $key;
+			}
+		}
+
+		if ( count( $candidate_keys ) < 2 ) {
+			return array();
+		}
+
+		/*
+		 * Subclasses that override download_package() or run() may bypass the parent
+		 * implementation, which would leave prefetched files unused, download packages
+		 * twice, or apply 'upgrader_package_options' and 'upgrader_pre_download' twice.
+		 */
+		if (
+			self::class !== ( new ReflectionMethod( $this, 'download_package' ) )->getDeclaringClass()->getName() ||
+			self::class !== ( new ReflectionMethod( $this, 'run' ) )->getDeclaringClass()->getName()
+		) {
+			return array();
+		}
+
+		$prepared         = array();
+		$entries          = array();
+		$urls_to_download = array();
+
+		foreach ( $candidate_keys as $key ) {
+			if ( null !== $before_item ) {
+				$before_item( $key );
+			}
+
+			$options          = $this->filter_package_options( $options_list[ $key ] );
+			$prepared[ $key ] = $options;
+			$package          = $options['package'];
+
+			if ( ! is_string( $package ) || ! preg_match( '!^https?://!i', $package ) ) {
+				continue;
+			}
+
+			$hook_extra = $options['hook_extra'];
+
+			/** This filter is documented in wp-admin/includes/class-wp-upgrader.php */
+			$reply = apply_filters( 'upgrader_pre_download', false, $package, $this, $hook_extra );
+
+			if ( false !== $reply ) {
+				$entries[ $key ] = array(
+					'package'          => $package,
+					'check_signatures' => false,
+					'hook_extra'       => $hook_extra,
+					'reply'            => $reply,
+				);
+				continue;
+			}
+
+			$entries[ $key ]          = array(
+				'package'          => $package,
+				'check_signatures' => false,
+				'hook_extra'       => $hook_extra,
+			);
+			$urls_to_download[ $key ] = $package;
+		}
+
+		// Only batch-download when at least two remote packages remain; a single one downloads in-loop.
+		$downloads = array();
+		if ( count( $urls_to_download ) >= 2 ) {
+			/*
+			 * Give the batch download 300 seconds (5 minutes), matching the default
+			 * download timeout and WP_Upgrader::install_package(), so prefetching
+			 * large packages does not hit the script execution time limit upfront.
+			 */
+			if ( function_exists( 'set_time_limit' ) ) {
+				set_time_limit( 300 );
+			}
+
+			$downloads = download_url_multiple( $urls_to_download );
+		}
+
+		foreach ( $entries as $key => $entry ) {
+			$package = $entry['package'];
+			unset( $entry['package'] );
+
+			if ( array_key_exists( $key, $downloads ) ) {
+				$entry['download'] = $downloads[ $key ];
+			}
+
+			$this->prefetched_packages[ $package ][] = $entry;
+		}
+
+		return $prepared;
+	}
+
+	/**
+	 * Runs an upgrade/installation using options already filtered by prefetch_packages().
+	 *
+	 * @since 7.3.0
+	 *
+	 * @param array $options Filtered package options returned by {@see WP_Upgrader::prefetch_packages()}.
+	 * @return array|false|WP_Error The result from {@see WP_Upgrader::run()}.
+	 */
+	protected function run_prepared_package( array $options ) {
+		$this->prepared_package_options = $options;
+
+		try {
+			return $this->run( $options );
+		} finally {
+			$this->prepared_package_options = null;
+		}
+	}
+
+	/**
+	 * Deletes any unconsumed temporary files created by prefetch_packages() and clears the cache.
+	 *
+	 * Paths returned by {@see 'upgrader_pre_download'} callbacks are left untouched because
+	 * they may point to persistent caller-managed files.
+	 *
+	 * @since 7.3.0
+	 */
+	protected function cleanup_prefetched_packages(): void {
+		foreach ( $this->prefetched_packages as $entries ) {
+			foreach ( $entries as $entry ) {
+				if ( ! isset( $entry['download'] ) ) {
+					continue;
+				}
+
+				$file = $entry['download'];
+				if ( is_wp_error( $file ) ) {
+					$file = $file->get_error_data( 'softfail-filename' );
+				}
+
+				if ( is_string( $file ) && '' !== $file && file_exists( $file ) ) {
+					unlink( $file );
+				}
+			}
+		}
+
+		$this->prefetched_packages = array();
+	}
+
+	/**
+	 * Removes and returns the first queued prefetch entry matching a download_package() call.
+	 *
+	 * @since 7.3.0
+	 *
+	 * @param mixed $package          The package URI.
+	 * @param bool  $check_signatures Whether file signatures must be validated.
+	 * @param mixed $hook_extra       Extra arguments passed to filter hooks.
+	 * @return array|null The matching entry, or null if none is queued.
+	 *
+	 * @phpstan-return array{
+	 *     check_signatures: bool,
+	 *     hook_extra: mixed,
+	 *     reply?: string|WP_Error,
+	 *     download?: string|WP_Error,
+	 * }|null
+	 */
+	private function consume_prefetched_package( $package, bool $check_signatures, $hook_extra ): ?array {
+		if ( ! is_string( $package ) || empty( $this->prefetched_packages[ $package ] ) ) {
+			return null;
+		}
+
+		foreach ( $this->prefetched_packages[ $package ] as $index => $entry ) {
+			if ( $entry['check_signatures'] === $check_signatures && $entry['hook_extra'] === $hook_extra ) {
+				unset( $this->prefetched_packages[ $package ][ $index ] );
+				if ( empty( $this->prefetched_packages[ $package ] ) ) {
+					unset( $this->prefetched_packages[ $package ] );
+				}
+				return $entry;
+			}
+		}
+
+		return null;
 	}
 
 	/**
@@ -770,40 +1012,14 @@ class WP_Upgrader {
 	}
 
 	/**
-	 * Runs an upgrade/installation.
+	 * Parses defaults and applies the 'upgrader_package_options' filter.
 	 *
-	 * Attempts to download the package (if it is not a local file), unpack it, and
-	 * install it in the destination folder.
+	 * @since 7.3.0
 	 *
-	 * @since 2.8.0
-	 *
-	 * @param array $options {
-	 *     Array or string of arguments for upgrading/installing a package.
-	 *
-	 *     @type string $package                     The full path or URI of the package to install.
-	 *                                               Default empty.
-	 *     @type string $destination                 The full path to the destination folder.
-	 *                                               Default empty.
-	 *     @type bool   $clear_destination           Whether to delete any files already in the
-	 *                                               destination folder. Default false.
-	 *     @type bool   $clear_working               Whether to delete the files from the working
-	 *                                               directory after copying them to the destination.
-	 *                                               Default true.
-	 *     @type bool   $abort_if_destination_exists Whether to abort the installation if the destination
-	 *                                               folder already exists. When true, `$clear_destination`
-	 *                                               should be false. Default true.
-	 *     @type bool   $is_multi                    Whether this run is one of multiple upgrade/installation
-	 *                                               actions being performed in bulk. When true, the skin
-	 *                                               WP_Upgrader::header() and WP_Upgrader::footer()
-	 *                                               aren't called. Default false.
-	 *     @type array  $hook_extra                  Extra arguments to pass to the filter hooks called by
-	 *                                               WP_Upgrader::run().
-	 * }
-	 * @return array|false|WP_Error The result from self::install_package() on success, otherwise a WP_Error,
-	 *                              or false if unable to connect to the filesystem.
+	 * @param array|string $options Package options. See {@see WP_Upgrader::run()}.
+	 * @return array Filtered package options.
 	 */
-	public function run( $options ) {
-
+	private function filter_package_options( $options ) {
 		$defaults = array(
 			'package'                     => '', // Please always pass this.
 			'destination'                 => '', // ...and this.
@@ -846,7 +1062,48 @@ class WP_Upgrader {
 		 *     }
 		 * }
 		 */
-		$options = apply_filters( 'upgrader_package_options', $options );
+		return apply_filters( 'upgrader_package_options', $options );
+	}
+
+	/**
+	 * Runs an upgrade/installation.
+	 *
+	 * Attempts to download the package (if it is not a local file), unpack it, and
+	 * install it in the destination folder.
+	 *
+	 * @since 2.8.0
+	 *
+	 * @param array $options {
+	 *     Array or string of arguments for upgrading/installing a package.
+	 *
+	 *     @type string $package                     The full path or URI of the package to install.
+	 *                                               Default empty.
+	 *     @type string $destination                 The full path to the destination folder.
+	 *                                               Default empty.
+	 *     @type bool   $clear_destination           Whether to delete any files already in the
+	 *                                               destination folder. Default false.
+	 *     @type bool   $clear_working               Whether to delete the files from the working
+	 *                                               directory after copying them to the destination.
+	 *                                               Default true.
+	 *     @type bool   $abort_if_destination_exists Whether to abort the installation if the destination
+	 *                                               folder already exists. When true, `$clear_destination`
+	 *                                               should be false. Default true.
+	 *     @type bool   $is_multi                    Whether this run is one of multiple upgrade/installation
+	 *                                               actions being performed in bulk. When true, the skin
+	 *                                               WP_Upgrader::header() and WP_Upgrader::footer()
+	 *                                               aren't called. Default false.
+	 *     @type array  $hook_extra                  Extra arguments to pass to the filter hooks called by
+	 *                                               WP_Upgrader::run().
+	 * }
+	 * @return array|false|WP_Error The result from self::install_package() on success, otherwise a WP_Error,
+	 *                              or false if unable to connect to the filesystem.
+	 */
+	public function run( $options ) {
+		if ( null !== $this->prepared_package_options && $this->prepared_package_options === $options ) {
+			$this->prepared_package_options = null;
+		} else {
+			$options = $this->filter_package_options( $options );
+		}
 
 		if ( ! $options['is_multi'] ) { // Call $this->header separately if running multiple times.
 			$this->skin->header();
