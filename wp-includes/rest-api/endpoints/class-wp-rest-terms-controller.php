@@ -342,24 +342,59 @@ class WP_REST_Terms_Controller extends WP_REST_Controller {
 		 */
 		$prepared_args = apply_filters( "rest_{$this->taxonomy}_query", $prepared_args, $request );
 
+		$total_terms = null;
+
 		if ( ! empty( $prepared_args['post'] ) ) {
 			$query_result = wp_get_object_terms( $prepared_args['post'], $this->taxonomy, $prepared_args );
 
 			// Used when calling wp_count_terms() below.
 			$prepared_args['object_ids'] = $prepared_args['post'];
+		} elseif ( $taxonomy_obj->hierarchical && ! empty( $prepared_args['hide_empty'] ) ) {
+			/*
+			 * With empty terms hidden, a hierarchical taxonomy still lists an empty term that has a
+			 * descendant in use, and wp_count_terms() leaves it out. get_terms() already reads every
+			 * matching term to build such a list and pages it afterwards, so the list is read once
+			 * without paging, counted, and paged here.
+			 */
+			$query_result = get_terms(
+				array_merge(
+					$prepared_args,
+					array(
+						'number'                 => 0,
+						'offset'                 => 0,
+						'update_term_meta_cache' => false,
+					)
+				)
+			);
+			$query_result = is_array( $query_result ) ? array_values( $query_result ) : array();
+			$total_terms  = count( $query_result );
+			$query_result = array_slice( $query_result, (int) $prepared_args['offset'], (int) $prepared_args['number'] );
+
+			// Queue the term meta of the requested page only, not of every term read above.
+			if ( $prepared_args['update_term_meta_cache'] ?? true ) {
+				$page_terms = array_filter(
+					$query_result,
+					static function ( $term ) {
+						return $term instanceof WP_Term;
+					}
+				);
+				wp_lazyload_term_meta( wp_list_pluck( $page_terms, 'term_id' ) );
+			}
 		} else {
 			$query_result = get_terms( $prepared_args );
 		}
 
-		$count_args = $prepared_args;
+		if ( null === $total_terms ) {
+			$count_args = $prepared_args;
 
-		unset( $count_args['number'], $count_args['offset'] );
+			unset( $count_args['number'], $count_args['offset'] );
 
-		$total_terms = wp_count_terms( $count_args );
+			$total_terms = wp_count_terms( $count_args );
 
-		// wp_count_terms() can return a falsey value when the term has no children.
-		if ( ! $total_terms ) {
-			$total_terms = 0;
+			// wp_count_terms() can return a falsey value when the term has no children.
+			if ( ! $total_terms ) {
+				$total_terms = 0;
+			}
 		}
 
 		if ( ! $is_head_request ) {
