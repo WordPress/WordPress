@@ -2161,6 +2161,7 @@ if ( ! function_exists( 'wp_notify_moderator' ) ) :
 	 * Notifies the moderator of the site about a new comment that is awaiting approval.
 	 *
 	 * @since 1.0.0
+	 * @since 7.3.0 The pending comment count leaves out the comment types excluded by default.
 	 *
 	 * @global wpdb $wpdb WordPress database abstraction object.
 	 *
@@ -2205,7 +2206,10 @@ if ( ! function_exists( 'wp_notify_moderator' ) ) :
 			$comment_author_domain = gethostbyaddr( $comment->comment_author_IP );
 		}
 
-		$comments_waiting = $wpdb->get_var( "SELECT COUNT(*) FROM $wpdb->comments WHERE comment_approved = '0'" );
+		$type_not_in = wp_get_excluded_comment_types_where_clause();
+
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- $type_not_in is prepared.
+		$comments_waiting = $wpdb->get_var( "SELECT COUNT(*) FROM $wpdb->comments WHERE comment_approved = '0'$type_not_in" );
 
 		/*
 		 * The blogname option is escaped with esc_html() on the way into the database in sanitize_option().

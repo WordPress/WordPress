@@ -404,6 +404,8 @@ function get_default_comment_status( $post_type = 'post', $comment_type = 'comme
  * @since 4.7.0 Replaced caching the modified date in a local static variable
  *              with the Object Cache API.
  * @since 7.2.0 The 'note' and 'reaction' comment types are excluded from the query.
+ * @since 7.3.0 The excluded comment types are derived from the
+ *              {@see 'default_excluded_comment_types'} filter.
  *
  * @global wpdb $wpdb WordPress database abstraction object.
  *
@@ -416,27 +418,34 @@ function get_lastcommentmodified( $timezone = 'server' ) {
 	$timezone = strtolower( $timezone );
 	$key      = "lastcommentmodified:$timezone";
 
-	$comment_modified_date = wp_cache_get( $key, 'timeinfo' );
-	if ( false !== $comment_modified_date ) {
+	// Salted with the excluded set, which changes the date without clearing the cache.
+	$salt = md5( serialize( wp_get_default_excluded_comment_types() ) );
+
+	$comment_modified_date = wp_cache_get_salted( $key, 'timeinfo', $salt );
+	if ( is_string( $comment_modified_date ) ) {
 		return $comment_modified_date;
 	}
 
+	$type_not_in = wp_get_excluded_comment_types_where_clause();
+
+	// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- $type_not_in is prepared.
 	switch ( $timezone ) {
 		case 'gmt':
-			$comment_modified_date = $wpdb->get_var( "SELECT comment_date_gmt FROM $wpdb->comments WHERE comment_approved = '1' AND comment_type NOT IN ( 'note', 'reaction' ) ORDER BY comment_date_gmt DESC LIMIT 1" );
+			$comment_modified_date = $wpdb->get_var( "SELECT comment_date_gmt FROM $wpdb->comments WHERE comment_approved = '1'$type_not_in ORDER BY comment_date_gmt DESC LIMIT 1" );
 			break;
 		case 'blog':
-			$comment_modified_date = $wpdb->get_var( "SELECT comment_date FROM $wpdb->comments WHERE comment_approved = '1' AND comment_type NOT IN ( 'note', 'reaction' ) ORDER BY comment_date_gmt DESC LIMIT 1" );
+			$comment_modified_date = $wpdb->get_var( "SELECT comment_date FROM $wpdb->comments WHERE comment_approved = '1'$type_not_in ORDER BY comment_date_gmt DESC LIMIT 1" );
 			break;
 		case 'server':
 			$add_seconds_server = gmdate( 'Z' );
 
-			$comment_modified_date = $wpdb->get_var( $wpdb->prepare( "SELECT DATE_ADD(comment_date_gmt, INTERVAL %s SECOND) FROM $wpdb->comments WHERE comment_approved = '1' AND comment_type NOT IN ( 'note', 'reaction' ) ORDER BY comment_date_gmt DESC LIMIT 1", $add_seconds_server ) );
+			$comment_modified_date = $wpdb->get_var( $wpdb->prepare( "SELECT DATE_ADD(comment_date_gmt, INTERVAL %s SECOND) FROM $wpdb->comments WHERE comment_approved = '1'", $add_seconds_server ) . "$type_not_in ORDER BY comment_date_gmt DESC LIMIT 1" );
 			break;
 	}
+	// phpcs:enable
 
 	if ( $comment_modified_date ) {
-		wp_cache_set( $key, $comment_modified_date, 'timeinfo' );
+		wp_cache_set_salted( $key, $comment_modified_date, 'timeinfo', $salt );
 
 		return $comment_modified_date;
 	}
@@ -3261,9 +3270,94 @@ function wp_update_comment_count( $post_id, $do_deferred = false ) {
 }
 
 /**
+ * Retrieves the comment types that are excluded from queries and counts by default.
+ *
+ * Starts from 'note' and 'reaction', then applies the
+ * {@see 'default_excluded_comment_types'} filter. The result holds unique, non-empty
+ * strings and never the WP_Comment_Query type aliases ('all', 'comment', 'comments',
+ * 'pings').
+ *
+ * @since 7.3.0
+ *
+ * @return string[] Comment types excluded by default.
+ * @phpstan-return list<non-empty-string>
+ */
+function wp_get_default_excluded_comment_types(): array {
+	/**
+	 * Filters the comment types that are excluded from query results by default.
+	 *
+	 * Excluded types are left out of WP_Comment_Query results unless the query requests
+	 * 'all' types or names the type in 'type' or 'type__in'. The same set is applied to
+	 * the stored post comment count, the pending comment count, the comment feeds and
+	 * get_lastcommentmodified().
+	 *
+	 * Values are literal `comment_type` values. The WP_Comment_Query type aliases
+	 * ('all', 'comment', 'comments', 'pings') and non-scalar values are ignored.
+	 *
+	 * Stored comment counts are only refreshed when a comment changes, so a plugin that
+	 * changes the set for types that already have comments should call
+	 * wp_update_comment_count_now() for the affected posts on activation and deactivation.
+	 *
+	 * This is a default-visibility setting, not access control: excluded types can still
+	 * be queried explicitly, and a single comment of an excluded type is still readable
+	 * wherever its post's comments are, such as `GET /wp/v2/comments/<id>`.
+	 *
+	 * @since 7.3.0
+	 *
+	 * @param string[] $excluded_types Comment types excluded by default. Default 'note' and 'reaction'.
+	 */
+	$excluded_types = apply_filters( 'default_excluded_comment_types', array( 'note', 'reaction' ) );
+
+	// A callback can return anything, and a non-scalar value cannot be cast to a comment type.
+	$excluded_types = array_map( 'strval', array_filter( (array) $excluded_types, 'is_scalar' ) );
+
+	// An alias in the set would exclude types that a query requests explicitly.
+	$excluded_types = array_filter(
+		$excluded_types,
+		static function ( string $excluded_type ): bool {
+			return '' !== $excluded_type && ! in_array( $excluded_type, array( 'all', 'comment', 'comments', 'pings' ), true );
+		}
+	);
+
+	return array_values( array_unique( $excluded_types ) );
+}
+
+/**
+ * Builds the SQL WHERE clause that excludes the default-excluded comment types.
+ *
+ * For comment queries built without WP_Comment_Query.
+ *
+ * @since 7.3.0
+ * @access private
+ *
+ * @global wpdb $wpdb WordPress database abstraction object.
+ *
+ * @param string|null $table_alias Optional. The table for the `comment_type` column to filter on.
+ *                                 Default null, which uses the comments table name.
+ * @return string Prepared ` AND <table>.comment_type NOT IN (...)` condition, or an empty
+ *                string when no comment types are excluded.
+ */
+function wp_get_excluded_comment_types_where_clause( ?string $table_alias = null ): string {
+	global $wpdb;
+
+	$excluded_types = wp_get_default_excluded_comment_types();
+
+	if ( ! $excluded_types ) {
+		return '';
+	}
+
+	$placeholders = implode( ', ', array_fill( 0, count( $excluded_types ), '%s' ) );
+
+	// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- $placeholders holds placeholders only.
+	return (string) $wpdb->prepare( " AND %i.comment_type NOT IN ( $placeholders )", $table_alias ?? $wpdb->comments, ...$excluded_types );
+}
+
+/**
  * Updates the comment count for the post.
  *
  * @since 2.5.0
+ * @since 7.3.0 The excluded comment types are derived from the
+ *              {@see 'default_excluded_comment_types'} filter.
  *
  * @global wpdb $wpdb WordPress database abstraction object.
  *
@@ -3302,7 +3396,14 @@ function wp_update_comment_count_now( $post_id ) {
 	$new = apply_filters( 'pre_wp_update_comment_count_now', null, $old, $post_id );
 
 	if ( is_null( $new ) ) {
-		$new = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM $wpdb->comments WHERE comment_post_ID = %d AND comment_approved = '1' AND comment_type NOT IN ( 'note', 'reaction' )", $post_id ) );
+		$type_not_in = wp_get_excluded_comment_types_where_clause();
+
+		$new = (int) $wpdb->get_var(
+			$wpdb->prepare(
+				"SELECT COUNT(*) FROM $wpdb->comments WHERE comment_post_ID = %d AND comment_approved = '1'",
+				$post_id
+			) . $type_not_in
+		);
 	} else {
 		$new = (int) $new;
 	}
