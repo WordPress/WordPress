@@ -5820,7 +5820,8 @@ class WP_Theme_JSON {
 	private static function compute_spacing_sizes( $spacing_scale ) {
 		/*
 		 * This condition is intentionally missing some checks on ranges for the values in order to
-		 * keep backwards compatibility with the previous implementation.
+		 * keep backwards compatibility with the previous implementation. A zero multiplier is
+		 * rejected because some sizes are computed by dividing by it.
 		 */
 		if (
 			! isset( $spacing_scale['steps'] ) ||
@@ -5833,7 +5834,8 @@ class WP_Theme_JSON {
 			! isset( $spacing_scale['operator'] ) ||
 			( '+' !== $spacing_scale['operator'] && '*' !== $spacing_scale['operator'] ) ||
 			! isset( $spacing_scale['increment'] ) ||
-			! is_numeric( $spacing_scale['increment'] )
+			! is_numeric( $spacing_scale['increment'] ) ||
+			( '*' === $spacing_scale['operator'] && 0.0 === (float) $spacing_scale['increment'] )
 		) {
 			return array();
 		}
