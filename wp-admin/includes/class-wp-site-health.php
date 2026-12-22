@@ -3657,14 +3657,20 @@ class WP_Site_Health {
 	 * are preserved. Core readers calculate counts from the retained, unexpired
 	 * results instead, so expiry and the storage limit also affect those counts.
 	 *
+	 * After a complete run of the Site Health screen, cached results of tests that are no
+	 * longer registered are dropped. The scheduled check does not drop them, because
+	 * plugins may register their tests only in the admin.
+	 *
 	 * @since 7.3.0
 	 *
-	 * @param array<string, mixed[]> $results Map of raw Site Health test result arrays,
-	 *                                        keyed by test name.
-	 * @param mixed[]|null          $counts  Optional latest-run counts to save with the results.
+	 * @param array<string, mixed[]> $results         Map of raw Site Health test result arrays,
+	 *                                                keyed by test name.
+	 * @param mixed[]|null           $counts          Optional latest-run counts to save with the results.
+	 * @param bool                   $is_complete_run Optional. Whether the results come from a complete run
+	 *                                                of the Site Health screen. Default false.
 	 * @return true|WP_Error True on success, WP_Error on failure.
 	 */
-	public static function update_site_status_detail( array $results, ?array $counts = null ) {
+	public static function update_site_status_detail( array $results, ?array $counts = null, bool $is_complete_run = false ) {
 		if ( null !== $counts ) {
 			$validity = rest_validate_value_from_schema( $counts, self::STATUS_COUNTS_SCHEMA );
 			if ( is_wp_error( $validity ) ) {
@@ -3678,6 +3684,10 @@ class WP_Site_Health {
 		$cached = self::normalize_site_status_detail( $stored );
 		if ( null === $counts ) {
 			$counts = is_wp_error( rest_validate_value_from_schema( $stored, self::STATUS_COUNTS_SCHEMA ) ) ? array() : $stored;
+		}
+
+		if ( $is_complete_run ) {
+			$cached['results'] = array_intersect_key( $cached['results'], self::get_registered_test_identifiers() );
 		}
 
 		foreach ( $results as $test => $result ) {
@@ -3736,6 +3746,33 @@ class WP_Site_Health {
 				)
 			)
 		);
+	}
+
+	/**
+	 * Returns the identifiers that the results of the registered tests can be stored under.
+	 *
+	 * A result is stored under the `test` value it reports. That is usually the key the
+	 * test is registered with, or for a direct test its `test` name, such as
+	 * `is_in_debug_mode` for `debug_enabled`.
+	 *
+	 * @since 7.3.0
+	 *
+	 * @return array<string, true> Map keyed by test identifier.
+	 */
+	private static function get_registered_test_identifiers(): array {
+		$identifiers = array();
+
+		foreach ( self::get_tests() as $tests ) {
+			foreach ( $tests as $name => $test ) {
+				$identifiers[ sanitize_text_field( (string) $name ) ] = true;
+
+				if ( isset( $test['test'] ) && is_string( $test['test'] ) ) {
+					$identifiers[ sanitize_text_field( $test['test'] ) ] = true;
+				}
+			}
+		}
+
+		return $identifiers;
 	}
 
 	/**

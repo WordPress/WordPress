@@ -5503,7 +5503,8 @@ function wp_ajax_health_check_site_status_result() {
 	}
 
 	if ( null !== $results ) {
-		$saved = WP_Site_Health::update_site_status_detail( $results, $counts );
+		// The Site Health screen sends counts and results together once all of its tests have run.
+		$saved = WP_Site_Health::update_site_status_detail( $results, $counts, null !== $counts );
 	} elseif ( null !== $counts ) {
 		$saved = WP_Site_Health::set_site_status_counts( $counts );
 	} else {
