@@ -36,7 +36,7 @@ window.WPSetAsThumbnail = function( id, nonce ) {
 		function( str ) {
 			var win = window.dialogArguments || opener || parent || top;
 			$link.text( wp.i18n.__( 'Use as featured image' ) );
-			if ( str == '0' ) {
+			if ( '0' === str ) {
 				alert( wp.i18n.__( 'Could not set that as the thumbnail image. Try a different attachment.' ) );
 			} else {
 				jQuery( 'a.wp-post-thumbnail' ).show();
