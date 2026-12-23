@@ -1190,6 +1190,7 @@ final class WP_Interactivity_API {
 	 * it's available for the nested interactivity elements.
 	 *
 	 * @since 6.5.0
+	 * @since 7.3.0 A nested context replaces the inherited properties it redeclares instead of merging with them.
 	 *
 	 * @param WP_Interactivity_API_Directives_Processor $p               The directives processor instance.
 	 * @param string                                    $mode            Whether the processing is entering or exiting the tag.
@@ -1203,6 +1204,13 @@ final class WP_Interactivity_API {
 
 		$entries = $this->get_directive_entries( $p, 'context' );
 		$context = end( $this->context_stack ) !== false ? end( $this->context_stack ) : array();
+
+		/*
+		 * Like the client, the entries of the element are merged first, and the result then replaces the first-level
+		 * properties of the inherited context. The entries are sorted so that the ones with unique IDs come last and
+		 * override the default one.
+		 */
+		$element_context = array();
 		foreach ( $entries as $entry ) {
 			if ( null !== $entry['suffix'] ) {
 				continue;
@@ -1217,12 +1225,46 @@ final class WP_Interactivity_API {
 				continue;
 			}
 
-			$context = array_replace_recursive(
-				$context,
-				array( $entry['namespace'] => is_array( $entry['value'] ) ? $entry['value'] : array() )
+			$element_context[ $entry['namespace'] ] = $this->merge_context_values(
+				$element_context[ $entry['namespace'] ] ?? array(),
+				is_array( $entry['value'] ) ? $entry['value'] : array()
 			);
 		}
+
+		/*
+		 * A nested context only replaces the first-level properties of each namespace. A property redeclared with an
+		 * object or array replaces the inherited one instead of being merged with it.
+		 */
+		foreach ( $element_context as $namespace => $value ) {
+			$context[ $namespace ] = array_replace( $context[ $namespace ] ?? array(), $value );
+		}
 		$this->context_stack[] = $context;
+	}
+
+	/**
+	 * Merges two values of `data-wp-context` entries on the same element, as the client does.
+	 *
+	 * Objects are merged recursively, while arrays and any other values in the source replace the ones in the
+	 * target.
+	 *
+	 * @since 7.3.0
+	 *
+	 * @param array $target The value merged so far.
+	 * @param array $source The value of the next entry, which takes precedence.
+	 * @return array The merged value.
+	 */
+	private function merge_context_values( array $target, array $source ): array {
+		foreach ( $source as $key => $value ) {
+			if (
+				is_array( $value ) && ! array_is_list( $value ) &&
+				isset( $target[ $key ] ) && is_array( $target[ $key ] ) && ! array_is_list( $target[ $key ] )
+			) {
+				$target[ $key ] = $this->merge_context_values( $target[ $key ], $value );
+			} else {
+				$target[ $key ] = $value;
+			}
+		}
+		return $target;
 	}
 
 	/**
@@ -1941,6 +1983,7 @@ HTML;
 	 *
 	 * @since 6.5.0
 	 * @since 6.9.0 Include the list path in the rendered `data-wp-each-child` directives.
+	 * @since 7.3.0 The context of each item replaces an inherited property with the same name instead of merging with it.
 	 *
 	 * @param WP_Interactivity_API_Directives_Processor $p               The directives processor instance.
 	 * @param string                                    $mode            Whether the processing is entering or exiting the tag.
@@ -1994,11 +2037,17 @@ HTML;
 			// Processes the inner content for each item of the array.
 			$processed_content = '';
 			foreach ( $result as $item ) {
-				// Creates a new context that includes the current item of the array.
-				$this->context_stack[] = array_replace_recursive(
-					end( $this->context_stack ) !== false ? end( $this->context_stack ) : array(),
-					array( $entry['namespace'] => array( $item_name => $item ) )
+				/*
+				 * Creates a new context that includes the current item of the array. Like the client, the item replaces
+				 * an inherited property with the same name instead of being merged with it.
+				 */
+				$item_context                        = end( $this->context_stack ) !== false ? end( $this->context_stack ) : array();
+				$item_context[ $entry['namespace'] ] = array_replace(
+					$item_context[ $entry['namespace'] ] ?? array(),
+					array( $item_name => $item )
 				);
+
+				$this->context_stack[] = $item_context;
 
 				// Processes the inner content with the new context.
 				$processed_item = $this->_process_directives( $inner_content );
