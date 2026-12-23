@@ -416,20 +416,6 @@ class Theme_Upgrader extends WP_Upgrader {
 
 		$this->skin->bulk_header();
 
-		/*
-		 * Only start maintenance mode if:
-		 * - running Multisite and there are one or more themes specified, OR
-		 * - a theme with an update available is currently in use.
-		 * @todo For multisite, maintenance mode should only kick in for individual sites if at all possible.
-		 */
-		$maintenance = ( is_multisite() && ! empty( $themes ) );
-		foreach ( $themes as $theme ) {
-			$maintenance = $maintenance || get_stylesheet() === $theme || get_template() === $theme;
-		}
-		if ( $maintenance ) {
-			$this->maintenance_mode( true );
-		}
-
 		$results = array();
 
 		$this->update_count = count( $themes );
@@ -483,6 +469,20 @@ class Theme_Upgrader extends WP_Upgrader {
 				$set_skin_theme( $themes[ $key ] );
 			}
 		);
+
+		/*
+		 * Only start maintenance mode after prefetching packages, and only if:
+		 * - running Multisite and there are one or more themes specified, OR
+		 * - a theme with an update available is currently in use.
+		 * @todo For multisite, maintenance mode should only kick in for individual sites if at all possible.
+		 */
+		$maintenance = ( is_multisite() && ! empty( $themes ) );
+		foreach ( $themes as $theme ) {
+			$maintenance = $maintenance || get_stylesheet() === $theme || get_template() === $theme;
+		}
+		if ( $maintenance ) {
+			$this->maintenance_mode( true );
+		}
 
 		$this->update_current = 0;
 		foreach ( $themes as $key => $theme ) {

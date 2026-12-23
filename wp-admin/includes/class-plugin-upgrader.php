@@ -315,20 +315,6 @@ class Plugin_Upgrader extends WP_Upgrader {
 
 		$this->skin->bulk_header();
 
-		/*
-		 * Only start maintenance mode if:
-		 * - running Multisite and there are one or more plugins specified, OR
-		 * - a plugin with an update available is currently active.
-		 * @todo For multisite, maintenance mode should only kick in for individual sites if at all possible.
-		 */
-		$maintenance = ( is_multisite() && ! empty( $plugins ) );
-		foreach ( $plugins as $plugin ) {
-			$maintenance = $maintenance || ( is_plugin_active( $plugin ) && isset( $current->response[ $plugin ] ) );
-		}
-		if ( $maintenance ) {
-			$this->maintenance_mode( true );
-		}
-
 		$results = array();
 
 		$this->update_count = count( $plugins );
@@ -384,6 +370,20 @@ class Plugin_Upgrader extends WP_Upgrader {
 				$set_skin_plugin( $plugins[ $key ], true );
 			}
 		);
+
+		/*
+		 * Only start maintenance mode after prefetching packages, and only if:
+		 * - running Multisite and there are one or more plugins specified, OR
+		 * - a plugin with an update available is currently active.
+		 * @todo For multisite, maintenance mode should only kick in for individual sites if at all possible.
+		 */
+		$maintenance = ( is_multisite() && ! empty( $plugins ) );
+		foreach ( $plugins as $plugin ) {
+			$maintenance = $maintenance || ( is_plugin_active( $plugin ) && isset( $current->response[ $plugin ] ) );
+		}
+		if ( $maintenance ) {
+			$this->maintenance_mode( true );
+		}
 
 		$this->update_current = 0;
 		foreach ( $plugins as $key => $plugin ) {
