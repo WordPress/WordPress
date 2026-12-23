@@ -116,7 +116,7 @@ html:lang(he-il) .rtl #wpadminbar * {
 	font-weight: 400;
 	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
 	line-height: 2.46153846;
-	height: 32px;
+	height: var(--wp-admin--admin-bar--height);
 	position: fixed;
 	top: 0;
 	left: 0;
@@ -156,7 +156,7 @@ html:lang(he-il) .rtl #wpadminbar * {
 #wpadminbar .quicklinks a,
 #wpadminbar .quicklinks .ab-empty-item,
 #wpadminbar .shortlink-input {
-	height: 32px;
+	height: var(--wp-admin--admin-bar--height);
 	display: block;
 	padding: 0 10px;
 	margin: 0;
@@ -324,7 +324,7 @@ html:lang(he-il) .rtl #wpadminbar * {
 
 #wpadminbar .ab-label {
 	display: inline-block;
-	height: 32px;
+	height: var(--wp-admin--admin-bar--height);
 }
 
 #wpadminbar .ab-submenu .ab-item {
@@ -659,7 +659,7 @@ html:lang(he-il) .rtl #wpadminbar * {
 
 #wpadminbar #adminbarsearch {
 	position: relative;
-	height: 32px;
+	height: var(--wp-admin--admin-bar--height);
 	padding: 0 2px;
 	z-index: 1;
 }
@@ -792,7 +792,7 @@ html:lang(he-il) .rtl #wpadminbar * {
 
 	/* Toolbar Touchification*/
 	html #wpadminbar {
-		height: 46px;
+		height: var(--wp-admin--admin-bar--height);
 		min-width: 240px; /* match the min-width of the body in wp-admin/css/common.css */
 	}
 
@@ -806,7 +806,7 @@ html:lang(he-il) .rtl #wpadminbar * {
 	#wpadminbar .quicklinks > ul > li > a,
 	#wpadminbar .quicklinks .ab-empty-item {
 		padding: 0;
-		height: 46px;
+		height: var(--wp-admin--admin-bar--height);
 		line-height: 3.28571428;
 		width: auto;
 	}
@@ -816,7 +816,7 @@ html:lang(he-il) .rtl #wpadminbar * {
 		margin: 0;
 		padding: 0;
 		width: 52px;
-		height: 46px;
+		height: var(--wp-admin--admin-bar--height);
 		text-align: center;
 	}
 
@@ -901,7 +901,7 @@ html:lang(he-il) .rtl #wpadminbar * {
 	#wpadminbar #wp-admin-bar-wp-logo > .ab-item .ab-icon {
 		padding: 0;
 		width: 52px;
-		height: 46px;
+		height: var(--wp-admin--admin-bar--height);
 		text-align: center;
 		vertical-align: top;
 	}

@@ -626,7 +626,7 @@ border color while dragging a file over the uploader drop area */
 
 .media-frame.mode-select .attachments-browser.fixed .media-toolbar {
 	position: fixed;
-	top: 32px;
+	top: var(--wp-admin--admin-bar--height);
 	right: auto;
 	left: 20px;
 	margin-top: 0;
@@ -1415,7 +1415,7 @@ video {
 
 @media only screen and (max-width: 782px) {
 	.media-frame.mode-select .attachments-browser.fixed .media-toolbar {
-		top: 46px;
+		top: var(--wp-admin--admin-bar--height);
 		left: 10px;
 	}
 

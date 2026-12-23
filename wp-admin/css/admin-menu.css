@@ -812,7 +812,7 @@ li#wp-admin-bar-menu-toggle {
 		overflow: hidden;
 		text-decoration: none;
 		background: none;
-		height: 46px;
+		height: var(--wp-admin--admin-bar--height);
 		box-sizing: border-box;
 	}
 
@@ -829,7 +829,7 @@ li#wp-admin-bar-menu-toggle {
 		align-items: center;
 		float: left;
 		margin: 0;
-		height: 46px;
+		height: var(--wp-admin--admin-bar--height);
 		width: 52px;
 		padding: 0;
 		border: none;
@@ -854,6 +854,6 @@ li#wp-admin-bar-menu-toggle {
 	}
 
 	.auto-fold #adminmenu {
-		top: 46px;
+		top: var(--wp-admin--admin-bar--height);
 	}
 }

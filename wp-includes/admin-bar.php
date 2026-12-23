@@ -1442,10 +1442,8 @@ function wp_enqueue_admin_bar_bump_styles() {
 	}
 	remove_action( 'wp_head', $header_callback );
 
-	$css = '
-		@media screen { html { margin-top: 32px !important; } }
-		@media screen and ( max-width: 782px ) { html { margin-top: 46px !important; } }
-	';
+	// The custom property is defined in admin-bar.css, including its value for small screens.
+	$css = '@media screen { html { margin-top: var(--wp-admin--admin-bar--height) !important; } }';
 	wp_add_inline_style( 'admin-bar', $css );
 }
 
