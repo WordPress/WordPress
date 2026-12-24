@@ -1219,6 +1219,7 @@ function is_protected_endpoint() {
  * Determines whether we are currently handling an Ajax action that should be protected against WSODs.
  *
  * @since 5.2.0
+ * @since 7.3.0 Added `update-plugins` and `update-themes` to the default protected actions.
  *
  * @return bool True if the current Ajax action should be protected.
  */
@@ -1239,7 +1240,9 @@ function is_protected_ajax_action() {
 		'search-plugins',         // Searching in the list of plugins.
 		'search-install-plugins', // Searching for a plugin in the plugin install screen.
 		'update-plugin',          // Update an existing plugin.
+		'update-plugins',         // Update multiple existing plugins.
 		'update-theme',           // Update an existing theme.
+		'update-themes',          // Update multiple existing themes.
 		'activate-plugin',        // Activating an existing plugin.
 	);
 
