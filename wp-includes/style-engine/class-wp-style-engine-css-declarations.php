@@ -189,6 +189,12 @@ class WP_Style_Engine_CSS_Declarations {
 	 */
 	protected static function filter_declaration( $property, $value, $spacer = '', $options = array() ) {
 		$filtered_value = wp_strip_all_tags( $value, true );
+
+		// Curly braces are not allowed in a value, even inside a quoted string or URL.
+		if ( str_contains( $filtered_value, '{' ) || str_contains( $filtered_value, '}' ) ) {
+			return '';
+		}
+
 		if ( '' !== $filtered_value ) {
 			$options = wp_parse_args(
 				$options,
