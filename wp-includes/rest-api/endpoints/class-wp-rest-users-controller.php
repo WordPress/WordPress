@@ -398,9 +398,11 @@ class WP_REST_Users_Controller extends WP_REST_Controller {
 		$response = $is_head_request ? new WP_REST_Response( array() ) : rest_ensure_response( $users );
 
 		// Store pagination values for headers then unset for count query.
-		$per_page = (int) $prepared_args['number'];
+		$per_page = (int) ( $prepared_args['number'] ?? 0 );
 
-		if ( is_float( $prepared_args['offset'] ) ) {
+		if ( $per_page < 1 ) {
+			$page = 1;
+		} elseif ( is_float( $prepared_args['offset'] ) ) {
 			// The offset of a very large page does not fit in an integer, so the page cannot be worked out from it.
 			$page = (int) $request['page'];
 		} else {
@@ -423,7 +425,7 @@ class WP_REST_Users_Controller extends WP_REST_Controller {
 
 		$response->header( 'X-WP-Total', (int) $total_users );
 
-		$max_pages = (int) ceil( $total_users / $per_page );
+		$max_pages = $per_page > 0 ? (int) ceil( $total_users / $per_page ) : (int) ( $total_users > 0 );
 
 		$response->header( 'X-WP-TotalPages', $max_pages );
 
