@@ -355,6 +355,12 @@ class getid3_asf extends getid3_handler
 						$thisfile_asf_codeclistobject['codec_entries'] = array();
 					}
 					$offset += 4;
+					// prevent memory exhaustion from crafted files: each "Codec List Object" entry is at least 8 bytes (2 type, 2 name length, 2 description length, 2 information length)
+					$max_entries = (int) floor(max(0, strlen($ASFHeaderData) - $offset) / 8);
+					if ($thisfile_asf_codeclistobject['codec_entries_count'] > $max_entries) {
+						$this->warning('ASF Codec List Object claims '.$thisfile_asf_codeclistobject['codec_entries_count'].' entries but only has data for '.$max_entries.', truncating');
+						$thisfile_asf_codeclistobject['codec_entries_count'] = $max_entries;
+					}
 					for ($CodecEntryCounter = 0; $CodecEntryCounter < $thisfile_asf_codeclistobject['codec_entries_count']; $CodecEntryCounter++) {
 						// shortcut
 						$thisfile_asf_codeclistobject['codec_entries'][$CodecEntryCounter] = array();
@@ -385,7 +391,7 @@ class getid3_asf extends getid3_handler
 								$this->warning('[asf][codec_list_object][codec_entries]['.$CodecEntryCounter.'][description] expected to contain comma-separated list of parameters: "'.$thisfile_asf_codeclistobject_codecentries_current['description'].'"');
 							} else {
 
-								list($AudioCodecBitrate, $AudioCodecFrequency, $AudioCodecChannels) = explode(',', $this->TrimConvert($thisfile_asf_codeclistobject_codecentries_current['description']));
+								[$AudioCodecBitrate, $AudioCodecFrequency, $AudioCodecChannels] = explode(',', $this->TrimConvert($thisfile_asf_codeclistobject_codecentries_current['description']));
 								$thisfile_audio['codec'] = $this->TrimConvert($thisfile_asf_codeclistobject_codecentries_current['name']);
 
 								if (!isset($thisfile_audio['bitrate']) && strstr($AudioCodecBitrate, 'kbps')) {
@@ -571,6 +577,13 @@ class getid3_asf extends getid3_handler
 					$offset += 2;
 					$thisfile_asf_markerobject['name'] = substr($ASFHeaderData, $offset, $thisfile_asf_markerobject['name_length']);
 					$offset += $thisfile_asf_markerobject['name_length'];
+					// prevent memory exhaustion from crafted files: each "Marker Object" marker is at least 30 bytes (8 offset, 8 presentation time, 2 entry length, 4 send time, 4 flags, 4 description length)
+					$max_markers = (int) floor(max(0, strlen($ASFHeaderData) - $offset) / 30);
+					if ($totalMakersCount > $max_markers) {
+						$this->warning('ASF Marker Object claims '.$totalMakersCount.' markers but only has data for '.$max_markers.', truncating');
+						$totalMakersCount = $max_markers;
+						$thisfile_asf_markerobject['markers_count'] = $max_markers;
+					}
 					for ($MarkersCounter = 0; $MarkersCounter < $totalMakersCount; $MarkersCounter++) {
 						$thisfile_asf_markerobject['markers'][$MarkersCounter] = array();
 						$thisfile_asf_markerobject['markers'][$MarkersCounter]['offset']  = getid3_lib::LittleEndian2Int(substr($ASFHeaderData, $offset, 8));
@@ -1278,6 +1291,13 @@ class getid3_asf extends getid3_handler
 					$totalIndexEntriesCount = $thisfile_asf_simpleindexobject['index_entries_count'];
 					$offset += 4;
 
+					// prevent memory exhaustion from crafted files: each "Simple Index Object" entry is at least 6 bytes (4 packet number, 2 packet count) after the 56-byte object header
+					$max_entries = (int) floor(max(0, min($NextObjectSize - 56, $info['avdataend'] - $this->ftell())) / 6);
+					if ($totalIndexEntriesCount > $max_entries) {
+						$this->warning('ASF Simple Index Object claims '.$totalIndexEntriesCount.' entries but only has data for '.$max_entries.', truncating');
+						$totalIndexEntriesCount = $max_entries;
+						$thisfile_asf_simpleindexobject['index_entries_count'] = $max_entries;
+					}
 					$IndexEntriesData = $SimpleIndexObjectData.$this->fread(6 * $totalIndexEntriesCount);
 					for ($IndexEntriesCounter = 0; $IndexEntriesCounter < $totalIndexEntriesCount; $IndexEntriesCounter++) {
 						$thisfile_asf_simpleindexobject['index_entries'][$IndexEntriesCounter]                  = array();
@@ -1353,7 +1373,15 @@ class getid3_asf extends getid3_handler
 						$offset += 8;
 					}
 
-					$ASFIndexObjectData .= $this->fread(4 * $thisfile_asf_asfindexobject['index_specifiers_count'] * $thisfile_asf_asfindexobject['index_entry_count']);
+					// prevent memory exhaustion from crafted files: each "Index Object" entry is at least 4 bytes (one offset) for each index specifier
+					$IndexSpecifiersCount = (int) $thisfile_asf_asfindexobject['index_specifiers_count'];
+					$max_entries = ($IndexSpecifiersCount > 0) ? (int) floor(max(0, min($NextObjectSize - 38 - 12 * $IndexSpecifiersCount, $info['avdataend'] - $this->ftell())) / (4 * $IndexSpecifiersCount)) : 0;
+					if ($totalIndexEntryCount > $max_entries) {
+						$this->warning('ASF Index Object claims '.$totalIndexEntryCount.' entries but only has data for '.$max_entries.', truncating');
+						$totalIndexEntryCount = $max_entries;
+						$thisfile_asf_asfindexobject['index_entry_count'] = $max_entries;
+					}
+					$ASFIndexObjectData .= $this->fread(4 * $IndexSpecifiersCount * $totalIndexEntryCount);
 					for ($IndexEntryCounter = 0; $IndexEntryCounter < $totalIndexEntryCount; $IndexEntryCounter++) {
 						for ($IndexSpecifiersCounter = 0; $IndexSpecifiersCounter < (int) $thisfile_asf_asfindexobject['index_specifiers_count']; $IndexSpecifiersCounter++) {
 							$thisfile_asf_asfindexobject['offsets'][$IndexSpecifiersCounter][$IndexEntryCounter] = getid3_lib::LittleEndian2Int(substr($ASFIndexObjectData, $offset, 4));

@@ -466,7 +466,7 @@ class getid3_id3v2 extends getid3_handler
 		if (isset($thisfile_id3v2['comments']['track_number'])) {
 			foreach ($thisfile_id3v2['comments']['track_number'] as $key => $value) {
 				if (strstr($value, '/')) {
-					list($thisfile_id3v2['comments']['track_number'][$key], $thisfile_id3v2['comments']['totaltracks'][$key]) = explode('/', $thisfile_id3v2['comments']['track_number'][$key]);
+					[$thisfile_id3v2['comments']['track_number'][$key], $thisfile_id3v2['comments']['totaltracks'][$key]] = explode('/', $thisfile_id3v2['comments']['track_number'][$key]);
 				}
 			}
 		}
@@ -629,7 +629,7 @@ class getid3_id3v2 extends getid3_handler
 				} else {
 					// https://github.com/JamesHeinrich/getID3/security/advisories/GHSA-c2xw-vp6w-gpph
 					// Set a limit of 1/4 of PHP memory limit (if known), or default hard cap of 32MB if unknown.
-					$decompression_limit = ($this->getid3->memory_limit > 0) ? (int) round($this->getid3->memory_limit / 4) : 32*1024*1024;
+					$decompression_limit = getid3_lib::DecompressionLimit($this->getid3->memory_limit);
 					if ($decompresseddata = @gzuncompress(substr($parsedFrame['data'], 4), $decompression_limit)) {
 						$parsedFrame['data'] = $decompresseddata;
 						unset($decompresseddata);
@@ -836,7 +836,7 @@ class getid3_id3v2 extends getid3_handler
 				$Txxx_elements[] = substr($parsedFrame['data'], $Txxx_elements_start_offset, $i - $Txxx_elements_start_offset);
 				foreach ($Txxx_elements as $Txxx_element) {
 					$string = getid3_lib::iconv_fallback($parsedFrame['encoding'], $info['id3v2']['encoding'], $Txxx_element);
-					if (!empty($string)) {
+					if (strlen($string) > 0) { // comments may include falsey values like "0"
 						$info['id3v2']['comments'][$parsedFrame['framenameshort']][] = $string;
 					}
 				}
@@ -2007,7 +2007,7 @@ class getid3_id3v2 extends getid3_handler
 			// <Optional embedded sub-frames>
 
 			$frame_offset = 0;
-			list($parsedFrame['element_id']) = explode("\x00", $parsedFrame['data'], 2);
+			[$parsedFrame['element_id']] = explode("\x00", $parsedFrame['data'], 2);
 			$frame_offset += strlen($parsedFrame['element_id']."\x00");
 			$parsedFrame['time_begin'] = getid3_lib::BigEndian2Int(substr($parsedFrame['data'], $frame_offset, 4));
 			$frame_offset += 4;
@@ -2075,26 +2075,29 @@ class getid3_id3v2 extends getid3_handler
 							$parsedFrame['subframes'][] = $subframe;
 							break;
 						case 'WXXX':
-							list($subframe['chapter_url_description'], $subframe['chapter_url']) = array_pad(explode("\x00", $encoding_converted_text, 2), 2, '');
+							[$subframe['chapter_url_description'], $subframe['chapter_url']] = array_pad(explode("\x00", $encoding_converted_text, 2), 2, '');
 							$parsedFrame['chapter_url'][$subframe['chapter_url_description']] = $subframe['chapter_url'];
 							$parsedFrame['subframes'][] = $subframe;
 							break;
 						case 'APIC':
-							if (preg_match('#^([^\\x00]+)*\\x00(.)([^\\x00]+)*\\x00(.+)$#s', $subframe['text'], $matches)) {
-								list($dummy, $subframe_apic_mime, $subframe_apic_picturetype, $subframe_apic_description, $subframe_apic_picturedata) = $matches;
-								$subframe['image_mime']   = trim(getid3_lib::iconv_fallback($subframe['encoding'], $info['encoding'], $subframe_apic_mime));
-								$subframe['picture_type'] = $this->APICPictureTypeLookup($subframe_apic_picturetype);
-								$subframe['description']  = trim(getid3_lib::iconv_fallback($subframe['encoding'], $info['encoding'], $subframe_apic_description));
-								if (strlen($this->TextEncodingTerminatorLookup($subframe['encoding'])) == 2) {
-									// the null terminator between "description" and "picture data" could be either 1 byte (ISO-8859-1, UTF-8) or two bytes (UTF-16)
-									// the above regex assumes one byte, if it's actually two then strip the second one here
-									$subframe_apic_picturedata = substr($subframe_apic_picturedata, 1);
+							$p1 = strpos($subframe['text'], "\x00");
+							if (($p1 !== false) && (($p1 + 1) < strlen($subframe['text']))) {
+								$subframe_apic_mime        = substr($subframe['text'], 0,      $p1);
+								$subframe_apic_picturetype = substr($subframe['text'], $p1 + 1,  1);
+								$p2                        = strpos($subframe['text'], "\x00", $p1 + 2);
+								if ($p2 !== false) {
+									$subframe_apic_description = substr($subframe['text'], $p1 + 2, $p2 - $p1 - 2);
+									$subframe['data']          = substr($subframe['text'], $p2 + strlen($this->TextEncodingTerminatorLookup($subframe['encoding']))); // the null terminator between "description" and "picture data" could be either 1 byte (ISO-8859-1, UTF-8) or two bytes (UTF-16)
+									$subframe['image_mime']   = trim(getid3_lib::iconv_fallback($subframe['encoding'], $info['encoding'], $subframe_apic_mime));
+									$subframe['picture_type'] = $this->APICPictureTypeLookup($subframe_apic_picturetype);
+									$subframe['description']  = trim(getid3_lib::iconv_fallback($subframe['encoding'], $info['encoding'], $subframe_apic_description));
+									unset($subframe_apic_mime, $subframe_apic_picturetype, $subframe_apic_description);
+									unset($subframe['text'], $parsedFrame['text']);
+									$parsedFrame['subframes'][] = $subframe;
+									$parsedFrame['picture_present'] = true;
+								} else {
+									$this->warning('ID3v2.CHAP subframe #'.(count($parsedFrame['subframes']) + 1).' "'.$subframe['name'].'" not in expected format');
 								}
-								$subframe['data'] = $subframe_apic_picturedata;
-								unset($dummy, $subframe_apic_mime, $subframe_apic_picturetype, $subframe_apic_description, $subframe_apic_picturedata);
-								unset($subframe['text'], $parsedFrame['text']);
-								$parsedFrame['subframes'][] = $subframe;
-								$parsedFrame['picture_present'] = true;
 							} else {
 								$this->warning('ID3v2.CHAP subframe #'.(count($parsedFrame['subframes']) + 1).' "'.$subframe['name'].'" not in expected format');
 							}
@@ -2131,7 +2134,7 @@ class getid3_id3v2 extends getid3_handler
 			// <Optional embedded sub-frames>
 
 			$frame_offset = 0;
-			list($parsedFrame['element_id']) = explode("\x00", $parsedFrame['data'], 2);
+			[$parsedFrame['element_id']] = explode("\x00", $parsedFrame['data'], 2);
 			$frame_offset += strlen($parsedFrame['element_id']."\x00");
 			$ctoc_flags_raw = ord(substr($parsedFrame['data'], $frame_offset, 1));
 			$frame_offset += 1;

@@ -135,12 +135,25 @@ class getid3_lib
 	}
 
 	/**
+	 * Maximum output length for gzuncompress()/gzinflate() to avoid decompression bombs.
+	 * Uses 1/4 of PHP memory_limit when known, otherwise a 32 MiB hard cap
+	 * (same policy as the ID3v2 GHSA-c2xw-vp6w-gpph fix).
+	 *
+	 * @param int|float $memory_limit PHP memory_limit in bytes, or <= 0 if unlimited/unknown
+	 *
+	 * @return int
+	 */
+	public static function DecompressionLimit($memory_limit) {
+		return ($memory_limit > 0) ? (int) round($memory_limit / 4) : 32*1024*1024;
+	}
+
+	/**
 	 * @param string $fraction
 	 *
 	 * @return float
 	 */
 	public static function DecimalizeFraction($fraction) {
-		list($numerator, $denominator) = explode('/', $fraction);
+		[$numerator, $denominator] = explode('/', $fraction);
 		return (int) $numerator / ($denominator ? $denominator : 1);
 	}
 
@@ -1259,7 +1272,7 @@ class getid3_lib
 					return '';
 				}
 			}
-			if ($converted_string = @mb_convert_encoding($string, $out_charset, $in_charset)) {
+			if (($converted_string = @mb_convert_encoding($string, $out_charset, $in_charset)) !== false) {
 				switch ($out_charset) {
 					case 'ISO-8859-1':
 						$converted_string = rtrim($converted_string, "\x00");
@@ -1271,7 +1284,7 @@ class getid3_lib
 
 		// iconv() available
 		} elseif (function_exists('iconv')) {
-			if ($converted_string = @iconv($in_charset, $out_charset.'//TRANSLIT', $string)) {
+			if (($converted_string = @iconv($in_charset, $out_charset.'//TRANSLIT', $string)) !== false) {
 				switch ($out_charset) {
 					case 'ISO-8859-1':
 						$converted_string = rtrim($converted_string, "\x00");
@@ -1404,7 +1417,7 @@ class getid3_lib
 				for ($i = 0; $i < strlen($string); $i += 2) {
 					$charval = self::LittleEndian2Int(substr($string, $i, 2));
 					if (($charval >= 32) && ($charval <= 127)) {
-						$HTMLstring .= chr($charval);
+						$HTMLstring .= htmlentities(chr($charval));
 					} else {
 						$HTMLstring .= '&#'.$charval.';';
 					}
@@ -1415,7 +1428,7 @@ class getid3_lib
 				for ($i = 0; $i < strlen($string); $i += 2) {
 					$charval = self::BigEndian2Int(substr($string, $i, 2));
 					if (($charval >= 32) && ($charval <= 127)) {
-						$HTMLstring .= chr($charval);
+						$HTMLstring .= htmlentities(chr($charval));
 					} else {
 						$HTMLstring .= '&#'.$charval.';';
 					}
@@ -1593,7 +1606,7 @@ class getid3_lib
 			foreach ($ThisFileInfo['tags'] as $tagtype => $tagarray) {
 				foreach ($tagarray as $tagname => $tagdata) {
 					foreach ($tagdata as $key => $value) {
-						if (!empty($value)) {
+						if (strlen($value) > 0) { // comments may include falsey values like "0"
 							if (empty($ThisFileInfo['comments'][$tagname])) {
 
 								// fall through and append value

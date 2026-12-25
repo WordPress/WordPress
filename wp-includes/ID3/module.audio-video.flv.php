@@ -279,6 +279,9 @@ class getid3_flv extends getid3_handler
 						$reader = new AMFReader($AMFstream);
 						$eventName = $reader->readData();
 						$info['flv']['meta'][$eventName] = $reader->readData();
+						foreach ($reader->warnings as $reader_warning) {
+							$this->warning($reader_warning);
+						}
 						unset($reader);
 
 						$copykeys = array('framerate'=>'frame_rate', 'width'=>'resolution_x', 'height'=>'resolution_y', 'audiodatarate'=>'bitrate', 'videodatarate'=>'bitrate');
@@ -564,6 +567,11 @@ class AMFReader
 	public $stream;
 
 	/**
+	 * @var array
+	 */
+	public $warnings = array();
+
+	/**
 	 * @param AMFStream $stream
 	 */
 	public function __construct(AMFStream $stream) {
@@ -715,6 +723,12 @@ class AMFReader
 	public function readArray() {
 		$length = $this->stream->readLong();
 		$data = array();
+		// prevent memory exhaustion from crafted files: each AMF array element is at least 1 byte (its type marker)
+		$max_entries = max(0, strlen($this->stream->bytes) - $this->stream->pos);
+		if ($length > $max_entries) {
+			$this->warnings[] = 'AMF strict array claims '.$length.' entries but only has data for '.$max_entries.', truncating';
+			$length = $max_entries;
+		}
 
 		for ($i = 0; $i < $length; $i++) {
 			$data[] = $this->readData();

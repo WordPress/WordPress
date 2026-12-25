@@ -153,7 +153,7 @@ class getid3_quicktime extends getid3_handler
 			foreach ($info['quicktime']['comments']['location.ISO6709'] as $ISO6709string) {
 				$ISO6709parsed = array('latitude'=>false, 'longitude'=>false, 'altitude'=>false);
 				if (preg_match('#^([\\+\\-])([0-9]{2}|[0-9]{4}|[0-9]{6})(\\.[0-9]+)?([\\+\\-])([0-9]{3}|[0-9]{5}|[0-9]{7})(\\.[0-9]+)?(([\\+\\-])([0-9]{3}|[0-9]{5}|[0-9]{7})(\\.[0-9]+)?)?/$#', $ISO6709string, $matches)) {
-					list($dummy, $lat_sign, $lat_deg, $lat_deg_dec, $lon_sign, $lon_deg, $lon_deg_dec, $dummy, $alt_sign, $alt_deg, $alt_deg_dec) = array_pad($matches, 11, '');
+					[$dummy, $lat_sign, $lat_deg, $lat_deg_dec, $lon_sign, $lon_deg, $lon_deg_dec, $dummy, $alt_sign, $alt_deg, $alt_deg_dec] = array_pad($matches, 11, '');
 
 					if (strlen($lat_deg) == 2) {        // [+-]DD.D
 						$ISO6709parsed['latitude'] = (($lat_sign == '-') ? -1 : 1) * (float) (ltrim($lat_deg, '0').$lat_deg_dec);
@@ -584,6 +584,7 @@ $this->error('HEIF files not currently supported');
 
 													case 'covr':
 														$atom_structure['data'] = substr($boxdata, 8);
+														$atom_structure['image_mime'] = 'image/unknown'; // provide default MIME type to ensure array keys exist
 														// not a foolproof check, but better than nothing
 														if (preg_match('#^\\xFF\\xD8\\xFF#', $atom_structure['data'])) {
 															$atom_structure['image_mime'] = 'image/jpeg';
@@ -686,11 +687,17 @@ $this->error('HEIF files not currently supported');
 					// http://developer.apple.com/quicktime/icefloe/dispatch012.html
 					$atom_structure['unCompressedSize'] = getid3_lib::BigEndian2Int(substr($atom_data, 0, 4));
 
+					$decompression_limit = getid3_lib::DecompressionLimit($this->getid3->memory_limit);
+					if ($atom_structure['unCompressedSize'] > $decompression_limit) {
+						$this->warning('Compressed MOV atom at offset '.$atom_structure['offset'].' claims uncompressed size of '.$atom_structure['unCompressedSize'].' bytes, which exceeds the decompression limit of '.$decompression_limit.' bytes');
+						break;
+					}
+
 					$CompressedFileData = substr($atom_data, 4);
-					if ($UncompressedHeader = @gzuncompress($CompressedFileData)) {
-						$atom_structure['subatoms'] = $this->QuicktimeParseContainerAtom($UncompressedHeader, 0, $atomHierarchy, $ParseAllPossibleAtoms);
-					} else {
+					if (($UncompressedHeader = @gzuncompress($CompressedFileData, $decompression_limit)) === false) {
 						$this->warning('Error decompressing compressed MOV atom at offset '.$atom_structure['offset']);
+					} else {
+						$atom_structure['subatoms'] = $this->QuicktimeParseContainerAtom($UncompressedHeader, 0, $atomHierarchy, $ParseAllPossibleAtoms);
 					}
 					break;
 
@@ -935,7 +942,16 @@ $this->warning('incomplete/incorrect handling of "stsd" with Parrot metadata in 
 										break;
 
 									case 'mp4a':
+									case 'alac':
 										$atom_structure['sample_description_table'][$i]['subatoms'] = $this->QuicktimeParseContainerAtom(substr($atom_structure['sample_description_table'][$i]['data'], 20), $baseoffset + $stsdEntriesDataOffset - 20 - 16, $atomHierarchy, $ParseAllPossibleAtoms);
+										if (($atom_structure['sample_description_table'][$i]['data_format'] == 'alac') && empty($atom_structure['sample_description_table'][$i]['audio_sample_rate'])) {
+											// rates above 65535 Hz do not fit the 16.16 field; the ALACSpecificConfig cookie ends with the 32-bit sample rate
+											foreach ((array) $atom_structure['sample_description_table'][$i]['subatoms'] as $subatom) {
+												if (isset($subatom['name'], $subatom['data']) && ($subatom['name'] == 'alac') && (strlen($subatom['data']) >= 28)) {
+													$atom_structure['sample_description_table'][$i]['audio_sample_rate'] = getid3_lib::BigEndian2Int(substr($subatom['data'], -4));
+												}
+											}
+										}
 
 										$info['quicktime']['audio']['codec']       = $this->QuicktimeAudioCodecLookup($atom_structure['sample_description_table'][$i]['data_format']);
 										$info['quicktime']['audio']['sample_rate'] = $atom_structure['sample_description_table'][$i]['audio_sample_rate'];
@@ -1017,6 +1033,10 @@ $this->warning('incomplete/incorrect handling of "stsd" with Parrot metadata in 
 							case 'mp4a':
 								$info['audio']['dataformat']         = 'mp4';
 								$info['quicktime']['audio']['codec'] = 'mp4';
+								break;
+
+							case 'alac':
+								$info['audio']['dataformat'] = 'mp4';
 								break;
 
 							case '3ivx':
@@ -1261,12 +1281,14 @@ $this->warning('incomplete/incorrect handling of "stsd" with Parrot metadata in 
 				case 'mdhd': // MeDia HeaDer atom
 					$atom_structure['version']               = getid3_lib::BigEndian2Int(substr($atom_data,  0, 1));
 					$atom_structure['flags_raw']             = getid3_lib::BigEndian2Int(substr($atom_data,  1, 3)); // hardcoded: 0x0000
-					$atom_structure['creation_time']         = getid3_lib::BigEndian2Int(substr($atom_data,  4, 4));
-					$atom_structure['modify_time']           = getid3_lib::BigEndian2Int(substr($atom_data,  8, 4));
-					$atom_structure['time_scale']            = getid3_lib::BigEndian2Int(substr($atom_data, 12, 4));
-					$atom_structure['duration']              = getid3_lib::BigEndian2Int(substr($atom_data, 16, 4));
-					$atom_structure['language_id']           = getid3_lib::BigEndian2Int(substr($atom_data, 20, 2));
-					$atom_structure['quality']               = getid3_lib::BigEndian2Int(substr($atom_data, 22, 2));
+					$timeLength   = (($atom_structure['version'] == 1) ? 8 : 4); // version 1 uses 64-bit creation_time, modify_time and duration
+					$versionShift = (($atom_structure['version'] == 1) ? 12 : 0);
+					$atom_structure['creation_time']         = getid3_lib::BigEndian2Int(substr($atom_data,  4, $timeLength));
+					$atom_structure['modify_time']           = getid3_lib::BigEndian2Int(substr($atom_data,  4 + $timeLength, $timeLength));
+					$atom_structure['time_scale']            = getid3_lib::BigEndian2Int(substr($atom_data,  4 + ($timeLength * 2), 4));
+					$atom_structure['duration']              = getid3_lib::BigEndian2Int(substr($atom_data,  8 + ($timeLength * 2), $timeLength));
+					$atom_structure['language_id']           = getid3_lib::BigEndian2Int(substr($atom_data, 20 + $versionShift, 2));
+					$atom_structure['quality']               = getid3_lib::BigEndian2Int(substr($atom_data, 22 + $versionShift, 2));
 
 					if ($atom_structure['time_scale'] == 0) {
 						$this->error('Corrupt Quicktime file: mdhd.time_scale == zero');
@@ -1367,29 +1389,31 @@ $this->warning('incomplete/incorrect handling of "stsd" with Parrot metadata in 
 				case 'mvhd': // MoVie HeaDer atom
 					$atom_structure['version']            =   getid3_lib::BigEndian2Int(substr($atom_data,  0, 1));
 					$atom_structure['flags_raw']          =   getid3_lib::BigEndian2Int(substr($atom_data,  1, 3));
-					$atom_structure['creation_time']      =   getid3_lib::BigEndian2Int(substr($atom_data,  4, 4));
-					$atom_structure['modify_time']        =   getid3_lib::BigEndian2Int(substr($atom_data,  8, 4));
-					$atom_structure['time_scale']         =   getid3_lib::BigEndian2Int(substr($atom_data, 12, 4));
-					$atom_structure['duration']           =   getid3_lib::BigEndian2Int(substr($atom_data, 16, 4));
-					$atom_structure['preferred_rate']     = getid3_lib::FixedPoint16_16(substr($atom_data, 20, 4));
-					$atom_structure['preferred_volume']   =   getid3_lib::FixedPoint8_8(substr($atom_data, 24, 2));
-					$atom_structure['reserved']           =                             substr($atom_data, 26, 10);
-					$atom_structure['matrix_a']           = getid3_lib::FixedPoint16_16(substr($atom_data, 36, 4));
-					$atom_structure['matrix_b']           = getid3_lib::FixedPoint16_16(substr($atom_data, 40, 4));
-					$atom_structure['matrix_u']           =  getid3_lib::FixedPoint2_30(substr($atom_data, 44, 4));
-					$atom_structure['matrix_c']           = getid3_lib::FixedPoint16_16(substr($atom_data, 48, 4));
-					$atom_structure['matrix_d']           = getid3_lib::FixedPoint16_16(substr($atom_data, 52, 4));
-					$atom_structure['matrix_v']           =  getid3_lib::FixedPoint2_30(substr($atom_data, 56, 4));
-					$atom_structure['matrix_x']           = getid3_lib::FixedPoint16_16(substr($atom_data, 60, 4));
-					$atom_structure['matrix_y']           = getid3_lib::FixedPoint16_16(substr($atom_data, 64, 4));
-					$atom_structure['matrix_w']           =  getid3_lib::FixedPoint2_30(substr($atom_data, 68, 4));
-					$atom_structure['preview_time']       =   getid3_lib::BigEndian2Int(substr($atom_data, 72, 4));
-					$atom_structure['preview_duration']   =   getid3_lib::BigEndian2Int(substr($atom_data, 76, 4));
-					$atom_structure['poster_time']        =   getid3_lib::BigEndian2Int(substr($atom_data, 80, 4));
-					$atom_structure['selection_time']     =   getid3_lib::BigEndian2Int(substr($atom_data, 84, 4));
-					$atom_structure['selection_duration'] =   getid3_lib::BigEndian2Int(substr($atom_data, 88, 4));
-					$atom_structure['current_time']       =   getid3_lib::BigEndian2Int(substr($atom_data, 92, 4));
-					$atom_structure['next_track_id']      =   getid3_lib::BigEndian2Int(substr($atom_data, 96, 4));
+					$timeLength   = (($atom_structure['version'] == 1) ? 8 : 4); // version 1 uses 64-bit creation_time, modify_time and duration
+					$versionShift = (($atom_structure['version'] == 1) ? 12 : 0);
+					$atom_structure['creation_time']      =   getid3_lib::BigEndian2Int(substr($atom_data,  4, $timeLength));
+					$atom_structure['modify_time']        =   getid3_lib::BigEndian2Int(substr($atom_data,  4 + $timeLength, $timeLength));
+					$atom_structure['time_scale']         =   getid3_lib::BigEndian2Int(substr($atom_data,  4 + ($timeLength * 2), 4));
+					$atom_structure['duration']           =   getid3_lib::BigEndian2Int(substr($atom_data,  8 + ($timeLength * 2), $timeLength));
+					$atom_structure['preferred_rate']     = getid3_lib::FixedPoint16_16(substr($atom_data, 20 + $versionShift, 4));
+					$atom_structure['preferred_volume']   =   getid3_lib::FixedPoint8_8(substr($atom_data, 24 + $versionShift, 2));
+					$atom_structure['reserved']           =                             substr($atom_data, 26 + $versionShift, 10);
+					$atom_structure['matrix_a']           = getid3_lib::FixedPoint16_16(substr($atom_data, 36 + $versionShift, 4));
+					$atom_structure['matrix_b']           = getid3_lib::FixedPoint16_16(substr($atom_data, 40 + $versionShift, 4));
+					$atom_structure['matrix_u']           =  getid3_lib::FixedPoint2_30(substr($atom_data, 44 + $versionShift, 4));
+					$atom_structure['matrix_c']           = getid3_lib::FixedPoint16_16(substr($atom_data, 48 + $versionShift, 4));
+					$atom_structure['matrix_d']           = getid3_lib::FixedPoint16_16(substr($atom_data, 52 + $versionShift, 4));
+					$atom_structure['matrix_v']           =  getid3_lib::FixedPoint2_30(substr($atom_data, 56 + $versionShift, 4));
+					$atom_structure['matrix_x']           = getid3_lib::FixedPoint16_16(substr($atom_data, 60 + $versionShift, 4));
+					$atom_structure['matrix_y']           = getid3_lib::FixedPoint16_16(substr($atom_data, 64 + $versionShift, 4));
+					$atom_structure['matrix_w']           =  getid3_lib::FixedPoint2_30(substr($atom_data, 68 + $versionShift, 4));
+					$atom_structure['preview_time']       =   getid3_lib::BigEndian2Int(substr($atom_data, 72 + $versionShift, 4));
+					$atom_structure['preview_duration']   =   getid3_lib::BigEndian2Int(substr($atom_data, 76 + $versionShift, 4));
+					$atom_structure['poster_time']        =   getid3_lib::BigEndian2Int(substr($atom_data, 80 + $versionShift, 4));
+					$atom_structure['selection_time']     =   getid3_lib::BigEndian2Int(substr($atom_data, 84 + $versionShift, 4));
+					$atom_structure['selection_duration'] =   getid3_lib::BigEndian2Int(substr($atom_data, 88 + $versionShift, 4));
+					$atom_structure['current_time']       =   getid3_lib::BigEndian2Int(substr($atom_data, 92 + $versionShift, 4));
+					$atom_structure['next_track_id']      =   getid3_lib::BigEndian2Int(substr($atom_data, 96 + $versionShift, 4));
 
 					if ($atom_structure['time_scale'] == 0) {
 						$this->error('Corrupt Quicktime file: mvhd.time_scale == zero');
@@ -1408,29 +1432,31 @@ $this->warning('incomplete/incorrect handling of "stsd" with Parrot metadata in 
 				case 'tkhd': // TracK HeaDer atom
 					$atom_structure['version']             =   getid3_lib::BigEndian2Int(substr($atom_data,  0, 1));
 					$atom_structure['flags_raw']           =   getid3_lib::BigEndian2Int(substr($atom_data,  1, 3));
-					$atom_structure['creation_time']       =   getid3_lib::BigEndian2Int(substr($atom_data,  4, 4));
-					$atom_structure['modify_time']         =   getid3_lib::BigEndian2Int(substr($atom_data,  8, 4));
-					$atom_structure['trackid']             =   getid3_lib::BigEndian2Int(substr($atom_data, 12, 4));
-					$atom_structure['reserved1']           =   getid3_lib::BigEndian2Int(substr($atom_data, 16, 4));
-					$atom_structure['duration']            =   getid3_lib::BigEndian2Int(substr($atom_data, 20, 4));
-					$atom_structure['reserved2']           =   getid3_lib::BigEndian2Int(substr($atom_data, 24, 8));
-					$atom_structure['layer']               =   getid3_lib::BigEndian2Int(substr($atom_data, 32, 2));
-					$atom_structure['alternate_group']     =   getid3_lib::BigEndian2Int(substr($atom_data, 34, 2));
-					$atom_structure['volume']              =   getid3_lib::FixedPoint8_8(substr($atom_data, 36, 2));
-					$atom_structure['reserved3']           =   getid3_lib::BigEndian2Int(substr($atom_data, 38, 2));
+					$timeLength   = (($atom_structure['version'] == 1) ? 8 : 4); // version 1 uses 64-bit creation_time, modify_time and duration
+					$versionShift = (($atom_structure['version'] == 1) ? 12 : 0);
+					$atom_structure['creation_time']       =   getid3_lib::BigEndian2Int(substr($atom_data,  4, $timeLength));
+					$atom_structure['modify_time']         =   getid3_lib::BigEndian2Int(substr($atom_data,  4 + $timeLength, $timeLength));
+					$atom_structure['trackid']             =   getid3_lib::BigEndian2Int(substr($atom_data, 4 + ($timeLength * 2), 4));
+					$atom_structure['reserved1']           =   getid3_lib::BigEndian2Int(substr($atom_data, 8 + ($timeLength * 2), 4));
+					$atom_structure['duration']            =   getid3_lib::BigEndian2Int(substr($atom_data, 12 + ($timeLength * 2), $timeLength));
+					$atom_structure['reserved2']           =   getid3_lib::BigEndian2Int(substr($atom_data, 24 + $versionShift, 8));
+					$atom_structure['layer']               =   getid3_lib::BigEndian2Int(substr($atom_data, 32 + $versionShift, 2));
+					$atom_structure['alternate_group']     =   getid3_lib::BigEndian2Int(substr($atom_data, 34 + $versionShift, 2));
+					$atom_structure['volume']              =   getid3_lib::FixedPoint8_8(substr($atom_data, 36 + $versionShift, 2));
+					$atom_structure['reserved3']           =   getid3_lib::BigEndian2Int(substr($atom_data, 38 + $versionShift, 2));
 					// http://developer.apple.com/library/mac/#documentation/QuickTime/RM/MovieBasics/MTEditing/K-Chapter/11MatrixFunctions.html
 					// http://developer.apple.com/library/mac/#documentation/QuickTime/qtff/QTFFChap4/qtff4.html#//apple_ref/doc/uid/TP40000939-CH206-18737
-					$atom_structure['matrix_a']            = getid3_lib::FixedPoint16_16(substr($atom_data, 40, 4));
-					$atom_structure['matrix_b']            = getid3_lib::FixedPoint16_16(substr($atom_data, 44, 4));
-					$atom_structure['matrix_u']            =  getid3_lib::FixedPoint2_30(substr($atom_data, 48, 4));
-					$atom_structure['matrix_c']            = getid3_lib::FixedPoint16_16(substr($atom_data, 52, 4));
-					$atom_structure['matrix_d']            = getid3_lib::FixedPoint16_16(substr($atom_data, 56, 4));
-					$atom_structure['matrix_v']            =  getid3_lib::FixedPoint2_30(substr($atom_data, 60, 4));
-					$atom_structure['matrix_x']            = getid3_lib::FixedPoint16_16(substr($atom_data, 64, 4));
-					$atom_structure['matrix_y']            = getid3_lib::FixedPoint16_16(substr($atom_data, 68, 4));
-					$atom_structure['matrix_w']            =  getid3_lib::FixedPoint2_30(substr($atom_data, 72, 4));
-					$atom_structure['width']               = getid3_lib::FixedPoint16_16(substr($atom_data, 76, 4));
-					$atom_structure['height']              = getid3_lib::FixedPoint16_16(substr($atom_data, 80, 4));
+					$atom_structure['matrix_a']            = getid3_lib::FixedPoint16_16(substr($atom_data, 40 + $versionShift, 4));
+					$atom_structure['matrix_b']            = getid3_lib::FixedPoint16_16(substr($atom_data, 44 + $versionShift, 4));
+					$atom_structure['matrix_u']            =  getid3_lib::FixedPoint2_30(substr($atom_data, 48 + $versionShift, 4));
+					$atom_structure['matrix_c']            = getid3_lib::FixedPoint16_16(substr($atom_data, 52 + $versionShift, 4));
+					$atom_structure['matrix_d']            = getid3_lib::FixedPoint16_16(substr($atom_data, 56 + $versionShift, 4));
+					$atom_structure['matrix_v']            =  getid3_lib::FixedPoint2_30(substr($atom_data, 60 + $versionShift, 4));
+					$atom_structure['matrix_x']            = getid3_lib::FixedPoint16_16(substr($atom_data, 64 + $versionShift, 4));
+					$atom_structure['matrix_y']            = getid3_lib::FixedPoint16_16(substr($atom_data, 68 + $versionShift, 4));
+					$atom_structure['matrix_w']            =  getid3_lib::FixedPoint2_30(substr($atom_data, 72 + $versionShift, 4));
+					$atom_structure['width']               = getid3_lib::FixedPoint16_16(substr($atom_data, 76 + $versionShift, 4));
+					$atom_structure['height']              = getid3_lib::FixedPoint16_16(substr($atom_data, 80 + $versionShift, 4));
 					$atom_structure['flags']['enabled']    = (bool) ($atom_structure['flags_raw'] & 0x0001);
 					$atom_structure['flags']['in_movie']   = (bool) ($atom_structure['flags_raw'] & 0x0002);
 					$atom_structure['flags']['in_preview'] = (bool) ($atom_structure['flags_raw'] & 0x0004);
@@ -1510,6 +1536,12 @@ $this->warning('incomplete/incorrect handling of "stsd" with Parrot metadata in 
 					$offset += 1;
 
 					$atom_structure['num_iods_tracks'] = ($atom_structure['length'] - 7) / 6; // 6 bytes would only be right if all tracks use 1-byte length fields
+					// prevent memory exhaustion from crafted files: each track entry is at least 6 bytes (1 ES_ID_IncTag + 1 length + 4 track_id)
+					$max_iods_tracks = (int) floor(max(0, strlen($atom_data) - $offset) / 6);
+					if ($atom_structure['num_iods_tracks'] > $max_iods_tracks) {
+						$this->warning('QuickTime atom "iods" claims '.(int) ceil($atom_structure['num_iods_tracks']).' tracks but only has data for '.$max_iods_tracks.', truncating');
+						$atom_structure['num_iods_tracks'] = $max_iods_tracks;
+					}
 					for ($i = 0; $i < $atom_structure['num_iods_tracks']; $i++) {
 						$atom_structure['track'][$i]['ES_ID_IncTag'] =       getid3_lib::BigEndian2Int(substr($atom_data, $offset, 1));
 						$offset += 1;
@@ -1563,7 +1595,7 @@ $this->warning('incomplete/incorrect handling of "stsd" with Parrot metadata in 
 						&& ($chapter_string_length < 1000)
 						&& ($chapter_string_length <= (strlen($atom_data) - $mdat_offset - 2))
 						&& preg_match('#^([\x00-\xFF]{2})([\x20-\xFF]+)$#', substr($atom_data, $mdat_offset, $chapter_string_length + 2), $chapter_matches)) {
-							list($dummy, $chapter_string_length_hex, $chapter_string) = $chapter_matches;
+							[$dummy, $chapter_string_length_hex, $chapter_string] = $chapter_matches;
 							$mdat_offset += (2 + $chapter_string_length);
 							@$info['quicktime']['comments']['chapters'][] = $chapter_string;
 
@@ -1699,7 +1731,7 @@ $this->warning('incomplete/incorrect handling of "stsd" with Parrot metadata in 
 				case "\xA9".'xyz':  // GPS latitude+longitude+altitude
 					$atom_structure['data'] = $atom_data;
 					if (preg_match('#([\\+\\-][0-9\\.]+)([\\+\\-][0-9\\.]+)([\\+\\-][0-9\\.]+)?/$#i', $atom_data, $matches)) {
-						list($all, $latitude, $longitude, $altitude) = array_pad($matches, 4, '');
+						[$all, $latitude, $longitude, $altitude] = array_pad($matches, 4, '');
 						$info['quicktime']['comments']['gps_latitude'][]  = floatval($latitude);
 						$info['quicktime']['comments']['gps_longitude'][] = floatval($longitude);
 						if (!empty($altitude)) {
@@ -2023,7 +2055,7 @@ $this->warning('incomplete/incorrect handling of "stsd" with Parrot metadata in 
 								if (preg_match('#\\$GPRMC,([0-9\\.]*),([AV]),([0-9\\.]*),([NS]),([0-9\\.]*),([EW]),([0-9\\.]*),([0-9\\.]*),([0-9]*),([0-9\\.]*),([EW]?)(,[A])?(\\*[0-9A-F]{2})#', $GPS_free_data, $matches)) {
 									$GPS_this_GPRMC = array();
 									$GPS_this_GPRMC_raw = array();
-									list(
+									[
 										$GPS_this_GPRMC_raw['gprmc'],
 										$GPS_this_GPRMC_raw['timestamp'],
 										$GPS_this_GPRMC_raw['status'],
@@ -2038,7 +2070,7 @@ $this->warning('incomplete/incorrect handling of "stsd" with Parrot metadata in 
 										$GPS_this_GPRMC_raw['variation_direction'],
 										$dummy,
 										$GPS_this_GPRMC_raw['checksum'],
-									) = $matches;
+									] = $matches;
 									$GPS_this_GPRMC['raw'] = $GPS_this_GPRMC_raw;
 
 									$hour   = substr($GPS_this_GPRMC['raw']['timestamp'], 0, 2);
@@ -2055,7 +2087,7 @@ $this->warning('incomplete/incorrect handling of "stsd" with Parrot metadata in 
 
 									foreach (array('latitude','longitude') as $latlon) {
 										preg_match('#^([0-9]{1,3})([0-9]{2}\\.[0-9]+)$#', $GPS_this_GPRMC['raw'][$latlon], $matches);
-										list($dummy, $deg, $min) = $matches;
+										[$dummy, $deg, $min] = $matches;
 										$GPS_this_GPRMC[$latlon] = (int) $deg + ((float) $min / 60);
 									}
 									$GPS_this_GPRMC['latitude']  *= (($GPS_this_GPRMC['raw']['latitude_direction']  == 'S') ? -1 : 1);
