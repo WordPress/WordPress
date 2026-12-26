@@ -890,7 +890,7 @@ class WP_Site_Health {
 
 			$result['label'] = sprintf(
 				/* translators: %s: The server PHP version. */
-				__( 'Your site is running on an outdated version of PHP (%s), which soon will not be supported by WordPress.' ),
+				__( 'Your site is running on an outdated version of PHP (%s), which will soon be unsupported by WordPress.' ),
 				PHP_VERSION
 			);
 
@@ -916,7 +916,7 @@ class WP_Site_Health {
 		if ( $response['is_lower_than_future_minimum'] ) {
 			$message = sprintf(
 				/* translators: %s: The server PHP version. */
-				__( 'Your site is running on an outdated version of PHP (%s), which does not receive security updates and soon will not be supported by WordPress.' ),
+				__( 'Your site is running on an outdated version of PHP (%s), which does not receive security updates and will soon be unsupported by WordPress.' ),
 				PHP_VERSION
 			);
 		} else {
