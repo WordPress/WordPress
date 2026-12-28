@@ -228,6 +228,8 @@ class WP_REST_Terms_Controller extends WP_REST_Controller {
 	 *
 	 * @since 4.7.0
 	 * @since 6.8.0 Respect default query arguments set for the taxonomy upon registration.
+	 * @since 7.3.0 Apply the default query arguments of the taxonomy to the total of the
+	 *              terms of a post, and keep the requested page.
 	 *
 	 * @param WP_REST_Request $request Full details about the request.
 	 * @return WP_REST_Response|WP_Error Response object on success, or WP_Error object on failure.
@@ -297,19 +299,16 @@ class WP_REST_Terms_Controller extends WP_REST_Controller {
 		}
 
 		/*
-		 * When a taxonomy is registered with an 'args' array,
-		 * those params override the `$args` passed to this function.
-		 *
-		 * We only need to do this if no `post` argument is provided.
-		 * Otherwise, terms will be fetched using `wp_get_object_terms()`,
-		 * which respects the default query arguments set for the taxonomy.
+		 * When a taxonomy is registered with an 'args' array, those params override
+		 * the `$prepared_args` of the request, with or without the `post` argument,
+		 * so they apply to the total as well as to the list. The paging and the kind
+		 * of result stay the request's, so every page can be reached.
 		 */
-		if (
-			empty( $prepared_args['post'] ) &&
-			isset( $taxonomy_obj->args ) &&
-			is_array( $taxonomy_obj->args )
-		) {
-			$prepared_args = array_merge( $prepared_args, $taxonomy_obj->args );
+		if ( isset( $taxonomy_obj->args ) && is_array( $taxonomy_obj->args ) ) {
+			$prepared_args = array_merge(
+				$prepared_args,
+				array_diff_key( $taxonomy_obj->args, array_flip( array( 'number', 'offset', 'fields' ) ) )
+			);
 		}
 
 		$is_head_request = $request->is_method( 'HEAD' );
@@ -346,11 +345,11 @@ class WP_REST_Terms_Controller extends WP_REST_Controller {
 		$total_terms = null;
 
 		if ( ! empty( $prepared_args['post'] ) ) {
-			$query_result = wp_get_object_terms( $prepared_args['post'], $this->taxonomy, $prepared_args );
-
-			// Used when calling wp_count_terms() below.
+			// The list and the total are both limited to the terms of the post.
 			$prepared_args['object_ids'] = $prepared_args['post'];
-		} elseif ( $taxonomy_obj->hierarchical && ! empty( $prepared_args['hide_empty'] ) ) {
+		}
+
+		if ( empty( $prepared_args['post'] ) && $taxonomy_obj->hierarchical && ! empty( $prepared_args['hide_empty'] ) ) {
 			/*
 			 * With empty terms hidden, a hierarchical taxonomy still lists an empty term that has a
 			 * descendant in use, and wp_count_terms() leaves it out. get_terms() already reads every
