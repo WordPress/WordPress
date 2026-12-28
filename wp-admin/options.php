@@ -286,9 +286,9 @@ if ( 'update' === $action ) { // We are saving settings sent from a settings pag
 		}
 
 		// Map UTC+- timezones to gmt_offsets and set timezone_string to empty.
-		if ( ! empty( $_POST['timezone_string'] ) && preg_match( '/^UTC[+-]/', $_POST['timezone_string'] ) ) {
-			$_POST['gmt_offset']      = $_POST['timezone_string'];
-			$_POST['gmt_offset']      = preg_replace( '/UTC\+?/', '', $_POST['gmt_offset'] );
+		$gmt_offset = isset( $_POST['timezone_string'] ) ? _wp_parse_timezone_offset_choice( $_POST['timezone_string'] ) : null;
+		if ( null !== $gmt_offset ) {
+			$_POST['gmt_offset']      = $gmt_offset;
 			$_POST['timezone_string'] = '';
 		} elseif ( isset( $_POST['timezone_string'] ) && ! in_array( $_POST['timezone_string'], timezone_identifiers_list( DateTimeZone::ALL_WITH_BC ), true ) ) {
 			// Reset to the current value.

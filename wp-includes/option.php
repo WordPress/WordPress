@@ -2841,7 +2841,12 @@ function register_initial_settings() {
 			'show_in_rest'      => array(
 				'name' => 'timezone',
 			),
-			'show_in_abilities' => true,
+			'show_in_abilities' => array(
+				'name'   => 'timezone',
+				'schema' => array(
+					'description' => __( 'A city in the same timezone as you, such as Europe/Lisbon, or a UTC offset, such as UTC+2 or UTC-5.5.' ),
+				),
+			),
 			'type'              => 'string',
 			'description'       => __( 'A city in the same timezone as you.' ),
 		)

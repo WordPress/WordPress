@@ -7135,8 +7135,34 @@ function wp_timezone_choice( $selected_zone, $locale = null ) {
 	$structure[] = '</optgroup>';
 
 	// Do manual UTC offsets.
-	$structure[]  = '<optgroup label="' . esc_attr__( 'Manual Offsets' ) . '" dir="auto">';
-	$offset_range = array(
+	$structure[] = '<optgroup label="' . esc_attr__( 'Manual Offsets' ) . '" dir="auto">';
+	foreach ( _wp_get_timezone_offset_choices() as $offset_value ) {
+		$offset_name = str_replace( array( '.25', '.5', '.75' ), array( ':15', ':30', ':45' ), $offset_value );
+		$selected    = '';
+		if ( $offset_value === $selected_zone ) {
+			$selected = 'selected="selected" ';
+		}
+		$structure[] = '<option ' . $selected . 'value="' . esc_attr( $offset_value ) . '" dir="auto">' . esc_html( $offset_name ) . '</option>';
+	}
+	$structure[] = '</optgroup>';
+
+	return implode( "\n", $structure );
+}
+
+/**
+ * Retrieves the manual UTC offsets that the timezone list offers.
+ *
+ * Each offset is returned as the value of its option in wp_timezone_choice(), such as `UTC+2`
+ * or `UTC-5.5`. Choosing one of them in Settings > General stores the offset in the
+ * `gmt_offset` option and empties the `timezone_string` option.
+ *
+ * @since 7.3.0
+ * @access private
+ *
+ * @return string[] The manual UTC offsets, from `UTC-12` to `UTC+14`.
+ */
+function _wp_get_timezone_offset_choices() {
+	$offsets = array(
 		-12,
 		-11.5,
 		-11,
@@ -7193,26 +7219,58 @@ function wp_timezone_choice( $selected_zone, $locale = null ) {
 		13.75,
 		14,
 	);
-	foreach ( $offset_range as $offset ) {
-		if ( 0 <= $offset ) {
-			$offset_name = '+' . $offset;
-		} else {
-			$offset_name = (string) $offset;
-		}
 
-		$offset_value = $offset_name;
-		$offset_name  = str_replace( array( '.25', '.5', '.75' ), array( ':15', ':30', ':45' ), $offset_name );
-		$offset_name  = 'UTC' . $offset_name;
-		$offset_value = 'UTC' . $offset_value;
-		$selected     = '';
-		if ( $offset_value === $selected_zone ) {
-			$selected = 'selected="selected" ';
-		}
-		$structure[] = '<option ' . $selected . 'value="' . esc_attr( $offset_value ) . '" dir="auto">' . esc_html( $offset_name ) . '</option>';
+	return array_map( '_wp_get_timezone_offset_choice', $offsets );
+}
+
+/**
+ * Retrieves the timezone list value of a UTC offset.
+ *
+ * Returns the value the timezone list in wp_timezone_choice() uses for a manual UTC offset,
+ * such as `UTC+2` for an offset of 2 hours, `UTC-5.5` for -5.5 hours, and `UTC+0` for no offset.
+ * Settings > General selects this value for a site without a timezone string.
+ *
+ * @since 7.3.0
+ * @access private
+ *
+ * @param mixed $offset The UTC offset in hours, as stored in the `gmt_offset` option. A value that
+ *                      is not numeric, such as an empty string, is read as no offset.
+ * @return string The timezone list value of the offset.
+ */
+function _wp_get_timezone_offset_choice( $offset ) {
+	$offset = is_numeric( $offset ) ? (float) $offset : 0.0;
+
+	// Also matches -0.0, which would read as `UTC+-0`.
+	if ( 0.0 === $offset ) {
+		return 'UTC+0';
 	}
-	$structure[] = '</optgroup>';
 
-	return implode( "\n", $structure );
+	return $offset < 0 ? 'UTC' . $offset : 'UTC+' . $offset;
+}
+
+/**
+ * Parses the UTC offset of a manual offset timezone value.
+ *
+ * Returns the offset that Settings > General stores in the `gmt_offset` option for a timezone
+ * value that starts with `UTC+` or `UTC-`, such as `2` for `UTC+2` and `-5.5` for `UTC-5.5`.
+ * Other values, such as `UTC` and timezone identifiers, are stored in the `timezone_string`
+ * option instead.
+ *
+ * The value is not checked against the offsets that the timezone list offers,
+ * see _wp_get_timezone_offset_choices().
+ *
+ * @since 7.3.0
+ * @access private
+ *
+ * @param mixed $choice The timezone value, such as `UTC+2` or `Europe/Lisbon`.
+ * @return string|null The UTC offset, or null when the value is not a manual offset.
+ */
+function _wp_parse_timezone_offset_choice( $choice ) {
+	if ( ! is_string( $choice ) || ! preg_match( '/^UTC[+-]/', $choice ) ) {
+		return null;
+	}
+
+	return preg_replace( '/UTC\+?/', '', $choice );
 }
 
 /**
