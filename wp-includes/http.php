@@ -922,7 +922,7 @@ function ms_allowed_http_request_hosts( $is_external, $host ) {
  *               doesn't exist in the given URL; a string or - in the case of
  *               PHP_URL_PORT - integer when it does. See parse_url()'s return values.
  *
- * @phpstan-param int<-1, 7> $component
+ * @phpstan-param -1|PHP_URL_SCHEME|PHP_URL_HOST|PHP_URL_PORT|PHP_URL_USER|PHP_URL_PASS|PHP_URL_PATH|PHP_URL_QUERY|PHP_URL_FRAGMENT $component
  * @phpstan-return (
  *     $component is -1
  *         ? false|array{
@@ -936,9 +936,9 @@ function ms_allowed_http_request_hosts( $is_external, $host ) {
  *               fragment?: string,
  *           }
  *         : (
- *             $component is 2
- *                 ? int<0, 65535>|null
- *                 : string|null
+ *             $component is PHP_URL_PORT
+ *                 ? int<0, 65535>|false|null
+ *                 : string|false|null
  *         )
  * )
  */
