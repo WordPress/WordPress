@@ -11,7 +11,10 @@
  *
  * @since 2.7.0
  *
- * @return object|false The response from the API on success, false on failure.
+ * @return stdClass|false The response from the API on success, false on failure.
+ *
+ * @phpstan-import-type Core_Update_Offer from Core_Upgrader
+ * @phpstan-return (stdClass&object{ response: 'latest' })|Core_Update_Offer|false
  */
 function get_preferred_from_update_core() {
 	$updates = get_core_updates();
@@ -32,9 +35,16 @@ function get_preferred_from_update_core() {
  *
  * @since 2.7.0
  *
- * @param array $options Set $options['dismissed'] to true to show dismissed upgrades too,
- *                       set $options['available'] to false to skip not-dismissed updates.
- * @return array<object>|false Array of the update objects on success, false on failure.
+ * @param array $options {
+ *     Optional. Arguments for retrieving core updates.
+ *
+ *     @type bool $available Whether to include non-dismissed updates. Default true.
+ *     @type bool $dismissed Whether to include dismissed updates. Default false.
+ * }
+ * @return stdClass[]|false Array of the update objects on success, false on failure.
+ *
+ * @phpstan-import-type Core_Update_Offer from Core_Upgrader
+ * @phpstan-return list<Core_Update_Offer&object{ dismissed: bool }>|false
  */
 function get_core_updates( $options = array() ) {
 	$options = array_merge(
@@ -88,7 +98,10 @@ function get_core_updates( $options = array() ) {
  *
  * @since 3.7.0
  *
- * @return object|false The core update offering on success, false on failure.
+ * @return stdClass|false The core update offering on success, false on failure.
+ *
+ * @phpstan-import-type Core_Update_Offer from Core_Upgrader
+ * @phpstan-return Core_Update_Offer|false
  */
 function find_core_auto_update() {
 	$updates = get_site_transient( 'update_core' );
@@ -216,7 +229,10 @@ function undismiss_core_update( $version, $locale ) {
  *
  * @param string $version Version string to find the update for.
  * @param string $locale  Locale to find the update for.
- * @return object|false The core update offering on success, false on failure.
+ * @return stdClass|false The core update offering on success, false on failure.
+ *
+ * @phpstan-import-type Core_Update_Offer from Core_Upgrader
+ * @phpstan-return Core_Update_Offer|false
  */
 function find_core_update( $version, $locale ) {
 	$from_api = get_site_transient( 'update_core' );
@@ -402,7 +418,41 @@ function update_right_now_message() {
  *
  * @since 2.9.0
  *
- * @return array<string, object> Array of plugin objects with available updates.
+ * @return array<string, stdClass> Array of plugin objects with available updates.
+ *
+ * @phpstan-return array<string, stdClass&object{
+ *     Name: non-empty-string,
+ *     PluginURI: string,
+ *     Version: string,
+ *     Description: string,
+ *     Author: string,
+ *     AuthorURI: string,
+ *     TextDomain: string,
+ *     DomainPath: string,
+ *     Network: bool,
+ *     RequiresWP: string,
+ *     RequiresPHP: string,
+ *     UpdateURI: string,
+ *     RequiresPlugins: string,
+ *     Title: non-empty-string,
+ *     AuthorName: string,
+ *     update: stdClass&object{
+ *         id?: string,
+ *         slug?: string,
+ *         plugin?: string,
+ *         new_version: non-empty-string,
+ *         url?: string,
+ *         package?: string,
+ *         icons?: array<string, string>,
+ *         banners?: array<string, string>,
+ *         banners_rtl?: array<string, string>,
+ *         requires?: string,
+ *         tested?: string,
+ *         requires_php?: string|false|null,
+ *         upgrade_notice?: string,
+ *         autoupdate?: bool,
+ *     },
+ * }>
  */
 function get_plugin_updates() {
 	$all_plugins     = get_plugins();
@@ -831,9 +881,12 @@ function wp_get_translation_update_data() {
  *
  * @param string[] $translation_update_ids          Sanitized identifiers of updates included in the form.
  * @param string[] $selected_translation_update_ids Sanitized identifiers of selected updates.
- * @return object[]|false Selected current translation updates keyed by identifier, an empty array
- *                        if all updates in the form were deferred, or false if the form contains
- *                        no currently available updates. On false, stored deferrals are unchanged.
+ * @return array<string, stdClass>|false Selected current translation updates keyed by identifier, an empty array
+ *                                       if all updates in the form were deferred, or false if the form contains
+ *                                       no currently available updates. On false, stored deferrals are unchanged.
+ *
+ * @phpstan-import-type Translation_Update from Language_Pack_Upgrader
+ * @phpstan-return array<string, Translation_Update>|false
  */
 function wp_process_translation_update_selection( $translation_update_ids, $selected_translation_update_ids ) {
 	if ( empty( $translation_update_ids ) ) {

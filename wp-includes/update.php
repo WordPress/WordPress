@@ -895,7 +895,10 @@ function wp_maybe_auto_update() {
  *
  * @since 3.7.0
  *
- * @return object[] Array of translation objects that have available updates.
+ * @return stdClass[] Array of translation objects that have available updates.
+ *
+ * @phpstan-import-type Translation_Update from Language_Pack_Upgrader
+ * @phpstan-return list<Translation_Update>
  */
 function wp_get_translation_updates() {
 	$updates    = array();
@@ -949,7 +952,10 @@ function wp_get_translation_update_id( $update ) {
  * @since 7.2.0
  *
  * @param object[]|null $updates Optional. Translation update objects. Default null.
- * @return object[] Translation updates keyed by identifier.
+ * @return array<string, stdClass> Translation updates keyed by identifier.
+ *
+ * @phpstan-import-type Translation_Update from Language_Pack_Upgrader
+ * @phpstan-return array<string, Translation_Update>
  */
 function wp_get_translation_updates_by_id( $updates = null ) {
 	if ( null === $updates ) {
@@ -977,6 +983,13 @@ function wp_get_translation_updates_by_id( $updates = null ) {
  * @param object[]|null $updates Optional. Translation update objects used to filter deferred updates
  *                               to currently available updates. Default null.
  * @return array[] Deferred translation updates keyed by identifier.
+ *
+ * @phpstan-return array<string, array{
+ *     type: string,
+ *     slug: string,
+ *     language: string,
+ *     version: string,
+ * }>
  */
 function wp_get_deferred_translation_updates( $updates = null ) {
 	$stored_updates = get_site_option( 'deferred_translation_updates', array() );
