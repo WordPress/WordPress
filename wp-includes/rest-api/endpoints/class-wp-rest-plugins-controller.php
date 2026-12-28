@@ -13,6 +13,8 @@
  * @since 5.5.0
  *
  * @see WP_REST_Controller
+ *
+ * @phpstan-import-type Named_Plugin_Data from WP_Plugin_Dependencies
  */
 class WP_REST_Plugins_Controller extends WP_REST_Controller {
 
@@ -649,6 +651,8 @@ class WP_REST_Plugins_Controller extends WP_REST_Controller {
 	 *
 	 * @param string $plugin The plugin file to get data for.
 	 * @return array|WP_Error The plugin data, or a WP_Error if the plugin is not installed.
+	 *
+	 * @phpstan-return (Named_Plugin_Data&array{ _file: string, ...<string, mixed> })|WP_Error
 	 */
 	protected function get_plugin_data( $plugin ) {
 		$plugins = get_plugins();
