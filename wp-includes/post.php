@@ -3559,8 +3559,39 @@ function _count_posts_cache_key( $type = 'post', $perm = '' ) {
  *
  * @param string $type Optional. Post type to retrieve count. Default 'post'.
  * @param string $perm Optional. 'readable' or empty. Default empty.
- * @return stdClass An object containing the number of posts for each status,
- *                  or an empty object if the post type does not exist.
+ * @return stdClass {
+ *     An object containing the number of posts for each status, or an empty object
+ *     if the post type does not exist. Values are numeric strings for statuses with
+ *     posts, and integer 0 for statuses with no posts.
+ *
+ *     @type int|string $publish           Optional. Number of published posts.
+ *     @type int|string $future            Optional. Number of scheduled posts.
+ *     @type int|string $draft             Optional. Number of draft posts.
+ *     @type int|string $pending           Optional. Number of pending posts.
+ *     @type int|string $private           Optional. Number of private posts.
+ *     @type int|string $trash             Optional. Number of trashed posts.
+ *     @type int|string $auto-draft        Optional. Number of auto-draft posts.
+ *     @type int|string $inherit           Optional. Number of inherited posts.
+ *     @type int|string $request-pending   Optional. Number of pending privacy requests.
+ *     @type int|string $request-confirmed Optional. Number of confirmed privacy requests.
+ *     @type int|string $request-failed    Optional. Number of failed privacy requests.
+ *     @type int|string $request-completed Optional. Number of completed privacy requests.
+ * }
+ *
+ * @phpstan-return stdClass&object{
+ *     publish?: 0|decimal-int-string,
+ *     future?: 0|decimal-int-string,
+ *     draft?: 0|decimal-int-string,
+ *     pending?: 0|decimal-int-string,
+ *     private?: 0|decimal-int-string,
+ *     trash?: 0|decimal-int-string,
+ *     'auto-draft'?: 0|decimal-int-string,
+ *     inherit?: 0|decimal-int-string,
+ *     'request-pending'?: 0|decimal-int-string,
+ *     'request-confirmed'?: 0|decimal-int-string,
+ *     'request-failed'?: 0|decimal-int-string,
+ *     'request-completed'?: 0|decimal-int-string,
+ * }
  */
 function wp_count_posts( $type = 'post', $perm = '' ) {
 	global $wpdb;
