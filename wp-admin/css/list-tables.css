@@ -60,6 +60,8 @@
 	font-size: 11px;
 	line-height: 1.9090909;
 	text-align: center;
+	/* Only visible in Windows High Contrast mode */
+	outline: 1px solid transparent;
 }
 
 .column-response .post-com-count-no-comments::after,
@@ -73,6 +75,16 @@
 	height: 0;
 	border-top: 5px solid #646970;
 	border-right: 5px solid transparent;
+}
+
+/* Keep the comment count bubble tail triangular in forced colors mode. */
+@media (forced-colors: active) {
+	.column-response .post-com-count-no-comments::after,
+	.column-response .post-com-count-approved::after,
+	.column-comments .post-com-count-no-comments::after,
+	.column-comments .post-com-count-approved::after {
+		border-right-color: Canvas;
+	}
 }
 
 .column-response a.post-com-count-approved:hover .comment-count-approved,
