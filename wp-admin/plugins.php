@@ -549,7 +549,7 @@ if ( $action ) {
 				$sendback = wp_get_referer();
 				$plugins  = isset( $_POST['checked'] ) ? (array) wp_unslash( $_POST['checked'] ) : array();
 
-				/** This action is documented in wp-admin/edit.php */
+				/** This filter is documented in wp-admin/edit.php */
 				$sendback = apply_filters( "handle_bulk_actions-{$screen}", $sendback, $action, $plugins ); // phpcs:ignore WordPress.NamingConventions.ValidHookName.UseUnderscores
 				wp_safe_redirect( $sendback );
 				exit;

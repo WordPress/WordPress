@@ -3705,7 +3705,7 @@ function is_email( $email, $deprecated = false ) {
 		 *
 		 * @param string|false $is_email The email address if successfully passed the is_email() checks, false otherwise.
 		 * @param string       $email    The email address being checked.
-		 * @param string       $context  Context under which the email was tested.
+		 * @param string|null  $context  Context under which the email was tested, or null when valid.
 		 */
 		return apply_filters( 'is_email', false, $email, 'email_too_short' );
 	}

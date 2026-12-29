@@ -1408,7 +1408,7 @@ function update_core( $from, $to ) {
 	 *
 	 * @since 2.5.0
 	 *
-	 * @param string $feedback The core update feedback messages.
+	 * @param string|WP_Error $feedback The core update feedback messages.
 	 */
 	apply_filters( 'update_feedback', __( 'Verifying the unpacked files&#8230;' ) );
 

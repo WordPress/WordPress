@@ -118,8 +118,22 @@ else :
 	 *
 	 * @since MU (3.0.0)
 	 *
-	 * @param string $settings_html The settings HTML markup. Default empty.
-	 * @param string $context       Context of the setting (global or site-specific). Default 'global'.
+	 * @param string          $settings_html The settings HTML markup. Default empty.
+	 * @param string|stdClass $context       Context of the setting ('global' or a site object as returned by
+	 *                                       get_blogs_of_user()). Default 'global'.
+	 *
+	 * @phpstan-param 'global'|(stdClass&object{
+	 *     userblog_id: positive-int,
+	 *     blogname: string,
+	 *     domain: string,
+	 *     path: string,
+	 *     site_id: positive-int,
+	 *     siteurl: non-empty-string,
+	 *     archived: 0|'0'|'1',
+	 *     mature?: '0'|'1',
+	 *     spam: 0|'0'|'1',
+	 *     deleted: 0|'0'|'1'|'2'
+	 * }) $context
 	 */
 	$settings_html = apply_filters( 'myblogs_options', '', 'global' );
 
@@ -147,8 +161,21 @@ else :
 		 *
 		 * @since MU (3.0.0)
 		 *
-		 * @param string $actions   The HTML site link markup.
-		 * @param object $user_blog An object containing the site data.
+		 * @param string   $actions   The HTML site link markup.
+		 * @param stdClass $user_blog An object containing the site data, as returned by get_blogs_of_user().
+		 *
+		 * @phpstan-param stdClass&object{
+		 *     userblog_id: positive-int,
+		 *     blogname: string,
+		 *     domain: string,
+		 *     path: string,
+		 *     site_id: positive-int,
+		 *     siteurl: non-empty-string,
+		 *     archived: 0|'0'|'1',
+		 *     mature?: '0'|'1',
+		 *     spam: 0|'0'|'1',
+		 *     deleted: 0|'0'|'1'|'2'
+		 * } $user_blog
 		 */
 		$actions = apply_filters( 'myblogs_blog_actions', $actions, $user_blog );
 

@@ -774,7 +774,7 @@ class wp_xmlrpc_server extends IXR_Server {
 		 * @since 5.7.0 Added the `$args` and `$server` parameters.
 		 *
 		 * @param string           $name   The method name.
-		 * @param array|string     $args   The escaped arguments passed to the method.
+		 * @param array|string|int $args   The escaped arguments passed to the method.
 		 * @param wp_xmlrpc_server $server The XML-RPC server instance.
 		 */
 		do_action( 'xmlrpc_call', 'wp.getUsersBlogs', $args, $this );

@@ -1836,9 +1836,9 @@ function _admin_notice_post_locked() {
 		 *
 		 * @since 3.6.0
 		 *
-		 * @param bool    $display Whether to display the dialog. Default true.
-		 * @param WP_Post $post    Post object.
-		 * @param WP_User $user    The user with the lock for the post.
+		 * @param bool        $display Whether to display the dialog. Default true.
+		 * @param WP_Post     $post    Post object.
+		 * @param WP_User|int $user    The user with the lock for the post, or the user ID in the block editor.
 		 */
 		if ( ! apply_filters( 'show_post_locked_dialog', true, $post, $user ) ) {
 			return;

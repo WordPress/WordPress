@@ -214,10 +214,12 @@ if ( $doaction ) {
 			 *
 			 * @since 4.7.0
 			 *
-			 * @param string $sendback The redirect URL.
-			 * @param string $doaction The action being taken.
-			 * @param array  $items    The items to take the action on. Accepts an array of IDs of posts,
-			 *                         comments, terms, links, plugins, attachments, or users.
+			 * @param string|false $sendback The redirect URL, or false if there is none, such as on the Plugins
+			 *                               and Users screens when the request has no valid referer, or for
+			 *                               custom bulk actions on the terms list screens.
+			 * @param string       $doaction The action being taken.
+			 * @param array        $items    The items to take the action on. Accepts an array of IDs of posts,
+			 *                               comments, terms, links, plugins, attachments, or users.
 			 */
 			$sendback = apply_filters( "handle_bulk_actions-{$screen}", $sendback, $doaction, $post_ids ); // phpcs:ignore WordPress.NamingConventions.ValidHookName.UseUnderscores
 			break;
