@@ -434,7 +434,7 @@ function update_right_now_message() {
  *     RequiresPHP: string,
  *     UpdateURI: string,
  *     RequiresPlugins: string,
- *     Title: non-empty-string,
+ *     Title: string,
  *     AuthorName: string,
  *     update: stdClass&object{
  *         id?: string,
@@ -461,8 +461,8 @@ function get_plugin_updates() {
 
 	foreach ( (array) $all_plugins as $plugin_file => $plugin_data ) {
 		if ( isset( $current->response[ $plugin_file ] ) ) {
-			$upgrade_plugins[ $plugin_file ]         = (object) $plugin_data;
-			$upgrade_plugins[ $plugin_file ]->update = $current->response[ $plugin_file ];
+			$plugin_data['update']           = $current->response[ $plugin_file ];
+			$upgrade_plugins[ $plugin_file ] = (object) $plugin_data;
 		}
 	}
 
