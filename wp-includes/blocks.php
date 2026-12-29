@@ -1993,7 +1993,7 @@ function resolve_pattern_blocks( $blocks ) {
 		if ( 'core/pattern' === $blocks[ $i ]['blockName'] ) {
 			$attrs = $blocks[ $i ]['attrs'];
 
-			if ( empty( $attrs['slug'] ) ) {
+			if ( empty( $attrs['slug'] ) || ! is_string( $attrs['slug'] ) ) {
 				++$i;
 				continue;
 			}
@@ -2022,7 +2022,10 @@ function resolve_pattern_blocks( $blocks ) {
 			 * If the pattern has metadata, merge it with the existing metadata.
 			 */
 			if ( count( $blocks_to_insert ) === 1 ) {
-				$block_metadata                = $blocks_to_insert[0]['attrs']['metadata'] ?? array();
+				$block_metadata = $blocks_to_insert[0]['attrs']['metadata'] ?? null;
+				if ( ! is_array( $block_metadata ) ) {
+					$block_metadata = array();
+				}
 				$block_metadata['patternName'] = $slug;
 
 				/*
