@@ -688,19 +688,19 @@ final class WP_Abilities_Media {
 			}
 
 			/*
-			 * The file name and the file size describe the same file: the original upload.
-			 * For a large image, the attached file is a scaled copy, and the stored size is
-			 * that copy's, so the size is then read from the original file instead.
+			 * The file name is that of the original upload. The file size is the stored one, so
+			 * that a query does not check a file for each attachment. For an image that was
+			 * scaled, rotated or converted on upload, it is the size of the resulting copy, the
+			 * file in `source_url`. When no size is stored, it is read from the original file.
 			 */
 			if ( rest_is_field_included( 'filename', $fields ) || rest_is_field_included( 'filesize', $fields ) ) {
 				$original_path = wp_get_original_image_path( $post->ID );
-				$attached_path = get_attached_file( $post->ID );
-				$file_path     = $original_path ? $original_path : $attached_path;
+				$file_path     = $original_path ? $original_path : get_attached_file( $post->ID );
 				if ( $file_path && rest_is_field_included( 'filename', $fields ) ) {
 					$data['filename'] = wp_basename( $file_path );
 				}
 				if ( rest_is_field_included( 'filesize', $fields ) ) {
-					if ( $file_path === $attached_path && isset( $metadata['filesize'] ) && is_numeric( $metadata['filesize'] ) && $metadata['filesize'] > 0 ) {
+					if ( isset( $metadata['filesize'] ) && is_numeric( $metadata['filesize'] ) && $metadata['filesize'] > 0 ) {
 						$data['filesize'] = (int) $metadata['filesize'];
 					} elseif ( $file_path && is_readable( $file_path ) ) {
 						$data['filesize'] = wp_filesize( $file_path );
@@ -1141,7 +1141,7 @@ final class WP_Abilities_Media {
 				),
 				'filesize'      => array(
 					'type'        => 'integer',
-					'description' => __( 'The size in bytes of the original file, the file `filename` names. Left out when it is not known.' ),
+					'description' => __( 'The size of the file in bytes. This is normally the size of the file in `source_url`, which can differ from the original file named in `filename`. Left out when it is not known.' ),
 				),
 				'media_details' => array(
 					'type'                 => 'object',
