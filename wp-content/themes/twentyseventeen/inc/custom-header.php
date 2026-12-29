@@ -29,8 +29,8 @@ function twentyseventeen_custom_header_setup() {
 		 *     @type string $default-image    Default image of the header.
 		 *     @type int    $width            Width in pixels of the custom header image. Default 954.
 		 *     @type int    $height           Height in pixels of the custom header image. Default 1300.
-		 *     @type string $flex-height      Flex support for height of header.
-		 *     @type string $video            Video support for header.
+		 *     @type bool   $flex-height      Flex support for height of header.
+		 *     @type bool   $video            Video support for header.
 		 *     @type string $wp-head-callback Callback function used to styles the header image and text
 		 *                                    displayed on the blog.
 		 * }

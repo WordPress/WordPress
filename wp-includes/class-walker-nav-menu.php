@@ -154,7 +154,7 @@ class Walker_Nav_Menu extends Walker {
 	 * @param stdClass         $args              An object of wp_nav_menu() arguments.
 	 * @param int              $current_object_id Optional. ID of the current menu item. Default 0.
 	 *
-	 * @phpstan-param object{
+	 * @phpstan-param (WP_Post|stdClass)&object{
 	 *     ID: int|string,
 	 *     title: string,
 	 *     classes?: string[],

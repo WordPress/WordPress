@@ -847,7 +847,7 @@ function wp_allow_comment( $commentdata, $wp_error = false ) {
 		wp_unslash( $commentdata['comment_content'] )
 	);
 
-	$dupe_id = $wpdb->get_var( $dupe );
+	$dupe_id = (int) $wpdb->get_var( $dupe );
 
 	/**
 	 * Filters the ID, if any, of the duplicate comment found when creating a new comment.
@@ -1317,10 +1317,10 @@ function get_page_of_comment( $comment_id, $args = array() ) {
 	 * @param array $original_args {
 	 *     Array of arguments passed to the function. Some or all of these may not be set.
 	 *
-	 *     @type string $type      Type of comments to count.
-	 *     @type int    $page      Current comment page.
-	 *     @type int    $per_page  Number of comments per page.
-	 *     @type int    $max_depth Maximum comment threading depth allowed.
+	 *     @type string     $type      Type of comments to count.
+	 *     @type int|string $page      Current comment page.
+	 *     @type int|string $per_page  Number of comments per page.
+	 *     @type int|string $max_depth Maximum comment threading depth allowed.
 	 * }
 	 * @param int   $comment_id    ID of the comment.
 	 */

@@ -99,12 +99,22 @@ class WP_Nav_Menu_Widget extends WP_Widget {
 		 * @param array   $nav_menu_args {
 		 *     An array of arguments passed to wp_nav_menu() to retrieve a navigation menu.
 		 *
-		 *     @type callable|bool $fallback_cb Callback to fire if the menu doesn't exist. Default empty.
-		 *     @type mixed         $menu        Menu ID, slug, or name.
+		 *     @type callable|string|false $fallback_cb Callback to fire if the menu doesn't exist.
+		 *                                              Default empty string, for none.
+		 *     @type int|string|WP_Term    $menu        Menu ID, slug, name, or object.
 		 * }
 		 * @param WP_Term $nav_menu      Nav menu object for the current menu.
 		 * @param array   $args          Display arguments for the current widget.
 		 * @param array   $instance      Array of settings for the current widget.
+		 *
+		 * @phpstan-param array{
+		 *     fallback_cb: callable|''|false,
+		 *     menu: int|string|WP_Term,
+		 *     container?: string|false,
+		 *     container_aria_label?: string,
+		 *     items_wrap?: string,
+		 *     ...
+		 * } $nav_menu_args
 		 */
 		wp_nav_menu( apply_filters( 'widget_nav_menu_args', $nav_menu_args, $nav_menu, $args, $instance ) );
 

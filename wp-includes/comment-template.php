@@ -1539,10 +1539,14 @@ function comments_template( $file = '/comments.php', $separate_comments = false 
 			 * @param array $top_level_args {
 			 *     The top level query arguments for the comments template.
 			 *
-			 *     @type bool         $count   Whether to return a comment count.
-			 *     @type string|array $orderby The field(s) to order by.
-			 *     @type int          $post_id The post ID.
-			 *     @type string|array $status  The comment status to limit results by.
+			 *     @type bool               $count              Whether to return a comment count.
+			 *     @type string|array|false $orderby            The field(s) to order by, or false for no order.
+			 *     @type int                $post_id            The post ID.
+			 *     @type string|array       $status             The comment status to limit results by.
+			 *     @type int                $parent             Optional. Parent ID to limit results to, 0 for
+			 *                                                  top-level comments when comments are threaded.
+			 *     @type array<int|string>  $include_unapproved Optional. IDs or email addresses of users whose
+			 *                                                  unapproved comments are included.
 			 * }
 			 */
 			$top_level_args = apply_filters( 'comments_template_top_level_query_args', $top_level_args );

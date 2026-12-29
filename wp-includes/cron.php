@@ -987,9 +987,10 @@ function spawn_cron( $gmt_time = 0 ) {
 	 *     @type array  $args {
 	 *         An array of cron request arguments.
 	 *
-	 *         @type int  $timeout   The request timeout in seconds. Default .01 seconds.
-	 *         @type bool $blocking  Whether to set blocking for the request. Default false.
-	 *         @type bool $sslverify Whether SSL should be verified for the request. Default false.
+	 *         @type float       $timeout   The request timeout in seconds. Default .01 seconds.
+	 *         @type bool        $blocking  Whether to set blocking for the request. Default false.
+	 *         @type bool|string $sslverify Whether SSL should be verified for the request, or the path
+	 *                                      to an SSL certificate. Default false.
 	 *     }
 	 * }
 	 * @param string $doing_wp_cron      The Unix timestamp (UTC) of the cron lock with microseconds.

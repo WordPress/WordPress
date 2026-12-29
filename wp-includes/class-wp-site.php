@@ -39,6 +39,24 @@
  *     lang_id: decimal-int-string,
  *     ...<string, mixed>
  * }
+ * @phpstan-type Data_Object stdClass&object{
+ *     blog_id: decimal-int-string,
+ *     domain: string,
+ *     path: string,
+ *     site_id: decimal-int-string,
+ *     registered: string,
+ *     last_updated: string,
+ *     public: decimal-int-string,
+ *     archived: decimal-int-string,
+ *     mature: decimal-int-string,
+ *     spam: decimal-int-string,
+ *     deleted: decimal-int-string,
+ *     lang_id: decimal-int-string,
+ *     blogname?: string,
+ *     siteurl?: string,
+ *     post_count?: int|decimal-int-string|false,
+ *     home?: string,
+ * }
  */
 #[AllowDynamicProperties]
 final class WP_Site {
@@ -352,6 +370,8 @@ final class WP_Site {
 	 * @see WP_Site::__get()
 	 *
 	 * @return stdClass A raw site object with all details included.
+	 *
+	 * @phpstan-return Data_Object
 	 */
 	private function get_details() {
 		$details = wp_cache_get( $this->blog_id, 'site-details' );
@@ -382,6 +402,8 @@ final class WP_Site {
 		 * @since 4.6.0
 		 *
 		 * @param stdClass $details The site details.
+		 *
+		 * @phpstan-param Data_Object $details
 		 */
 		$details = apply_filters( 'site_details', $details );
 
