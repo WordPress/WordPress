@@ -2380,7 +2380,7 @@ function wp_get_archives( $args = '' ) {
 				/* translators: 1: Month name, 2: 4-digit year. */
 				$text = sprintf( __( '%1$s %2$d' ), $wp_locale->get_month( $result->month ), $result->year );
 				if ( $parsed_args['show_post_count'] ) {
-					$parsed_args['after'] = '&nbsp;(' . $result->posts . ')' . $after;
+					$parsed_args['after'] = '&nbsp;(' . number_format_i18n( $result->posts ) . ')' . $after;
 				}
 				$selected = is_archive() && (string) $parsed_args['year'] === $result->year && (string) $parsed_args['monthnum'] === $result->month;
 				$output  .= get_archives_link( $url, $text, $parsed_args['format'], $parsed_args['before'], $parsed_args['after'], $selected );
@@ -2404,7 +2404,7 @@ function wp_get_archives( $args = '' ) {
 				}
 				$text = sprintf( '%d', $result->year );
 				if ( $parsed_args['show_post_count'] ) {
-					$parsed_args['after'] = '&nbsp;(' . $result->posts . ')' . $after;
+					$parsed_args['after'] = '&nbsp;(' . number_format_i18n( $result->posts ) . ')' . $after;
 				}
 				$selected = is_archive() && (string) $parsed_args['year'] === $result->year;
 				$output  .= get_archives_link( $url, $text, $parsed_args['format'], $parsed_args['before'], $parsed_args['after'], $selected );
@@ -2430,7 +2430,7 @@ function wp_get_archives( $args = '' ) {
 				$date = sprintf( '%1$d-%2$02d-%3$02d 00:00:00', $result->year, $result->month, $result->dayofmonth );
 				$text = mysql2date( $date_format, $date );
 				if ( $parsed_args['show_post_count'] ) {
-					$parsed_args['after'] = '&nbsp;(' . $result->posts . ')' . $after;
+					$parsed_args['after'] = '&nbsp;(' . number_format_i18n( $result->posts ) . ')' . $after;
 				}
 				$selected = is_archive() && (string) $parsed_args['year'] === $result->year && (string) $parsed_args['monthnum'] === $result->month && (string) $parsed_args['day'] === $result->dayofmonth;
 				$output  .= get_archives_link( $url, $text, $parsed_args['format'], $parsed_args['before'], $parsed_args['after'], $selected );
@@ -2470,7 +2470,7 @@ function wp_get_archives( $args = '' ) {
 					}
 					$text = $arc_week_start . $archive_week_separator . $arc_week_end;
 					if ( $parsed_args['show_post_count'] ) {
-						$parsed_args['after'] = '&nbsp;(' . $result->posts . ')' . $after;
+						$parsed_args['after'] = '&nbsp;(' . number_format_i18n( $result->posts ) . ')' . $after;
 					}
 					$selected = is_archive() && (string) $parsed_args['year'] === $result->yr && (string) $parsed_args['w'] === $result->week;
 					$output  .= get_archives_link( $url, $text, $parsed_args['format'], $parsed_args['before'], $parsed_args['after'], $selected );
