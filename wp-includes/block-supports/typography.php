@@ -287,13 +287,17 @@ function wp_apply_typography_support( $block_type, $block_attributes ) {
  *
  * @link https://github.com/wordpress/gutenberg/pull/27555
  *
- * @param string $style_value  A raw style value for a single typography feature from a block's style attribute.
+ * @param mixed  $style_value  A raw style value for a single typography feature from a block's style attribute.
  * @param string $css_property Slug for the CSS property the inline style sets.
- * @return string A CSS inline style value.
+ * @return string A CSS inline style value, or an empty string if the raw value is not a string.
  */
-function wp_typography_get_preset_inline_style_value( $style_value, $css_property ) {
+function wp_typography_get_preset_inline_style_value( $style_value, $css_property ): string {
+	if ( ! is_string( $style_value ) ) {
+		return '';
+	}
+
 	// If the style value is not a preset CSS variable go no further.
-	if ( empty( $style_value ) || ! str_contains( $style_value, "var:preset|{$css_property}|" ) ) {
+	if ( ! str_contains( $style_value, "var:preset|{$css_property}|" ) ) {
 		return $style_value;
 	}
 
