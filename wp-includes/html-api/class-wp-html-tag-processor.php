@@ -2634,6 +2634,7 @@ class WP_HTML_Tag_Processor {
 		}
 
 		$accumulated_shift_for_given_point = 0;
+		$newline_at                        = $this->skip_newline_at;
 
 		/*
 		 * Attribute updates can be enqueued in any order but updates
@@ -2655,6 +2656,10 @@ class WP_HTML_Tag_Processor {
 			// Adjust the cursor position by however much an update affects it.
 			if ( $diff->start < $this->bytes_already_parsed ) {
 				$this->bytes_already_parsed += $shift;
+			}
+
+			if ( null !== $newline_at && $diff->start < $newline_at ) {
+				$this->skip_newline_at += $shift;
 			}
 
 			// Accumulate shift of the given pointer within this function call.
