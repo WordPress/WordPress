@@ -616,9 +616,16 @@ function get_http_origin() {
  * @phpstan-return array<non-falsy-string>
  */
 function get_allowed_http_origins() {
+	/*
+	 * Use the configured schemes, because the scheme that admin_url() and home_url()
+	 * return by default can depend on whether the current request uses HTTPS.
+	 */
+	$admin_scheme = force_ssl_admin() ? 'https' : parse_url( get_option( 'siteurl' ), PHP_URL_SCHEME );
+	$home_scheme  = parse_url( get_option( 'home' ), PHP_URL_SCHEME );
+
 	$parsed_urls = array(
-		parse_url( admin_url() ),
-		parse_url( home_url() ),
+		parse_url( admin_url( '', $admin_scheme ) ),
+		parse_url( home_url( '', $home_scheme ) ),
 	);
 
 	// @todo Preserve port?
