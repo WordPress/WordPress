@@ -239,6 +239,7 @@ require ABSPATH . WPINC . '/category-template.php';
 require ABSPATH . WPINC . '/comment.php';
 require ABSPATH . WPINC . '/class-wp-comment.php';
 require ABSPATH . WPINC . '/class-wp-comment-query.php';
+require ABSPATH . WPINC . '/class-wp-comment-type.php';
 require ABSPATH . WPINC . '/class-walker-comment.php';
 require ABSPATH . WPINC . '/comment-template.php';
 require ABSPATH . WPINC . '/rewrite.php';
@@ -523,6 +524,10 @@ $GLOBALS['wp_plugin_paths'] = array();
 
 // To make get_plugin_data() available for both network-activated and site-activated plugins, see #62244 and #64249.
 require_once ABSPATH . 'wp-admin/includes/plugin.php';
+
+// Register before any plugin loads, since default comment queries read the registry to leave out notes and reactions.
+// @plugin authors: warning: these get registered again on the init hook.
+create_initial_comment_types();
 
 // Load must-use plugins.
 foreach ( wp_get_mu_plugins() as $mu_plugin ) {

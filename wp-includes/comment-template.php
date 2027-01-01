@@ -1195,12 +1195,16 @@ function get_comment_type( $comment_id = 0 ) {
  * Displays the comment type of the current comment.
  *
  * @since 0.71
+ * @since 7.3.0 The default output for a registered comment type other than 'comment',
+ *              such as 'note', falls back to the type's singular name label.
  *
  * @param string|false $comment_text   Optional. String to display for comment type. Default false.
  * @param string|false $trackback_text Optional. String to display for trackback type. Default false.
  * @param string|false $pingback_text  Optional. String to display for pingback type. Default false.
  */
 function comment_type( $comment_text = false, $trackback_text = false, $pingback_text = false ) {
+	$comment_text_overridden = ( false !== $comment_text );
+
 	if ( false === $comment_text ) {
 		$comment_text = _x( 'Comment', 'noun' );
 	}
@@ -1219,7 +1223,14 @@ function comment_type( $comment_text = false, $trackback_text = false, $pingback
 			echo $pingback_text;
 			break;
 		default:
-			echo $comment_text;
+			// Other registered types fall back to their singular label.
+			$comment_type_object = ( $comment_text_overridden || 'comment' === $type ) ? null : get_comment_type_object( $type );
+
+			if ( $comment_type_object ) {
+				echo esc_html( $comment_type_object->labels->singular_name );
+			} else {
+				echo $comment_text;
+			}
 	}
 }
 
