@@ -1688,12 +1688,15 @@ function wp_set_cookie( string $name, string $value, array $options = array() ):
  *     @type string                $path     The path on the server in which the cookie will be available on.
  *     @type string                $domain   The (sub)domain that the cookie is available to.
  *     @type bool                  $secure   Indicates that the cookie should only be transmitted over a secure HTTPS connection from the client.
+ *                                           Default is_ssl().
  *     @type bool                  $httponly When true the cookie will be made accessible only through the HTTP protocol.
  *     @type 'Lax'|'Strict'|'None' $samesite Whether the cookie should be available for cross-site requests. Default 'Lax'.
  * }
  * @return bool Whether the cookie was removed successfully.
  */
 function wp_remove_cookie( string $name, array $options = array() ): bool {
+	// Browsers ignore a cookie with `SameSite=None` that is not secure, including one that removes a cookie.
+	$options['secure']  = $options['secure'] ?? is_ssl();
 	$options['expires'] = time() - YEAR_IN_SECONDS;
 
 	return wp_set_cookie( $name, ' ', $options );
