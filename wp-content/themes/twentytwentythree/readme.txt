@@ -62,7 +62,7 @@ https://wordpress.org/documentation/article/twenty-twenty-three-changelog/#Versi
 
 == Copyright ==
 
-Twenty Twenty-Three WordPress Theme, (C) 2022-2026 WordPress.org and contributors.
+Twenty Twenty-Three WordPress Theme, (C) 2022-2027 WordPress.org and contributors.
 Twenty Twenty-Three is distributed under the terms of the GNU GPL.
 
 This program is free software: you can redistribute it and/or modify

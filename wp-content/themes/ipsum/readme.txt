@@ -22,7 +22,7 @@ https://wordpress.org/documentation/article/ipsum-changelog/#Version_1.0
 
 == Copyright ==
 
-Ipsum WordPress Theme, (C) 2026 WordPress.org and contributors.
+Ipsum WordPress Theme, (C) 2026-2027 WordPress.org and contributors.
 Ipsum is distributed under the terms of the GNU GPL.
 
 This program is free software: you can redistribute it and/or modify
