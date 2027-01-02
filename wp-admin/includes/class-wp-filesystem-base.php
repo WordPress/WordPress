@@ -27,6 +27,8 @@
  *     isdir?: bool,
  *     files?: array<string, File_Listing>|false,
  * }
+ *
+ * @phpstan-template TOptions of array<string, mixed> = array<string, mixed>
  */
 #[AllowDynamicProperties]
 class WP_Filesystem_Base {
@@ -62,6 +64,7 @@ class WP_Filesystem_Base {
 
 	/**
 	 * @var array<string, mixed>
+	 * @phpstan-var TOptions
 	 */
 	public $options = array();
 

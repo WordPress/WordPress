@@ -20,6 +20,7 @@
  *     ssl: bool,
  * }
  * @phpstan-import-type File_Listing from WP_Filesystem_Base
+ * @phpstan-extends WP_Filesystem_Base<Options>
  */
 class WP_Filesystem_FTPext extends WP_Filesystem_Base {
 

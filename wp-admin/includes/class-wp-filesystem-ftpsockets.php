@@ -19,6 +19,7 @@
  *     port: non-negative-int,
  * }
  * @phpstan-import-type File_Listing from WP_Filesystem_Base
+ * @phpstan-extends WP_Filesystem_Base<Options>
  */
 class WP_Filesystem_ftpsockets extends WP_Filesystem_Base {
 

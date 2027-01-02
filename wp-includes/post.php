@@ -1516,7 +1516,7 @@ function register_post_status( $post_status, $args = array() ) {
 
 	if ( false === $args->label_count ) {
 		// phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralSingular,WordPress.WP.I18n.NonSingularStringLiteralPlural
-		$args->label_count = _n_noop( $args->label, $args->label ); // @phpstan-ignore argument.type, argument.type (The label is a runtime value, so there is nothing to extract for translation.)
+		$args->label_count = _n_noop( $args->label, $args->label ); // @phpstan-ignore argument.type (The label is a runtime value, so there is nothing to extract for translation.), argument.type (The label is also passed as the plural, for the same reason.)
 	}
 
 	$wp_post_statuses[ $post_status ] = $args;

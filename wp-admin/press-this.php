@@ -23,7 +23,7 @@ function wp_load_press_this() {
 		);
 	} elseif ( is_plugin_active( $plugin_file ) ) {
 		include WP_PLUGIN_DIR . '/press-this/class-wp-press-this-plugin.php';
-		$wp_press_this = new WP_Press_This_Plugin(); // @phpstan-ignore class.notFound
+		$wp_press_this = new WP_Press_This_Plugin(); // @phpstan-ignore class.notFound (Defined by the Press This plugin, which is included just above.)
 		$wp_press_this->html();
 	} elseif ( current_user_can( 'activate_plugins' ) ) {
 		if ( file_exists( WP_PLUGIN_DIR . '/' . $plugin_file ) ) {
