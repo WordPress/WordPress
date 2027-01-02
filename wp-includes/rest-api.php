@@ -3139,7 +3139,7 @@ function rest_preload_api_request( $memo, $path ) {
 
 	$method = 'GET';
 	if ( is_array( $path ) && 2 === count( $path ) ) {
-		$method = end( $path );
+		$method = array_last( $path );
 		$path   = reset( $path );
 
 		if ( ! in_array( $method, array( 'GET', 'OPTIONS' ), true ) ) {
