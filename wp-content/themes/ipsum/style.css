@@ -207,6 +207,17 @@ footer.wp-block-template-part {
 }
 
 /*
+ * Date rows: the Date block renders nothing on password-protected posts,
+ * because the post-data binding withholds the date until the password is
+ * entered. The hand-written "·" between the date and the categories would
+ * remain and open the row with a stray dot, so hide it when no date rendered.
+ * https://github.com/WordPress/ipsum/issues/209
+ */
+.wp-block-group:not(:has(> .wp-block-post-date time)) > p:has(+ .wp-block-post-terms) {
+	display: none;
+}
+
+/*
  * Long unbroken author names still grow their flex row (avatar + meta).
  * Comment content inherits body's break-word once the template wrapper is a
  * plain group; only the author needs anywhere so min-content can shrink.
