@@ -328,3 +328,71 @@ header.wp-block-template-part:has(> .is-position-sticky):has(.wp-block-navigatio
 		}
 	}
 }
+
+/*
+ * Password-protected post form.
+ *
+ * Core's get_the_password_form() outputs a bare password input next to the
+ * Enter button. Lay the label, field and button out on one row, and stack
+ * them at small widths. The extra `p` keeps these rules ahead of any
+ * block-library defaults for the same form.
+ */
+.wp-block-post-content .post-password-form p:has(input[type="password"]) {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: stretch;
+	gap: var(--wp--preset--spacing--20) var(--wp--preset--spacing--30);
+}
+
+.wp-block-post-content .post-password-form p label {
+	display: flex;
+	flex: 1 1 16rem;
+	flex-wrap: nowrap;
+	align-items: center;
+	gap: var(--wp--preset--spacing--20);
+}
+
+.wp-block-post-content .post-password-form p input[type="password"] {
+	align-self: stretch;
+	box-sizing: border-box;
+	flex: 1 1 10rem;
+	min-inline-size: 0;
+	padding: calc(0.667em + 2px);
+	border: 1px solid var(--wp--preset--color--contrast);
+	border-radius: 5px;
+	background-color: var(--wp--preset--color--base);
+	color: var(--wp--preset--color--contrast);
+	font-family: inherit;
+	font-size: 1em;
+}
+
+.wp-block-post-content .post-password-form p input[type="password"]:hover {
+	border-color: var(--wp--preset--color--accent-3);
+}
+
+.wp-block-post-content .post-password-form p .wp-block-button {
+	display: flex;
+	flex: 0 0 auto;
+}
+
+@media (max-width: 477px) {
+	.wp-block-post-content .post-password-form p:has(input[type="password"]) {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.wp-block-post-content .post-password-form p label {
+		flex: 0 0 auto;
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.wp-block-post-content .post-password-form p input[type="password"] {
+		flex: 0 0 auto;
+		inline-size: 100%;
+	}
+
+	.wp-block-post-content .post-password-form p .wp-block-button {
+		align-self: flex-start;
+	}
+}
